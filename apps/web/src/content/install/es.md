@@ -147,7 +147,7 @@ Indica la carpeta del juego a mano en los ajustes de RedManager: la carpeta que 
 
 ## Los jugadores no pueden unirse o hay desincronización en multijugador
 
-Todos deben usar los mismos mods y versiones, salvo que un mod diga que solo lo necesita el host. Comparad vuestras listas de mods y actualizad a las mismas versiones.
+Todos deben usar los mismos mods y versiones, salvo que un mod diga que solo lo necesita el host. Comparen sus listas de mods y actualicen a las mismas versiones.
 
 # El instalador de un clic está retirado
 
