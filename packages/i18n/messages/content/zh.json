@@ -67,5 +67,14 @@
   "content_dev_errors_text": "错误的 code 字段取以下值之一。每个问题的 type URI 都指向这里对应的行。",
   "content_dev_col_code": "代码",
   "content_dev_col_status": "状态",
-  "content_dev_col_meaning": "含义"
+  "content_dev_col_meaning": "含义",
+  "content_create_nav": "创作",
+  "content_create_eyebrow": "Mod 制作指南",
+  "content_create_ai_title": "配合 AI 助手使用",
+  "content_create_ai_text": "把这段提示词粘贴到 ChatGPT、Claude、Cursor 或其他编程助手中。它会让 AI 阅读本指南的 Markdown 版本和完整参考资料，并遵循同样的规则。",
+  "content_create_ai_copy": "复制提示词",
+  "content_create_ai_copied": "已复制提示词",
+  "content_create_ai_copy_failed": "复制失败，请选中文本手动复制。",
+  "content_create_link_md": "Markdown 版指南",
+  "content_create_link_skill": "GitHub 上的智能体技能"
 }

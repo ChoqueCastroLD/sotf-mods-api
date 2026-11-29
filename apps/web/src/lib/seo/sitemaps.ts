@@ -10,6 +10,7 @@ import type { ModCardDTO } from '@sotf/contracts/catalog';
 import { categoryPath, profilePath, tagPath } from '@sotf/contracts/seo';
 import type { Locale } from '@sotf/i18n';
 import { ABOUT_UPDATED, aboutDoc } from '../../content/about/index.ts';
+import { CREATE_UPDATED, createGuide } from '../../content/create/index.ts';
 import { DEVELOPERS_UPDATED, developersDoc } from '../../content/developers/index.ts';
 import { INSTALL_VERIFIED, installGuide } from '../../content/install/index.ts';
 import { LEGAL_DOCS, LEGAL_META, legalDocs } from '../../content/legal/index.ts';
@@ -39,6 +40,7 @@ function documentPages(): SitemapPage[] {
     { path: '/install', locales: installGuide.locales(), lastmod: INSTALL_VERIFIED.date },
     { path: '/about', locales: aboutDoc.locales(), lastmod: ABOUT_UPDATED },
     { path: '/developers', locales: developersDoc.locales(), lastmod: DEVELOPERS_UPDATED },
+    { path: '/create', locales: createGuide.locales(), lastmod: CREATE_UPDATED },
     ...LEGAL_DOCS.map((key) => ({
       path: `/${key}`,
       locales: legalDocs.locales(key),

@@ -67,5 +67,14 @@
   "content_dev_errors_text": "Fältet code i ett fel är ett av dessa. Varje problems type-URI pekar på dess rad här.",
   "content_dev_col_code": "Kod",
   "content_dev_col_status": "Status",
-  "content_dev_col_meaning": "Betydelse"
+  "content_dev_col_meaning": "Betydelse",
+  "content_create_nav": "Skapa",
+  "content_create_eyebrow": "Guide för moddare",
+  "content_create_ai_title": "Arbeta med en AI-assistent",
+  "content_create_ai_text": "Klistra in den här prompten i ChatGPT, Claude, Cursor eller en annan kodassistent. Den skickar AI:n till den här guiden som Markdown och till hela referensen, så att den följer samma regler.",
+  "content_create_ai_copy": "Kopiera prompt",
+  "content_create_ai_copied": "Prompten kopierades",
+  "content_create_ai_copy_failed": "Kunde inte kopiera. Markera texten och kopiera den själv.",
+  "content_create_link_md": "Guiden som Markdown",
+  "content_create_link_skill": "Agent-skill på GitHub"
 }

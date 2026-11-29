@@ -67,5 +67,14 @@
   "content_dev_errors_text": "The code field of an error is one of these. Each problem’s type URI points to its row here.",
   "content_dev_col_code": "Code",
   "content_dev_col_status": "Status",
-  "content_dev_col_meaning": "Meaning"
+  "content_dev_col_meaning": "Meaning",
+  "content_create_nav": "Create",
+  "content_create_eyebrow": "Guide for mod makers",
+  "content_create_ai_title": "Working with an AI assistant",
+  "content_create_ai_text": "Paste this prompt into ChatGPT, Claude, Cursor or any other coding assistant. It sends the AI to this guide as plain Markdown and to the full reference, so it follows the same rules you read here.",
+  "content_create_ai_copy": "Copy prompt",
+  "content_create_ai_copied": "Prompt copied",
+  "content_create_ai_copy_failed": "Could not copy. Select the text and copy it by hand.",
+  "content_create_link_md": "Guide as Markdown",
+  "content_create_link_skill": "Agent skill on GitHub"
 }

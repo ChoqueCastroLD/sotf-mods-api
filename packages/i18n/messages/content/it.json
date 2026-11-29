@@ -67,5 +67,14 @@
   "content_dev_errors_text": "Il campo code di un errore è uno di questi. L’URI type di ogni problema punta alla sua riga qui.",
   "content_dev_col_code": "Codice",
   "content_dev_col_status": "Stato",
-  "content_dev_col_meaning": "Significato"
+  "content_dev_col_meaning": "Significato",
+  "content_create_nav": "Crea",
+  "content_create_eyebrow": "Guida per creare mod",
+  "content_create_ai_title": "Lavorare con un assistente IA",
+  "content_create_ai_text": "Incolla questo prompt in ChatGPT, Claude, Cursor o un altro assistente di programmazione. Indica all'IA questa guida in Markdown e il riferimento completo, così segue le stesse regole che leggi qui.",
+  "content_create_ai_copy": "Copia prompt",
+  "content_create_ai_copied": "Prompt copiato",
+  "content_create_ai_copy_failed": "Copia non riuscita. Seleziona il testo e copialo a mano.",
+  "content_create_link_md": "Guida in Markdown",
+  "content_create_link_skill": "Skill per agenti su GitHub"
 }

@@ -67,5 +67,14 @@
   "content_dev_errors_text": "Bir hatanın code alanı bunlardan biridir. Her sorunun type URI’si buradaki satırını gösterir.",
   "content_dev_col_code": "Kod",
   "content_dev_col_status": "Durum",
-  "content_dev_col_meaning": "Anlamı"
+  "content_dev_col_meaning": "Anlamı",
+  "content_create_nav": "Oluştur",
+  "content_create_eyebrow": "Mod yapım rehberi",
+  "content_create_ai_title": "Bir yapay zekâ asistanıyla çalışmak",
+  "content_create_ai_text": "Bu istemi ChatGPT, Claude, Cursor veya başka bir kodlama asistanına yapıştırın. Yapay zekâyı bu rehberin Markdown sürümüne ve tam başvuru belgelerine yönlendirir, böylece aynı kurallara uyar.",
+  "content_create_ai_copy": "İstemi kopyala",
+  "content_create_ai_copied": "İstem kopyalandı",
+  "content_create_ai_copy_failed": "Kopyalanamadı. Metni seçip elle kopyalayın.",
+  "content_create_link_md": "Markdown rehber",
+  "content_create_link_skill": "GitHub'da ajan becerisi"
 }

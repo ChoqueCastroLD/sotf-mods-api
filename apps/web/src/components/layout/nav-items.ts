@@ -19,6 +19,7 @@ import {
   type LucideIcon,
   MonitorDown,
   Package,
+  Puzzle,
   ScrollText,
 } from 'lucide-react';
 import { SOCIAL_LINKS } from '../../lib/site.ts';
@@ -33,6 +34,7 @@ export const SITE_PATHS = {
   jams: '/jams',
   search: '/search',
   install: '/install',
+  create: '/create',
   logs: '/logs',
   developers: '/developers',
   about: '/about',
@@ -84,6 +86,7 @@ export function mainNav(): NavItem[] {
     { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
     { id: 'builds', path: PATHS.builds, label: m.common_term_builds(), icon: Hammer },
     { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown, highlight: true },
+    { id: 'create', path: PATHS.create, label: m.content_create_nav(), icon: Puzzle },
   ];
 }
 
@@ -94,6 +97,7 @@ export function menuNav(): NavItem[] {
     { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
     { id: 'install', path: PATHS.install, label: m.shell_more_install_guide(), icon: BookOpen },
+    { id: 'create', path: PATHS.create, label: m.content_create_nav(), icon: Puzzle },
     { id: 'logs', path: PATHS.logs, label: m.logs_nav_link(), icon: ScrollText },
     { id: 'developers', path: PATHS.developers, label: m.common_footer_developers(), icon: CodeXml },
     { id: 'about', path: PATHS.about, label: m.common_footer_about(), icon: Info },

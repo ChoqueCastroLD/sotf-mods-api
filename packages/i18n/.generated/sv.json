@@ -2336,6 +2336,15 @@
   "content_about_eyebrow": "Om oss",
   "content_about_links_title": "Länkar",
   "content_binding_note": "Översättningen är bara vägledande. Om den skiljer sig från den engelska versionen gäller den engelska.",
+  "content_create_ai_copied": "Prompten kopierades",
+  "content_create_ai_copy": "Kopiera prompt",
+  "content_create_ai_copy_failed": "Kunde inte kopiera. Markera texten och kopiera den själv.",
+  "content_create_ai_text": "Klistra in den här prompten i ChatGPT, Claude, Cursor eller en annan kodassistent. Den skickar AI:n till den här guiden som Markdown och till hela referensen, så att den följer samma regler.",
+  "content_create_ai_title": "Arbeta med en AI-assistent",
+  "content_create_eyebrow": "Guide för moddare",
+  "content_create_link_md": "Guiden som Markdown",
+  "content_create_link_skill": "Agent-skill på GitHub",
+  "content_create_nav": "Skapa",
   "content_dev_bucket": [
     {
       "declarations": [

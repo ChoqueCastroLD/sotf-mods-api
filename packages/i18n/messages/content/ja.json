@@ -67,5 +67,14 @@
   "content_dev_errors_text": "エラーの code フィールドは次のいずれかです。各問題の type URI はここの該当行を指します。",
   "content_dev_col_code": "コード",
   "content_dev_col_status": "ステータス",
-  "content_dev_col_meaning": "意味"
+  "content_dev_col_meaning": "意味",
+  "content_create_nav": "作成",
+  "content_create_eyebrow": "Mod制作ガイド",
+  "content_create_ai_title": "AIアシスタントと一緒に作る",
+  "content_create_ai_text": "このプロンプトをChatGPT、Claude、Cursorなどのコーディングアシスタントに貼り付けてください。AIがこのガイドのMarkdown版と詳細なリファレンスを読み、同じルールに従って作業します。",
+  "content_create_ai_copy": "プロンプトをコピー",
+  "content_create_ai_copied": "プロンプトをコピーしました",
+  "content_create_ai_copy_failed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
+  "content_create_link_md": "Markdown版ガイド",
+  "content_create_link_skill": "GitHubのエージェント用スキル"
 }

@@ -2336,6 +2336,15 @@
   "content_about_eyebrow": "About",
   "content_about_links_title": "Links",
   "content_binding_note": "This translation is provided for convenience. If it differs from the English version, the English version applies.",
+  "content_create_ai_copied": "Prompt copied",
+  "content_create_ai_copy": "Copy prompt",
+  "content_create_ai_copy_failed": "Could not copy. Select the text and copy it by hand.",
+  "content_create_ai_text": "Paste this prompt into ChatGPT, Claude, Cursor or any other coding assistant. It sends the AI to this guide as plain Markdown and to the full reference, so it follows the same rules you read here.",
+  "content_create_ai_title": "Working with an AI assistant",
+  "content_create_eyebrow": "Guide for mod makers",
+  "content_create_link_md": "Guide as Markdown",
+  "content_create_link_skill": "Agent skill on GitHub",
+  "content_create_nav": "Create",
   "content_dev_bucket": [
     {
       "declarations": [

@@ -57,6 +57,16 @@ export function llmsTxt(input: {
     '## Guides',
     '',
     link('How to install Sons of the Forest mods', url('/install'), 'RedLoader and RedManager, step by step'),
+    link(
+      'Making Sons of the Forest mods',
+      url('/create'),
+      'the complete guide for mod makers: setup, first mod, Harmony, Il2Cpp, multiplayer, testing, publishing',
+    ),
+    link(
+      'Making Sons of the Forest mods (Markdown)',
+      url('/create.md'),
+      'the same guide as plain Markdown, written to be read by AI assistants too',
+    ),
     link('Modpacks', url('/modpacks'), 'ready-made sets of mods that SotF Mods Manager installs in one go'),
     link('Share logs', url('/logs'), 'paste a RedLoader log and get a private link to share when asking for help'),
     '',

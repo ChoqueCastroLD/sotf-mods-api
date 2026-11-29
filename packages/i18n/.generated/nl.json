@@ -2336,6 +2336,15 @@
   "content_about_eyebrow": "Over ons",
   "content_about_links_title": "Links",
   "content_binding_note": "Deze vertaling is alleen ter informatie. Als ze afwijkt van de Engelse versie, geldt de Engelse versie.",
+  "content_create_ai_copied": "Prompt gekopieerd",
+  "content_create_ai_copy": "Prompt kopiëren",
+  "content_create_ai_copy_failed": "Kopiëren mislukt. Selecteer de tekst en kopieer hem zelf.",
+  "content_create_ai_text": "Plak deze prompt in ChatGPT, Claude, Cursor of een andere codeerassistent. De AI leest dan deze gids als Markdown en de volledige referentie, en volgt dezelfde regels als jij.",
+  "content_create_ai_title": "Werken met een AI-assistent",
+  "content_create_eyebrow": "Gids voor modmakers",
+  "content_create_link_md": "Gids als Markdown",
+  "content_create_link_skill": "Agent-skill op GitHub",
+  "content_create_nav": "Maken",
   "content_dev_bucket": [
     {
       "declarations": [

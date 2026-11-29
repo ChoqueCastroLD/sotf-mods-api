@@ -33,6 +33,7 @@ const PUBLIC_SECTIONS: ReadonlySet<string> = new Set([
   'about',
   'brand',
   'developers',
+  'create',
   'privacy',
   'terms',
   'content-policy',

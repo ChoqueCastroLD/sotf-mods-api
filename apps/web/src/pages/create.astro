@@ -1,0 +1,101 @@
+---
+/**
+ * `/create`: «Making Sons of the Forest mods», the guide for mod makers. The prose is Markdown
+ * (`content/create/en.md`, English for now). Before it, a prompt to paste into an AI assistant that
+ * points to the raw guide (`/create.md`), the agent skill repository and `llms.txt`.
+ */
+import { m } from '@sotf/i18n/messages';
+import { buttonClasses } from '@sotf/ui/button';
+import { Icon } from '@sotf/ui/icons';
+import { Copy, FileText, FolderGit2, ScrollText } from 'lucide-react';
+import DocLayout from '../components/content/DocLayout.astro';
+import { techArticleJsonLd } from '../components/content/jsonld.ts';
+import { CREATE_SKILL_REPO, CREATE_UPDATED, createAiPrompt, createGuide } from '../content/create/index.ts';
+import { setPageCache } from '../lib/cache/page.ts';
+import { pageCache } from '../lib/cache/policy.ts';
+import { loadEnv } from '../lib/env.ts';
+import { localizePath } from '../lib/i18n.ts';
+
+setPageCache(Astro, pageCache.static());
+const locale = Astro.locals.locale;
+const doc = createGuide.get(locale);
+if (!doc) throw new Error('create: the English text is missing');
+const siteUrl = loadEnv().siteUrl.replace(/\/+$/, '');
+const path = '/create';
+const url = `${siteUrl}${localizePath(path, doc.locale)}`;
+const prompt = createAiPrompt(siteUrl);
+const linkClass = buttonClasses({ variant: 'secondary', size: 'sm' });
+---
+
+<DocLayout
+  template="create"
+  path={path}
+  eyebrow={m.content_create_eyebrow()}
+  doc={doc}
+  translatedLocales={createGuide.locales()}
+  updated={CREATE_UPDATED}
+  breadcrumbs={[{ label: m.common_nav_home(), path: '/' }, { label: m.content_create_nav() }]}
+  jsonLd={[
+    techArticleJsonLd({
+      siteUrl,
+      url,
+      locale: doc.locale,
+      headline: doc.frontmatter.title,
+      description: doc.frontmatter.description,
+      datePublished: CREATE_UPDATED,
+      dateModified: CREATE_UPDATED,
+      proficiency: 'Beginner',
+      sections: doc.headings.filter((heading) => heading.level === 2).map((heading) => heading.text),
+    }),
+  ]}
+>
+  <link slot="head" rel="alternate" type="text/markdown" href="/create.md" />
+  <section slot="before" aria-labelledby="ai-prompt-title" class="flex flex-col gap-3 rounded-lg border border-border-strong bg-surface p-4 sm:p-5">
+    <h2 id="ai-prompt-title" class="font-semibold text-fg">{m.content_create_ai_title()}</h2>
+    <p class="max-w-prose text-sm text-fg-muted">{m.content_create_ai_text()}</p>
+    <pre
+      id="create-ai-prompt"
+      class="max-h-56 overflow-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs whitespace-pre-wrap text-fg"
+      lang="en">{prompt}</pre>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        data-create-copy
+        data-copied={m.content_create_ai_copied()}
+        data-copy-failed={m.content_create_ai_copy_failed()}
+        class={buttonClasses({ variant: 'primary', size: 'sm' })}
+      >
+        <Icon icon={Copy} size={16} />
+        {m.content_create_ai_copy()}
+      </button>
+      <a href="/create.md" class={linkClass}>
+        <Icon icon={FileText} size={16} />
+        {m.content_create_link_md()}
+      </a>
+      <a href="/llms.txt" class={linkClass}>
+        <Icon icon={ScrollText} size={16} />
+        llms.txt
+      </a>
+      <a href={CREATE_SKILL_REPO} class={linkClass} rel="noopener">
+        <Icon icon={FolderGit2} size={16} />
+        {m.content_create_link_skill()}
+      </a>
+    </div>
+  </section>
+</DocLayout>
+
+<script>
+  import { toast } from '../lib/client/toast.ts';
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-create-copy]')) {
+    button.addEventListener('click', async () => {
+      const text = document.getElementById('create-ai-prompt')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.success(button.dataset.copied ?? '');
+      } catch {
+        toast.error(button.dataset.copyFailed ?? '');
+      }
+    });
+  }
+</script>

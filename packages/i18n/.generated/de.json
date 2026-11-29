@@ -2336,6 +2336,15 @@
   "content_about_eyebrow": "Über uns",
   "content_about_links_title": "Links",
   "content_binding_note": "Diese Übersetzung dient nur der Orientierung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.",
+  "content_create_ai_copied": "Prompt kopiert",
+  "content_create_ai_copy": "Prompt kopieren",
+  "content_create_ai_copy_failed": "Kopieren fehlgeschlagen. Markiere den Text und kopiere ihn von Hand.",
+  "content_create_ai_text": "Füge diesen Prompt in ChatGPT, Claude, Cursor oder einen anderen Coding-Assistenten ein. Er verweist die KI auf diese Anleitung als Markdown und auf die vollständige Referenz, damit sie dieselben Regeln befolgt.",
+  "content_create_ai_title": "Mit einem KI-Assistenten arbeiten",
+  "content_create_eyebrow": "Leitfaden für Modder",
+  "content_create_link_md": "Anleitung als Markdown",
+  "content_create_link_skill": "Agent-Skill auf GitHub",
+  "content_create_nav": "Erstellen",
   "content_dev_bucket": [
     {
       "declarations": [

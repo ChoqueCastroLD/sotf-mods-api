@@ -67,5 +67,14 @@
   "content_dev_errors_text": "Поле code ошибки принимает одно из этих значений. URI type каждой проблемы ведёт к её строке здесь.",
   "content_dev_col_code": "Код",
   "content_dev_col_status": "Статус",
-  "content_dev_col_meaning": "Значение"
+  "content_dev_col_meaning": "Значение",
+  "content_create_nav": "Создать",
+  "content_create_eyebrow": "Руководство по созданию модов",
+  "content_create_ai_title": "Работа с ИИ-ассистентом",
+  "content_create_ai_text": "Вставьте этот промпт в ChatGPT, Claude, Cursor или другой помощник для программирования. Он направит ИИ к этому руководству в формате Markdown и к полному справочнику, чтобы тот следовал тем же правилам.",
+  "content_create_ai_copy": "Скопировать промпт",
+  "content_create_ai_copied": "Промпт скопирован",
+  "content_create_ai_copy_failed": "Не удалось скопировать. Выделите текст и скопируйте вручную.",
+  "content_create_link_md": "Руководство в Markdown",
+  "content_create_link_skill": "Скилл для агентов на GitHub"
 }

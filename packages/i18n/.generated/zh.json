@@ -2144,6 +2144,15 @@
   "content_about_eyebrow": "关于",
   "content_about_links_title": "链接",
   "content_binding_note": "本译文仅供参考。如与英文版不一致，以英文版为准。",
+  "content_create_ai_copied": "已复制提示词",
+  "content_create_ai_copy": "复制提示词",
+  "content_create_ai_copy_failed": "复制失败，请选中文本手动复制。",
+  "content_create_ai_text": "把这段提示词粘贴到 ChatGPT、Claude、Cursor 或其他编程助手中。它会让 AI 阅读本指南的 Markdown 版本和完整参考资料，并遵循同样的规则。",
+  "content_create_ai_title": "配合 AI 助手使用",
+  "content_create_eyebrow": "Mod 制作指南",
+  "content_create_link_md": "Markdown 版指南",
+  "content_create_link_skill": "GitHub 上的智能体技能",
+  "content_create_nav": "创作",
   "content_dev_bucket": [
     {
       "declarations": [

@@ -2460,6 +2460,15 @@
   "content_about_eyebrow": "О проекте",
   "content_about_links_title": "Ссылки",
   "content_binding_note": "Этот перевод приведён для удобства. Если он расходится с английской версией, действует английская версия.",
+  "content_create_ai_copied": "Промпт скопирован",
+  "content_create_ai_copy": "Скопировать промпт",
+  "content_create_ai_copy_failed": "Не удалось скопировать. Выделите текст и скопируйте вручную.",
+  "content_create_ai_text": "Вставьте этот промпт в ChatGPT, Claude, Cursor или другой помощник для программирования. Он направит ИИ к этому руководству в формате Markdown и к полному справочнику, чтобы тот следовал тем же правилам.",
+  "content_create_ai_title": "Работа с ИИ-ассистентом",
+  "content_create_eyebrow": "Руководство по созданию модов",
+  "content_create_link_md": "Руководство в Markdown",
+  "content_create_link_skill": "Скилл для агентов на GitHub",
+  "content_create_nav": "Создать",
   "content_dev_bucket": [
     {
       "declarations": [

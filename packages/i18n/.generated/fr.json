@@ -2336,6 +2336,15 @@
   "content_about_eyebrow": "À propos",
   "content_about_links_title": "Liens",
   "content_binding_note": "Cette traduction est fournie à titre indicatif. En cas de différence avec la version anglaise, la version anglaise s’applique.",
+  "content_create_ai_copied": "Prompt copié",
+  "content_create_ai_copy": "Copier le prompt",
+  "content_create_ai_copy_failed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+  "content_create_ai_text": "Collez ce prompt dans ChatGPT, Claude, Cursor ou tout autre assistant de code. Il envoie l'IA vers ce guide en Markdown et vers la référence complète, pour qu'elle suive les mêmes règles que vous.",
+  "content_create_ai_title": "Travailler avec un assistant IA",
+  "content_create_eyebrow": "Guide pour créer des mods",
+  "content_create_link_md": "Guide en Markdown",
+  "content_create_link_skill": "Skill pour agents sur GitHub",
+  "content_create_nav": "Créer",
   "content_dev_bucket": [
     {
       "declarations": [

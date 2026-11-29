@@ -14,7 +14,7 @@
  */
 import type { Locale } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
-import { renderMarkdown } from '@sotf/markdown';
+import { MAX_MARKDOWN_LENGTH, renderMarkdown } from '@sotf/markdown';
 import { DEFAULT_LABELS, localizeHtml } from '@sotf/markdown/labels';
 import type { MarkdownLabels } from '@sotf/markdown/types';
 import { href } from '../../lib/i18n.ts';
@@ -67,16 +67,43 @@ function escapeRegExp(value: string): string {
 }
 
 /**
+ * The site pipeline refuses inputs over `MAX_MARKDOWN_LENGTH` (a guard meant for user content).
+ * Our own long guides are rendered one `#` section at a time instead: the split happens only at
+ * top-level headings outside code fences, so every part is valid Markdown on its own.
+ */
+function splitLongDoc(markdown: string): string[] {
+  if (markdown.length <= MAX_MARKDOWN_LENGTH) return [markdown];
+  const parts: string[] = [];
+  let current: string[] = [];
+  let fenced = false;
+  for (const line of markdown.split('\n')) {
+    if (/^(```|~~~)/.test(line)) fenced = !fenced;
+    if (!fenced && line.startsWith('# ') && current.length > 0) {
+      parts.push(current.join('\n'));
+      current = [];
+    }
+    current.push(line);
+  }
+  parts.push(current.join('\n'));
+  const tooLong = parts.find((part) => part.length > MAX_MARKDOWN_LENGTH);
+  if (tooLong) throw new Error(`a section of ${tooLong.length} characters exceeds the Markdown limit`);
+  return parts;
+}
+
+/**
  * Renders a document. `anchors`, when given, renames the ids of the `<h2>` sections in order and
  * must have exactly one entry per section (a translation that drifts from the English structure
  * fails loudly instead of silently breaking deep links).
  */
 export function renderDoc(markdown: string, options: { anchors?: readonly string[]; source: string }): RenderedDoc {
-  const result = renderMarkdown(markdown, {
-    profile: 'full',
-    idPrefix: ID_PREFIX,
-    internalHosts: TRUSTED_HOSTS,
-  });
+  const parts = splitLongDoc(markdown).map((part) =>
+    renderMarkdown(part, { profile: 'full', idPrefix: ID_PREFIX, internalHosts: TRUSTED_HOSTS }),
+  );
+  const result = {
+    html: parts.map((part) => part.html).join('\n'),
+    headings: parts.flatMap((part) => part.headings),
+    text: parts.map((part) => part.text).join('\n'),
+  };
   let html = result.html;
   const headings: DocHeading[] = result.headings.map((heading) => ({ ...heading }));
   const sections = headings.filter((heading) => heading.level === 2);
