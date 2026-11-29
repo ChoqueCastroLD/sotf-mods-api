@@ -30,7 +30,7 @@ export const CANONICAL_CONTENT_TYPES: Readonly<Record<string, string>> = {
 /**
  * Per-user quota (v2 decision, documented in the README): at most `maxOpen` uploads waiting to be
  * completed or processed, and `dailyBytes` declared in 24 h. The HTTP layer adds the `uploads`
- * bucket (20 requests/day per user).
+ * bucket (200 requests/day per user).
  */
 export const UPLOAD_QUOTA = {
   maxOpen: 10,

@@ -12,7 +12,7 @@ Direct-to-R2 uploads (PLAN §2.8 "Subida"); no byte crosses our servers.
 | `cleanup.uploads` (hourly) | `expireUploads` | past `expiresAt` and never published → `expired`, multipart aborted, object deleted |
 
 Quota (v2 decision): at most 10 open uploads per user and 5 GiB declared per 24 h (429 with
-`Retry-After`), on top of the `uploads` bucket (20 requests/day). Image limits: image 10 MB,
+`Retry-After`), on top of the `uploads` bucket (200 requests/day). Image limits: image 10 MB,
 avatar 5 MB, banner 10 MB, comment image 5 MB (contract `UPLOAD_LIMITS`).
 
 A single presigned PUT stays valid for 15 minutes **after** `complete`, so the object could be swapped

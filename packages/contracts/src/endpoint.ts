@@ -59,7 +59,7 @@ export const RATE_LIMITS = {
   logsRead: { max: 120, window: '1 minute', key: 'ip' },
   compatReports: { max: 30, window: '1 day', key: 'user' },
   reports: { max: 20, window: '1 day', key: 'user' },
-  uploads: { max: 20, window: '1 day', key: 'user' },
+  uploads: { max: 200, window: '1 day', key: 'user' },
   kitsWrite: { max: 60, window: '1 hour', key: 'user' },
   markdownPreview: { max: 30, window: '1 minute', key: 'user' },
   kelvinseek: { max: 20, window: '1 minute', key: 'chat', extra: '300/day per chat_id + IP and a global daily budget' },
