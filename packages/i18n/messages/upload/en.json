@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Other (explained in the description)",
-  "upload_source_label": "Source code",
+  "upload_source_label": "Source repository",
   "upload_source_hint": "A public repository earns trust and helps others learn.",
   "upload_links_label": "Support links",
   "upload_links_empty": "No links yet.",

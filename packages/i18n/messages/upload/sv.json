@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Annan (förklaras i beskrivningen)",
-  "upload_source_label": "Källkod",
+  "upload_source_label": "Repo med källkod",
   "upload_source_hint": "Ett publikt repo skapar förtroende och hjälper andra att lära sig.",
   "upload_links_label": "Stödlänkar",
   "upload_links_empty": "Inga länkar än.",

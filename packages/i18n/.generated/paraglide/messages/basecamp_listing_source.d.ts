@@ -3,7 +3,7 @@ export type Basecamp_Listing_SourceInputs = {};
 /**
 * | output |
 * | --- |
-* | "Source code" |
+* | "Source repository" |
 *
 * @param {Basecamp_Listing_SourceInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

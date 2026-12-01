@@ -3,7 +3,7 @@ export type Upload_Source_LabelInputs = {};
 /**
 * | output |
 * | --- |
-* | "Source code" |
+* | "Source repository" |
 *
 * @param {Upload_Source_LabelInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

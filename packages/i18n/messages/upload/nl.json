@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Anders (uitgelegd in de beschrijving)",
-  "upload_source_label": "Broncode",
+  "upload_source_label": "Repository met broncode",
   "upload_source_hint": "Een openbare repository wekt vertrouwen en helpt anderen leren.",
   "upload_links_label": "Steunlinks",
   "upload_links_empty": "Nog geen links.",

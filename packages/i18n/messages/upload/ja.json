@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "その他（説明文に記載）",
-  "upload_source_label": "ソースコード",
+  "upload_source_label": "ソースコードのリポジトリ",
   "upload_source_hint": "公開リポジトリは信頼につながり、ほかの人の学びにもなります。",
   "upload_links_label": "支援リンク",
   "upload_links_empty": "リンクはまだありません。",

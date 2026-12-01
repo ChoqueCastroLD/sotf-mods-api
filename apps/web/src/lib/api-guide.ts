@@ -137,12 +137,13 @@ curl -s -X POST ${site}/api/v2/drafts \\
         "categorySlug":"quality-of-life",
         "tagSlugs":[],
         "license":"mit",
+        "sourceUrl":"https://github.com/you/my-mod",
         "platform":"Client",
         "thumbnail":{"uploadId":"IMAGE_UPLOAD_ID"}
       }}'
 \`\`\`
 
-Allowed values: categories from \`GET /api/v2/categories?kind=mod\` (\`slug\`), tags from \`GET /api/v2/tags\`, \`license\` one of \`all-rights-reserved\`, \`reupload-with-credit\`, \`mit\`, \`gpl-3.0\`, \`cc-by-4.0\`, \`other\`; \`platform\` one of \`Client\`, \`Server\`, \`Universal\`. To change the draft before submitting, send the complete \`data\` again with \`PATCH /api/v2/drafts/DRAFT_ID\` (it replaces the previous one).
+Allowed values: categories from \`GET /api/v2/categories?kind=mod\` (\`slug\`), tags from \`GET /api/v2/tags\`, \`license\` one of \`all-rights-reserved\`, \`reupload-with-credit\`, \`mit\`, \`gpl-3.0\`, \`cc-by-4.0\`, \`other\`; \`platform\` one of \`Client\`, \`Server\`, \`Universal\`. \`sourceUrl\` is optional: the public repository of the mod (GitHub or any other host), shown on the mod page as its source code link. To change the draft before submitting, send the complete \`data\` again with \`PATCH /api/v2/drafts/DRAFT_ID\` (it replaces the previous one).
 
 3. Submit it:
 

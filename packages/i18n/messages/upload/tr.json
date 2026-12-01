@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Diğer (açıklamada anlatılır)",
-  "upload_source_label": "Kaynak kod",
+  "upload_source_label": "Kaynak kod deposu",
   "upload_source_hint": "Herkese açık bir depo güven verir ve başkalarının öğrenmesine yardım eder.",
   "upload_links_label": "Destek bağlantıları",
   "upload_links_empty": "Henüz bağlantı yok.",

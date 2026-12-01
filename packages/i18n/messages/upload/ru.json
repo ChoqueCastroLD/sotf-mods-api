@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Другая (пояснение в описании)",
-  "upload_source_label": "Исходный код",
+  "upload_source_label": "Репозиторий с кодом",
   "upload_source_hint": "Открытый репозиторий вызывает доверие и помогает другим учиться.",
   "upload_links_label": "Ссылки для поддержки",
   "upload_links_empty": "Ссылок пока нет.",

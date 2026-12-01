@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Basecamp_Listing_SourceInputs */
 
 const en_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Source code`)
+	return /** @type {LocalizedString} */ (`Source repository`)
 };
 
 const es_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Código fuente`)
+	return /** @type {LocalizedString} */ (`Repositorio del código`)
 };
 
 const de_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Quellcode`)
+	return /** @type {LocalizedString} */ (`Quellcode-Repository`)
 };
 
 const fr_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Code source`)
+	return /** @type {LocalizedString} */ (`Dépôt du code source`)
 };
 
 const it_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Codice sorgente`)
+	return /** @type {LocalizedString} */ (`Repository del codice`)
 };
 
 const nl_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Broncode`)
+	return /** @type {LocalizedString} */ (`Repository met broncode`)
 };
 
 const pl_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Kod źródłowy`)
+	return /** @type {LocalizedString} */ (`Repozytorium kodu`)
 };
 
 const pt_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Código-fonte`)
+	return /** @type {LocalizedString} */ (`Repositório do código`)
 };
 
 const ru_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Исходный код`)
+	return /** @type {LocalizedString} */ (`Репозиторий с кодом`)
 };
 
 const sv_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Källkod`)
+	return /** @type {LocalizedString} */ (`Repo med källkod`)
 };
 
 const tr_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Kaynak kod`)
+	return /** @type {LocalizedString} */ (`Kaynak kod deposu`)
 };
 
 const zh_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`源代码`)
+	return /** @type {LocalizedString} */ (`源代码仓库`)
 };
 
 const ja_basecamp_listing_source = /** @type {(inputs: Basecamp_Listing_SourceInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ソースコード`)
+	return /** @type {LocalizedString} */ (`ソースコードのリポジトリ`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Source code" |
+* | "Source repository" |
 *
 * @param {Basecamp_Listing_SourceInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

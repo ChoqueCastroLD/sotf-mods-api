@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Inna (wyjaśniona w opisie)",
-  "upload_source_label": "Kod źródłowy",
+  "upload_source_label": "Repozytorium kodu",
   "upload_source_hint": "Publiczne repozytorium buduje zaufanie i pomaga innym się uczyć.",
   "upload_links_label": "Linki wsparcia",
   "upload_links_empty": "Brak linków.",

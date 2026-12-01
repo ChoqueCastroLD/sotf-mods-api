@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "Andere (in der Beschreibung erklärt)",
-  "upload_source_label": "Quellcode",
+  "upload_source_label": "Quellcode-Repository",
   "upload_source_hint": "Ein öffentliches Repository schafft Vertrauen und hilft anderen beim Lernen.",
   "upload_links_label": "Unterstützungslinks",
   "upload_links_empty": "Noch keine Links.",

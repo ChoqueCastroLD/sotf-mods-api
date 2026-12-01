@@ -200,7 +200,7 @@
   "upload_license_gpl3": "GPL-3.0",
   "upload_license_cc_by4": "CC BY 4.0",
   "upload_license_other": "其他（在描述中说明）",
-  "upload_source_label": "源代码",
+  "upload_source_label": "源代码仓库",
   "upload_source_hint": "公开仓库能赢得信任，也能帮助他人学习。",
   "upload_links_label": "支持链接",
   "upload_links_empty": "还没有链接。",
