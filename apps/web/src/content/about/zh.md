@@ -31,4 +31,4 @@ SOTF Mods 是 **Sons of the Forest** 模组社区的家园。自 2023 年起，�
 
 # 联系我们
 
-最快的联系方式是社区的 [Discord](https://discord.gg/sotf)。隐私请求、版权通知或安全问题，请使用 [隐私](/privacy) 和 [DMCA](/dmca) 页面上列出的联系方式。
+最快的联系方式是社区的 [Discord](https://huboftheforest.com/invite)。隐私请求、版权通知或安全问题，请使用 [隐私](/privacy) 和 [DMCA](/dmca) 页面上列出的联系方式。

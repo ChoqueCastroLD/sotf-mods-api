@@ -31,4 +31,4 @@ Drift och lagring kostar pengar. Gäster ser några annonser, aldrig bredvid en 
 
 # Kontakt
 
-Snabbast når du oss på gemenskapens [Discord](https://discord.gg/sotf). För integritetsförfrågningar, upphovsrättsanmälningar eller säkerhetsproblem använder du kontakterna på sidorna [integritet](/privacy) och [DMCA](/dmca).
+Snabbast når du oss på gemenskapens [Discord](https://huboftheforest.com/invite). För integritetsförfrågningar, upphovsrättsanmälningar eller säkerhetsproblem använder du kontakterna på sidorna [integritet](/privacy) och [DMCA](/dmca).

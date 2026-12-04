@@ -25,12 +25,14 @@ import { BANNER_INIT_SCRIPT } from '@sotf/ui/dismissals';
 import { FONT_PRELOADS } from '@sotf/ui/font-preloads';
 import { SkipLink } from '@sotf/ui/skip-link';
 import { THEME_INIT_SCRIPT } from '@sotf/ui/theme';
+import DiscordInvite from '../components/layout/DiscordInvite.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import MobileTabBar from '../components/layout/MobileTabBar.astro';
 import MoreSheet from '../components/layout/MoreSheet.astro';
 import SeoHead, { type SeoProps } from '../components/layout/SeoHead.astro';
 import SiteBanners from '../components/layout/SiteBanners.astro';
+import Snowfall from '../components/layout/Snowfall.astro';
 import { toHtmlLang } from '../lib/i18n.ts';
 import { IOS_SPLASH_SCREENS, PULL_TO_REFRESH_TEMPLATES } from '../lib/pwa.ts';
 import { ensureLocals } from '../lib/request-context.ts';
@@ -116,6 +118,8 @@ const locale = ensureLocals(Astro).locale;
     {chrome && <Footer />}
     {chrome && <MobileTabBar />}
     {chrome && <MoreSheet />}
+    {chrome && <DiscordInvite />}
+    {chrome && <Snowfall />}
     {
       boot && (
         <div data-toast-region data-label-close={m.common_action_close()} data-label-undo={m.common_action_undo()}>

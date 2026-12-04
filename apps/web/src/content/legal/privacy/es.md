@@ -104,4 +104,4 @@ Fecharemos cada cambio en esta página y anunciaremos los importantes en Novedad
 
 # Contacto
 
-Solicitudes de privacidad: **privacy@sotf-mods.com**. Otras preguntas: nuestro [Discord](https://discord.gg/sotf).
+Solicitudes de privacidad: **privacy@sotf-mods.com**. Otras preguntas: nuestro [Discord](https://huboftheforest.com/invite).

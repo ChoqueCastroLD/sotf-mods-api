@@ -64,5 +64,12 @@
   "shell_cmdk_go_moderation": "Moderación",
   "shell_cmdk_go_upload": "Subir un mod",
   "shell_cmdk_go_upload_build": "Subir un build",
-  "shell_cmdk_go_login": "Iniciar sesión"
+  "shell_cmdk_go_login": "Iniciar sesión",
+  "shell_invite_title": "Habla con nosotros en Discord",
+  "shell_invite_text": "¿Tienes dudas, quejas o ideas sobre SOTF Mods? Hub of the Forest es nuestro Discord oficial y quienes llevan el sitio lo leen.",
+  "shell_invite_questions": "Pregunta por subidas, tu cuenta o un mod que no carga",
+  "shell_invite_complaints": "Avísanos cuando algo del sitio no funcione bien",
+  "shell_invite_ideas": "Propón lo que deberíamos hacer después",
+  "shell_invite_join": "Unirme al Discord",
+  "shell_invite_later": "Ahora no"
 }

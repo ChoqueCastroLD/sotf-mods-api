@@ -64,4 +64,4 @@ Changes to the API are announced in [News](/news) and in its [RSS feed](/news/fe
 
 # Support
 
-Found a bug or need an endpoint? Ask in the developers channel of our [Discord](https://discord.gg/sotf) or open an issue on [GitHub](https://github.com/ChoqueCastroLD/sotf-mods-api). Report security issues privately through GitHub Security Advisories.
+Found a bug or need an endpoint? Ask in our [Discord](https://huboftheforest.com/invite) or open an issue on [GitHub](https://github.com/ChoqueCastroLD/sotf-mods-api). Report security issues privately through GitHub Security Advisories.

@@ -31,4 +31,4 @@ Hospedagem e armazenamento custam dinheiro. Visitantes sem login veem alguns an�
 
 # Contato
 
-O jeito mais rápido de falar com a gente é o [Discord](https://discord.gg/sotf) da comunidade. Para pedidos de privacidade, avisos de direitos autorais ou problemas de segurança, use os contatos das páginas de [privacidade](/privacy) e [DMCA](/dmca).
+O jeito mais rápido de falar com a gente é o [Discord](https://huboftheforest.com/invite) da comunidade. Para pedidos de privacidade, avisos de direitos autorais ou problemas de segurança, use os contatos das páginas de [privacidade](/privacy) e [DMCA](/dmca).

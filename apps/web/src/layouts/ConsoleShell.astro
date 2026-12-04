@@ -10,6 +10,7 @@ import { m } from '@sotf/i18n/messages';
 import { BANNER_INIT_SCRIPT } from '@sotf/ui/dismissals';
 import { FONT_PRELOADS } from '@sotf/ui/font-preloads';
 import { THEME_INIT_SCRIPT } from '@sotf/ui/theme';
+import Snowfall from '../components/layout/Snowfall.astro';
 import { setPageCache } from '../lib/cache/page.ts';
 import { pageCache } from '../lib/cache/policy.ts';
 import { toHtmlLang } from '../lib/i18n.ts';
@@ -52,6 +53,7 @@ setPageCache(Astro, pageCache.static());
     <div id="console-root" class="flex min-h-dvh flex-col">
       <slot />
     </div>
+    <Snowfall />
     <script>
       void import('../scripts/third-party-ads.ts').then(({ initThirdPartyAds }) => initThirdPartyAds()).catch(() => {});
     </script>

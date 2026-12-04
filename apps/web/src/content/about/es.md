@@ -31,4 +31,4 @@ El alojamiento y el almacenamiento cuestan dinero. Los invitados ven algunos anu
 
 # Contacto
 
-La forma más rápida de hablar con nosotros es el [Discord](https://discord.gg/sotf) de la comunidad. Para solicitudes de privacidad, avisos de derechos de autor o problemas de seguridad, usa los contactos de las páginas de [privacidad](/privacy) y [DMCA](/dmca).
+La forma más rápida de hablar con nosotros es el [Discord](https://huboftheforest.com/invite) de la comunidad. Para solicitudes de privacidad, avisos de derechos de autor o problemas de seguridad, usa los contactos de las páginas de [privacidad](/privacy) y [DMCA](/dmca).

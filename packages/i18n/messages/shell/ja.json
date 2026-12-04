@@ -64,5 +64,12 @@
   "shell_cmdk_go_moderation": "モデレーション",
   "shell_cmdk_go_upload": "MODをアップロード",
   "shell_cmdk_go_upload_build": "建築をアップロード",
-  "shell_cmdk_go_login": "ログイン"
+  "shell_cmdk_go_login": "ログイン",
+  "shell_invite_title": "Discord で話しましょう",
+  "shell_invite_text": "SOTF Mods への質問、苦情、アイデアはありますか？ Hub of the Forest は公式 Discord で、サイトの運営者が読んでいます。",
+  "shell_invite_questions": "アップロード、アカウント、読み込まれない Mod について質問できます",
+  "shell_invite_complaints": "サイトの不具合を知らせてください",
+  "shell_invite_ideas": "次に作ってほしいものを提案してください",
+  "shell_invite_join": "Discord に参加",
+  "shell_invite_later": "今はしない"
 }

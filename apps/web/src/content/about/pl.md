@@ -31,4 +31,4 @@ Hosting i przechowywanie plików kosztują. Niezalogowani goście widzą kilka r
 
 # Kontakt
 
-Najszybciej skontaktujesz się z nami na [Discordzie](https://discord.gg/sotf) społeczności. W sprawach prywatności, praw autorskich lub bezpieczeństwa użyj kontaktów podanych na stronach [prywatności](/privacy) i [DMCA](/dmca).
+Najszybciej skontaktujesz się z nami na [Discordzie](https://huboftheforest.com/invite) społeczności. W sprawach prywatności, praw autorskich lub bezpieczeństwa użyj kontaktów podanych na stronach [prywatności](/privacy) i [DMCA](/dmca).

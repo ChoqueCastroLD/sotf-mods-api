@@ -30,6 +30,7 @@ export const TRUSTED_HOSTS = [
   'help.steampowered.com',
   'www.virustotal.com',
   'discord.gg',
+  'huboftheforest.com',
   'learn.microsoft.com',
   'support.google.com',
   'policies.google.com',

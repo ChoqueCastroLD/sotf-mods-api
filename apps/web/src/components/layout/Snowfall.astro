@@ -1,0 +1,93 @@
+---
+/**
+ * Light seasonal snowfall over the whole page (1 December to 6 January, server date; pages are
+ * re-rendered at least daily, so it switches itself on and off).
+ *
+ * Pure CSS: a fixed layer of a few dozen dots that only animate `transform`, so the compositor does
+ * the work and the main thread stays free. It ignores the pointer, is hidden from assistive
+ * technology, takes no space and disappears with `prefers-reduced-motion`. Positions come from a
+ * fixed seed, so the HTML is identical on every request (cache friendly).
+ */
+import { isSnowSeason } from './snow.ts';
+
+const FLAKES = 36;
+
+/** Small deterministic generator (mulberry32). */
+function random(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const next = random(1225);
+const flakes = Array.from({ length: FLAKES }, () => {
+  const size = 2 + next() * 3.5;
+  const duration = 14 + next() * 18;
+  return {
+    x: (next() * 100).toFixed(2),
+    size: size.toFixed(1),
+    duration: duration.toFixed(1),
+    delay: (-next() * duration).toFixed(1),
+    drift: ((next() - 0.5) * 120).toFixed(0),
+    opacity: (0.35 + next() * 0.5).toFixed(2),
+  };
+});
+const show = isSnowSeason(new Date());
+---
+
+{
+  show && (
+    <div class="snowfall" aria-hidden="true">
+      {flakes.map((f) => (
+        <span
+          style={`--x:${f.x}%;--s:${f.size}px;--d:${f.duration}s;--delay:${f.delay}s;--drift:${f.drift}px;--o:${f.opacity}`}
+        />
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+  .snowfall span {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: rgb(255 255 255);
+    opacity: var(--o);
+    transform: translate3d(0, -2vh, 0);
+    animation: snow-fall var(--d) linear var(--delay) infinite;
+  }
+  :global(html[data-theme='light']) .snowfall span {
+    background: rgb(148 170 196);
+  }
+  @media (prefers-color-scheme: light) {
+    :global(html[data-theme='system']) .snowfall span {
+      background: rgb(148 170 196);
+    }
+  }
+  @keyframes snow-fall {
+    to {
+      transform: translate3d(var(--drift), 102vh, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snowfall {
+      display: none;
+    }
+  }
+</style>

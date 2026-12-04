@@ -31,4 +31,4 @@ Hosting and storage cost money. Guests see a few ads, never next to a download b
 
 # Contact
 
-The fastest way to reach us is the community [Discord](https://discord.gg/sotf). For privacy requests, copyright notices or security issues, use the contacts listed on the [privacy](/privacy) and [DMCA](/dmca) pages.
+The fastest way to reach us is the community [Discord](https://huboftheforest.com/invite). For privacy requests, copyright notices or security issues, use the contacts listed on the [privacy](/privacy) and [DMCA](/dmca) pages.

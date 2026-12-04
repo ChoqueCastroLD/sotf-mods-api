@@ -31,4 +31,4 @@ Hosting e archiviazione costano. Gli ospiti vedono qualche annuncio, mai accanto
 
 # Contatti
 
-Il modo più rapido per contattarci è il [Discord](https://discord.gg/sotf) della community. Per richieste sulla privacy, segnalazioni di copyright o problemi di sicurezza, usa i contatti indicati nelle pagine [privacy](/privacy) e [DMCA](/dmca).
+Il modo più rapido per contattarci è il [Discord](https://huboftheforest.com/invite) della community. Per richieste sulla privacy, segnalazioni di copyright o problemi di sicurezza, usa i contatti indicati nelle pagine [privacy](/privacy) e [DMCA](/dmca).

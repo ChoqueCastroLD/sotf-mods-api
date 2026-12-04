@@ -121,7 +121,7 @@ describe('structured data builders validate', () => {
     const org = organizationJsonLd(SITE) as unknown as Node;
     expect(org.logo).toBe(`${SITE}/brand/logo.png`);
     const same = (org.sameAs as string[]).join(' ');
-    expect(same).toContain('discord.gg');
+    expect(same).toContain('huboftheforest.com');
     expect(same).toContain('youtube.com');
     expect(same).toContain('github.com');
     expect(check([websiteJsonLd(SITE, 'en', '/search'), organizationJsonLd(SITE)])).toEqual([]);

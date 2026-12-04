@@ -1,0 +1,133 @@
+---
+/**
+ * Invitation to the official Discord (Hub of the Forest) for questions, complaints and ideas about
+ * the site. A native `<dialog>` (focus trap, Esc and an inert page come from the platform): centred
+ * card on desktop, bottom sheet on phones.
+ *
+ * It opens by itself once, ten seconds into a visit, and only when nothing else is in the way: no
+ * other dialog open, the tab visible, not an account page, not an automated browser. «Not now»,
+ * Esc, the close button or the backdrop hide it for 45 days; joining hides it for good
+ * (`localStorage`, so the cached HTML is the same for everyone). The footer keeps a permanent
+ * Discord button.
+ */
+import { m } from '@sotf/i18n/messages';
+import { buttonClasses } from '@sotf/ui/button';
+import { Icon } from '@sotf/ui/icons';
+import { Lightbulb, MessageCircleQuestionMark, MessageSquareWarning, X } from 'lucide-react';
+import { DISCORD_ICON_PATH, DISCORD_URL } from './nav-items.ts';
+
+const reasons = [
+  { icon: MessageCircleQuestionMark, text: m.shell_invite_questions() },
+  { icon: MessageSquareWarning, text: m.shell_invite_complaints() },
+  { icon: Lightbulb, text: m.shell_invite_ideas() },
+];
+---
+
+<dialog
+  id="discord-invite"
+  aria-labelledby="discord-invite-title"
+  aria-describedby="discord-invite-text"
+  class="m-auto w-[min(28rem,calc(100vw-2rem))] overflow-hidden outline-none rounded-xl border border-border-strong bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/70 max-md:mb-0 max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:border-b-0 max-md:pb-[env(safe-area-inset-bottom)] motion-safe:open:animate-rise"
+>
+  <div class="relative isolate overflow-hidden bg-[#5865F2] px-6 pt-8 pb-7 text-white">
+    <svg
+      class="pointer-events-none absolute -right-6 -bottom-10 -z-10 size-44 text-white/10"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d={DISCORD_ICON_PATH}></path>
+    </svg>
+    <button
+      type="button"
+      data-invite-close
+      class="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-md text-white/80 hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+    >
+      <Icon icon={X} size={20} />
+      <span class="sr-only">{m.common_action_close()}</span>
+    </button>
+    <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+      <path d={DISCORD_ICON_PATH}></path>
+    </svg>
+    <p class="mt-3 text-sm font-semibold text-white/85">Hub of the Forest</p>
+  </div>
+
+  <div class="grid gap-5 px-6 pt-6 pb-6">
+    <div class="grid gap-2">
+      <h2 id="discord-invite-title" tabindex="-1" autofocus class="outline-none text-2xl font-bold text-balance text-fg">{m.shell_invite_title()}</h2>
+      <p id="discord-invite-text" class="text-pretty text-fg-muted">{m.shell_invite_text()}</p>
+    </div>
+    <ul class="grid gap-3">
+      {
+        reasons.map((reason) => (
+          <li class="flex items-start gap-3 text-sm text-fg">
+            <Icon icon={reason.icon} size={18} className="mt-0.5 shrink-0 text-[#8891F2]" />
+            <span>{reason.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+      <button type="button" data-invite-later class={buttonClasses({ variant: 'ghost', size: 'lg' })}>
+        {m.shell_invite_later()}
+      </button>
+      <a
+        href={DISCORD_URL}
+        target="_blank"
+        rel="noopener"
+        data-invite-join
+        class={buttonClasses({
+          variant: 'primary',
+          size: 'lg',
+          className: 'bg-[#5865F2]! text-white! hover:bg-[#4752C4]! focus-visible:outline-[#5865F2]',
+        })}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d={DISCORD_ICON_PATH}></path>
+        </svg>
+        {m.shell_invite_join()}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { recordInvite, shouldOfferInvite } from './discord-invite.ts';
+
+  const dialog = document.getElementById('discord-invite');
+  if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function') {
+    let decided = false;
+    const decide = (state: 'joined' | 'later') => {
+      if (decided) return;
+      decided = true;
+      recordInvite(state);
+    };
+
+    dialog.querySelector('[data-invite-join]')?.addEventListener('click', () => {
+      decide('joined');
+      dialog.close();
+    });
+    for (const button of dialog.querySelectorAll('[data-invite-close], [data-invite-later]')) {
+      button.addEventListener('click', () => dialog.close());
+    }
+    // A click on the dialog element itself landed on the backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => decide('later'));
+
+    let attempts = 0;
+    const offer = () => {
+      if (!shouldOfferInvite(window.location.pathname, Date.now(), navigator.webdriver === true)) return;
+      // Something else has the visitor's attention: try again a little later (three times at most).
+      if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) {
+        if (++attempts < 3) window.setTimeout(offer, 15_000);
+        return;
+      }
+      dialog.showModal();
+    };
+    if (shouldOfferInvite(window.location.pathname, Date.now(), navigator.webdriver === true)) {
+      window.setTimeout(offer, 10_000);
+    }
+  }
+</script>

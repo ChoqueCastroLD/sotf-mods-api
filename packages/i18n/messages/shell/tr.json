@@ -64,5 +64,12 @@
   "shell_cmdk_go_moderation": "Moderasyon",
   "shell_cmdk_go_upload": "Mod yükle",
   "shell_cmdk_go_upload_build": "Yapı yükle",
-  "shell_cmdk_go_login": "Giriş yap"
+  "shell_cmdk_go_login": "Giriş yap",
+  "shell_invite_title": "Discord’da bizimle konuş",
+  "shell_invite_text": "SOTF Mods hakkında sorun, şikâyetin ya da fikrin mi var? Hub of the Forest resmî Discord sunucumuz ve siteyi yönetenler orayı okuyor.",
+  "shell_invite_questions": "Yüklemeler, hesabın veya yüklenmeyen bir mod hakkında soru sor",
+  "shell_invite_complaints": "Sitede bir şey yanlış olduğunda bize haber ver",
+  "shell_invite_ideas": "Sırada ne yapmamız gerektiğini öner",
+  "shell_invite_join": "Discord’a katıl",
+  "shell_invite_later": "Şimdi değil"
 }

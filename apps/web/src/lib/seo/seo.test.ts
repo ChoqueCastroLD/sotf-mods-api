@@ -121,7 +121,7 @@ describe('JSON-LD', () => {
   it('builds Organization, WebSite with SearchAction and BreadcrumbList', () => {
     const org = organizationJsonLd('https://sotf-mods.com');
     expect((org as { sameAs?: unknown }).sameAs).toEqual([
-      'https://discord.gg/sotf',
+      'https://huboftheforest.com/invite',
       'https://www.youtube.com/@ShokoCC',
       'https://github.com/ChoqueCastroLD/sotf-mods-api',
     ]);

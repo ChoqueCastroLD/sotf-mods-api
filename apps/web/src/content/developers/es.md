@@ -64,4 +64,4 @@ Los cambios de la API se anuncian en [Novedades](/news) y en su [feed RSS](/news
 
 # Soporte
 
-¿Encontraste un error o necesitas un endpoint? Pregunta en el canal de desarrolladores de nuestro [Discord](https://discord.gg/sotf) o abre un issue en [GitHub](https://github.com/ChoqueCastroLD/sotf-mods-api). Reporta los problemas de seguridad de forma privada con los GitHub Security Advisories.
+¿Encontraste un error o necesitas un endpoint? Pregunta en nuestro [Discord](https://huboftheforest.com/invite) o abre un issue en [GitHub](https://github.com/ChoqueCastroLD/sotf-mods-api). Reporta los problemas de seguridad de forma privada con los GitHub Security Advisories.

@@ -31,4 +31,4 @@ Barındırma ve depolama para gerektirir. Giriş yapmamış ziyaretçiler birka�
 
 # İletişim
 
-Bize en hızlı topluluğun [Discord](https://discord.gg/sotf) sunucusundan ulaşırsın. Gizlilik talepleri, telif hakkı bildirimleri veya güvenlik sorunları için [gizlilik](/privacy) ve [DMCA](/dmca) sayfalarındaki iletişim adreslerini kullan.
+Bize en hızlı topluluğun [Discord](https://huboftheforest.com/invite) sunucusundan ulaşırsın. Gizlilik talepleri, telif hakkı bildirimleri veya güvenlik sorunları için [gizlilik](/privacy) ve [DMCA](/dmca) sayfalarındaki iletişim adreslerini kullan.

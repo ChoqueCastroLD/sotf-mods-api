@@ -31,4 +31,4 @@ L’hébergement et le stockage coûtent de l’argent. Les visiteurs non connec
 
 # Contact
 
-Le plus rapide pour nous joindre est le [Discord](https://discord.gg/sotf) de la communauté. Pour les demandes liées à la vie privée, les notifications de droits d’auteur ou les problèmes de sécurité, utilisez les contacts indiqués sur les pages [confidentialité](/privacy) et [DMCA](/dmca).
+Le plus rapide pour nous joindre est le [Discord](https://huboftheforest.com/invite) de la communauté. Pour les demandes liées à la vie privée, les notifications de droits d’auteur ou les problèmes de sécurité, utilisez les contacts indiqués sur les pages [confidentialité](/privacy) et [DMCA](/dmca).

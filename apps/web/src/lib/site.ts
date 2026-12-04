@@ -8,7 +8,7 @@ export const PRODUCTION_ORIGIN = 'https://sotf-mods.com';
 
 /** Entity identity used by JSON-LD (`Organization.sameAs`) and the footer. */
 export const SOCIAL_LINKS = {
-  discord: 'https://discord.gg/sotf',
+  discord: 'https://huboftheforest.com/invite',
   youtube: 'https://www.youtube.com/@ShokoCC',
   github: 'https://github.com/ChoqueCastroLD/sotf-mods-api',
 } as const;

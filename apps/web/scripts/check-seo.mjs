@@ -106,7 +106,7 @@ function validateNode(url, node) {
     if (!String(node.logo).endsWith('/brand/logo.png'))
       fail(url, `Organization.logo is ${node.logo}, expected /brand/logo.png`);
     const same = (node.sameAs ?? []).join(' ');
-    for (const host of ['discord.gg', 'youtube.com', 'github.com'])
+    for (const host of ['huboftheforest.com', 'youtube.com', 'github.com'])
       if (!same.includes(host)) fail(url, `Organization.sameAs lacks ${host}`);
   }
   if (t('BreadcrumbList')) {

@@ -31,4 +31,4 @@ Hosting en opslag kosten geld. Gasten zien een paar advertenties, nooit naast ee
 
 # Contact
 
-Je bereikt ons het snelst via de [Discord](https://discord.gg/sotf) van de community. Voor privacyverzoeken, auteursrechtmeldingen of beveiligingsproblemen gebruik je de contactgegevens op de pagina’s [privacy](/privacy) en [DMCA](/dmca).
+Je bereikt ons het snelst via de [Discord](https://huboftheforest.com/invite) van de community. Voor privacyverzoeken, auteursrechtmeldingen of beveiligingsproblemen gebruik je de contactgegevens op de pagina’s [privacy](/privacy) en [DMCA](/dmca).
