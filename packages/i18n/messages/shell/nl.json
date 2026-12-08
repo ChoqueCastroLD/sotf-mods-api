@@ -64,12 +64,5 @@
   "shell_cmdk_go_moderation": "Moderatie",
   "shell_cmdk_go_upload": "Een mod uploaden",
   "shell_cmdk_go_upload_build": "Een build uploaden",
-  "shell_cmdk_go_login": "Inloggen",
-  "shell_invite_title": "Praat met ons op Discord",
-  "shell_invite_text": "Vragen, klachten of ideeën over SOTF Mods? Hub of the Forest is onze officiële Discord, en de mensen achter de site lezen mee.",
-  "shell_invite_questions": "Stel vragen over uploads, je account of een mod die niet laadt",
-  "shell_invite_complaints": "Laat het weten als er iets mis is met de site",
-  "shell_invite_ideas": "Stel voor wat we hierna moeten bouwen",
-  "shell_invite_join": "Discord joinen",
-  "shell_invite_later": "Niet nu"
+  "shell_cmdk_go_login": "Inloggen"
 }

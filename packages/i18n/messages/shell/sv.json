@@ -64,12 +64,5 @@
   "shell_cmdk_go_moderation": "Moderering",
   "shell_cmdk_go_upload": "Ladda upp en mod",
   "shell_cmdk_go_upload_build": "Ladda upp ett bygge",
-  "shell_cmdk_go_login": "Logga in",
-  "shell_invite_title": "Prata med oss på Discord",
-  "shell_invite_text": "Frågor, klagomål eller idéer om SOTF Mods? Hub of the Forest är vår officiella Discord, och de som driver sidan läser där.",
-  "shell_invite_questions": "Fråga om uppladdningar, ditt konto eller en modd som inte laddar",
-  "shell_invite_complaints": "Säg till när något på sidan inte fungerar",
-  "shell_invite_ideas": "Föreslå vad vi ska bygga härnäst",
-  "shell_invite_join": "Gå med i Discord",
-  "shell_invite_later": "Inte nu"
+  "shell_cmdk_go_login": "Logga in"
 }

@@ -61,11 +61,11 @@ const languages = languageLinks(Astro.locals.pagePath);
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener' : undefined}
                   aria-current={isCurrent(item.path) ? 'page' : undefined}
-                  title={item.highlight ? item.label : undefined}
+                  title={item.highlight || item.icon === 'discord' ? item.label : undefined}
                   class:list={[
                     'group relative flex h-9 items-center gap-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-(--dur-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
                     item.highlight
-                      ? 'border border-primary/45 bg-primary/12 px-2.5 text-fg hover:border-primary hover:bg-primary/20 aria-[current=page]:border-primary aria-[current=page]:bg-primary/25 @min-[27rem]:px-4'
+                      ? 'border border-primary/45 bg-primary/12 px-2.5 text-fg hover:border-primary hover:bg-primary/20 aria-[current=page]:border-primary aria-[current=page]:bg-primary/25 @min-[36rem]:px-4'
                       : 'px-2.5 text-fg-muted hover:bg-fg/8 hover:text-fg aria-[current=page]:text-fg @min-[30rem]:px-3.5',
                   ]}
                 >
@@ -78,7 +78,14 @@ const languages = languageLinks(Astro.locals.pagePath);
                       <Icon icon={item.icon} size={item.highlight ? 17 : 18} />
                     </span>
                   )}
-                  <span class:list={[item.highlight && 'sr-only @min-[27rem]:not-sr-only']}>{item.label}</span>
+                  <span
+                    class:list={[
+                      item.highlight && 'sr-only @min-[36rem]:not-sr-only',
+                      item.icon === 'discord' && 'sr-only @min-[40rem]:not-sr-only',
+                    ]}
+                  >
+                    {item.label}
+                  </span>
                   {!item.highlight && (
                     <span
                       aria-hidden="true"

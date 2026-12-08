@@ -87,6 +87,7 @@ export function mainNav(): NavItem[] {
     { id: 'builds', path: PATHS.builds, label: m.common_term_builds(), icon: Hammer },
     { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown, highlight: true },
     { id: 'create', path: PATHS.create, label: m.content_create_nav(), icon: Puzzle },
+    { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
   ];
 }
 

@@ -64,12 +64,5 @@
   "shell_cmdk_go_moderation": "审核",
   "shell_cmdk_go_upload": "上传模组",
   "shell_cmdk_go_upload_build": "上传建筑",
-  "shell_cmdk_go_login": "登录",
-  "shell_invite_title": "在 Discord 上和我们聊聊",
-  "shell_invite_text": "对 SOTF Mods 有疑问、意见或想法？Hub of the Forest 是我们的官方 Discord，网站的维护者都会看。",
-  "shell_invite_questions": "询问上传、账号或无法加载的模组",
-  "shell_invite_complaints": "网站出了问题时告诉我们",
-  "shell_invite_ideas": "建议我们接下来做什么",
-  "shell_invite_join": "加入 Discord",
-  "shell_invite_later": "以后再说"
+  "shell_cmdk_go_login": "登录"
 }
