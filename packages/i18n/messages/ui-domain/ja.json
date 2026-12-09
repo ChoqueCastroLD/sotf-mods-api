@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "炎",
   "ui_domain_trusted": "信頼済み",
   "ui_domain_version_latest_only": "最新バージョンのみ",
-  "ui_domain_loader_other": "その他のローダー"
+  "ui_domain_loader_other": "その他のローダー",
+  "ui_domain_badge_beta": "ベータ",
+  "ui_domain_badge_beta_hint": "動作しますが、作者によるとまだ仕上がっていません"
 }

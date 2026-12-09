@@ -7527,6 +7527,8 @@
   "ui_clear": "Rensa",
   "ui_close": "Stäng",
   "ui_dismiss": "Avfärda",
+  "ui_domain_badge_beta": "Beta",
+  "ui_domain_badge_beta_hint": "Fungerar, men enligt skaparen är den inte färdigputsad än",
   "ui_domain_badge_featured": "Utvalt",
   "ui_domain_badge_new": "Nya",
   "ui_domain_badge_nsfw": "18+",

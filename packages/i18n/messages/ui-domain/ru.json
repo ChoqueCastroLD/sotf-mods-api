@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "Огонь",
   "ui_domain_trusted": "Проверенный",
   "ui_domain_version_latest_only": "Только последняя версия",
-  "ui_domain_loader_other": "Другой загрузчик"
+  "ui_domain_loader_other": "Другой загрузчик",
+  "ui_domain_badge_beta": "Бета",
+  "ui_domain_badge_beta_hint": "Работает, но, по словам автора, ещё не доведён до ума"
 }

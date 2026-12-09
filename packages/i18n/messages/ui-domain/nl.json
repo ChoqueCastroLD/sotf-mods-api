@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "Vuur",
   "ui_domain_trusted": "Vertrouwd",
   "ui_domain_version_latest_only": "Alleen nieuwste versie",
-  "ui_domain_loader_other": "Andere loader"
+  "ui_domain_loader_other": "Andere loader",
+  "ui_domain_badge_beta": "Bèta",
+  "ui_domain_badge_beta_hint": "Werkt, maar is volgens de maker nog niet af"
 }

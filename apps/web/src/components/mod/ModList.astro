@@ -35,6 +35,11 @@ const locale = Astro.locals.locale;
                 <span aria-hidden="true" class:list={['size-1.5 rounded-full', card.game === 'the-forest' ? 'bg-[#4ade80]' : 'bg-primary']} />
                 {card.game === 'the-forest' ? 'The Forest' : 'SOTF'}
               </span>
+              {card.beta && (
+                <span class="shrink-0 font-semibold text-[light-dark(var(--color-blueprint-800),var(--color-blueprint-200))]">
+                  {m.ui_domain_badge_beta()}
+                </span>
+              )}
               <span aria-hidden="true">·</span>
               <span class="truncate">
                 {m.common_downloads_compact({ count: card.downloads, display: formatCompactNumber(locale, card.downloads) })}

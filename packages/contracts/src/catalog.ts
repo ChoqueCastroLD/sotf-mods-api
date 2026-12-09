@@ -113,6 +113,10 @@ export const ModCardDTO = dto(
     game: ModGame.default('sotf').describe('Game the mod is for'),
     modLoader: ModLoader.default('redloader').describe('Mod loader the mod is made for'),
     isFeatured: z.boolean(),
+    beta: z
+      .boolean()
+      .optional()
+      .describe('The author marks the mod as beta (tag `beta`): it works but is not polished yet'),
     awards: z.array(AwardRefDTO),
     lastReleasedAt: IsoDateTime,
     nsfw: z.boolean(),

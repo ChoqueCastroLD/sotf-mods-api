@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "Fuoco",
   "ui_domain_trusted": "Affidabile",
   "ui_domain_version_latest_only": "Solo ultima versione",
-  "ui_domain_loader_other": "Altro loader"
+  "ui_domain_loader_other": "Altro loader",
+  "ui_domain_badge_beta": "Beta",
+  "ui_domain_badge_beta_hint": "Funziona, ma secondo l’autore non è ancora rifinita"
 }

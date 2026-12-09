@@ -7957,6 +7957,8 @@
   "ui_clear": "Очистить",
   "ui_close": "Закрыть",
   "ui_dismiss": "Скрыть",
+  "ui_domain_badge_beta": "Бета",
+  "ui_domain_badge_beta_hint": "Работает, но, по словам автора, ещё не доведён до ума",
   "ui_domain_badge_featured": "Избранный",
   "ui_domain_badge_new": "Новые",
   "ui_domain_badge_nsfw": "18+",

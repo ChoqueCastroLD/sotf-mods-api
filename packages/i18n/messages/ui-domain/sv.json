@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "Eld",
   "ui_domain_trusted": "Betrodd",
   "ui_domain_version_latest_only": "Endast senaste versionen",
-  "ui_domain_loader_other": "Annan laddare"
+  "ui_domain_loader_other": "Annan laddare",
+  "ui_domain_badge_beta": "Beta",
+  "ui_domain_badge_beta_hint": "Fungerar, men enligt skaparen är den inte färdigputsad än"
 }

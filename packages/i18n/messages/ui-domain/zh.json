@@ -100,5 +100,7 @@
   "ui_domain_reaction_fire": "火",
   "ui_domain_trusted": "受信任",
   "ui_domain_version_latest_only": "仅限最新版本",
-  "ui_domain_loader_other": "其他加载器"
+  "ui_domain_loader_other": "其他加载器",
+  "ui_domain_badge_beta": "测试版",
+  "ui_domain_badge_beta_hint": "可以使用，但作者表示尚未完善"
 }

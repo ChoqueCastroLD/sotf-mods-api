@@ -42,6 +42,8 @@ const shownName = displayName(mod);
 const translatedName = shownName !== mod.name;
 const galleryLabel = m.mod_gallery_label({ name: mod.name });
 const stat = 'inline-flex items-center gap-1.5 tabular-nums';
+
+import { BETA_TAG_SLUG } from '@sotf/contracts/common';
 ---
 
 <!-- Two columns only from lg: on tablets they left a tall empty block under a small gallery. -->
@@ -81,6 +83,17 @@ const stat = 'inline-flex items-center gap-1.5 tabular-nums';
         <span class="inline-flex items-center rounded-sm border border-border px-2 py-0.5">
           <span class="max-sm:sr-only">{m.mod_meta_loader()}:&nbsp;</span>{loaderLabel(mod.modLoader)}
         </span>
+        {
+          mod.beta && (
+            <a
+              href={href(`/tags/${BETA_TAG_SLUG}`, locale)}
+              title={m.ui_domain_badge_beta_hint()}
+              class="inline-flex items-center rounded-sm border border-[light-dark(var(--color-blueprint-200),var(--color-blueprint-800))] bg-[light-dark(var(--color-blueprint-100),var(--color-blueprint-950))] px-2 py-0.5 font-semibold text-[light-dark(var(--color-blueprint-800),var(--color-blueprint-200))] hover:border-[light-dark(var(--color-blueprint-800),var(--color-blueprint-200))]"
+            >
+              {m.ui_domain_badge_beta()}
+            </a>
+          )
+        }
         {mod.kind === 'library' && <span>· {m.mod_kind_library()}</span>}
       </p>
       <h1

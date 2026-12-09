@@ -6908,6 +6908,8 @@
   "ui_clear": "清除",
   "ui_close": "关闭",
   "ui_dismiss": "忽略",
+  "ui_domain_badge_beta": "测试版",
+  "ui_domain_badge_beta_hint": "可以使用，但作者表示尚未完善",
   "ui_domain_badge_featured": "精选",
   "ui_domain_badge_new": "最新",
   "ui_domain_badge_nsfw": "18+",

@@ -6908,6 +6908,8 @@
   "ui_clear": "クリア",
   "ui_close": "閉じる",
   "ui_dismiss": "閉じる",
+  "ui_domain_badge_beta": "ベータ",
+  "ui_domain_badge_beta_hint": "動作しますが、作者によるとまだ仕上がっていません",
   "ui_domain_badge_featured": "注目",
   "ui_domain_badge_new": "新着",
   "ui_domain_badge_nsfw": "18+",

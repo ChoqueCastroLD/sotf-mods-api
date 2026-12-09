@@ -13,6 +13,7 @@
 import type { ModCardDTO } from '@sotf/contracts/catalog';
 import {
   type AwardRefDTO,
+  BETA_TAG_SLUG,
   type CategoryRefDTO,
   type CompatStatus,
   CREATOR_TIER_KEYS,
@@ -615,6 +616,7 @@ export async function loadSnapshot(ctx: Ctx, config: CatalogConfig): Promise<Cat
       game,
       modLoader,
       isFeatured: m.isFeatured,
+      beta: tagSlugs.includes(BETA_TAG_SLUG),
       awards: awardsOfMod.get(m.id) ?? [],
       lastReleasedAt: m.lastReleasedAt.toISOString(),
       nsfw: m.nsfw,

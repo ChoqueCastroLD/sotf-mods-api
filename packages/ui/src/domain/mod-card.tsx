@@ -144,6 +144,13 @@ function useBadges(mod: ModCardDTO, isNew: boolean, now: ModCardProps['now']): R
       </Badge>,
     );
   }
+  if (mod.beta) {
+    badges.push(
+      <Badge key="beta" variant="blueprint" size="sm" title={t('ui_domain_badge_beta_hint')}>
+        {t('ui_domain_badge_beta')}
+      </Badge>,
+    );
+  }
   if (isNew) {
     badges.push(
       <Badge key="new" variant="signal" size="sm">
@@ -456,9 +463,18 @@ function FeatureCard(props: ModCardProps & { Heading: 'h2' | 'h3' | 'h4' }) {
         </div>
         {action ? <div className={cn('absolute z-10 end-3 top-3')}>{action}</div> : null}
         <div className="flex min-w-0 flex-col gap-3 p-5 @min-[40rem]/feature:p-8">
-          <Badge variant="featured" className="self-start">
-            {t('ui_domain_badge_featured')}
-          </Badge>
+          {mod.beta ? (
+            <div className="flex flex-wrap gap-1.5 self-start">
+              <Badge variant="featured">{t('ui_domain_badge_featured')}</Badge>
+              <Badge variant="blueprint" title={t('ui_domain_badge_beta_hint')}>
+                {t('ui_domain_badge_beta')}
+              </Badge>
+            </div>
+          ) : (
+            <Badge variant="featured" className="self-start">
+              {t('ui_domain_badge_featured')}
+            </Badge>
+          )}
           <Heading className="font-display-caps text-display-sm text-balance">
             <CardLink href={mod.canonicalPath}>{displayName(mod)}</CardLink>
           </Heading>
@@ -655,6 +671,16 @@ function ListCard(props: ModCardProps & { Heading: 'h2' | 'h3' | 'h4' }) {
           </Heading>
           {mod.latestVersion ? (
             <span className="shrink-0 font-mono text-xs text-fg-subtle">{mod.latestVersion}</span>
+          ) : null}
+          {mod.beta ? (
+            <Badge
+              variant="blueprint"
+              size="sm"
+              className="shrink-0 self-center"
+              title={t('ui_domain_badge_beta_hint')}
+            >
+              {t('ui_domain_badge_beta')}
+            </Badge>
           ) : null}
           {pending ? (
             <Badge variant="warning" size="sm" className="shrink-0 self-center">

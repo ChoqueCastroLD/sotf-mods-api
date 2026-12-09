@@ -357,6 +357,9 @@ export const SlugInput = z
 /** `Mod.mod_id` (manifest `Id`; GUID for builds). Exact, case-sensitive. */
 export const ManifestId = z.string().min(1).max(128);
 
+/** Curated tag that marks a mod as beta (works, not polished yet); cards and pages show a badge. */
+export const BETA_TAG_SLUG = 'beta';
+
 export const CATEGORY_SLUGS = [
   'quality-of-life',
   'gameplay',

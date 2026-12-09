@@ -24,6 +24,8 @@
   "ui_domain_version_label": "v{version}",
   "ui_domain_badge_featured": "Featured",
   "ui_domain_badge_new": "New",
+  "ui_domain_badge_beta": "Beta",
+  "ui_domain_badge_beta_hint": "Works, but the author says it is not polished yet",
   "ui_domain_badge_updated": "Updated",
   "ui_domain_badge_nsfw": "18+",
   "ui_domain_status_pending": "Pending approval",

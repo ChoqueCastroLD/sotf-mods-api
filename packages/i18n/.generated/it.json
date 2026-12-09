@@ -7527,6 +7527,8 @@
   "ui_clear": "Cancella",
   "ui_close": "Chiudi",
   "ui_dismiss": "Ignora",
+  "ui_domain_badge_beta": "Beta",
+  "ui_domain_badge_beta_hint": "Funziona, ma secondo l’autore non è ancora rifinita",
   "ui_domain_badge_featured": "In evidenza",
   "ui_domain_badge_new": "Nuovi",
   "ui_domain_badge_nsfw": "18+",

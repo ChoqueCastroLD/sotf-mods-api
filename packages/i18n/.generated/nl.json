@@ -7527,6 +7527,8 @@
   "ui_clear": "Wissen",
   "ui_close": "Sluiten",
   "ui_dismiss": "Verbergen",
+  "ui_domain_badge_beta": "Bèta",
+  "ui_domain_badge_beta_hint": "Werkt, maar is volgens de maker nog niet af",
   "ui_domain_badge_featured": "Uitgelicht",
   "ui_domain_badge_new": "Nieuw",
   "ui_domain_badge_nsfw": "18+",
