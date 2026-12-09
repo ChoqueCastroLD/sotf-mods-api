@@ -146,7 +146,7 @@ function useBadges(mod: ModCardDTO, isNew: boolean, now: ModCardProps['now']): R
   }
   if (mod.beta) {
     badges.push(
-      <Badge key="beta" variant="blueprint" size="sm" title={t('ui_domain_badge_beta_hint')}>
+      <Badge key="beta" variant="beta" size="sm" title={t('ui_domain_badge_beta_hint')}>
         {t('ui_domain_badge_beta')}
       </Badge>,
     );
@@ -466,7 +466,7 @@ function FeatureCard(props: ModCardProps & { Heading: 'h2' | 'h3' | 'h4' }) {
           {mod.beta ? (
             <div className="flex flex-wrap gap-1.5 self-start">
               <Badge variant="featured">{t('ui_domain_badge_featured')}</Badge>
-              <Badge variant="blueprint" title={t('ui_domain_badge_beta_hint')}>
+              <Badge variant="beta" title={t('ui_domain_badge_beta_hint')}>
                 {t('ui_domain_badge_beta')}
               </Badge>
             </div>
@@ -673,12 +673,7 @@ function ListCard(props: ModCardProps & { Heading: 'h2' | 'h3' | 'h4' }) {
             <span className="shrink-0 font-mono text-xs text-fg-subtle">{mod.latestVersion}</span>
           ) : null}
           {mod.beta ? (
-            <Badge
-              variant="blueprint"
-              size="sm"
-              className="shrink-0 self-center"
-              title={t('ui_domain_badge_beta_hint')}
-            >
+            <Badge variant="beta" size="sm" className="shrink-0 self-center" title={t('ui_domain_badge_beta_hint')}>
               {t('ui_domain_badge_beta')}
             </Badge>
           ) : null}

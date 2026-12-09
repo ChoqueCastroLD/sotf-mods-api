@@ -15,6 +15,7 @@ export const BADGE_VARIANTS = [
   'danger',
   'featured',
   'blueprint',
+  'beta',
   'outline-mono',
 ] as const;
 export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
@@ -33,6 +34,8 @@ const VARIANT: Record<BadgeVariant, string> = {
   featured: 'bg-featured text-fg-inverse',
   blueprint:
     'border bg-[light-dark(var(--color-blueprint-100),var(--color-blueprint-950))] text-[light-dark(var(--color-blueprint-800),var(--color-blueprint-200))] border-[light-dark(var(--color-blueprint-200),var(--color-blueprint-800))]',
+  /** Mods the author marks as beta: solid amber so it reads as a state, not a category. */
+  beta: 'bg-[var(--color-solafite-300)] font-semibold text-[var(--color-solafite-950)]',
   'outline-mono': 'border border-border-strong text-fg-muted',
 };
 
