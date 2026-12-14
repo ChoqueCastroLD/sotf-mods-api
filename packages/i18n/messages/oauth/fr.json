@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Dissocier Discord ?",
   "oauth_unlink_text": "Vous vous connecterez alors avec votre e-mail et votre mot de passe. Saisissez votre mot de passe pour confirmer. Si vous avez créé votre compte avec Discord, définissez d’abord un mot de passe via « Mot de passe oublié ».",
   "oauth_linked_toast": "Discord lié",
-  "oauth_unlinked_toast": "Discord dissocié"
+  "oauth_unlinked_toast": "Discord dissocié",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Liez votre compte à Hub of the Forest, le Discord officiel, pour que le serveur vous attribue des rôles et des paliers selon vos mods. Vous vous connectez avec Discord sur leur site et pouvez délier le compte là-bas à tout moment.",
+  "oauth_hub_action": "Lier sur Hub of the Forest"
 }

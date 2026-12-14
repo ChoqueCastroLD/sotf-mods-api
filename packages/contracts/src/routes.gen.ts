@@ -224,6 +224,7 @@ export const API_ROUTES = {
     report: { id: 'logs.report', method: 'POST', path: "/api/v2/logs/:id/report", kind: 'empty', bodyKind: 'json' },
   },
   me: {
+    hubLink: { id: 'me.hubLink', method: 'GET', path: "/api/v2/me/hub-link", kind: 'redirect', bodyKind: null },
     get: { id: 'me.get', method: 'GET', path: "/api/v2/me", kind: 'json', bodyKind: null },
     summary: { id: 'me.summary', method: 'GET', path: "/api/v2/me/summary", kind: 'json', bodyKind: null },
     home: { id: 'me.home', method: 'GET', path: "/api/v2/me/home", kind: 'json', bodyKind: null },

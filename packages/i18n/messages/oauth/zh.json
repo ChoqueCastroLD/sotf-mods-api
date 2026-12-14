@@ -27,5 +27,8 @@
   "oauth_unlink_title": "取消关联 Discord？",
   "oauth_unlink_text": "之后你将使用邮箱和密码登录。请输入密码确认。如果账号是通过 Discord 创建的，请先通过“忘记密码”设置密码。",
   "oauth_linked_toast": "已关联 Discord",
-  "oauth_unlinked_toast": "已取消关联 Discord"
+  "oauth_unlinked_toast": "已取消关联 Discord",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "将账号关联到官方 Discord Hub of the Forest，服务器就能根据你的模组给你身份组和里程碑。你在他们的网站上用 Discord 登录，随时可以在那里解除关联。",
+  "oauth_hub_action": "在 Hub of the Forest 关联"
 }

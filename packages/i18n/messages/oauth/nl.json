@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Discord ontkoppelen?",
   "oauth_unlink_text": "Je logt dan in met je e-mailadres en wachtwoord. Voer je wachtwoord in ter bevestiging. Heb je je account met Discord gemaakt, stel dan eerst een wachtwoord in via ‘Wachtwoord vergeten’.",
   "oauth_linked_toast": "Discord gekoppeld",
-  "oauth_unlinked_toast": "Discord ontkoppeld"
+  "oauth_unlinked_toast": "Discord ontkoppeld",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Koppel je account aan Hub of the Forest, de officiële Discord, zodat de server je rollen en mijlpalen voor je mods kan geven. Je logt daar in met Discord en kunt de koppeling daar altijd verbreken.",
+  "oauth_hub_action": "Koppelen op Hub of the Forest"
 }

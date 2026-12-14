@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Discord の連携を解除しますか？",
   "oauth_unlink_text": "今後はメールアドレスとパスワードでログインします。確認のためパスワードを入力してください。Discord でアカウントを作成した場合は、先に「パスワードを忘れた場合」でパスワードを設定してください。",
   "oauth_linked_toast": "Discord を連携しました",
-  "oauth_unlinked_toast": "Discord の連携を解除しました"
+  "oauth_unlinked_toast": "Discord の連携を解除しました",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "公式 Discord の Hub of the Forest とアカウントを連携すると、サーバーで Mod に応じたロールや実績がもらえます。連携先のサイトで Discord にログインし、いつでもそこで連携を解除できます。",
+  "oauth_hub_action": "Hub of the Forest で連携"
 }

@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Отвязать Discord?",
   "oauth_unlink_text": "Вы будете входить по почте и паролю. Введите пароль для подтверждения. Если аккаунт создан через Discord, сначала задайте пароль через «Забыли пароль».",
   "oauth_linked_toast": "Discord привязан",
-  "oauth_unlinked_toast": "Discord отвязан"
+  "oauth_unlinked_toast": "Discord отвязан",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Свяжите аккаунт с Hub of the Forest, официальным Discord, чтобы сервер выдавал вам роли и достижения за ваши моды. Вы входите через Discord на их сайте и можете отвязать аккаунт там в любой момент.",
+  "oauth_hub_action": "Связать в Hub of the Forest"
 }

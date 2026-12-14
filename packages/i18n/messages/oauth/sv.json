@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Koppla från Discord?",
   "oauth_unlink_text": "Du loggar då in med e-post och lösenord. Ange ditt lösenord för att bekräfta. Om du skapade kontot med Discord, ange först ett lösenord via ”Glömt lösenord”.",
   "oauth_linked_toast": "Discord kopplat",
-  "oauth_unlinked_toast": "Discord bortkopplat"
+  "oauth_unlinked_toast": "Discord bortkopplat",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Koppla ditt konto till Hub of the Forest, den officiella Discorden, så att servern kan ge dig roller och milstolpar för dina moddar. Du loggar in med Discord på deras sida och kan koppla bort kontot där när du vill.",
+  "oauth_hub_action": "Koppla på Hub of the Forest"
 }

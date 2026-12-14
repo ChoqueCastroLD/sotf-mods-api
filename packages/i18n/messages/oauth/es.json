@@ -27,5 +27,8 @@
   "oauth_unlink_title": "¿Desvincular Discord?",
   "oauth_unlink_text": "Iniciarás sesión con tu correo y contraseña. Introduce tu contraseña para confirmar. Si creaste tu cuenta con Discord, primero define una contraseña con «Olvidé mi contraseña».",
   "oauth_linked_toast": "Discord vinculado",
-  "oauth_unlinked_toast": "Discord desvinculado"
+  "oauth_unlinked_toast": "Discord desvinculado",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Vincula tu cuenta con Hub of the Forest, el Discord oficial, para que el servidor te dé roles e hitos por tus mods. Inicias sesión con Discord en su sitio y puedes desvincularla allí cuando quieras.",
+  "oauth_hub_action": "Vincular en Hub of the Forest"
 }

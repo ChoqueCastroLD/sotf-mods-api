@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Unlink Discord?",
   "oauth_unlink_text": "You will log in with your email and password instead. Enter your password to confirm. If you created your account with Discord, set a password first with “Forgot password”.",
   "oauth_linked_toast": "Discord linked",
-  "oauth_unlinked_toast": "Discord unlinked"
+  "oauth_unlinked_toast": "Discord unlinked",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Link your account with Hub of the Forest, the official Discord, so the server can give you roles and milestones for your mods. You sign in with Discord on their site and can unlink there at any time.",
+  "oauth_hub_action": "Link on Hub of the Forest"
 }

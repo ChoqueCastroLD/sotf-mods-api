@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Odłączyć Discord?",
   "oauth_unlink_text": "Będziesz się logować adresem e-mail i hasłem. Podaj hasło, aby potwierdzić. Jeśli konto utworzono przez Discord, najpierw ustaw hasło przez „Nie pamiętam hasła”.",
   "oauth_linked_toast": "Połączono Discord",
-  "oauth_unlinked_toast": "Odłączono Discord"
+  "oauth_unlinked_toast": "Odłączono Discord",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Połącz konto z Hub of the Forest, oficjalnym Discordem, aby serwer mógł nadawać ci role i osiągnięcia za twoje mody. Logujesz się tam przez Discorda i w każdej chwili możesz tam rozłączyć konto.",
+  "oauth_hub_action": "Połącz w Hub of the Forest"
 }

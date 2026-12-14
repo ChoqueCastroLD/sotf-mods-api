@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Scollegare Discord?",
   "oauth_unlink_text": "Accederai con email e password. Inserisci la password per confermare. Se hai creato l’account con Discord, imposta prima una password con «Password dimenticata».",
   "oauth_linked_toast": "Discord collegato",
-  "oauth_unlinked_toast": "Discord scollegato"
+  "oauth_unlinked_toast": "Discord scollegato",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Collega il tuo account a Hub of the Forest, il Discord ufficiale, così il server può darti ruoli e traguardi per le tue mod. Accedi con Discord sul loro sito e puoi scollegarlo lì quando vuoi.",
+  "oauth_hub_action": "Collega su Hub of the Forest"
 }

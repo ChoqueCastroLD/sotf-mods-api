@@ -53,10 +53,17 @@ export const ConnectionDTO = dto(
 
 export const ConnectionListDTO = dto(
   'ConnectionListDTO',
-  z.object({ items: z.array(ConnectionDTO), available: AuthProvidersDTO }),
+  z.object({
+    items: z.array(ConnectionDTO),
+    available: AuthProvidersDTO,
+    hubLink: z
+      .boolean()
+      .optional()
+      .describe('Linking with Hub of the Forest (`GET /me/hub-link`) is configured on this server'),
+  }),
   {
     description: 'Linked external accounts and which providers can be linked.',
-    examples: [{ items: [exampleOf(ConnectionDTO)], available: { discord: true } }],
+    examples: [{ items: [exampleOf(ConnectionDTO)], available: { discord: true }, hubLink: true }],
   },
 );
 

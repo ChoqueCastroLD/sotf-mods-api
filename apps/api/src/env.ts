@@ -104,6 +104,10 @@ export const apiEnvSchema = z.object({
   /** Discord OAuth app (T1-01). Login and linking stay hidden and inactive unless both are set. */
   DISCORD_CLIENT_ID: envOptional,
   DISCORD_CLIENT_SECRET: envOptional,
+  /** Link with Hub of the Forest (`GET /me/hub-link`): secret shared with Hub; off when empty. */
+  HUB_LINK_SECRET: envOptional,
+  /** Hub's link page (default https://huboftheforest.com/linksotfmods). */
+  HUB_LINK_URL: envOptional,
   OPENAI_API_KEY: envOptional,
   /** OpenAI-compatible endpoint (`https://openrouter.ai/api/v1` in production); default OpenAI. */
   LLM_BASE_URL: envOptional,

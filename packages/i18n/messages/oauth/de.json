@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Discord trennen?",
   "oauth_unlink_text": "Du meldest dich dann mit E-Mail und Passwort an. Gib zur Bestätigung dein Passwort ein. Wenn du dein Konto mit Discord erstellt hast, lege zuerst über „Passwort vergessen“ ein Passwort fest.",
   "oauth_linked_toast": "Discord verknüpft",
-  "oauth_unlinked_toast": "Discord getrennt"
+  "oauth_unlinked_toast": "Discord getrennt",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Verknüpfe dein Konto mit Hub of the Forest, dem offiziellen Discord, damit der Server dir Rollen und Meilensteine für deine Mods geben kann. Du meldest dich dort mit Discord an und kannst die Verknüpfung jederzeit dort lösen.",
+  "oauth_hub_action": "Auf Hub of the Forest verknüpfen"
 }

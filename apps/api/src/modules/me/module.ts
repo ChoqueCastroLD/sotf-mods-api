@@ -18,6 +18,7 @@ import {
 } from '@sotf/core/accounts/index';
 import { listActiveSessions, revokeSession, revokeUserSessions } from '@sotf/core/auth/index';
 import { type CatalogConfig, getSnapshot, isListable } from '@sotf/core/catalog/index';
+import { hubLinkLocation } from '@sotf/core/integrations/hub-link';
 import { recentKitCards } from '@sotf/core/kits/index';
 import { type ApiModule, defineModule } from '../../lib/define-module.ts';
 import { clearSessionCookies } from '../auth/cookies.ts';
@@ -52,6 +53,18 @@ export function createMeModule(options: AccountServicesOptions = {}): ApiModule 
       const services = () => accountServices(m.platform, options);
       const meServices = () => ({ mediaBaseUrl: services().mediaBaseUrl });
       const catalog = catalogConfigOf(m.platform.env);
+
+      m.implement(meEndpoints.hubLink, async ({ ctx }) => {
+        const location = await hubLinkLocation(ctx, {
+          secret: m.platform.env.HUB_LINK_SECRET,
+          url: m.platform.env.HUB_LINK_URL,
+        });
+        return {
+          location,
+          status: 302 as const,
+          headers: { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' },
+        };
+      });
 
       m.implement(meEndpoints.get, async ({ ctx }) =>
         getMe(ctx.db, meServices(), actorOf(ctx).userId, ctx.clock.now()),

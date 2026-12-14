@@ -22,6 +22,7 @@ import { type Session, securityQuery, sessionsQuery, settingsApi, settingsKeys }
 import { ConnectionsCard } from './ConnectionsCard.tsx';
 import { failureDescription } from './errors.ts';
 import { localDateTime, relativeTime } from './format.ts';
+import { HubLinkCard } from './HubLinkCard.tsx';
 import { SettingsCard, SettingsPage } from './layout.tsx';
 import { PasskeysCard } from './PasskeysCard.tsx';
 import { TwoFactorCard } from './TwoFactorCard.tsx';
@@ -160,6 +161,7 @@ export function SecurityScreen() {
         </div>
       </SettingsCard>
       <ConnectionsCard />
+      <HubLinkCard />
       <SettingsCard id="security-tips" title={m.settings_security_tips_title()}>
         <ul className="grid list-disc gap-1 ps-5 text-sm text-fg-muted">
           <li>{m.settings_security_tip_password()}</li>

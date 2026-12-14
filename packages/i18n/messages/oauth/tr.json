@@ -27,5 +27,8 @@
   "oauth_unlink_title": "Discord bağlantısı kaldırılsın mı?",
   "oauth_unlink_text": "Bunun yerine e-posta ve parolanla giriş yapacaksın. Onaylamak için parolanı gir. Hesabını Discord ile oluşturduysan önce “Parolamı unuttum” ile bir parola belirle.",
   "oauth_linked_toast": "Discord bağlandı",
-  "oauth_unlinked_toast": "Discord bağlantısı kaldırıldı"
+  "oauth_unlinked_toast": "Discord bağlantısı kaldırıldı",
+  "oauth_hub_title": "Hub of the Forest",
+  "oauth_hub_text": "Hesabını resmî Discord olan Hub of the Forest ile bağla; sunucu modların için sana roller ve kilometre taşları verebilsin. Onların sitesinde Discord ile giriş yaparsın ve bağlantıyı istediğin zaman orada kaldırabilirsin.",
+  "oauth_hub_action": "Hub of the Forest’ta bağla"
 }

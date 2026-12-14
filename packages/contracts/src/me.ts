@@ -370,6 +370,19 @@ export const AccountDeletionDTO = dto(
 const base = `${API_V2_PREFIX}/me`;
 
 export const meEndpoints = {
+  hubLink: defineEndpoint({
+    id: 'me.hubLink',
+    owner: 'WP-30',
+    method: 'GET',
+    path: `${base}/hub-link`,
+    summary: 'Link the account with Hub of the Forest (official Discord)',
+    description:
+      'Redirects the signed-in browser to Hub of the Forest with a signed token (HS256 JWT, 5 minutes, single use) that carries the user id and handle; Hub signs the user in with Discord and stores the link.',
+    auth: 'session',
+    responseKind: 'redirect',
+    errors: ['UNAUTHENTICATED', 'UNAVAILABLE'],
+    cache: cache.noStore,
+  }),
   get: defineEndpoint({
     id: 'me.get',
     owner: 'WP-30',

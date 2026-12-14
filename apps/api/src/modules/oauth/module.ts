@@ -107,6 +107,7 @@ export function createOAuthModule(options: AccountServicesOptions = {}): ApiModu
         return {
           items: await oauth.connections(ctx.db, ctx.actor.userId),
           available: { discord: oauth.enabled('discord') },
+          hubLink: Boolean(m.platform.env.HUB_LINK_SECRET),
         };
       });
 
