@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "モデレーション",
   "shell_cmdk_go_upload": "MODをアップロード",
   "shell_cmdk_go_upload_build": "建築をアップロード",
-  "shell_cmdk_go_login": "ログイン"
+  "shell_cmdk_go_login": "ログイン",
+  "shell_nav_more": "その他"
 }

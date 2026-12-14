@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Moderasyon",
   "shell_cmdk_go_upload": "Mod yükle",
   "shell_cmdk_go_upload_build": "Yapı yükle",
-  "shell_cmdk_go_login": "Giriş yap"
+  "shell_cmdk_go_login": "Giriş yap",
+  "shell_nav_more": "Diğer"
 }

@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Moderazione",
   "shell_cmdk_go_upload": "Carica un mod",
   "shell_cmdk_go_upload_build": "Carica una build",
-  "shell_cmdk_go_login": "Accedi"
+  "shell_cmdk_go_login": "Accedi",
+  "shell_nav_more": "Altro"
 }

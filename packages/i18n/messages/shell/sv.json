@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Moderering",
   "shell_cmdk_go_upload": "Ladda upp en mod",
   "shell_cmdk_go_upload_build": "Ladda upp ett bygge",
-  "shell_cmdk_go_login": "Logga in"
+  "shell_cmdk_go_login": "Logga in",
+  "shell_nav_more": "Mer"
 }

@@ -79,15 +79,56 @@ export interface NavItem {
   highlight?: boolean;
 }
 
-/** Centre pill of the header (md and up). */
-export function mainNav(): NavItem[] {
+/**
+ * A link of the header bar that gives way when the bar is narrow. `bar` shows it in the bar only
+ * from a width of the nav container up, `menu` shows its copy in «More» exactly when the bar hides
+ * it (literal class strings: Tailwind scans the source). Lower priority links leave first.
+ */
+export interface BarItem extends NavItem {
+  bar: string;
+  menu: string;
+}
+
+/** Links of the header bar (md and up), in priority order: what does not fit moves to «More». */
+export function mainNav(): BarItem[] {
   return [
-    { id: 'mods', path: PATHS.mods, label: m.common_term_mods(), icon: Package },
-    { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
-    { id: 'builds', path: PATHS.builds, label: m.common_term_builds(), icon: Hammer },
+    { id: 'mods', path: PATHS.mods, label: m.common_term_mods(), icon: Package, bar: 'flex', menu: 'hidden' },
+    {
+      id: 'modpacks',
+      path: PATHS.modpacks,
+      label: m.modpacks_nav(),
+      icon: Layers,
+      bar: 'hidden @min-[15rem]:flex',
+      menu: 'flex @min-[15rem]:hidden',
+    },
+    {
+      id: 'builds',
+      path: PATHS.builds,
+      label: m.common_term_builds(),
+      icon: Hammer,
+      bar: 'hidden @min-[20rem]:flex',
+      menu: 'flex @min-[20rem]:hidden',
+    },
+    {
+      id: 'create',
+      path: PATHS.create,
+      label: m.content_create_nav(),
+      icon: Puzzle,
+      bar: 'hidden @min-[25rem]:flex',
+      menu: 'flex @min-[25rem]:hidden',
+    },
+  ];
+}
+
+/** «More» in the header: always there, after whatever the bar could not fit. */
+export function moreNav(): NavItem[] {
+  return [
     { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown, highlight: true },
-    { id: 'create', path: PATHS.create, label: m.content_create_nav(), icon: Puzzle },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
+    { id: 'install', path: PATHS.install, label: m.shell_more_install_guide(), icon: BookOpen },
+    { id: 'logs', path: PATHS.logs, label: m.logs_nav_link(), icon: ScrollText },
+    { id: 'developers', path: PATHS.developers, label: m.common_footer_developers(), icon: CodeXml },
+    { id: 'about', path: PATHS.about, label: m.common_footer_about(), icon: Info },
   ];
 }
 

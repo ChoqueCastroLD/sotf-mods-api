@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Moderatie",
   "shell_cmdk_go_upload": "Een mod uploaden",
   "shell_cmdk_go_upload_build": "Een build uploaden",
-  "shell_cmdk_go_login": "Inloggen"
+  "shell_cmdk_go_login": "Inloggen",
+  "shell_nav_more": "Meer"
 }

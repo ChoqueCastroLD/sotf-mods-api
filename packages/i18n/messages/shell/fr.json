@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Modération",
   "shell_cmdk_go_upload": "Téléverser un mod",
   "shell_cmdk_go_upload_build": "Téléverser un build",
-  "shell_cmdk_go_login": "Connexion"
+  "shell_cmdk_go_login": "Connexion",
+  "shell_nav_more": "Plus"
 }

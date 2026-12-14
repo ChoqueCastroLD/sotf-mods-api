@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "审核",
   "shell_cmdk_go_upload": "上传模组",
   "shell_cmdk_go_upload_build": "上传建筑",
-  "shell_cmdk_go_login": "登录"
+  "shell_cmdk_go_login": "登录",
+  "shell_nav_more": "更多"
 }

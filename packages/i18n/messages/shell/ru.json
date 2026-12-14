@@ -64,5 +64,6 @@
   "shell_cmdk_go_moderation": "Модерация",
   "shell_cmdk_go_upload": "Загрузить мод",
   "shell_cmdk_go_upload_build": "Загрузить постройку",
-  "shell_cmdk_go_login": "Войти"
+  "shell_cmdk_go_login": "Войти",
+  "shell_nav_more": "Ещё"
 }
