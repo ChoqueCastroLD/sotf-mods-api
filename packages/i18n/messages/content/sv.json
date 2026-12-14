@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Läsningar i API v2} legacyRead {Läsningar i äldre API} downloads {Nedladdningar} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {per IP} user {per konto} chat {per spelare} other {{key}}}",
   "content_dev_legacy_title": "Äldre API och utfasning",
-  "content_dev_legacy_text": "API:t från sajtens första version svarar fortfarande på api.sotf-mods.com/api/* och sotf-mods.com/api/*, så att RedManager, UpdatesChecker och moddar i spelet fortsätter att fungera. Nya integrationer bör använda v2.",
+  "content_dev_legacy_text": "API:t från sajtens första version svarar fortfarande på sotf-mods.com/api/*, så att RedManager, UpdatesChecker och moddar i spelet fortsätter att fungera. Nya integrationer bör använda v2.",
   "content_dev_legacy_stable": "Stöds (bytekompatibla)",
   "content_dev_legacy_deprecated": "Frysta och utfasade",
   "content_dev_legacy_deprecated_text": "De här rutterna svarar till {date}, sedan stängs de. Deras svar har de här huvudena:",

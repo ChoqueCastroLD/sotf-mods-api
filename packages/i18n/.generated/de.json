@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Jede Methode auf diesen Routen antwortet mit 410 Gone und diesem Body:",
   "content_dev_legacy_retired_write": "Eingestellte Schreibrouten (Uploads, Änderungen, Kommentare, Bewertungen) antworten ebenfalls mit 410 und demselben Envelope: status false, error GONE. Nutze stattdessen die v2-API mit Token.",
   "content_dev_legacy_stable": "Unterstützt (bytegenau kompatibel)",
-  "content_dev_legacy_text": "Die API der ersten Version der Seite antwortet weiterhin unter api.sotf-mods.com/api/* und sotf-mods.com/api/*, damit RedManager, UpdatesChecker und Mods im Spiel weiter funktionieren. Neue Integrationen sollten v2 nutzen.",
+  "content_dev_legacy_text": "Die API der ersten Version der Seite antwortet weiterhin unter sotf-mods.com/api/*, damit RedManager, UpdatesChecker und Mods im Spiel weiter funktionieren. Neue Integrationen sollten v2 nutzen.",
   "content_dev_legacy_title": "Legacy-API und Abkündigungen",
   "content_dev_limit_key": [
     {

@@ -2507,7 +2507,7 @@
   "content_dev_legacy_retired_text": "Każda metoda na tych trasach odpowiada 410 Gone z tą treścią:",
   "content_dev_legacy_retired_write": "Wycofane trasy zapisu (przesyłanie, edycje, komentarze, głosy) także zwracają 410 z tą samą kopertą: status false, error GONE. Używaj API v2 z tokenem.",
   "content_dev_legacy_stable": "Obsługiwane (zgodne co do bajtu)",
-  "content_dev_legacy_text": "API pierwszej wersji serwisu nadal odpowiada pod api.sotf-mods.com/api/* i sotf-mods.com/api/*, aby RedManager, UpdatesChecker i mody w grze działały dalej. Nowe integracje powinny korzystać z v2.",
+  "content_dev_legacy_text": "API pierwszej wersji serwisu nadal odpowiada pod sotf-mods.com/api/*, aby RedManager, UpdatesChecker i mody w grze działały dalej. Nowe integracje powinny korzystać z v2.",
   "content_dev_legacy_title": "Starsze API i wycofywanie",
   "content_dev_limit_key": [
     {

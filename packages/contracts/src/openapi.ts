@@ -33,10 +33,7 @@ export interface OpenApiOptions {
 export const OPENAPI_VERSION = '3.1.0';
 export const COMPONENT_REF_PREFIX = '#/components/schemas/';
 
-const DEFAULT_SERVERS = [
-  { url: 'https://api.sotf-mods.com', description: 'Public API (third parties)' },
-  { url: 'https://sotf-mods.com', description: 'Same origin as the website' },
-];
+const DEFAULT_SERVERS = [{ url: 'https://sotf-mods.com', description: 'Public API' }];
 
 export const DOMAIN_DESCRIPTIONS: Readonly<Record<ContractDomain, string>> = {
   admin: 'Administration (game builds, taxonomy, awards, announcements, settings) and the public announcements banner.',

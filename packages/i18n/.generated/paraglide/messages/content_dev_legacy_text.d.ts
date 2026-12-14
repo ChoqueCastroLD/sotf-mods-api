@@ -3,7 +3,7 @@ export type Content_Dev_Legacy_TextInputs = {};
 /**
 * | output |
 * | --- |
-* | "The API of the first version of the site still answers on api.sotf-mods.com/api/* and sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods kee..." |
+* | "The API of the first version of the site still answers on sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods keep working. New integrations ..." |
 *
 * @param {Content_Dev_Legacy_TextInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

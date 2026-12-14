@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Elke methode op deze routes antwoordt met 410 Gone en deze body:",
   "content_dev_legacy_retired_write": "Ingetrokken schrijfroutes (uploads, bewerkingen, reacties, stemmen) antwoorden ook met 410 en dezelfde envelope: status false, error GONE. Gebruik de v2-API met een token.",
   "content_dev_legacy_stable": "Ondersteund (byte voor byte compatibel)",
-  "content_dev_legacy_text": "De API van de eerste versie van de site antwoordt nog op api.sotf-mods.com/api/* en sotf-mods.com/api/*, zodat RedManager, UpdatesChecker en mods in de game blijven werken. Nieuwe integraties gebruiken beter v2.",
+  "content_dev_legacy_text": "De API van de eerste versie van de site antwoordt nog op sotf-mods.com/api/*, zodat RedManager, UpdatesChecker en mods in de game blijven werken. Nieuwe integraties gebruiken beter v2.",
   "content_dev_legacy_title": "Legacy-API en uitfasering",
   "content_dev_limit_key": [
     {

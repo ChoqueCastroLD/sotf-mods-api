@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {API v2 reads} legacyRead {Legacy API reads} downloads {Downloads} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {per IP} user {per account} chat {per player} other {{key}}}",
   "content_dev_legacy_title": "Legacy API and deprecations",
-  "content_dev_legacy_text": "The API of the first version of the site still answers on api.sotf-mods.com/api/* and sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods keep working. New integrations should use v2.",
+  "content_dev_legacy_text": "The API of the first version of the site still answers on sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods keep working. New integrations should use v2.",
   "content_dev_legacy_stable": "Supported (byte-compatible)",
   "content_dev_legacy_deprecated": "Frozen and deprecated",
   "content_dev_legacy_deprecated_text": "These routes keep answering until {date}, then they will be retired. Their responses carry these headers:",

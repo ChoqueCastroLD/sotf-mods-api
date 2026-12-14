@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Odczyty API v2} legacyRead {Odczyty starszego API} downloads {Pobrania} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {na IP} user {na konto} chat {na gracza} other {{key}}}",
   "content_dev_legacy_title": "Starsze API i wycofywanie",
-  "content_dev_legacy_text": "API pierwszej wersji serwisu nadal odpowiada pod api.sotf-mods.com/api/* i sotf-mods.com/api/*, aby RedManager, UpdatesChecker i mody w grze działały dalej. Nowe integracje powinny korzystać z v2.",
+  "content_dev_legacy_text": "API pierwszej wersji serwisu nadal odpowiada pod sotf-mods.com/api/*, aby RedManager, UpdatesChecker i mody w grze działały dalej. Nowe integracje powinny korzystać z v2.",
   "content_dev_legacy_stable": "Obsługiwane (zgodne co do bajtu)",
   "content_dev_legacy_deprecated": "Zamrożone i wycofywane",
   "content_dev_legacy_deprecated_text": "Te trasy odpowiadają do {date}, potem zostaną wyłączone. Ich odpowiedzi zawierają te nagłówki:",

@@ -8,7 +8,7 @@ anchors: [overview, format, errors, pagination, caching, mod-manager, downloads,
 
 La API de SOTF Mods es pública y de solo lectura para clientes anónimos: todo el catálogo de mods, librerías y builds de Sons of the Forest, con versiones, dependencias y compatibilidad por build del juego.
 
-- **URL base:** `https://api.sotf-mods.com/api/v2` para clientes de terceros (también se sirve en `https://sotf-mods.com/api/v2`).
+- **URL base:** `https://sotf-mods.com/api/v2`.
 - **Referencia:** cada endpoint, parámetro y esquema está en la [referencia interactiva](/api/docs), generada desde los mismos contratos con los que funciona el servidor. La especificación está en [`/api/v2/openapi.json`](/api/v2/openapi.json) (OpenAPI 3.1).
 - **No necesitas clave** para las lecturas públicas. Envía un `User-Agent` descriptivo con una URL de contacto, para que podamos avisarte antes de bloquear un cliente que se porte mal.
 

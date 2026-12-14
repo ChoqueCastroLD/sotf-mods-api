@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Cualquier método en estas rutas responde 410 Gone con este cuerpo:",
   "content_dev_legacy_retired_write": "Las rutas de escritura retiradas (subidas, ediciones, comentarios, votos) también responden 410 con el mismo sobre: status false, error GONE. Usa la API v2 con un token.",
   "content_dev_legacy_stable": "Soportadas (compatibles byte a byte)",
-  "content_dev_legacy_text": "La API de la primera versión del sitio sigue respondiendo en api.sotf-mods.com/api/* y sotf-mods.com/api/*, para que RedManager, UpdatesChecker y los mods del juego sigan funcionando. Las integraciones nuevas deberían usar la v2.",
+  "content_dev_legacy_text": "La API de la primera versión del sitio sigue respondiendo en sotf-mods.com/api/*, para que RedManager, UpdatesChecker y los mods del juego sigan funcionando. Las integraciones nuevas deberían usar la v2.",
   "content_dev_legacy_title": "API legacy y deprecaciones",
   "content_dev_limit_key": [
     {

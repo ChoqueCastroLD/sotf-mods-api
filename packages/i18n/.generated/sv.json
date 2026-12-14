@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Alla metoder på de här rutterna svarar 410 Gone med den här kroppen:",
   "content_dev_legacy_retired_write": "Avvecklade skrivrutter (uppladdningar, ändringar, kommentarer, röster) svarar också 410 med samma kuvert: status false, error GONE. Använd v2-API:et med en token.",
   "content_dev_legacy_stable": "Stöds (bytekompatibla)",
-  "content_dev_legacy_text": "API:t från sajtens första version svarar fortfarande på api.sotf-mods.com/api/* och sotf-mods.com/api/*, så att RedManager, UpdatesChecker och moddar i spelet fortsätter att fungera. Nya integrationer bör använda v2.",
+  "content_dev_legacy_text": "API:t från sajtens första version svarar fortfarande på sotf-mods.com/api/*, så att RedManager, UpdatesChecker och moddar i spelet fortsätter att fungera. Nya integrationer bör använda v2.",
   "content_dev_legacy_title": "Äldre API och utfasning",
   "content_dev_limit_key": [
     {

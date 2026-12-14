@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Чтение API v2} legacyRead {Чтение старого API} downloads {Скачивания} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {на IP} user {на аккаунт} chat {на игрока} other {{key}}}",
   "content_dev_legacy_title": "Старый API и вывод из эксплуатации",
-  "content_dev_legacy_text": "API первой версии сайта по-прежнему отвечает на api.sotf-mods.com/api/* и sotf-mods.com/api/*, чтобы RedManager, UpdatesChecker и моды в игре продолжали работать. Новым интеграциям стоит использовать v2.",
+  "content_dev_legacy_text": "API первой версии сайта по-прежнему отвечает на sotf-mods.com/api/*, чтобы RedManager, UpdatesChecker и моды в игре продолжали работать. Новым интеграциям стоит использовать v2.",
   "content_dev_legacy_stable": "Поддерживаются (побайтово совместимы)",
   "content_dev_legacy_deprecated": "Заморожены и устарели",
   "content_dev_legacy_deprecated_text": "Эти маршруты отвечают до {date}, затем будут отключены. Их ответы содержат такие заголовки:",

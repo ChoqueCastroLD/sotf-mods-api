@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {API v2 okumaları} legacyRead {Eski API okumaları} downloads {İndirmeler} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {IP başına} user {hesap başına} chat {oyuncu başına} other {{key}}}",
   "content_dev_legacy_title": "Eski API ve kullanımdan kaldırmalar",
-  "content_dev_legacy_text": "Sitenin ilk sürümünün API’si, RedManager, UpdatesChecker ve oyun içi modlar çalışmaya devam etsin diye api.sotf-mods.com/api/* ve sotf-mods.com/api/* adreslerinde yanıt vermeye devam ediyor. Yeni entegrasyonlar v2 kullanmalı.",
+  "content_dev_legacy_text": "Sitenin ilk sürümünün API’si, RedManager, UpdatesChecker ve oyun içi modlar çalışmaya devam etsin diye sotf-mods.com/api/* adreslerinde yanıt vermeye devam ediyor. Yeni entegrasyonlar v2 kullanmalı.",
   "content_dev_legacy_stable": "Destekleniyor (bayt düzeyinde uyumlu)",
   "content_dev_legacy_deprecated": "Dondurulmuş ve kullanımdan kalkıyor",
   "content_dev_legacy_deprecated_text": "Bu rotalar {date} tarihine kadar yanıt verir, sonra kapatılır. Yanıtlarında şu başlıklar bulunur:",

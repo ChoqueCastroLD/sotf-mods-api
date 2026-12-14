@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Every method on these routes answers 410 Gone with this body:",
   "content_dev_legacy_retired_write": "Write routes that were retired (uploads, edits, comments, votes) also answer 410 with the same envelope: status false, error GONE. Use the v2 API with a token instead.",
   "content_dev_legacy_stable": "Supported (byte-compatible)",
-  "content_dev_legacy_text": "The API of the first version of the site still answers on api.sotf-mods.com/api/* and sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods keep working. New integrations should use v2.",
+  "content_dev_legacy_text": "The API of the first version of the site still answers on sotf-mods.com/api/*, so RedManager, UpdatesChecker and in-game mods keep working. New integrations should use v2.",
   "content_dev_legacy_title": "Legacy API and deprecations",
   "content_dev_limit_key": [
     {

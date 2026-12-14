@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Leesverzoeken API v2} legacyRead {Leesverzoeken legacy-API} downloads {Downloads} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {per IP} user {per account} chat {per speler} other {{key}}}",
   "content_dev_legacy_title": "Legacy-API en uitfasering",
-  "content_dev_legacy_text": "De API van de eerste versie van de site antwoordt nog op api.sotf-mods.com/api/* en sotf-mods.com/api/*, zodat RedManager, UpdatesChecker en mods in de game blijven werken. Nieuwe integraties gebruiken beter v2.",
+  "content_dev_legacy_text": "De API van de eerste versie van de site antwoordt nog op sotf-mods.com/api/*, zodat RedManager, UpdatesChecker en mods in de game blijven werken. Nieuwe integraties gebruiken beter v2.",
   "content_dev_legacy_stable": "Ondersteund (byte voor byte compatibel)",
   "content_dev_legacy_deprecated": "Bevroren en uitgefaseerd",
   "content_dev_legacy_deprecated_text": "Deze routes blijven antwoorden tot {date}; daarna worden ze uitgeschakeld. Hun antwoorden bevatten deze headers:",

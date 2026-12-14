@@ -2507,7 +2507,7 @@
   "content_dev_legacy_retired_text": "Любой метод на этих маршрутах отвечает 410 Gone с таким телом:",
   "content_dev_legacy_retired_write": "Выведенные из работы маршруты записи (загрузки, правки, комментарии, голоса) тоже отвечают 410 с тем же конвертом: status false, error GONE. Используйте API v2 с токеном.",
   "content_dev_legacy_stable": "Поддерживаются (побайтово совместимы)",
-  "content_dev_legacy_text": "API первой версии сайта по-прежнему отвечает на api.sotf-mods.com/api/* и sotf-mods.com/api/*, чтобы RedManager, UpdatesChecker и моды в игре продолжали работать. Новым интеграциям стоит использовать v2.",
+  "content_dev_legacy_text": "API первой версии сайта по-прежнему отвечает на sotf-mods.com/api/*, чтобы RedManager, UpdatesChecker и моды в игре продолжали работать. Новым интеграциям стоит использовать v2.",
   "content_dev_legacy_title": "Старый API и вывод из эксплуатации",
   "content_dev_limit_key": [
     {

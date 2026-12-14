@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Letture API v2} legacyRead {Letture API legacy} downloads {Download} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {per IP} user {per account} chat {per giocatore} other {{key}}}",
   "content_dev_legacy_title": "API legacy e deprecazioni",
-  "content_dev_legacy_text": "L’API della prima versione del sito risponde ancora su api.sotf-mods.com/api/* e sotf-mods.com/api/*, così RedManager, UpdatesChecker e le mod in gioco continuano a funzionare. Le nuove integrazioni dovrebbero usare la v2.",
+  "content_dev_legacy_text": "L’API della prima versione del sito risponde ancora su sotf-mods.com/api/*, così RedManager, UpdatesChecker e le mod in gioco continuano a funzionare. Le nuove integrazioni dovrebbero usare la v2.",
   "content_dev_legacy_stable": "Supportate (compatibili byte per byte)",
   "content_dev_legacy_deprecated": "Congelate e deprecate",
   "content_dev_legacy_deprecated_text": "Queste rotte rispondono fino al {date}, poi verranno ritirate. Le loro risposte includono queste intestazioni:",

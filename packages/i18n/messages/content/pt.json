@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Leituras da API v2} legacyRead {Leituras da API legada} downloads {Downloads} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {por IP} user {por conta} chat {por jogador} other {{key}}}",
   "content_dev_legacy_title": "API legada e descontinuações",
-  "content_dev_legacy_text": "A API da primeira versão do site continua respondendo em api.sotf-mods.com/api/* e sotf-mods.com/api/*, para que o RedManager, o UpdatesChecker e os mods do jogo continuem funcionando. Integrações novas devem usar a v2.",
+  "content_dev_legacy_text": "A API da primeira versão do site continua respondendo em sotf-mods.com/api/*, para que o RedManager, o UpdatesChecker e os mods do jogo continuem funcionando. Integrações novas devem usar a v2.",
   "content_dev_legacy_stable": "Suportadas (compatíveis byte a byte)",
   "content_dev_legacy_deprecated": "Congeladas e descontinuadas",
   "content_dev_legacy_deprecated_text": "Estas rotas respondem até {date}; depois, serão desativadas. As respostas trazem estes cabeçalhos:",

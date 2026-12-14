@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {API v2 の読み取り} legacyRead {旧 API の読み取り} downloads {ダウンロード} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {IP ごと} user {アカウントごと} chat {プレイヤーごと} other {{key}}}",
   "content_dev_legacy_title": "旧 API と廃止予定",
-  "content_dev_legacy_text": "サイト初期版の API は、RedManager、UpdatesChecker、ゲーム内 MOD が動き続けるよう、api.sotf-mods.com/api/* と sotf-mods.com/api/* で引き続き応答します。新しい連携には v2 を使ってください。",
+  "content_dev_legacy_text": "サイト初期版の API は、RedManager、UpdatesChecker、ゲーム内 MOD が動き続けるよう、sotf-mods.com/api/* で引き続き応答します。新しい連携には v2 を使ってください。",
   "content_dev_legacy_stable": "サポート中（バイト単位で互換）",
   "content_dev_legacy_deprecated": "凍結・非推奨",
   "content_dev_legacy_deprecated_text": "これらのルートは {date} まで応答し、その後廃止されます。レスポンスには次のヘッダーが付きます：",

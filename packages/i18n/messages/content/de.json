@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Lesezugriffe API v2} legacyRead {Lesezugriffe Legacy-API} downloads {Downloads} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {pro IP} user {pro Konto} chat {pro Spieler} other {{key}}}",
   "content_dev_legacy_title": "Legacy-API und Abkündigungen",
-  "content_dev_legacy_text": "Die API der ersten Version der Seite antwortet weiterhin unter api.sotf-mods.com/api/* und sotf-mods.com/api/*, damit RedManager, UpdatesChecker und Mods im Spiel weiter funktionieren. Neue Integrationen sollten v2 nutzen.",
+  "content_dev_legacy_text": "Die API der ersten Version der Seite antwortet weiterhin unter sotf-mods.com/api/*, damit RedManager, UpdatesChecker und Mods im Spiel weiter funktionieren. Neue Integrationen sollten v2 nutzen.",
   "content_dev_legacy_stable": "Unterstützt (bytegenau kompatibel)",
   "content_dev_legacy_deprecated": "Eingefroren und abgekündigt",
   "content_dev_legacy_deprecated_text": "Diese Routen antworten bis zum {date}, danach werden sie abgeschaltet. Ihre Antworten tragen diese Header:",

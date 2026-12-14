@@ -2383,7 +2383,7 @@
   "content_dev_legacy_retired_text": "Bu rotalardaki her yöntem şu gövdeyle 410 Gone yanıtı verir:",
   "content_dev_legacy_retired_write": "Kaldırılan yazma rotaları (yüklemeler, düzenlemeler, yorumlar, oylar) da aynı zarfla 410 döner: status false, error GONE. Bunun yerine belirteçle v2 API’sini kullanın.",
   "content_dev_legacy_stable": "Destekleniyor (bayt düzeyinde uyumlu)",
-  "content_dev_legacy_text": "Sitenin ilk sürümünün API’si, RedManager, UpdatesChecker ve oyun içi modlar çalışmaya devam etsin diye api.sotf-mods.com/api/* ve sotf-mods.com/api/* adreslerinde yanıt vermeye devam ediyor. Yeni entegrasyonlar v2 kullanmalı.",
+  "content_dev_legacy_text": "Sitenin ilk sürümünün API’si, RedManager, UpdatesChecker ve oyun içi modlar çalışmaya devam etsin diye sotf-mods.com/api/* adreslerinde yanıt vermeye devam ediyor. Yeni entegrasyonlar v2 kullanmalı.",
   "content_dev_legacy_title": "Eski API ve kullanımdan kaldırmalar",
   "content_dev_limit_key": [
     {

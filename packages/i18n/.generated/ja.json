@@ -2191,7 +2191,7 @@
   "content_dev_legacy_retired_text": "これらのルートはどのメソッドでも、次の本文とともに 410 Gone を返します：",
   "content_dev_legacy_retired_write": "廃止された書き込みルート（アップロード、編集、コメント、投票）も同じエンベロープで410を返します：status false、error GONE。トークン付きのv2 APIを使用してください。",
   "content_dev_legacy_stable": "サポート中（バイト単位で互換）",
-  "content_dev_legacy_text": "サイト初期版の API は、RedManager、UpdatesChecker、ゲーム内 MOD が動き続けるよう、api.sotf-mods.com/api/* と sotf-mods.com/api/* で引き続き応答します。新しい連携には v2 を使ってください。",
+  "content_dev_legacy_text": "サイト初期版の API は、RedManager、UpdatesChecker、ゲーム内 MOD が動き続けるよう、sotf-mods.com/api/* で引き続き応答します。新しい連携には v2 を使ってください。",
   "content_dev_legacy_title": "旧 API と廃止予定",
   "content_dev_limit_key": [
     {

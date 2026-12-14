@@ -55,7 +55,7 @@
   "content_dev_bucket": "{bucket, select, anonymousRead {Lectures API v2} legacyRead {Lectures API historique} downloads {Téléchargements} other {{bucket}}}",
   "content_dev_limit_key": "{key, select, ip {par IP} user {par compte} chat {par joueur} other {{key}}}",
   "content_dev_legacy_title": "API historique et dépréciations",
-  "content_dev_legacy_text": "L’API de la première version du site répond toujours sur api.sotf-mods.com/api/* et sotf-mods.com/api/*, pour que RedManager, UpdatesChecker et les mods en jeu continuent de fonctionner. Les nouvelles intégrations doivent utiliser la v2.",
+  "content_dev_legacy_text": "L’API de la première version du site répond toujours sur sotf-mods.com/api/*, pour que RedManager, UpdatesChecker et les mods en jeu continuent de fonctionner. Les nouvelles intégrations doivent utiliser la v2.",
   "content_dev_legacy_stable": "Prises en charge (compatibles à l’octet près)",
   "content_dev_legacy_deprecated": "Gelées et dépréciées",
   "content_dev_legacy_deprecated_text": "Ces routes répondent jusqu’au {date}, puis elles seront retirées. Leurs réponses portent ces en-têtes :",
