@@ -6784,6 +6784,114 @@
   "search_page_install": "Jak instalować mody",
   "search_page_privacy": "Polityka prywatności",
   "search_page_terms": "Regulamin",
+  "servers_address_copied": "Adres skopiowany",
+  "servers_address_copy": "Kopiuj adres",
+  "servers_clear": "Wyczyść wyszukiwanie",
+  "servers_copy_failed": "Nie udało się skopiować adresu",
+  "servers_description": "Serwery Sons of the Forest z modami dostępne teraz: gracze, tryb i dokładna lista modów. Dołącz przez SotF Mods Manager.",
+  "servers_empty_query_title": "Brak serwerów pasujących do „{query}”",
+  "servers_empty_text": "Właściciele serwerów mogą dodać swój serwer za pomocą moda Server Listing. Lista odświeża się co minutę.",
+  "servers_empty_title": "Żaden serwer nie jest teraz online",
+  "servers_error_text": "Spróbuj ponownie za chwilę.",
+  "servers_error_title": "Nie udało się wczytać serwerów",
+  "servers_featured": "Wyróżniony",
+  "servers_game_version": "Wersja gry {version}",
+  "servers_intro": "Serwery z modem Server Listing, które są teraz online. Gdy dołączysz przez SotF Mods Manager, zainstaluje on dokładnie te mody, których używa serwer.",
+  "servers_join": "Dołącz przez SotF Mods Manager",
+  "servers_kind_all": "Wszystkie",
+  "servers_kind_dedicated": "Dedykowany",
+  "servers_kind_label": "Typ",
+  "servers_kind_lobby": "Hostowany przez gracza",
+  "servers_meta_title": "Serwery Sons of the Forest z modami",
+  "servers_mod_missing": "Brak w SOTF Mods",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "Brak modów",
+        "count__exact=*, count__plural=one": "{count__number} mod",
+        "count__exact=*, count__plural=few": "{count__number} mody",
+        "count__exact=*, count__plural=many": "{count__number} modów",
+        "count__exact=*, count__plural=*": "{count__number} moda"
+      }
+    }
+  ],
+  "servers_mods_show": "Pokaż mody",
+  "servers_nav": "Serwery",
+  "servers_password": "Hasło",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "Gracze: {count__number} z {max__number}"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input from",
+        "input to",
+        "input total",
+        "local from__number = from: number",
+        "local to__number = to: number",
+        "local total__number = total: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{from__number} do {to__number} z {total__number}"
+      }
+    }
+  ],
+  "servers_search_label": "Szukaj serwerów",
+  "servers_search_placeholder": "Szukaj serwerów po nazwie",
+  "servers_sort_default": "Polecane",
+  "servers_sort_label": "Sortuj",
+  "servers_sort_new": "Najnowsze",
+  "servers_sort_players": "Najwięcej graczy",
+  "servers_sort_votes": "Najwięcej głosów",
+  "servers_title": "Serwery",
+  "servers_verified": "Zweryfikowany na Steam",
+  "servers_version_missing": "Tej wersji nie można pobrać",
+  "servers_vote": "Zagłosuj na {name}",
+  "servers_vote_error": "Nie udało się zapisać głosu",
+  "servers_vote_gone": "Ten serwer przeszedł w tryb offline",
+  "servers_vote_rate": "Za dużo głosów. Spróbuj ponownie za chwilę.",
+  "servers_vote_signin": "Zaloguj się, aby głosować",
+  "servers_vote_verify": "Potwierdź e-mail, aby głosować",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} głos",
+        "count__plural=few": "{count__number} głosy",
+        "count__plural=many": "{count__number} głosów",
+        "count__plural=*": "{count__number} głosu"
+      }
+    }
+  ],
   "settings_2fa_cancel": "Anuluj",
   "settings_2fa_code": "Kod z aplikacji",
   "settings_2fa_code_or_recovery": "Kod z aplikacji lub kod odzyskiwania",

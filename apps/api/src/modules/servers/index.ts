@@ -6,7 +6,7 @@
  * Limits: the contract's `serverHeartbeat` bucket (60/minute per IP) on top of the core rules (one
  * heartbeat per 20 s per server, 10 active servers per IP); heartbeat bodies up to 32 KB.
  */
-import { SERVER_RULES, serversEndpoints } from '@sotf/contracts/servers';
+import { SERVER_RULES, serversEndpoints, serverVoteEndpoints } from '@sotf/contracts/servers';
 import {
   adminBan,
   adminListBans,
@@ -16,8 +16,11 @@ import {
   getServer,
   heartbeat,
   listServers,
+  lookupServerVotes,
   serverTokenFrom,
   stopServer,
+  unvoteServer,
+  voteServer,
 } from '@sotf/core/servers/index';
 import { defineModule } from '../../lib/define-module.ts';
 import { catalogConfigOf } from '../catalog/index.ts';
@@ -43,6 +46,10 @@ export default defineModule({
     m.implement(serversEndpoints.list, async ({ query, ctx }) => listServers(ctx, catalog, query));
 
     m.implement(serversEndpoints.get, async ({ params, ctx }) => getServer(ctx, catalog, params.id));
+
+    m.implement(serverVoteEndpoints.vote, async ({ params, ctx }) => voteServer(ctx, params.id));
+    m.implement(serverVoteEndpoints.unvote, async ({ params, ctx }) => unvoteServer(ctx, params.id));
+    m.implement(serverVoteEndpoints.voteLookup, async ({ query, ctx }) => lookupServerVotes(ctx, query.server ?? []));
 
     m.implement(serversEndpoints.adminList, async ({ query, ctx }) => adminListServers(ctx, query));
 

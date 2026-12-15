@@ -1,0 +1,211 @@
+---
+/**
+ * One server of `/servers`: the upvote button (a sign-in link in the cached HTML; `votes.ts` turns
+ * it into a toggle for signed-in visitors), name and badges, description, the facts (players, mode,
+ * password, game build), the mods it runs (a disclosure, linked to their pages when they are on
+ * the site) and the actions: copy the address (dedicated servers only), Discord, join with
+ * SotF Mods Manager.
+ */
+import type { ServerDTO } from '@sotf/contracts/servers';
+import { m } from '@sotf/i18n/messages';
+import { Icon } from '@sotf/ui/icons';
+import { ChevronUp, Copy, Gamepad2, Lock, MonitorDown, Puzzle, ShieldCheck, Star, Users } from 'lucide-react';
+import { href } from '../../lib/i18n.ts';
+import { DISCORD_ICON_PATH } from '../layout/nav-items.ts';
+
+interface Props {
+  server: ServerDTO;
+  loginHref: string;
+}
+
+const { server, loginHref } = Astro.props;
+const locale = Astro.locals.locale;
+const address = server.address && server.gamePort ? `${server.address}:${server.gamePort}` : null;
+const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs font-semibold';
+---
+
+<li class="flex gap-4 border-b border-border py-5 first:pt-2" data-server={server.id}>
+  <a
+    href={loginHref}
+    rel="nofollow"
+    data-server-vote={server.id}
+    data-votes={server.votes}
+    aria-label={m.servers_vote({ name: server.name })}
+    title={m.servers_vote_signin()}
+    class="group flex h-16 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border border-border text-fg-muted transition-colors hover:border-primary hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-pressed:border-primary aria-pressed:bg-primary/12 aria-pressed:text-fg aria-busy:opacity-70"
+  >
+    <Icon icon={ChevronUp} size={20} className="transition-transform group-aria-pressed:text-primary motion-safe:group-active:-translate-y-0.5" />
+    <span data-vote-count class="text-sm font-semibold tabular-nums">{server.votes}</span>
+  </a>
+
+  <div class="grid min-w-0 flex-1 gap-2">
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <h2 class="min-w-0 text-lg font-bold break-words text-fg">{server.name}</h2>
+      {
+        server.featured && (
+          <span class:list={[pill, 'border-transparent bg-featured text-fg-inverse']}>
+            <Icon icon={Star} size={12} />
+            {m.servers_featured()}
+          </span>
+        )
+      }
+      {
+        server.verified && (
+          <span class:list={[pill, 'border-border text-fg-muted']} title={m.servers_verified()}>
+            <Icon icon={ShieldCheck} size={12} />
+            {m.servers_verified()}
+          </span>
+        )
+      }
+      <span class:list={[pill, 'border-border font-medium text-fg-muted']}>
+        {server.kind === 'dedicated' ? m.servers_kind_dedicated() : m.servers_kind_lobby()}
+      </span>
+    </div>
+
+    {server.description && <p class="max-w-(--container-prose) text-sm text-pretty break-words text-fg-muted">{server.description}</p>}
+
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg-muted">
+      <li class="inline-flex items-center gap-1.5 tabular-nums">
+        <Icon icon={Users} size={16} className="text-fg-subtle" />
+        {m.servers_players({ count: server.players, max: server.maxPlayers })}
+      </li>
+      {
+        server.mode && (
+          <li class="inline-flex items-center gap-1.5">
+            <Icon icon={Gamepad2} size={16} className="text-fg-subtle" />
+            {server.mode}
+          </li>
+        )
+      }
+      {
+        server.password && (
+          <li class="inline-flex items-center gap-1.5">
+            <Icon icon={Lock} size={16} className="text-fg-subtle" />
+            {m.servers_password()}
+          </li>
+        )
+      }
+      {server.gameVersion && <li>{m.servers_game_version({ version: server.gameVersion })}</li>}
+    </ul>
+
+    {
+      server.mods.length > 0 ? (
+        <details class="group/mods text-sm">
+          <summary class="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 font-medium text-fg hover:text-primary [&::-webkit-details-marker]:hidden">
+            <Icon icon={Puzzle} size={16} className="text-fg-subtle" />
+            {m.servers_mods({ count: server.mods.length })}
+            <span class="sr-only">{m.servers_mods_show()}</span>
+          </summary>
+          <ul class="mt-1 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+            {server.mods.map((mod) => (
+              <li class="flex min-w-0 items-baseline gap-2">
+                {mod.onSite && mod.user && mod.slug ? (
+                  <a
+                    href={href(`/mods/${mod.user}/${mod.slug}`, locale)}
+                    class="truncate font-medium text-fg underline-offset-3 hover:underline"
+                  >
+                    {mod.name ?? mod.id}
+                  </a>
+                ) : (
+                  <span class="truncate text-fg-muted" title={m.servers_mod_missing()}>
+                    {mod.id}
+                  </span>
+                )}
+                <span
+                  class:list={[
+                    'shrink-0 font-mono text-xs',
+                    mod.onSite && mod.versionAvailable === false ? 'text-warning' : 'text-fg-subtle',
+                  ]}
+                  title={mod.onSite && mod.versionAvailable === false ? m.servers_version_missing() : undefined}
+                >
+                  {mod.version}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <p class="text-sm text-fg-subtle">{m.servers_mods({ count: 0 })}</p>
+      )
+    }
+
+    <div class="flex flex-wrap items-center gap-2 md:hidden">
+      <a
+        href={href('/manager', locale)}
+        class="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
+      >
+        <Icon icon={MonitorDown} size={16} />
+        {m.servers_join()}
+      </a>
+      {
+        address && (
+          <button
+            type="button"
+            data-copy-address={address}
+            class="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3 font-mono text-xs text-fg-muted"
+            title={m.servers_address_copy()}
+          >
+            <Icon icon={Copy} size={14} />
+            {address}
+          </button>
+        )
+      }
+      {
+        server.discord && (
+          <a
+            href={server.discord}
+            target="_blank"
+            rel="noopener nofollow"
+            aria-label="Discord"
+            class="inline-flex size-10 items-center justify-center rounded-md border border-border text-fg-muted"
+          >
+            <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={DISCORD_ICON_PATH} />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="flex shrink-0 flex-col items-end gap-2 max-md:hidden">
+    <a
+      href={href('/manager', locale)}
+      class="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold whitespace-nowrap text-primary-fg hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      <Icon icon={MonitorDown} size={16} />
+      {m.servers_join()}
+    </a>
+    <div class="flex items-center gap-1">
+      {
+        address && (
+          <button
+            type="button"
+            data-copy-address={address}
+            class="inline-flex h-9 items-center gap-1.5 rounded-md px-2 font-mono text-xs text-fg-muted hover:bg-fg/8 hover:text-fg focus-visible:outline-2 focus-visible:outline-focus"
+            title={m.servers_address_copy()}
+          >
+            <Icon icon={Copy} size={14} />
+            {address}
+          </button>
+        )
+      }
+      {
+        server.discord && (
+          <a
+            href={server.discord}
+            target="_blank"
+            rel="noopener nofollow"
+            title="Discord"
+            aria-label="Discord"
+            class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-fg/8 hover:text-fg"
+          >
+            <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={DISCORD_ICON_PATH} />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</li>

@@ -383,6 +383,9 @@ export const API_ROUTES = {
     adminBans: { id: 'servers.adminBans', method: 'GET', path: "/api/v2/admin/servers/bans", kind: 'json', bodyKind: null },
     adminBan: { id: 'servers.adminBan', method: 'POST', path: "/api/v2/admin/servers/bans", kind: 'empty', bodyKind: 'json' },
     adminUnban: { id: 'servers.adminUnban', method: 'DELETE', path: "/api/v2/admin/servers/bans/:ipHash", kind: 'empty', bodyKind: null },
+    vote: { id: 'servers.vote', method: 'PUT', path: "/api/v2/servers/:id/vote", kind: 'json', bodyKind: null },
+    unvote: { id: 'servers.unvote', method: 'DELETE', path: "/api/v2/servers/:id/vote", kind: 'json', bodyKind: null },
+    voteLookup: { id: 'servers.voteLookup', method: 'GET', path: "/api/v2/me/server-votes/lookup", kind: 'json', bodyKind: null },
   },
   seo: {
     resolve: { id: 'seo.resolve', method: 'GET', path: "/api/v2/resolve", kind: 'json', bodyKind: null },

@@ -258,7 +258,7 @@ async function modFacts(ctx: Ctx, catalog: CatalogConfig, rows: GameServer[]) {
   };
 }
 
-function toPublic(row: GameServer, mod: (m: GameServerMod) => ServerModDTO): ServerDTO {
+function toPublic(row: GameServer & { votes?: number }, mod: (m: GameServerMod) => ServerModDTO): ServerDTO {
   const dedicated = row.kind === 'dedicated';
   return {
     id: row.id,
@@ -276,6 +276,7 @@ function toPublic(row: GameServer, mod: (m: GameServerMod) => ServerModDTO): Ser
     steamId: dedicated ? row.steamId : null,
     featured: row.featured,
     verified: dedicated && row.verified,
+    votes: row.votes ?? 0,
     gameVersion: row.gameVersion,
     loaderVersion: row.loaderVersion,
     discord: row.discord,
@@ -285,7 +286,7 @@ function toPublic(row: GameServer, mod: (m: GameServerMod) => ServerModDTO): Ser
   };
 }
 
-function rowOf(r: Record<string, unknown>): GameServer {
+function rowOf(r: Record<string, unknown>): GameServer & { votes: number } {
   const date = (v: unknown) => (v === null || v === undefined ? null : new Date(String(v)));
   return {
     ...(r as unknown as GameServer),
@@ -294,8 +295,18 @@ function rowOf(r: Record<string, unknown>): GameServer {
     lastSeen: date(r.lastSeen) as Date,
     checkedAt: date(r.checkedAt),
     stoppedAt: date(r.stoppedAt),
+    votes: Number(r.votes ?? 0),
   };
 }
+
+const VOTES = sql`(SELECT count(*)::int FROM "game_server_votes" v WHERE v."serverId" = s."id")`;
+
+const ORDER = {
+  default: sql`s."featured" DESC, (s."kind" = 'dedicated' AND s."verified") DESC, s."players" DESC, s."lastSeen" DESC, s."id"`,
+  votes: sql`"votes" DESC, s."players" DESC, s."lastSeen" DESC, s."id"`,
+  players: sql`s."players" DESC, "votes" DESC, s."lastSeen" DESC, s."id"`,
+  new: sql`s."firstSeen" DESC, s."id"`,
+} as const;
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, (c) => `\\${c}`);
@@ -309,6 +320,7 @@ export async function listServers(
     kind?: 'dedicated' | 'lobby' | undefined;
     mod?: string | undefined;
     q?: string | undefined;
+    sort?: keyof typeof ORDER | undefined;
     page: number;
     limit: number;
   },
@@ -324,8 +336,8 @@ export async function listServers(
   );
   const total = Number(count.rows[0]?.n ?? 0);
   const res = await ctx.db.execute<Record<string, unknown>>(sql`
-    SELECT s.* FROM "game_servers" s WHERE ${where}
-     ORDER BY s."featured" DESC, (s."kind" = 'dedicated' AND s."verified") DESC, s."players" DESC, s."lastSeen" DESC, s."id"
+    SELECT s.*, ${VOTES} AS "votes" FROM "game_servers" s WHERE ${where}
+     ORDER BY ${ORDER[query.sort ?? 'default']}
      LIMIT ${query.limit} OFFSET ${(query.page - 1) * query.limit}`);
   const rows = res.rows.map(rowOf);
   const mod = await modFacts(ctx, catalog, rows);
@@ -338,7 +350,7 @@ export async function listServers(
 /** `GET /servers/{id}`: an online, listed server or 404. */
 export async function getServer(ctx: Ctx, catalog: CatalogConfig, id: string): Promise<ServerDTO> {
   const res = await ctx.db.execute<Record<string, unknown>>(
-    sql`SELECT s.* FROM "game_servers" s WHERE s."id" = ${id} AND ${publicFilter(ctx.clock.now())}`,
+    sql`SELECT s.*, ${VOTES} AS "votes" FROM "game_servers" s WHERE s."id" = ${id} AND ${publicFilter(ctx.clock.now())}`,
   );
   const raw = res.rows[0];
   if (!raw) throw errors.notFound('Server');
@@ -536,4 +548,52 @@ export async function purgeServers(ctx: Ctx): Promise<{ deleted: number }> {
   const cutoff = new Date(ctx.clock.now().getTime() - SERVER_RULES.retentionDays * 86_400_000);
   const res = await ctx.db.execute(sql`DELETE FROM "game_servers" WHERE "lastSeen" < ${cutoff}`);
   return { deleted: res.rowCount ?? 0 };
+}
+
+// ── Votes ─────────────────────────────────────────────────────────────────────────────────────
+
+async function voteState(ctx: Ctx, id: string, userId: number): Promise<{ voted: boolean; votes: number }> {
+  const res = await ctx.db.execute<{ votes: number; voted: boolean | null }>(sql`
+    SELECT count(*)::int AS "votes", bool_or(v."userId" = ${userId}) AS "voted"
+      FROM "game_server_votes" v WHERE v."serverId" = ${id}`);
+  const row = res.rows[0];
+  return { voted: row?.voted === true, votes: Number(row?.votes ?? 0) };
+}
+
+/** `PUT /servers/{id}/vote`: the server must be online and listed; voting twice changes nothing. */
+export async function voteServer(ctx: Ctx, id: string): Promise<{ voted: boolean; votes: number }> {
+  const actor = ctx.actor;
+  if (!actor) throw errors.unauthenticated();
+  const exists = await ctx.db.execute(
+    sql`SELECT 1 FROM "game_servers" s WHERE s."id" = ${id} AND ${publicFilter(ctx.clock.now())}`,
+  );
+  if (exists.rows.length === 0) throw errors.notFound('Server');
+  await ctx.db.execute(sql`
+    INSERT INTO "game_server_votes" ("serverId", "userId", "createdAt")
+    VALUES (${id}, ${actor.userId}, ${ctx.clock.now()}) ON CONFLICT DO NOTHING`);
+  return voteState(ctx, id, actor.userId);
+}
+
+/** `DELETE /servers/{id}/vote`. */
+export async function unvoteServer(ctx: Ctx, id: string): Promise<{ voted: boolean; votes: number }> {
+  const actor = ctx.actor;
+  if (!actor) throw errors.unauthenticated();
+  const exists = await ctx.db.execute(sql`SELECT 1 FROM "game_servers" WHERE "id" = ${id}`);
+  if (exists.rows.length === 0) throw errors.notFound('Server');
+  await ctx.db.execute(sql`DELETE FROM "game_server_votes" WHERE "serverId" = ${id} AND "userId" = ${actor.userId}`);
+  return voteState(ctx, id, actor.userId);
+}
+
+/** `GET /me/server-votes/lookup`: which of these servers the user upvoted. */
+export async function lookupServerVotes(ctx: Ctx, ids: readonly string[]): Promise<{ servers: string[] }> {
+  const actor = ctx.actor;
+  if (!actor) throw errors.unauthenticated();
+  if (ids.length === 0) return { servers: [] };
+  const res = await ctx.db.execute<{ serverId: string }>(sql`
+    SELECT "serverId" FROM "game_server_votes"
+     WHERE "userId" = ${actor.userId} AND "serverId" IN (${sql.join(
+       ids.map((id) => sql`${id}::uuid`),
+       sql`, `,
+     )})`);
+  return { servers: res.rows.map((r) => r.serverId) };
 }

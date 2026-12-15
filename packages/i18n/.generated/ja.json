@@ -5835,6 +5835,103 @@
   "search_page_install": "MODのインストール方法",
   "search_page_privacy": "プライバシーポリシー",
   "search_page_terms": "利用規約",
+  "servers_address_copied": "アドレスをコピーしました",
+  "servers_address_copy": "アドレスをコピー",
+  "servers_clear": "検索をクリア",
+  "servers_copy_failed": "アドレスをコピーできませんでした",
+  "servers_description": "現在オンラインの Mod 入り Sons of the Forest サーバー。プレイヤー数、モード、導入されている Mod を確認し、SotF Mods Manager で参加できます。",
+  "servers_empty_query_title": "「{query}」に一致するサーバーはありません",
+  "servers_empty_text": "サーバーの管理者は Server Listing Mod を使ってサーバーを掲載できます。リストは 1 分ごとに更新されます。",
+  "servers_empty_title": "現在オンラインのサーバーはありません",
+  "servers_error_text": "しばらくしてからもう一度お試しください。",
+  "servers_error_title": "サーバーを読み込めませんでした",
+  "servers_featured": "注目",
+  "servers_game_version": "ゲームビルド {version}",
+  "servers_intro": "Server Listing Mod を導入していて、現在オンラインのサーバーです。SotF Mods Manager で参加すると、サーバーと同じ Mod がインストールされます。",
+  "servers_join": "SotF Mods Manager で参加",
+  "servers_kind_all": "すべて",
+  "servers_kind_dedicated": "専用サーバー",
+  "servers_kind_label": "種類",
+  "servers_kind_lobby": "プレイヤーがホスト",
+  "servers_meta_title": "Mod 入りの Sons of the Forest サーバー",
+  "servers_mod_missing": "SOTF Mods にありません",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact"
+      ],
+      "match": {
+        "count__exact=0": "Mod なし",
+        "count__exact=*": "{count__number} 個の Mod"
+      }
+    }
+  ],
+  "servers_mods_show": "Mod を表示",
+  "servers_nav": "サーバー",
+  "servers_password": "パスワード",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} / {max__number} 人"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input total",
+        "input from",
+        "input to",
+        "local total__number = total: number",
+        "local from__number = from: number",
+        "local to__number = to: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{total__number} 件中 {from__number} から {to__number} 件"
+      }
+    }
+  ],
+  "servers_search_label": "サーバーを検索",
+  "servers_search_placeholder": "サーバー名で検索",
+  "servers_sort_default": "おすすめ",
+  "servers_sort_label": "並べ替え",
+  "servers_sort_new": "新しい順",
+  "servers_sort_players": "プレイヤー数順",
+  "servers_sort_votes": "投票数順",
+  "servers_title": "サーバー",
+  "servers_verified": "Steam で確認済み",
+  "servers_version_missing": "このバージョンはダウンロードできません",
+  "servers_vote": "{name} に投票",
+  "servers_vote_error": "投票を保存できませんでした",
+  "servers_vote_gone": "このサーバーはオフラインになりました",
+  "servers_vote_rate": "投票が多すぎます。しばらくしてからもう一度お試しください。",
+  "servers_vote_signin": "投票するにはサインインしてください",
+  "servers_vote_verify": "投票するにはメールアドレスを確認してください",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__number = count: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} 票"
+      }
+    }
+  ],
   "settings_2fa_cancel": "キャンセル",
   "settings_2fa_code": "アプリのコード",
   "settings_2fa_code_or_recovery": "アプリのコードまたはリカバリーコード",

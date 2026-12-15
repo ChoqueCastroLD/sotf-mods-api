@@ -336,6 +336,11 @@ export const TABLE_POLICIES = {
     retention: '7 days after the last heartbeat',
     note: 'Server directory: online, listed servers are public (a lobby never has an address); the token is stored as sha256.',
   },
+  game_server_votes: {
+    exposure: 'owner',
+    writers: ['owner'],
+    note: 'Upvotes of the server directory: each user sees their own; the public list only shows counts.',
+  },
   game_server_bans: {
     exposure: 'staff',
     writers: ['admin'],

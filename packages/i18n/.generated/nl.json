@@ -6388,6 +6388,110 @@
   "search_page_install": "Mods installeren",
   "search_page_privacy": "Privacybeleid",
   "search_page_terms": "Servicevoorwaarden",
+  "servers_address_copied": "Adres gekopieerd",
+  "servers_address_copy": "Adres kopiëren",
+  "servers_clear": "Zoekopdracht wissen",
+  "servers_copy_failed": "Kan het adres niet kopiëren",
+  "servers_description": "Sons of the Forest-servers met mods die nu online zijn: spelers, modus en precies welke mods ze draaien. Doe mee met SotF Mods Manager.",
+  "servers_empty_query_title": "Geen servers gevonden voor ‘{query}’",
+  "servers_empty_text": "Servereigenaren kunnen hun server toevoegen met de mod Server Listing. De lijst wordt elke minuut ververst.",
+  "servers_empty_title": "Er zijn nu geen servers online",
+  "servers_error_text": "Probeer het zo meteen opnieuw.",
+  "servers_error_title": "Kan de servers niet laden",
+  "servers_featured": "Uitgelicht",
+  "servers_game_version": "Gameversie {version}",
+  "servers_intro": "Servers met de mod Server Listing die nu online zijn. Doe je mee via SotF Mods Manager, dan installeert die precies de mods die de server gebruikt.",
+  "servers_join": "Meedoen met SotF Mods Manager",
+  "servers_kind_all": "Alle",
+  "servers_kind_dedicated": "Dedicated",
+  "servers_kind_label": "Type",
+  "servers_kind_lobby": "Gehost door een speler",
+  "servers_meta_title": "Sons of the Forest-servers met mods",
+  "servers_mod_missing": "Niet op SOTF Mods",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "Geen mods",
+        "count__exact=*, count__plural=one": "{count__number} mod",
+        "count__exact=*, count__plural=*": "{count__number} mods"
+      }
+    }
+  ],
+  "servers_mods_show": "Mods tonen",
+  "servers_nav": "Servers",
+  "servers_password": "Wachtwoord",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} van {max__number} spelers"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input from",
+        "input to",
+        "input total",
+        "local from__number = from: number",
+        "local to__number = to: number",
+        "local total__number = total: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{from__number} tot {to__number} van {total__number}"
+      }
+    }
+  ],
+  "servers_search_label": "Servers zoeken",
+  "servers_search_placeholder": "Servers zoeken op naam",
+  "servers_sort_default": "Aanbevolen",
+  "servers_sort_label": "Sorteren",
+  "servers_sort_new": "Nieuwste",
+  "servers_sort_players": "Meeste spelers",
+  "servers_sort_votes": "Meeste stemmen",
+  "servers_title": "Servers",
+  "servers_verified": "Geverifieerd op Steam",
+  "servers_version_missing": "Deze versie kan niet worden gedownload",
+  "servers_vote": "Stem op {name}",
+  "servers_vote_error": "Je stem kon niet worden opgeslagen",
+  "servers_vote_gone": "Deze server is offline gegaan",
+  "servers_vote_rate": "Te veel stemmen. Probeer het zo meteen opnieuw.",
+  "servers_vote_signin": "Log in om te stemmen",
+  "servers_vote_verify": "Bevestig je e-mailadres om te stemmen",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} stem",
+        "count__plural=*": "{count__number} stemmen"
+      }
+    }
+  ],
   "settings_2fa_cancel": "Annuleren",
   "settings_2fa_code": "Code uit je app",
   "settings_2fa_code_or_recovery": "Code uit je app of een herstelcode",

@@ -6388,6 +6388,110 @@
   "search_page_install": "Mod nasıl kurulur",
   "search_page_privacy": "Gizlilik politikası",
   "search_page_terms": "Hizmet şartları",
+  "servers_address_copied": "Adres kopyalandı",
+  "servers_address_copy": "Adresi kopyala",
+  "servers_clear": "Aramayı temizle",
+  "servers_copy_failed": "Adres kopyalanamadı",
+  "servers_description": "Şu anda çevrim içi modlu Sons of the Forest sunucuları: oyuncular, mod ve her birinin kullandığı modlar. SotF Mods Manager ile katıl.",
+  "servers_empty_query_title": "“{query}” ile eşleşen sunucu yok",
+  "servers_empty_text": "Sunucu sahipleri Server Listing modu ile sunucularını listeleyebilir. Liste her dakika yenilenir.",
+  "servers_empty_title": "Şu anda çevrim içi sunucu yok",
+  "servers_error_text": "Birazdan tekrar dene.",
+  "servers_error_title": "Sunucular yüklenemedi",
+  "servers_featured": "Öne çıkan",
+  "servers_game_version": "Oyun sürümü {version}",
+  "servers_intro": "Server Listing modunu kullanan ve şu anda çevrim içi olan sunucular. SotF Mods Manager ile katıldığında sunucunun kullandığı modların aynısını kurar.",
+  "servers_join": "SotF Mods Manager ile katıl",
+  "servers_kind_all": "Tümü",
+  "servers_kind_dedicated": "Özel",
+  "servers_kind_label": "Tür",
+  "servers_kind_lobby": "Bir oyuncu barındırıyor",
+  "servers_meta_title": "Modlu Sons of the Forest sunucuları",
+  "servers_mod_missing": "SOTF Mods’ta yok",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "Mod yok",
+        "count__exact=*, count__plural=one": "{count__number} mod",
+        "count__exact=*, count__plural=*": "{count__number} mod"
+      }
+    }
+  ],
+  "servers_mods_show": "Modları göster",
+  "servers_nav": "Sunucular",
+  "servers_password": "Şifre",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} / {max__number} oyuncu"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input total",
+        "input from",
+        "input to",
+        "local total__number = total: number",
+        "local from__number = from: number",
+        "local to__number = to: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{total__number} sonuçtan {from__number} ile {to__number} arası"
+      }
+    }
+  ],
+  "servers_search_label": "Sunucu ara",
+  "servers_search_placeholder": "Sunucuları ada göre ara",
+  "servers_sort_default": "Önerilen",
+  "servers_sort_label": "Sırala",
+  "servers_sort_new": "En yeni",
+  "servers_sort_players": "En çok oyuncu",
+  "servers_sort_votes": "En çok oy alan",
+  "servers_title": "Sunucular",
+  "servers_verified": "Steam’de doğrulandı",
+  "servers_version_missing": "Bu sürüm indirilemiyor",
+  "servers_vote": "{name} için oy ver",
+  "servers_vote_error": "Oyun kaydedilemedi",
+  "servers_vote_gone": "Bu sunucu çevrim dışı oldu",
+  "servers_vote_rate": "Çok fazla oy. Birazdan tekrar dene.",
+  "servers_vote_signin": "Oy vermek için giriş yap",
+  "servers_vote_verify": "Oy vermek için e-postanı doğrula",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} oy",
+        "count__plural=*": "{count__number} oy"
+      }
+    }
+  ],
   "settings_2fa_cancel": "İptal",
   "settings_2fa_code": "Uygulamandaki kod",
   "settings_2fa_code_or_recovery": "Uygulamandaki kod veya bir kurtarma kodu",

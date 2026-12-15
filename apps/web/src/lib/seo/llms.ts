@@ -50,6 +50,7 @@ export function llmsTxt(input: {
     '',
     link('Mods', url('/mods'), 'all mods and libraries, searchable by category, tag and type'),
     link('Builds', url('/builds'), 'bases, forts and treehouses to import with BuildShare'),
+    link('Servers', url('/servers'), 'modded Sons of the Forest servers online now, with the exact mods each one runs'),
     link('Categories', url('/categories')),
     link('Tags', url('/tags')),
     link('New and updated mods (RSS)', url('/feed.xml')),

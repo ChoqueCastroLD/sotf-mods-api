@@ -21,6 +21,7 @@ import {
   Package,
   Puzzle,
   ScrollText,
+  Server,
 } from 'lucide-react';
 import { SOCIAL_LINKS } from '../../lib/site.ts';
 
@@ -35,6 +36,7 @@ export const SITE_PATHS = {
   search: '/search',
   install: '/install',
   create: '/create',
+  servers: '/servers',
   logs: '/logs',
   developers: '/developers',
   about: '/about',
@@ -110,12 +112,20 @@ export function mainNav(): BarItem[] {
       menu: 'flex @min-[20rem]:hidden',
     },
     {
+      id: 'servers',
+      path: PATHS.servers,
+      label: m.servers_nav(),
+      icon: Server,
+      bar: 'hidden @min-[25rem]:flex',
+      menu: 'flex @min-[25rem]:hidden',
+    },
+    {
       id: 'create',
       path: PATHS.create,
       label: m.content_create_nav(),
       icon: Puzzle,
-      bar: 'hidden @min-[25rem]:flex',
-      menu: 'flex @min-[25rem]:hidden',
+      bar: 'hidden @min-[30rem]:flex',
+      menu: 'flex @min-[30rem]:hidden',
     },
   ];
 }
@@ -137,6 +147,7 @@ export function menuNav(): NavItem[] {
   return [
     { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown },
     { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
+    { id: 'servers', path: PATHS.servers, label: m.servers_nav(), icon: Server },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
     { id: 'install', path: PATHS.install, label: m.shell_more_install_guide(), icon: BookOpen },
     { id: 'create', path: PATHS.create, label: m.content_create_nav(), icon: Puzzle },

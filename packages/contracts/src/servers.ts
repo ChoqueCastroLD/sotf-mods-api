@@ -16,7 +16,7 @@ import { z } from 'zod';
 import type { CachePolicy } from './cache.ts';
 import { cache } from './cache.ts';
 import { Count, IsoDateTime, ManifestId, Uuid } from './common.ts';
-import { dto, exampleOf, wireIntDefault } from './dto.ts';
+import { dto, exampleOf, wireIntDefault, wireList } from './dto.ts';
 import { API_V2_PREFIX, defineEndpoint } from './endpoint.ts';
 import { PageQuery, pageOf } from './pagination.ts';
 
@@ -231,6 +231,7 @@ export const ServerDTO = dto(
     steamId: z.string().nullable().describe('Dedicated servers only'),
     featured: z.boolean(),
     verified: z.boolean().describe('Seen by the Steam server list (dedicated servers)'),
+    votes: Count.describe('Upvotes from signed-in users on sotf-mods.com/servers'),
     gameVersion: z.string().nullable(),
     loaderVersion: z.string().nullable(),
     discord: z.string().nullable(),
@@ -257,6 +258,7 @@ export const ServerDTO = dto(
         steamId: '90071992547409920',
         featured: true,
         verified: true,
+        votes: 12,
         gameVersion: '52175',
         loaderVersion: '0.8.6',
         discord: 'https://discord.gg/abc',
@@ -269,7 +271,13 @@ export const ServerDTO = dto(
 );
 export type ServerDTO = z.infer<typeof ServerDTO>;
 
+export const SERVER_SORTS = ['default', 'votes', 'players', 'new'] as const;
+
 export const ServerListQuery = z.object({
+  sort: z
+    .enum(SERVER_SORTS)
+    .default('default')
+    .describe('default: featured, verified, players, last heartbeat · votes · players · new (first seen)'),
   kind: ServerKind.optional(),
   mod: ManifestId.optional().describe('Servers that run this mod (manifest id)'),
   q: z.string().trim().max(64).optional().describe('Words of the name'),
@@ -539,5 +547,67 @@ export const serversEndpoints = {
     responseKind: 'empty',
     errors: ['FORBIDDEN', 'NOT_FOUND'],
     cache: cache.noStore,
+  }),
+} as const;
+
+// ── Votes (signed-in users, sotf-mods.com/servers) ───────────────────────────────────────────
+
+export const ServerVoteDTO = dto('ServerVoteDTO', z.object({ voted: z.boolean(), votes: Count }), {
+  description: 'Your vote on a server and its total.',
+  examples: [{ voted: true, votes: 13 }],
+});
+
+export const ServerVoteLookupDTO = dto(
+  'ServerVoteLookupDTO',
+  z.object({ servers: z.array(Uuid).describe('The asked servers you upvoted') }),
+  {
+    description: 'Which of the given servers the signed-in user upvoted.',
+    examples: [{ servers: ['0192f3a4-7c1e-7b9a-9e1d-2c4f6a8b0c1d'] }],
+  },
+);
+
+export const ServerVoteLookupQuery = z.object({
+  server: wireList(Uuid, { max: 200, description: 'Server ids (repeat the parameter)' }),
+});
+
+export const serverVoteEndpoints = {
+  vote: defineEndpoint({
+    id: 'servers.vote',
+    owner: 'WP-T209',
+    method: 'PUT',
+    path: `${base}/:id/vote`,
+    summary: 'Upvote a server',
+    description: 'One vote per user and server; voting again changes nothing. The server must be online and listed.',
+    auth: 'verified',
+    params: z.object({ id: Uuid }),
+    response: ServerVoteDTO,
+    errors: ['UNAUTHENTICATED', 'EMAIL_NOT_VERIFIED', 'NOT_FOUND'],
+    cache: cache.noStore,
+    rateLimit: 'userWrite',
+  }),
+  unvote: defineEndpoint({
+    id: 'servers.unvote',
+    owner: 'WP-T209',
+    method: 'DELETE',
+    path: `${base}/:id/vote`,
+    summary: 'Remove your upvote',
+    auth: 'session',
+    params: z.object({ id: Uuid }),
+    response: ServerVoteDTO,
+    errors: ['UNAUTHENTICATED', 'NOT_FOUND'],
+    cache: cache.noStore,
+    rateLimit: 'userWrite',
+  }),
+  voteLookup: defineEndpoint({
+    id: 'servers.voteLookup',
+    owner: 'WP-T209',
+    method: 'GET',
+    path: `${API_V2_PREFIX}/me/server-votes/lookup`,
+    summary: 'Which servers you upvoted',
+    auth: 'session',
+    query: ServerVoteLookupQuery,
+    response: ServerVoteLookupDTO,
+    errors: ['UNAUTHENTICATED'],
+    cache: cache.private,
   }),
 } as const;

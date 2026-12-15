@@ -6388,6 +6388,110 @@
   "search_page_install": "Como instalar mods",
   "search_page_privacy": "Política de privacidade",
   "search_page_terms": "Termos de serviço",
+  "servers_address_copied": "Endereço copiado",
+  "servers_address_copy": "Copiar endereço",
+  "servers_clear": "Limpar busca",
+  "servers_copy_failed": "Não foi possível copiar o endereço",
+  "servers_description": "Servidores de Sons of the Forest com mods online agora: jogadores, modo e os mods exatos de cada um. Entre com o SotF Mods Manager.",
+  "servers_empty_query_title": "Nenhum servidor corresponde a “{query}”",
+  "servers_empty_text": "Donos de servidores podem listar o seu com o mod Server Listing. A lista é atualizada a cada minuto.",
+  "servers_empty_title": "Nenhum servidor online agora",
+  "servers_error_text": "Tente novamente em instantes.",
+  "servers_error_title": "Não foi possível carregar os servidores",
+  "servers_featured": "Em destaque",
+  "servers_game_version": "Versão do jogo {version}",
+  "servers_intro": "Servidores com o mod Server Listing que estão online agora. Ao entrar pelo SotF Mods Manager, ele instala exatamente os mods que o servidor usa.",
+  "servers_join": "Entrar com o SotF Mods Manager",
+  "servers_kind_all": "Todos",
+  "servers_kind_dedicated": "Dedicado",
+  "servers_kind_label": "Tipo",
+  "servers_kind_lobby": "Hospedado por um jogador",
+  "servers_meta_title": "Servidores de Sons of the Forest com mods",
+  "servers_mod_missing": "Não está no SOTF Mods",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "Nenhum mod",
+        "count__exact=*, count__plural=one": "{count__number} mod",
+        "count__exact=*, count__plural=*": "{count__number} mods"
+      }
+    }
+  ],
+  "servers_mods_show": "Mostrar mods",
+  "servers_nav": "Servidores",
+  "servers_password": "Senha",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} de {max__number} jogadores"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input from",
+        "input to",
+        "input total",
+        "local from__number = from: number",
+        "local to__number = to: number",
+        "local total__number = total: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{from__number} a {to__number} de {total__number}"
+      }
+    }
+  ],
+  "servers_search_label": "Buscar servidores",
+  "servers_search_placeholder": "Buscar servidores pelo nome",
+  "servers_sort_default": "Recomendados",
+  "servers_sort_label": "Ordenar",
+  "servers_sort_new": "Mais recentes",
+  "servers_sort_players": "Mais jogadores",
+  "servers_sort_votes": "Mais votados",
+  "servers_title": "Servidores",
+  "servers_verified": "Verificado na Steam",
+  "servers_version_missing": "Esta versão não pode ser baixada",
+  "servers_vote": "Votar em {name}",
+  "servers_vote_error": "Não foi possível salvar seu voto",
+  "servers_vote_gone": "Este servidor ficou offline",
+  "servers_vote_rate": "Votos demais. Tente novamente em instantes.",
+  "servers_vote_signin": "Entre na sua conta para votar",
+  "servers_vote_verify": "Verifique seu e-mail para votar",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} voto",
+        "count__plural=*": "{count__number} votos"
+      }
+    }
+  ],
   "settings_2fa_cancel": "Cancelar",
   "settings_2fa_code": "Código do seu app",
   "settings_2fa_code_or_recovery": "Código do seu app ou código de recuperação",

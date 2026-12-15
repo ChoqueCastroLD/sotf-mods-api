@@ -2,7 +2,7 @@
  * Server directory (PLAN T2-09, migration 2285): servers that run the Server Listing mod. See
  * `@sotf/core/servers`. The token is stored as sha256 only; a lobby never stores an IP.
  */
-import { boolean, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { boolean, integer, jsonb, pgTable, primaryKey, text, uuid } from 'drizzle-orm/pg-core';
 import { tstz } from '../_columns.ts';
 import { user } from '../legacy/user.ts';
 
@@ -62,3 +62,20 @@ export const gameServerBan = pgTable('game_server_bans', {
 });
 
 export type GameServerBan = typeof gameServerBan.$inferSelect;
+
+/** Upvotes of signed-in users (migration 2286); the public list only shows the count. */
+export const gameServerVote = pgTable(
+  'game_server_votes',
+  {
+    serverId: uuid('serverId')
+      .notNull()
+      .references(() => gameServer.id, { onDelete: 'cascade' }),
+    userId: integer('userId')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+    createdAt: tstz('createdAt').notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ name: 'game_server_votes_pkey', columns: [t.serverId, t.userId] })],
+);
+
+export type GameServerVote = typeof gameServerVote.$inferSelect;

@@ -33,7 +33,7 @@ import { reviewsEndpoints } from './reviews.ts';
 import { searchEndpoints } from './search.ts';
 import { securityEndpoints } from './security.ts';
 import { seoEndpoints } from './seo.ts';
-import { serversEndpoints } from './servers.ts';
+import { serversEndpoints, serverVoteEndpoints } from './servers.ts';
 import { statsEndpoints } from './stats.ts';
 import { studioEndpoints } from './studio.ts';
 import { tokensEndpoints } from './tokens.ts';
@@ -70,7 +70,7 @@ export const apiContracts = {
   reviews: reviewsEndpoints,
   search: searchEndpoints,
   security: securityEndpoints,
-  servers: serversEndpoints,
+  servers: { ...serversEndpoints, ...serverVoteEndpoints },
   seo: seoEndpoints,
   stats: statsEndpoints,
   studio: studioEndpoints,

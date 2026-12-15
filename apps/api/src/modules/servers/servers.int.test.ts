@@ -349,3 +349,50 @@ describe('admin', () => {
     expect((await list('?q=Moderated')).body.data.length).toBeGreaterThan(0);
   });
 });
+
+describe('votes', () => {
+  it('lets signed-in users upvote listed servers once and sort by votes', async () => {
+    const liked = (await beat(dedicated({ name: 'Vote target' }), '192.0.2.70')).json() as any;
+    const other = (await beat(dedicated({ name: 'Vote other', players: 8 }), '192.0.2.71')).json() as any;
+    const voter = await f.user();
+    const unverified = await f.user();
+    const as = { ...t.as({ userId: voter.id }), ...t.sameOrigin() };
+    const url = `/api/v2/servers/${liked.id}/vote`;
+
+    expect((await t.app.inject({ method: 'PUT', url, headers: t.sameOrigin(), payload: {} })).statusCode).toBe(401);
+    const blocked = await t.app.inject({
+      method: 'PUT',
+      url,
+      headers: { ...t.as({ userId: unverified.id, emailVerified: false }), ...t.sameOrigin() },
+      payload: {},
+    });
+    expect(blocked.statusCode).toBe(403);
+
+    const first = await t.app.inject({ method: 'PUT', url, headers: as, payload: {} });
+    expect(first.statusCode).toBe(200);
+    expect(first.json()).toEqual({ voted: true, votes: 1 });
+    const again = await t.app.inject({ method: 'PUT', url, headers: as, payload: {} });
+    expect(again.json()).toEqual({ voted: true, votes: 1 });
+
+    const lookup = await t.app.inject({
+      method: 'GET',
+      url: `/api/v2/me/server-votes/lookup?server=${liked.id}&server=${other.id}`,
+      headers: as,
+    });
+    expect(lookup.json()).toEqual({ servers: [liked.id] });
+
+    const byVotes = await list('?q=Vote&sort=votes');
+    expect(byVotes.body.data.map((s: any) => [s.id, s.votes])).toEqual([
+      [liked.id, 1],
+      [other.id, 0],
+    ]);
+    const byPlayers = await list('?q=Vote&sort=players');
+    expect(byPlayers.body.data[0].id).toBe(other.id);
+
+    const removed = await t.app.inject({ method: 'DELETE', url, headers: as, payload: {} });
+    expect(removed.json()).toEqual({ voted: false, votes: 0 });
+
+    await age(liked.id, 200);
+    expect((await t.app.inject({ method: 'PUT', url, headers: as, payload: {} })).statusCode).toBe(404);
+  });
+});

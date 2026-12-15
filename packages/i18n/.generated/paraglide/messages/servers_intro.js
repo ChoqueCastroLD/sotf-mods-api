@@ -1,0 +1,84 @@
+/* eslint-disable */
+import { getLocale, experimentalStaticLocale } from '../runtime.js';
+
+/** @typedef {import('../runtime.js').LocalizedString} LocalizedString */
+
+/** @typedef {{}} Servers_IntroInputs */
+
+const en_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Servers that run the Server Listing mod, online right now. When you join with SotF Mods Manager it installs the exact mods the server uses.`)
+};
+
+const es_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Servidores con el mod Server Listing que están en línea ahora mismo. Si te unes con SotF Mods Manager, instala los mods exactos que usa el servidor.`)
+};
+
+const de_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Server mit dem Mod Server Listing, die gerade online sind. Wenn du mit SotF Mods Manager beitrittst, installiert er genau die Mods, die der Server nutzt.`)
+};
+
+const fr_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Les serveurs qui utilisent le mod Server Listing et sont en ligne en ce moment. Si vous rejoignez avec SotF Mods Manager, il installe exactement les mods du serveur.`)
+};
+
+const it_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Server che usano la mod Server Listing e sono online in questo momento. Se entri con SotF Mods Manager, installa esattamente le mod usate dal server.`)
+};
+
+const nl_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Servers met de mod Server Listing die nu online zijn. Doe je mee via SotF Mods Manager, dan installeert die precies de mods die de server gebruikt.`)
+};
+
+const pl_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Serwery z modem Server Listing, które są teraz online. Gdy dołączysz przez SotF Mods Manager, zainstaluje on dokładnie te mody, których używa serwer.`)
+};
+
+const pt_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Servidores com o mod Server Listing que estão online agora. Ao entrar pelo SotF Mods Manager, ele instala exatamente os mods que o servidor usa.`)
+};
+
+const ru_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Серверы с модом Server Listing, которые сейчас онлайн. Если подключиться через SotF Mods Manager, он установит те же моды, что и на сервере.`)
+};
+
+const sv_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Servrar som kör modden Server Listing och är online just nu. Går du med via SotF Mods Manager installerar den exakt de moddar som servern använder.`)
+};
+
+const tr_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Server Listing modunu kullanan ve şu anda çevrim içi olan sunucular. SotF Mods Manager ile katıldığında sunucunun kullandığı modların aynısını kurar.`)
+};
+
+const zh_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`运行 Server Listing 模组且当前在线的服务器。通过 SotF Mods Manager 加入时，会安装与服务器完全相同的模组。`)
+};
+
+const ja_servers_intro = /** @type {(inputs: Servers_IntroInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Server Listing Mod を導入していて、現在オンラインのサーバーです。SotF Mods Manager で参加すると、サーバーと同じ Mod がインストールされます。`)
+};
+
+/**
+* | output |
+* | --- |
+* | "Servers that run the Server Listing mod, online right now. When you join with SotF Mods Manager it installs the exact mods the server uses." |
+*
+* @param {Servers_IntroInputs} inputs
+* @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
+* @returns {LocalizedString}
+*/
+export const servers_intro = /** @type {((inputs?: Servers_IntroInputs, options?: { locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Servers_IntroInputs, { locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "es") return es_servers_intro(inputs)
+	if (locale === "de") return de_servers_intro(inputs)
+	if (locale === "fr") return fr_servers_intro(inputs)
+	if (locale === "it") return it_servers_intro(inputs)
+	if (locale === "nl") return nl_servers_intro(inputs)
+	if (locale === "pl") return pl_servers_intro(inputs)
+	if (locale === "pt") return pt_servers_intro(inputs)
+	if (locale === "ru") return ru_servers_intro(inputs)
+	if (locale === "sv") return sv_servers_intro(inputs)
+	if (locale === "tr") return tr_servers_intro(inputs)
+	if (locale === "zh") return zh_servers_intro(inputs)
+	if (locale === "ja") return ja_servers_intro(inputs)
+	return en_servers_intro(inputs)
+});

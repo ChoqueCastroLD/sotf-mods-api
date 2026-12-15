@@ -6784,6 +6784,114 @@
   "search_page_install": "Как установить моды",
   "search_page_privacy": "Политика конфиденциальности",
   "search_page_terms": "Условия использования",
+  "servers_address_copied": "Адрес скопирован",
+  "servers_address_copy": "Скопировать адрес",
+  "servers_clear": "Очистить поиск",
+  "servers_copy_failed": "Не удалось скопировать адрес",
+  "servers_description": "Серверы Sons of the Forest с модами, которые сейчас онлайн: игроки, режим и точный список модов. Подключайтесь через SotF Mods Manager.",
+  "servers_empty_query_title": "Нет серверов по запросу «{query}»",
+  "servers_empty_text": "Владельцы серверов могут добавить свой сервер с помощью мода Server Listing. Список обновляется каждую минуту.",
+  "servers_empty_title": "Сейчас нет серверов онлайн",
+  "servers_error_text": "Попробуйте ещё раз через минуту.",
+  "servers_error_title": "Не удалось загрузить серверы",
+  "servers_featured": "Избранный",
+  "servers_game_version": "Сборка игры {version}",
+  "servers_intro": "Серверы с модом Server Listing, которые сейчас онлайн. Если подключиться через SotF Mods Manager, он установит те же моды, что и на сервере.",
+  "servers_join": "Подключиться через SotF Mods Manager",
+  "servers_kind_all": "Все",
+  "servers_kind_dedicated": "Выделенный",
+  "servers_kind_label": "Тип",
+  "servers_kind_lobby": "Размещён игроком",
+  "servers_meta_title": "Серверы Sons of the Forest с модами",
+  "servers_mod_missing": "Нет на SOTF Mods",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "Без модов",
+        "count__exact=*, count__plural=one": "{count__number} мод",
+        "count__exact=*, count__plural=few": "{count__number} мода",
+        "count__exact=*, count__plural=many": "{count__number} модов",
+        "count__exact=*, count__plural=*": "{count__number} мода"
+      }
+    }
+  ],
+  "servers_mods_show": "Показать моды",
+  "servers_nav": "Серверы",
+  "servers_password": "Пароль",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "Игроки: {count__number} из {max__number}"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input from",
+        "input to",
+        "input total",
+        "local from__number = from: number",
+        "local to__number = to: number",
+        "local total__number = total: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "С {from__number} по {to__number} из {total__number}"
+      }
+    }
+  ],
+  "servers_search_label": "Поиск серверов",
+  "servers_search_placeholder": "Искать серверы по названию",
+  "servers_sort_default": "Рекомендуемые",
+  "servers_sort_label": "Сортировка",
+  "servers_sort_new": "Новые",
+  "servers_sort_players": "Больше игроков",
+  "servers_sort_votes": "Больше голосов",
+  "servers_title": "Серверы",
+  "servers_verified": "Проверен в Steam",
+  "servers_version_missing": "Эту версию нельзя скачать",
+  "servers_vote": "Проголосовать за {name}",
+  "servers_vote_error": "Не удалось сохранить ваш голос",
+  "servers_vote_gone": "Этот сервер отключился",
+  "servers_vote_rate": "Слишком много голосов. Попробуйте ещё раз через минуту.",
+  "servers_vote_signin": "Войдите, чтобы голосовать",
+  "servers_vote_verify": "Подтвердите почту, чтобы голосовать",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} голос",
+        "count__plural=few": "{count__number} голоса",
+        "count__plural=many": "{count__number} голосов",
+        "count__plural=*": "{count__number} голоса"
+      }
+    }
+  ],
   "settings_2fa_cancel": "Отмена",
   "settings_2fa_code": "Код из приложения",
   "settings_2fa_code_or_recovery": "Код из приложения или код восстановления",

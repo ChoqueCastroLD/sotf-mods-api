@@ -6388,6 +6388,110 @@
   "search_page_install": "How to install mods",
   "search_page_privacy": "Privacy policy",
   "search_page_terms": "Terms of service",
+  "servers_address_copied": "Address copied",
+  "servers_address_copy": "Copy address",
+  "servers_clear": "Clear search",
+  "servers_copy_failed": "Could not copy the address",
+  "servers_description": "Modded Sons of the Forest servers online now: players, mode and the exact mods each one runs. Join with SotF Mods Manager.",
+  "servers_empty_query_title": "No servers match \"{query}\"",
+  "servers_empty_text": "Server owners can list theirs with the Server Listing mod. The list refreshes every minute.",
+  "servers_empty_title": "No servers online right now",
+  "servers_error_text": "Try again in a moment.",
+  "servers_error_title": "Could not load the servers",
+  "servers_featured": "Featured",
+  "servers_game_version": "Game build {version}",
+  "servers_intro": "Servers that run the Server Listing mod, online right now. When you join with SotF Mods Manager it installs the exact mods the server uses.",
+  "servers_join": "Join with SotF Mods Manager",
+  "servers_kind_all": "All",
+  "servers_kind_dedicated": "Dedicated",
+  "servers_kind_label": "Type",
+  "servers_kind_lobby": "Hosted by a player",
+  "servers_meta_title": "Sons of the Forest servers with mods",
+  "servers_mod_missing": "Not on SOTF Mods",
+  "servers_mods": [
+    {
+      "declarations": [
+        "input count",
+        "local count__exact = count: number maximumFractionDigits=20",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__exact",
+        "count__plural"
+      ],
+      "match": {
+        "count__exact=0, count__plural=*": "No mods",
+        "count__exact=*, count__plural=one": "{count__number} mod",
+        "count__exact=*, count__plural=*": "{count__number} mods"
+      }
+    }
+  ],
+  "servers_mods_show": "Show mods",
+  "servers_nav": "Servers",
+  "servers_password": "Password",
+  "servers_players": [
+    {
+      "declarations": [
+        "input count",
+        "input max",
+        "local count__number = count: number",
+        "local max__number = max: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{count__number} of {max__number} players"
+      }
+    }
+  ],
+  "servers_range": [
+    {
+      "declarations": [
+        "input from",
+        "input to",
+        "input total",
+        "local from__number = from: number",
+        "local to__number = to: number",
+        "local total__number = total: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "{from__number} to {to__number} of {total__number}"
+      }
+    }
+  ],
+  "servers_search_label": "Search servers",
+  "servers_search_placeholder": "Search servers by name",
+  "servers_sort_default": "Recommended",
+  "servers_sort_label": "Sort",
+  "servers_sort_new": "Newest",
+  "servers_sort_players": "Most players",
+  "servers_sort_votes": "Most voted",
+  "servers_title": "Servers",
+  "servers_verified": "Verified on Steam",
+  "servers_version_missing": "This version cannot be downloaded",
+  "servers_vote": "Upvote {name}",
+  "servers_vote_error": "Could not save your vote",
+  "servers_vote_gone": "This server went offline",
+  "servers_vote_rate": "Too many votes. Try again in a moment.",
+  "servers_vote_signin": "Sign in to vote",
+  "servers_vote_verify": "Verify your email to vote",
+  "servers_votes": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} vote",
+        "count__plural=*": "{count__number} votes"
+      }
+    }
+  ],
   "settings_2fa_cancel": "Cancel",
   "settings_2fa_code": "Code from your app",
   "settings_2fa_code_or_recovery": "Code from your app or a recovery code",
