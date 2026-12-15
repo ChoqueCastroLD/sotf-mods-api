@@ -58,6 +58,7 @@ import { Route as ModerationAdminIntegrationsRouteImport } from './routes/modera
 import { Route as ModerationAdminOperationsRouteImport } from './routes/moderation/admin/operations.tsx'
 import { Route as ModerationAdminPerformanceRouteImport } from './routes/moderation/admin/performance.tsx'
 import { Route as ModerationAdminRecategorizeRouteImport } from './routes/moderation/admin/recategorize.tsx'
+import { Route as ModerationAdminServersRouteImport } from './routes/moderation/admin/servers.tsx'
 import { Route as ModerationAdminSettingsRouteImport } from './routes/moderation/admin/settings.tsx'
 import { Route as ModerationAdminTaxonomyRouteImport } from './routes/moderation/admin/taxonomy.tsx'
 import { Route as ModerationAdminTrafficRouteImport } from './routes/moderation/admin/traffic.tsx'
@@ -320,6 +321,11 @@ const ModerationAdminRecategorizeRoute =
     path: '/recategorize',
     getParentRoute: () => ModerationAdminRouteRoute,
   } as any)
+const ModerationAdminServersRoute = ModerationAdminServersRouteImport.update({
+  id: '/servers',
+  path: '/servers',
+  getParentRoute: () => ModerationAdminRouteRoute,
+} as any)
 const ModerationAdminSettingsRoute = ModerationAdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -412,6 +418,7 @@ export interface FileRoutesByFullPath {
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
+  '/moderation/admin/servers': typeof ModerationAdminServersRoute
   '/moderation/admin/settings': typeof ModerationAdminSettingsRoute
   '/moderation/admin/taxonomy': typeof ModerationAdminTaxonomyRoute
   '/moderation/admin/traffic': typeof ModerationAdminTrafficRoute
@@ -466,6 +473,7 @@ export interface FileRoutesByTo {
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
+  '/moderation/admin/servers': typeof ModerationAdminServersRoute
   '/moderation/admin/settings': typeof ModerationAdminSettingsRoute
   '/moderation/admin/taxonomy': typeof ModerationAdminTaxonomyRoute
   '/moderation/admin/traffic': typeof ModerationAdminTrafficRoute
@@ -527,6 +535,7 @@ export interface FileRoutesById {
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
+  '/moderation/admin/servers': typeof ModerationAdminServersRoute
   '/moderation/admin/settings': typeof ModerationAdminSettingsRoute
   '/moderation/admin/taxonomy': typeof ModerationAdminTaxonomyRoute
   '/moderation/admin/traffic': typeof ModerationAdminTrafficRoute
@@ -589,6 +598,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
+    | '/moderation/admin/servers'
     | '/moderation/admin/settings'
     | '/moderation/admin/taxonomy'
     | '/moderation/admin/traffic'
@@ -643,6 +653,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
+    | '/moderation/admin/servers'
     | '/moderation/admin/settings'
     | '/moderation/admin/taxonomy'
     | '/moderation/admin/traffic'
@@ -703,6 +714,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
+    | '/moderation/admin/servers'
     | '/moderation/admin/settings'
     | '/moderation/admin/taxonomy'
     | '/moderation/admin/traffic'
@@ -1073,6 +1085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ModerationAdminRecategorizeRouteImport
       parentRoute: typeof ModerationAdminRouteRoute
     }
+    '/moderation/admin/servers': {
+      id: '/moderation/admin/servers'
+      path: '/servers'
+      fullPath: '/moderation/admin/servers'
+      preLoaderRoute: typeof ModerationAdminServersRouteImport
+      parentRoute: typeof ModerationAdminRouteRoute
+    }
     '/moderation/admin/settings': {
       id: '/moderation/admin/settings'
       path: '/settings'
@@ -1205,6 +1224,7 @@ interface ModerationAdminRouteRouteChildren {
   ModerationAdminOperationsRoute: typeof ModerationAdminOperationsRoute
   ModerationAdminPerformanceRoute: typeof ModerationAdminPerformanceRoute
   ModerationAdminRecategorizeRoute: typeof ModerationAdminRecategorizeRoute
+  ModerationAdminServersRoute: typeof ModerationAdminServersRoute
   ModerationAdminSettingsRoute: typeof ModerationAdminSettingsRoute
   ModerationAdminTaxonomyRoute: typeof ModerationAdminTaxonomyRoute
   ModerationAdminTrafficRoute: typeof ModerationAdminTrafficRoute
@@ -1219,6 +1239,7 @@ const ModerationAdminRouteRouteChildren: ModerationAdminRouteRouteChildren = {
   ModerationAdminOperationsRoute: ModerationAdminOperationsRoute,
   ModerationAdminPerformanceRoute: ModerationAdminPerformanceRoute,
   ModerationAdminRecategorizeRoute: ModerationAdminRecategorizeRoute,
+  ModerationAdminServersRoute: ModerationAdminServersRoute,
   ModerationAdminSettingsRoute: ModerationAdminSettingsRoute,
   ModerationAdminTaxonomyRoute: ModerationAdminTaxonomyRoute,
   ModerationAdminTrafficRoute: ModerationAdminTrafficRoute,

@@ -65,6 +65,8 @@ export const DOMAIN_DESCRIPTIONS: Readonly<Record<ContractDomain, string>> = {
   reviews: 'Reviews, helpful votes and author replies.',
   search: 'Search and the compact Cmd+K index.',
   security: 'Two-factor authentication (TOTP, recovery codes), passkeys and the second step of a sign-in.',
+  servers:
+    'Server directory: heartbeats from the Server Listing mod, the public list of online servers with their mods, and moderation.',
   seo: 'Path resolution for legacy and canonical URLs.',
   stats: 'Public statistics and live counters.',
   studio: 'Basecamp: drafts, publishing, versions, analytics and inbox.',

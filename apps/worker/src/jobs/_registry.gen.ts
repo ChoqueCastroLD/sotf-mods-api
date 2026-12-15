@@ -27,6 +27,7 @@ import notificationsJobs from './notifications/index.ts';
 import ogJobs from './og/index.ts';
 import platformJobs from './platform/index.ts';
 import securityScanJobs from './security-scan/index.ts';
+import serversJobs from './servers/index.ts';
 import statsJobs from './stats/index.ts';
 import steamJobs from './steam/index.ts';
 import translationsJobs from './translations/index.ts';
@@ -59,6 +60,7 @@ export const jobGroups = [
   ogJobs,
   platformJobs,
   securityScanJobs,
+  serversJobs,
   statsJobs,
   steamJobs,
   translationsJobs,

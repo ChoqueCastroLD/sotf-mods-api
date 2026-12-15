@@ -18,6 +18,7 @@ export * from './v2/migrations.ts';
 export * from './v2/moderation.ts';
 export * from './v2/notifications.ts';
 export * from './v2/relations.ts';
+export * from './v2/servers.ts';
 export * from './v2/stats.ts';
 export * from './v2/urls.ts';
 export * from './ext/auth-tokens-oauth.ts';

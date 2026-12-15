@@ -31,5 +31,9 @@ describe('table policies (PLAN §9.2 «permisos por tabla»)', () => {
   it('finds private keys only as object keys of a JSON body', () => {
     expect(findPrivateKeys('{"id":1,"email":"a@b.c"}')).toContain('email');
     expect(findPrivateKeys('{"text":"\\"email\\": not a key"}')).toEqual([]);
+    // A boolean flag cannot leak a secret (game servers say whether they ask for a password).
+    expect(findPrivateKeys('{"name":"x","password":false,"players":3}')).toEqual([]);
+    expect(findPrivateKeys('{"password": true}')).toEqual([]);
+    expect(findPrivateKeys('{"password":"hunter2"}')).toEqual(['password']);
   });
 });

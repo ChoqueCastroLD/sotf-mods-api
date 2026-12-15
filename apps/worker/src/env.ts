@@ -36,6 +36,8 @@ export const workerEnvSchema = z.object({
   INDEXNOW_KEY: envOptional,
   VIRUSTOTAL_API_KEY: envOptional,
   OPENAI_API_KEY: envOptional,
+  /** Steam Web API key: checks directory servers with IGameServersService/GetServerList (T2-09); unchecked without it. */
+  STEAM_WEB_API_KEY: envOptional,
   /** OpenAI-compatible endpoint (`https://openrouter.ai/api/v1` in production); default OpenAI. */
   LLM_BASE_URL: envOptional,
   KELVINSEEK_MODEL: z.string().trim().min(1).default('gpt-4o-mini'),

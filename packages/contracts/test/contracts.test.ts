@@ -358,6 +358,7 @@ describe('endpoint contracts', () => {
         'search',
         'security',
         'seo',
+        'servers',
         'stats',
         'studio',
         'tokens',

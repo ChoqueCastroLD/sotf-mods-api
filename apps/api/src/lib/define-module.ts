@@ -77,6 +77,12 @@ export type Handler<E extends Endpoint> = (input: HandlerInput<E>) => Promise<Ha
 export interface ImplementOptions {
   /** Max body size in bytes (default Fastify's 1 MiB). */
   bodyLimit?: number;
+  /**
+   * Skip the CSRF checks (`plugins/csrf.ts`): only for routes that never read cookies and
+   * authenticate with a secret of their own, e.g. a game server deleting itself with its token
+   * (a DELETE without a body or Content-Type).
+   */
+  csrfExempt?: boolean;
 }
 
 export interface ModuleContext {
@@ -126,7 +132,7 @@ export function implementEndpoint<E extends Endpoint>(
     method: endpoint.method,
     url: endpoint.path,
     schema,
-    config: { endpoint },
+    config: { endpoint, ...(options.csrfExempt ? { csrfExempt: true } : {}) },
     ...(options.bodyLimit ? { bodyLimit: options.bodyLimit } : {}),
     preValidation: async (request) => {
       // `bodyKind: 'text'` (beacons): text/plain carrying JSON.

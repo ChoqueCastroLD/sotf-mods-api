@@ -17,6 +17,8 @@
  *   ['admin', 'setting', key]           one `SiteSetting`
  *   ['admin', 'rum', range]             RUM p75 per template × country
  *   ['admin', 'operations']             job queues, dead letters, downloads, CDN purges
+ *   ['admin', 'servers', 'list', p]     one page of the server directory (search, filters)
+ *   ['admin', 'servers', 'bans']        banned IP hashes of the server directory
  */
 import { keepPreviousData, type QueryClient, queryOptions } from '@tanstack/react-query';
 import { api } from '../../lib/api.ts';
@@ -65,6 +67,8 @@ export const adminKeys = {
   setting: (key: SiteSettingKey) => ['admin', 'setting', key] as const,
   rum: (range: RumRange) => ['admin', 'rum', range] as const,
   operations: ['admin', 'operations'] as const,
+  servers: ['admin', 'servers'] as const,
+  serverBans: ['admin', 'servers', 'bans'] as const,
 } as const;
 
 /** Every build (newest first, all pages): the ecosystem screen's picker. */
@@ -231,3 +235,52 @@ export function storeSetting(queryClient: QueryClient, setting: SiteSetting): Si
   queryClient.setQueryData(adminKeys.setting(setting.key), setting);
   return setting;
 }
+
+// ── Server directory (T2-09) ──────────────────────────────────────────────────────────────────
+
+export type ServerPage = Out<typeof api.servers.adminList>;
+export type AdminServer = ServerPage['items'][number];
+export type ServerBan = Out<typeof api.servers.adminBans>['items'][number];
+export const SERVER_PAGE_SIZES = [25, 50, 100] as const;
+export const SERVER_STATES = ['online', 'offline', 'hidden', 'unlisted'] as const;
+export type ServerState = (typeof SERVER_STATES)[number];
+export type ServerKindFilter = 'dedicated' | 'lobby';
+
+export interface ServerListParams {
+  q: string;
+  kind: ServerKindFilter | undefined;
+  state: ServerState | undefined;
+  page: number;
+  size: number;
+}
+
+export const serversPageQuery = (params: ServerListParams) =>
+  queryOptions({
+    queryKey: [...adminKeys.servers, 'list', params] as const,
+    queryFn: ({ signal }) =>
+      api.servers.adminList(
+        {
+          query: {
+            ...(params.q ? { q: params.q } : {}),
+            ...(params.kind ? { kind: params.kind } : {}),
+            state: params.state ?? 'all',
+            page: params.page,
+            pageSize: params.size,
+          },
+        },
+        { signal },
+      ),
+    placeholderData: keepPreviousData,
+  });
+
+export const serverBansQuery = queryOptions({
+  queryKey: adminKeys.serverBans,
+  queryFn: ({ signal }) => api.servers.adminBans({}, { signal }),
+});
+
+export const serversApi = {
+  update: (id: string, body: { featured?: boolean; hidden?: boolean }) =>
+    api.servers.adminUpdate({ params: { id }, body }),
+  ban: (ipHash: string, reason: string) => api.servers.adminBan({ body: { ipHash, reason } }),
+  unban: (ipHash: string) => api.servers.adminUnban({ params: { ipHash } }),
+};

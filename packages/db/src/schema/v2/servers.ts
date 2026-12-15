@@ -1,0 +1,64 @@
+/**
+ * Server directory (PLAN T2-09, migration 2285): servers that run the Server Listing mod. See
+ * `@sotf/core/servers`. The token is stored as sha256 only; a lobby never stores an IP.
+ */
+import { boolean, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { tstz } from '../_columns.ts';
+import { user } from '../legacy/user.ts';
+
+export const GAME_SERVER_KINDS = ['dedicated', 'lobby'] as const;
+export type GameServerKind = (typeof GAME_SERVER_KINDS)[number];
+
+/** A mod as the server reports it: manifest id and exact version. */
+export interface GameServerMod {
+  id: string;
+  version: string;
+}
+
+export const gameServer = pgTable('game_servers', {
+  id: uuid('id').primaryKey(),
+  tokenHash: text('tokenHash').notNull(),
+  kind: text('kind').$type<GameServerKind>().notNull(),
+  name: text('name').notNull(),
+  description: text('description').notNull().default(''),
+  mode: text('mode').notNull().default(''),
+  players: integer('players').notNull().default(0),
+  maxPlayers: integer('maxPlayers').notNull().default(0),
+  password: boolean('password').notNull().default(false),
+  lobbyId: text('lobbyId'),
+  steamId: text('steamId'),
+  /** Public IP of a dedicated server; always null for a lobby. */
+  address: text('address'),
+  gamePort: integer('gamePort'),
+  queryPort: integer('queryPort'),
+  /** Stable keyed HMAC of the sender's IP (per-IP limit, bans). */
+  ipHash: text('ipHash').notNull(),
+  gameVersion: text('gameVersion'),
+  loaderVersion: text('loaderVersion'),
+  agent: text('agent'),
+  discord: text('discord'),
+  mods: jsonb('mods').$type<GameServerMod[]>().notNull().default([]),
+  featured: boolean('featured').notNull().default(false),
+  hidden: boolean('hidden').notNull().default(false),
+  /** Seen by the Steam master server list (dedicated only). */
+  verified: boolean('verified').notNull().default(false),
+  /** Consecutive Steam checks that did not find it; 2 or more unlists it. */
+  steamMisses: integer('steamMisses').notNull().default(0),
+  checkedAt: tstz('checkedAt'),
+  firstSeen: tstz('firstSeen').notNull().defaultNow(),
+  lastSeen: tstz('lastSeen').notNull().defaultNow(),
+  /** Set by DELETE: the server left the list before its heartbeat expired. */
+  stoppedAt: tstz('stoppedAt'),
+});
+
+export type GameServer = typeof gameServer.$inferSelect;
+export type NewGameServer = typeof gameServer.$inferInsert;
+
+export const gameServerBan = pgTable('game_server_bans', {
+  ipHash: text('ipHash').primaryKey(),
+  reason: text('reason').notNull().default(''),
+  createdById: integer('createdById').references(() => user.id, { onDelete: 'set null', onUpdate: 'cascade' }),
+  createdAt: tstz('createdAt').notNull().defaultNow(),
+});
+
+export type GameServerBan = typeof gameServerBan.$inferSelect;

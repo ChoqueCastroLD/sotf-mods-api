@@ -328,6 +328,19 @@ export const TABLE_POLICIES = {
   ModVersionDownloadDaily: { exposure: 'owner', writers: ['system'], note: 'Author analytics.' },
   SiteDownloadDaily: { exposure: 'staff', writers: ['system'], note: 'Site analytics.' },
   SiteTrafficDaily: { exposure: 'staff', writers: ['system'], note: 'Owner traffic dashboard (site owner only).' },
+  game_servers: {
+    exposure: 'public_filtered',
+    writers: ['system', 'admin'],
+    privateColumns: ['ipHash', 'steamMisses', 'checkedAt', 'stoppedAt'],
+    secretColumns: ['tokenHash'],
+    retention: '7 days after the last heartbeat',
+    note: 'Server directory: online, listed servers are public (a lobby never has an address); the token is stored as sha256.',
+  },
+  game_server_bans: {
+    exposure: 'staff',
+    writers: ['admin'],
+    note: 'IP hashes whose servers are hidden from the directory.',
+  },
   SiteStat: { exposure: 'public', writers: ['system', 'legacy'], note: 'Public site counters.' },
   UserActivityDaily: {
     exposure: 'public_filtered',
@@ -674,10 +687,23 @@ export function isReviewClean(review: TablePolicyReview): boolean {
  * Keys of {@link PRIVATE_RESPONSE_KEYS} present as object keys in a serialized JSON body. Matches
  * `{"key":` / `,"key":` only, so escaped text inside string values (`\"email\":`) never matches.
  */
+/**
+ * Keys that are harmless when their value is a boolean: `"password": true` on a game server only
+ * says it asks for one (server directory, T2-09); a string under the same key is still a leak.
+ */
+const BOOLEAN_FLAG_KEYS = new Set(['password']);
+
 export function findPrivateKeys(json: string, keys: readonly string[] = PRIVATE_RESPONSE_KEYS): string[] {
   const found = new Set<string>();
   const pattern = privateKeyPattern(keys);
-  for (const match of json.matchAll(pattern)) if (match[1]) found.add(match[1]);
+  for (const match of json.matchAll(pattern)) {
+    const key = match[1];
+    if (!key) continue;
+    if (BOOLEAN_FLAG_KEYS.has(key) && /^\s*(?:true|false)\b/.test(json.slice((match.index ?? 0) + match[0].length))) {
+      continue;
+    }
+    found.add(key);
+  }
   return [...found];
 }
 

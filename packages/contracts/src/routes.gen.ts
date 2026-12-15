@@ -373,6 +373,17 @@ export const API_ROUTES = {
     renamePasskey: { id: 'security.renamePasskey', method: 'PATCH', path: "/api/v2/me/security/passkeys/:id", kind: 'json', bodyKind: 'json' },
     removePasskey: { id: 'security.removePasskey', method: 'POST', path: "/api/v2/me/security/passkeys/:id/remove", kind: 'empty', bodyKind: 'json' },
   },
+  servers: {
+    heartbeat: { id: 'servers.heartbeat', method: 'POST', path: "/api/v2/servers/heartbeat", kind: 'json', bodyKind: 'json' },
+    stop: { id: 'servers.stop', method: 'DELETE', path: "/api/v2/servers/:id", kind: 'empty', bodyKind: null },
+    list: { id: 'servers.list', method: 'GET', path: "/api/v2/servers", kind: 'json', bodyKind: null },
+    get: { id: 'servers.get', method: 'GET', path: "/api/v2/servers/:id", kind: 'json', bodyKind: null },
+    adminList: { id: 'servers.adminList', method: 'GET', path: "/api/v2/admin/servers", kind: 'json', bodyKind: null },
+    adminUpdate: { id: 'servers.adminUpdate', method: 'PATCH', path: "/api/v2/admin/servers/:id", kind: 'json', bodyKind: 'json' },
+    adminBans: { id: 'servers.adminBans', method: 'GET', path: "/api/v2/admin/servers/bans", kind: 'json', bodyKind: null },
+    adminBan: { id: 'servers.adminBan', method: 'POST', path: "/api/v2/admin/servers/bans", kind: 'empty', bodyKind: 'json' },
+    adminUnban: { id: 'servers.adminUnban', method: 'DELETE', path: "/api/v2/admin/servers/bans/:ipHash", kind: 'empty', bodyKind: null },
+  },
   seo: {
     resolve: { id: 'seo.resolve', method: 'GET', path: "/api/v2/resolve", kind: 'json', bodyKind: null },
   },
