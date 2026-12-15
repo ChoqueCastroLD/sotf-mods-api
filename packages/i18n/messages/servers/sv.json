@@ -3,7 +3,7 @@
   "servers_title": "Servrar",
   "servers_meta_title": "Sons of the Forest-servrar med moddar",
   "servers_description": "Moddade Sons of the Forest-servrar online nu: spelare, läge och exakt vilka moddar de kör. Gå med via SotF Mods Manager.",
-  "servers_intro": "Servrar som kör modden Server Listing och är online just nu. Går du med via SotF Mods Manager installerar den exakt de moddar som servern använder.",
+  "servers_intro": "Servrar som kör modden SotF Mods Launcher Server och är online just nu. Går du med via SotF Mods Manager installerar den exakt de moddar som servern använder.",
   "servers_search_label": "Sök servrar",
   "servers_search_placeholder": "Sök servrar efter namn",
   "servers_sort_label": "Sortera",
@@ -38,8 +38,11 @@
   "servers_vote_gone": "Servern gick offline",
   "servers_empty_title": "Inga servrar är online just nu",
   "servers_empty_query_title": "Inga servrar matchar ”{query}”",
-  "servers_empty_text": "Serverägare kan lista sin server med modden Server Listing. Listan uppdateras varje minut.",
+  "servers_empty_text": "Serverägare kan lista sin server med modden SotF Mods Launcher Server. Listan uppdateras varje minut.",
   "servers_error_title": "Det gick inte att ladda servrarna",
   "servers_error_text": "Försök igen om en stund.",
-  "servers_clear": "Rensa sökningen"
+  "servers_clear": "Rensa sökningen",
+  "servers_about": "Om servern",
+  "servers_website": "Webbplats",
+  "servers_playing": "Spelar nu: {names}"
 }

@@ -3,7 +3,7 @@ export type Servers_IntroInputs = {};
 /**
 * | output |
 * | --- |
-* | "Servers that run the Server Listing mod, online right now. When you join with SotF Mods Manager it installs the exact mods the server uses." |
+* | "Servers that run the SotF Mods Launcher Server mod, online right now. When you join with SotF Mods Manager it installs the exact mods the server uses." |
 *
 * @param {Servers_IntroInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

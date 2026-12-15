@@ -13,6 +13,8 @@ export type GameServerKind = (typeof GAME_SERVER_KINDS)[number];
 export interface GameServerMod {
   id: string;
   version: string;
+  /** Players need it to join (rev 2; absent in rows of rev 1 = true). */
+  required?: boolean;
 }
 
 export const gameServer = pgTable('game_servers', {
@@ -49,6 +51,31 @@ export const gameServer = pgTable('game_servers', {
   lastSeen: tstz('lastSeen').notNull().defaultNow(),
   /** Set by DELETE: the server left the list before its heartbeat expired. */
   stoppedAt: tstz('stoppedAt'),
+  // Contract rev 2 (migration 2287).
+  /** Rich text as sent after validation (§6); '' = use the name. */
+  title: text('title').notNull().default(''),
+  titlePlain: text('titlePlain').notNull().default(''),
+  motd: text('motd').notNull().default(''),
+  motdPlain: text('motdPlain').notNull().default(''),
+  languages: text('languages').array().notNull().default([]),
+  tags: text('tags').array().notNull().default([]),
+  playerNames: text('playerNames').array().notNull().default([]),
+  website: text('website'),
+  /** The admin flag (rev 1 used `featured` for it; `featured` is always true in the API now). */
+  promoted: boolean('promoted').notNull().default(false),
+  /** Field the text filter rejected (`title`, `motd`, `description`, `tags`); null when clean. */
+  rejectedField: text('rejectedField'),
+  imageKey: text('imageKey'),
+  thumbKey: text('thumbKey'),
+  /** sha256 of the upload behind `imageKey`. */
+  imageHash: text('imageHash'),
+  /** Hash of a picture moderation removed: not asked for again until the mod's hash changes. */
+  imageRemovedHash: text('imageRemovedHash'),
+  iconKey: text('iconKey'),
+  iconHash: text('iconHash'),
+  /** What the mod said it uploaded last (heartbeat `imageHash` / `iconHash`). */
+  uploadedImageHash: text('uploadedImageHash'),
+  uploadedIconHash: text('uploadedIconHash'),
 });
 
 export type GameServer = typeof gameServer.$inferSelect;
@@ -79,3 +106,18 @@ export const gameServerVote = pgTable(
 );
 
 export type GameServerVote = typeof gameServerVote.$inferSelect;
+
+/** The mods of a server as rows (migration 2287): the `mod` filter and per-mod counts. */
+export const gameServerMod = pgTable(
+  'game_server_mods',
+  {
+    serverId: uuid('serverId')
+      .notNull()
+      .references(() => gameServer.id, { onDelete: 'cascade' }),
+    modId: text('modId').notNull(),
+    version: text('version').notNull(),
+    required: boolean('required').notNull().default(true),
+    position: integer('position').notNull().default(0),
+  },
+  (t) => [primaryKey({ name: 'game_server_mods_pkey', columns: [t.serverId, t.modId] })],
+);

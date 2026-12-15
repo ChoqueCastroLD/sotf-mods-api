@@ -3,7 +3,7 @@ export type Servers_Empty_TextInputs = {};
 /**
 * | output |
 * | --- |
-* | "Server owners can list theirs with the Server Listing mod. The list refreshes every minute." |
+* | "Server owners can list theirs with the SotF Mods Launcher Server mod. The list refreshes every minute." |
 *
 * @param {Servers_Empty_TextInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

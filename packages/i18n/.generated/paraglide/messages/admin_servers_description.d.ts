@@ -3,7 +3,7 @@ export type Admin_Servers_DescriptionInputs = {};
 /**
 * | output |
 * | --- |
-* | "Servers that run the Server Listing mod and show up in SotF Mods Launcher. Feature good ones, hide problems, or ban the address they come from." |
+* | "Servers that run the SotF Mods Launcher Server mod and show up in SotF Mods Launcher. Feature good ones, hide problems, or ban the address they come from." |
 *
 * @param {Admin_Servers_DescriptionInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

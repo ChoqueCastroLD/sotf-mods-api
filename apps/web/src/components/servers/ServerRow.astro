@@ -6,10 +6,11 @@
  * the site) and the actions: copy the address (dedicated servers only), Discord, join with
  * SotF Mods Manager.
  */
+import { markupHtml } from '@sotf/contracts/server-markup';
 import type { ServerDTO } from '@sotf/contracts/servers';
 import { m } from '@sotf/i18n/messages';
 import { Icon } from '@sotf/ui/icons';
-import { ChevronUp, Copy, Gamepad2, Lock, MonitorDown, Puzzle, ShieldCheck, Star, Users } from 'lucide-react';
+import { ChevronUp, Copy, Gamepad2, Globe, Lock, MonitorDown, Puzzle, ShieldCheck, Star, Users } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
 import { DISCORD_ICON_PATH } from '../layout/nav-items.ts';
 
@@ -21,6 +22,13 @@ interface Props {
 const { server, loginHref } = Astro.props;
 const locale = Astro.locals.locale;
 const address = server.address && server.gamePort ? `${server.address}:${server.gamePort}` : null;
+const languageName = (code: string) => {
+  try {
+    return new Intl.DisplayNames([locale], { type: 'language' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
 const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs font-semibold';
 ---
 
@@ -38,11 +46,25 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
     <span data-vote-count class="text-sm font-semibold tabular-nums">{server.votes}</span>
   </a>
 
+  {
+    server.thumb && (
+      <img
+        src={server.thumb}
+        alt=""
+        width={480}
+        height={270}
+        loading="lazy"
+        decoding="async"
+        class="hidden aspect-video w-44 shrink-0 self-start rounded-md object-cover lg:block"
+      />
+    )
+  }
   <div class="grid min-w-0 flex-1 gap-2">
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <h2 class="min-w-0 text-lg font-bold break-words text-fg">{server.name}</h2>
+      {server.icon && <img src={server.icon} alt="" width={24} height={24} loading="lazy" class="size-6 shrink-0 rounded-sm" />}
+      <h2 class="rich-text min-w-0 text-lg font-bold break-words text-fg" title={server.name} set:html={markupHtml(server.title)} />
       {
-        server.featured && (
+        server.promoted && (
           <span class:list={[pill, 'border-transparent bg-featured text-fg-inverse']}>
             <Icon icon={Star} size={12} />
             {m.servers_featured()}
@@ -62,7 +84,31 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
       </span>
     </div>
 
-    {server.description && <p class="max-w-(--container-prose) text-sm text-pretty break-words text-fg-muted">{server.description}</p>}
+    {server.motd && <p class="rich-text max-w-(--container-prose) text-sm text-pretty break-words text-fg" set:html={markupHtml(server.motd)} />}
+    {
+      server.description && (
+        <details class="text-sm">
+          <summary class="inline-flex min-h-8 cursor-pointer list-none items-center font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+            {m.servers_about()}
+          </summary>
+          <p class="rich-text mt-1 max-w-(--container-prose) text-pretty break-words text-fg-muted" set:html={markupHtml(server.description)} />
+        </details>
+      )
+    }
+    {
+      (server.languages.length > 0 || server.tags.length > 0) && (
+        <ul class="flex flex-wrap items-center gap-1.5 text-xs">
+          {server.languages.map((code) => (
+            <li class="rounded-sm border border-border px-1.5 py-0.5 font-semibold uppercase text-fg-muted" title={languageName(code)}>
+              {code}
+            </li>
+          ))}
+          {server.tags.map((tag) => (
+            <li class="rounded-sm bg-fg/6 px-1.5 py-0.5 text-fg-muted">#{tag}</li>
+          ))}
+        </ul>
+      )
+    }
 
     <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg-muted">
       <li class="inline-flex items-center gap-1.5 tabular-nums">
@@ -86,7 +132,22 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
         )
       }
       {server.gameVersion && <li>{m.servers_game_version({ version: server.gameVersion })}</li>}
+      {
+        server.website && (
+          <li>
+            <a href={server.website} target="_blank" rel="noopener nofollow ugc" class="inline-flex items-center gap-1.5 hover:text-fg">
+              <Icon icon={Globe} size={16} className="text-fg-subtle" />
+              {m.servers_website()}
+            </a>
+          </li>
+        )
+      }
     </ul>
+    {
+      server.playerNames.length > 0 && (
+        <p class="text-sm text-fg-muted">{m.servers_playing({ names: server.playerNames.slice(0, 12).join(', ') })}</p>
+      )
+    }
 
     {
       server.mods.length > 0 ? (
@@ -162,6 +223,7 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
             <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={DISCORD_ICON_PATH} />
             </svg>
+            <span class="sr-only">Discord</span>
           </a>
         )
       }
@@ -203,6 +265,7 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
             <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={DISCORD_ICON_PATH} />
             </svg>
+            <span class="sr-only">Discord</span>
           </a>
         )
       }

@@ -1,16 +1,16 @@
 export type LocalizedString = import('../runtime.js').LocalizedString;
-export type Admin_Servers_FeaturedInputs = {};
+export type Admin_Servers_UnpromoteInputs = {};
 /**
 * | output |
 * | --- |
-* | "Featured" |
+* | "Remove from promoted" |
 *
-* @param {Admin_Servers_FeaturedInputs} inputs
+* @param {Admin_Servers_UnpromoteInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
 * @returns {LocalizedString}
 */
-export declare const admin_servers_featured: ((inputs?: Admin_Servers_FeaturedInputs, options?: {
+export declare const admin_servers_unpromote: ((inputs?: Admin_Servers_UnpromoteInputs, options?: {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
-}) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Servers_FeaturedInputs, {
+}) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Servers_UnpromoteInputs, {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
 }, {}>;

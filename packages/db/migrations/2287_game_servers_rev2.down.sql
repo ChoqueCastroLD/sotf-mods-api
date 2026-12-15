@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS "game_server_mods";
+ALTER TABLE "game_servers"
+  DROP COLUMN IF EXISTS "uploadedIconHash",
+  DROP COLUMN IF EXISTS "uploadedImageHash",
+  DROP COLUMN IF EXISTS "iconHash",
+  DROP COLUMN IF EXISTS "iconKey",
+  DROP COLUMN IF EXISTS "imageRemovedHash",
+  DROP COLUMN IF EXISTS "imageHash",
+  DROP COLUMN IF EXISTS "thumbKey",
+  DROP COLUMN IF EXISTS "imageKey",
+  DROP COLUMN IF EXISTS "rejectedField",
+  DROP COLUMN IF EXISTS "promoted",
+  DROP COLUMN IF EXISTS "website",
+  DROP COLUMN IF EXISTS "playerNames",
+  DROP COLUMN IF EXISTS "tags",
+  DROP COLUMN IF EXISTS "languages",
+  DROP COLUMN IF EXISTS "motdPlain",
+  DROP COLUMN IF EXISTS "motd",
+  DROP COLUMN IF EXISTS "titlePlain",
+  DROP COLUMN IF EXISTS "title";

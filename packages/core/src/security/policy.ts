@@ -331,10 +331,25 @@ export const TABLE_POLICIES = {
   game_servers: {
     exposure: 'public_filtered',
     writers: ['system', 'admin'],
-    privateColumns: ['ipHash', 'steamMisses', 'checkedAt', 'stoppedAt'],
+    privateColumns: [
+      'ipHash',
+      'steamMisses',
+      'checkedAt',
+      'stoppedAt',
+      'rejectedField',
+      'imageRemovedHash',
+      'uploadedImageHash',
+      'uploadedIconHash',
+    ],
     secretColumns: ['tokenHash'],
     retention: '7 days after the last heartbeat',
     note: 'Server directory: online, listed servers are public (a lobby never has an address); the token is stored as sha256.',
+  },
+  game_server_mods: {
+    exposure: 'public_filtered',
+    writers: ['system'],
+    retention: 'with the server',
+    note: 'Mods of a directory server (same visibility as the server).',
   },
   game_server_votes: {
     exposure: 'owner',

@@ -49,6 +49,8 @@ export function defaultSettingValue(key: SiteSettingKey, defaults: SettingDefaul
       return defaults.kelvinseek;
     case 'featureFlags':
       return {};
+    case 'serverDirectory':
+      return { blockedTerms: [] };
   }
 }
 

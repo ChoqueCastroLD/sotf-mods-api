@@ -4,12 +4,16 @@
  * validation, sanitising), DELETE with the server token, the public list (online/listed rules,
  * filters, sort, mods matched with the catalog, edge cache) and the admin moderation.
  */
+import { createHash } from 'node:crypto';
 import { silentLogger, systemCtx } from '@sotf/core';
 import { verifyServers } from '@sotf/core/servers/index';
+import { startTestS3, type TestS3 } from '@sotf/core/storage/testing';
 import { createFactories, type Factories } from '@sotf/db/testing';
+import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp, type TestApp } from '../../testing.ts';
 
+let s3: TestS3;
 let t: TestApp;
 let f: Factories;
 let adminId: number;
@@ -81,7 +85,9 @@ async function age(id: string, seconds: number) {
 }
 
 beforeAll(async () => {
+  s3 = await startTestS3();
   t = await buildTestApp({
+    env: s3.env,
     rateLimits: {
       serverHeartbeat: { max: 100_000, window: '1 minute' },
       anonymousRead: { max: 100_000, window: '1 minute' },
@@ -105,6 +111,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await t?.close();
+  await s3?.stop();
 });
 
 describe('POST /servers/heartbeat', () => {
@@ -132,7 +139,7 @@ describe('POST /servers/heartbeat', () => {
     await age(body.id, 30);
     const later = await beat(dedicated({ id: body.id, token: body.token, players: 5 }));
     expect(later.statusCode).toBe(200);
-    expect(later.json()).toEqual({ id: body.id, next: 60, listed: true, reason: null });
+    expect(later.json()).toEqual({ id: body.id, next: 60, listed: true, reason: null, upload: [] });
 
     await age(body.id, 30);
     const wrong = await beat(dedicated({ id: body.id, token: 'sotfm_srv_wrong' }));
@@ -161,8 +168,8 @@ describe('POST /servers/heartbeat', () => {
     expect(empty.statusCode).toBe(422);
   });
 
-  it('refuses bodies over 32 KB', async () => {
-    const res = await beat(dedicated({ description: 'x'.repeat(40 * 1024) }), '198.51.100.201');
+  it('refuses bodies over 64 KB', async () => {
+    const res = await beat(dedicated({ description: 'x'.repeat(70 * 1024) }), '198.51.100.201');
     expect(res.statusCode).toBe(413);
   });
 
@@ -190,7 +197,8 @@ describe('GET /servers', () => {
       queryPort: 27016,
       steamId: '90071992547409920',
       lobbyId: null,
-      featured: false,
+      featured: true,
+      promoted: false,
       verified: false,
     });
     expect(server).not.toHaveProperty('ipHash');
@@ -199,6 +207,7 @@ describe('GET /servers', () => {
       {
         id: 'Captives',
         version: '1.7.2',
+        required: true,
         onSite: true,
         name: 'Captives',
         slug: 'captives',
@@ -208,7 +217,7 @@ describe('GET /servers', () => {
         modSide: 'both',
         versionAvailable: true,
       },
-      { id: 'NotOnTheSite', version: '0.1.0', onSite: false },
+      { id: 'NotOnTheSite', version: '0.1.0', required: true, onSite: false },
     ]);
 
     const single = await t.app.inject({ method: 'GET', url: `/api/v2/servers/${created.id}` });
@@ -238,7 +247,7 @@ describe('GET /servers', () => {
     expect(rows[0].address).toBeNull();
   });
 
-  it('filters by mod and sorts featured, verified, players, last heartbeat', async () => {
+  it('filters by mod and sorts promoted, verified, players, last heartbeat', async () => {
     const a = (
       await beat(dedicated({ name: 'Sort A', players: 1, mods: [{ id: 'SortMod', version: '1.0.0' }] }), '192.0.2.30')
     ).json() as any;
@@ -248,7 +257,7 @@ describe('GET /servers', () => {
     const c = (
       await beat(dedicated({ name: 'Sort C', players: 2, mods: [{ id: 'SortMod', version: '1.0.0' }] }), '192.0.2.32')
     ).json() as any;
-    await t.db.pool.query(`UPDATE "game_servers" SET "featured" = true WHERE "id" = $1`, [a.id]);
+    await t.db.pool.query(`UPDATE "game_servers" SET "promoted" = true WHERE "id" = $1`, [a.id]);
     await t.db.pool.query(`UPDATE "game_servers" SET "verified" = true WHERE "id" = $1`, [c.id]);
     const { body } = await list('?mod=SortMod');
     expect(body.data.map((s: any) => s.id)).toEqual([a.id, c.id, b.id]);
@@ -396,3 +405,250 @@ describe('votes', () => {
     expect((await t.app.inject({ method: 'PUT', url, headers: as, payload: {} })).statusCode).toBe(404);
   });
 });
+
+describe('rev 2', () => {
+  const png = (width: number, height: number) =>
+    sharp({ create: { width, height, channels: 3, background: { r: 200, g: 40, b: 40 } } })
+      .png()
+      .toBuffer();
+  const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+
+  it('stores and returns the rich text, languages, tags, players, website and required mods', async () => {
+    const created = (
+      await beat(
+        dedicated({
+          name: 'Rich island',
+          title: '&c&lRED <wave>Island</wave>',
+          motd: '<rainbow>Weekly events</rainbow> \u00b7 <color=#7fd4ff>Captives</color>\nNew players welcome',
+          description: 'Rules:\n<b>Be nice</b>',
+          languages: ['es', 'en'],
+          tags: ['pve', 'events'],
+          playerNames: ['Luis', '<b>Ana</b>', 'Kel'],
+          website: 'https://example.com/rules',
+          mods: [
+            { id: 'Captives', version: '1.7.2', required: true },
+            { id: 'Minimap', version: '1.4.2', required: false },
+          ],
+        }),
+        '192.0.2.80',
+      )
+    ).json() as any;
+    expect(created.upload).toEqual([]);
+    const { body } = await list('?q=rich');
+    const server = body.data[0];
+    expect(server).toMatchObject({
+      id: created.id,
+      title: '<color=#ff5555><b>RED <wave>Island</wave></b></color>',
+      titlePlain: 'RED Island',
+      motdPlain: 'Weekly events \u00b7 Captives\nNew players welcome',
+      description: 'Rules:\n<b>Be nice</b>',
+      languages: ['es', 'en'],
+      tags: ['pve', 'events'],
+      playerNames: ['Luis', 'Ana', 'Kel'],
+      website: 'https://example.com/rules',
+      featured: true,
+      promoted: false,
+      image: null,
+      thumb: null,
+      icon: null,
+    });
+    expect(server.mods.map((m: any) => [m.id, m.required])).toEqual([
+      ['Captives', true],
+      ['Minimap', false],
+    ]);
+  });
+
+  it('uses the name when there is no title and rejects bad markup per field', async () => {
+    const plainOne = (await beat(dedicated({ name: 'No title here' }), '192.0.2.81')).json() as any;
+    const { body } = await list('?q=No%20title');
+    expect(body.data[0]).toMatchObject({ id: plainOne.id, title: 'No title here', titlePlain: 'No title here' });
+
+    const cases: Array<[Record<string, unknown>, string]> = [
+      [{ title: '<blink>x</blink>' }, 'title'],
+      [{ title: 'a\nb' }, 'title'],
+      [{ title: 'x'.repeat(65) }, 'title'],
+      [{ motd: '<b>open' }, 'motd'],
+      [{ motd: 'one\ntwo\nthree' }, 'motd'],
+      [{ description: '<color=red>x</color>' }, 'description'],
+      [{ languages: ['es', 'en', 'de', 'fr'] }, 'languages'],
+      [{ languages: ['ES'] }, 'languages'],
+      [{ tags: ['Bad Tag'] }, 'tags'],
+      [{ website: 'http://plain.example' }, 'website'],
+      [{ imageHash: 'nothex' }, 'imageHash'],
+    ];
+    for (const [overrides, field] of cases) {
+      const res = await beat(dedicated(overrides), '198.51.100.210');
+      expect(res.statusCode, field).toBe(422);
+      expect((res.json() as any).errors.map((e: any) => e.path).join(' '), field).toContain(field);
+    }
+  });
+
+  it('filters by player, language, tag, mode, free slots, password and accent-insensitive text', async () => {
+    const ip = '192.0.2.90';
+    const one = (
+      await beat(
+        dedicated({
+          name: 'Filter Café',
+          mode: 'Hard',
+          languages: ['es'],
+          tags: ['pve'],
+          playerNames: ['Gandalf'],
+          players: 8,
+          maxPlayers: 8,
+        }),
+        ip,
+      )
+    ).json() as any;
+    const two = (
+      await beat(
+        lobby({
+          name: 'Filter other',
+          languages: ['de'],
+          tags: ['pvp'],
+          playerNames: ['Frodo'],
+          password: true,
+          players: 1,
+        }),
+        ip,
+      )
+    ).json() as any;
+    const ids = async (query: string) => (await list(`?q=filter&${query}`)).body.data.map((s: any) => s.id).sort();
+    expect(await ids('player=gand')).toEqual([one.id]);
+    expect(await ids('lang=de,fr')).toEqual([two.id]);
+    expect(await ids('tag=pve')).toEqual([one.id]);
+    expect(await ids('mode=Hard')).toEqual([one.id]);
+    expect(await ids('notFull=true')).toEqual([two.id]);
+    expect(await ids('noPassword=true')).toEqual([one.id]);
+    expect((await list('?q=cafe')).body.data.map((s: any) => s.id)).toEqual([one.id]);
+
+    const languages = await t.app.inject({ method: 'GET', url: '/api/v2/servers/languages' });
+    expect(languages.statusCode).toBe(200);
+    expect(languages.headers['cloudflare-cdn-cache-control']).toContain('max-age=60');
+    const codes = (languages.json() as any[]).map((l) => l.code);
+    expect(codes).toEqual(expect.arrayContaining(['es', 'de']));
+  });
+
+  it('asks for pictures, stores re-encoded webp files and lets moderation remove the picture', async () => {
+    const picture = await png(1600, 900);
+    const icon = await png(256, 256);
+    const created = (
+      await beat(dedicated({ name: 'Picture island', imageHash: sha(picture), iconHash: sha(icon) }), '192.0.2.100')
+    ).json() as any;
+    expect(created.upload).toEqual(['image', 'icon']);
+    const put = (kind: string, bytes: Buffer, token = created.token, type = 'image/png') =>
+      t.app.inject({
+        method: 'PUT',
+        url: `/api/v2/servers/${created.id}/${kind}`,
+        headers: { authorization: `Bearer ${token}`, 'content-type': type },
+        payload: bytes,
+      });
+
+    expect((await put('image', picture, 'sotfm_srv_wrong')).statusCode).toBe(401);
+    expect((await put('image', Buffer.from('not an image'))).statusCode).toBe(422);
+    expect((await put('image', picture, created.token, 'image/gif')).statusCode).toBe(415);
+
+    const image = await put('image', picture);
+    expect(image.statusCode).toBe(200);
+    const stored = image.json() as any;
+    expect(stored.hash).toBe(sha(picture));
+    expect(stored.image).toMatch(/\/servers\/.+\/image-[0-9a-f]{16}\.webp$/);
+    const iconRes = await put('icon', icon);
+    expect(iconRes.statusCode).toBe(200);
+
+    const { rows } = await t.db.pool.query(
+      'SELECT "imageKey", "thumbKey", "iconKey" FROM "game_servers" WHERE "id" = $1',
+      [created.id],
+    );
+    const meta = await sharp((await readObject(rows[0].imageKey)) as Buffer).metadata();
+    expect([meta.format, meta.width, meta.height]).toEqual(['webp', 1280, 720]);
+    const thumbMeta = await sharp((await readObject(rows[0].thumbKey)) as Buffer).metadata();
+    expect([thumbMeta.width, thumbMeta.height]).toEqual([480, 270]);
+    const iconMeta = await sharp((await readObject(rows[0].iconKey)) as Buffer).metadata();
+    expect([iconMeta.width, iconMeta.height]).toEqual([128, 128]);
+
+    await age(created.id, 30);
+    const again = (
+      await beat(
+        dedicated({
+          id: created.id,
+          token: created.token,
+          name: 'Picture island',
+          imageHash: sha(picture),
+          iconHash: sha(icon),
+        }),
+        '192.0.2.100',
+      )
+    ).json() as any;
+    expect(again.upload).toEqual([]);
+    const listed = (await list('?q=Picture')).body.data[0];
+    expect(listed.image).toBe(stored.image);
+    expect(listed.thumb).toMatch(/thumb-/);
+    expect(listed.icon).toMatch(/icon-/);
+
+    const asAdmin = { ...t.as({ userId: adminId, role: 'admin' }), ...t.sameOrigin() };
+    const removed = await t.app.inject({
+      method: 'DELETE',
+      url: `/api/v2/admin/servers/${created.id}/image`,
+      headers: asAdmin,
+      payload: {},
+    });
+    expect(removed.statusCode).toBe(200);
+    expect((removed.json() as any).image).toBeNull();
+    await age(created.id, 30);
+    const notAsked = (
+      await beat(
+        dedicated({
+          id: created.id,
+          token: created.token,
+          name: 'Picture island',
+          imageHash: sha(picture),
+          iconHash: sha(icon),
+        }),
+        '192.0.2.100',
+      )
+    ).json() as any;
+    expect(notAsked.upload).toEqual([]);
+    await age(created.id, 30);
+    const changed = await png(1280, 720);
+    const asked = (
+      await beat(
+        dedicated({
+          id: created.id,
+          token: created.token,
+          name: 'Picture island',
+          imageHash: sha(changed),
+          iconHash: sha(icon),
+        }),
+        '192.0.2.100',
+      )
+    ).json() as any;
+    expect(asked.upload).toEqual(['image']);
+  });
+
+  it('unlists servers whose text uses a blocked term', async () => {
+    await t.db.pool.query(
+      `INSERT INTO "SiteSetting" ("key", "value") VALUES ('serverDirectory', $1)
+       ON CONFLICT ("key") DO UPDATE SET "value" = EXCLUDED."value"`,
+      [JSON.stringify({ blockedTerms: ['forbiddenword'] })],
+    );
+    const res = (
+      await beat(dedicated({ name: 'Blocked one', motd: 'Join the ForbiddenWord crew' }), '192.0.2.110')
+    ).json() as any;
+    expect(res).toMatchObject({ listed: false, reason: 'motd rejected' });
+    expect((await list('?q=Blocked')).body.data).toEqual([]);
+    await t.db.pool.query(`DELETE FROM "SiteSetting" WHERE "key" = 'serverDirectory'`);
+  });
+});
+
+async function readObject(key: string): Promise<Buffer> {
+  const { createStorage } = await import('@sotf/core/storage/index');
+  const storage = createStorage(s3.config);
+  try {
+    const { body } = await storage.get(s3.config.publicBucket, key);
+    const chunks: Buffer[] = [];
+    for await (const chunk of body) chunks.push(Buffer.from(chunk as Uint8Array));
+    return Buffer.concat(chunks);
+  } finally {
+    storage.destroy();
+  }
+}

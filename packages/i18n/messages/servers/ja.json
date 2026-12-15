@@ -3,7 +3,7 @@
   "servers_title": "サーバー",
   "servers_meta_title": "Mod 入りの Sons of the Forest サーバー",
   "servers_description": "現在オンラインの Mod 入り Sons of the Forest サーバー。プレイヤー数、モード、導入されている Mod を確認し、SotF Mods Manager で参加できます。",
-  "servers_intro": "Server Listing Mod を導入していて、現在オンラインのサーバーです。SotF Mods Manager で参加すると、サーバーと同じ Mod がインストールされます。",
+  "servers_intro": "SotF Mods Launcher Server Mod を導入していて、現在オンラインのサーバーです。SotF Mods Manager で参加すると、サーバーと同じ Mod がインストールされます。",
   "servers_search_label": "サーバーを検索",
   "servers_search_placeholder": "サーバー名で検索",
   "servers_sort_label": "並べ替え",
@@ -38,8 +38,11 @@
   "servers_vote_gone": "このサーバーはオフラインになりました",
   "servers_empty_title": "現在オンラインのサーバーはありません",
   "servers_empty_query_title": "「{query}」に一致するサーバーはありません",
-  "servers_empty_text": "サーバーの管理者は Server Listing Mod を使ってサーバーを掲載できます。リストは 1 分ごとに更新されます。",
+  "servers_empty_text": "サーバーの管理者は SotF Mods Launcher Server Mod を使ってサーバーを掲載できます。リストは 1 分ごとに更新されます。",
   "servers_error_title": "サーバーを読み込めませんでした",
   "servers_error_text": "しばらくしてからもう一度お試しください。",
-  "servers_clear": "検索をクリア"
+  "servers_clear": "検索をクリア",
+  "servers_about": "このサーバーについて",
+  "servers_website": "ウェブサイト",
+  "servers_playing": "プレイ中: {names}"
 }

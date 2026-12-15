@@ -525,10 +525,7 @@
   "admin_servers_status_hidden": "Verborgen",
   "admin_servers_status_banned": "Gesperrt",
   "admin_servers_status_steam": "Nicht auf Steam",
-  "admin_servers_featured": "Hervorgehoben",
   "admin_servers_verified": "Auf Steam verifiziert",
-  "admin_servers_feature": "Hervorheben",
-  "admin_servers_unfeature": "Nicht mehr hervorheben",
   "admin_servers_hide": "Verbergen",
   "admin_servers_unhide": "Wieder anzeigen",
   "admin_servers_ban": "Diese Adresse sperren",
@@ -555,5 +552,16 @@
   "admin_servers_save_failed": "Der Server konnte nicht aktualisiert werden",
   "admin_servers_banned_done": "Adresse gesperrt",
   "admin_servers_unbanned_done": "Sperre aufgehoben",
-  "admin_servers_ban_failed": "Die Sperre konnte nicht geändert werden"
+  "admin_servers_ban_failed": "Die Sperre konnte nicht geändert werden",
+  "admin_servers_promoted": "Hervorgehoben",
+  "admin_servers_promote": "Hervorheben",
+  "admin_servers_unpromote": "Nicht mehr hervorheben",
+  "admin_servers_remove_image": "Bild entfernen",
+  "admin_servers_image_removed": "Bild von {name} entfernt",
+  "admin_servers_terms_title": "Gesperrte Wörter",
+  "admin_servers_terms_description": "Ein Server, dessen Titel, MOTD, Beschreibung oder Tags eines dieser Wörter enthalten, ist im Verzeichnis verborgen, bis er sie ändert. Groß- und Kleinschreibung sowie Akzente werden ignoriert; nur ganze Wörter zählen.",
+  "admin_servers_terms_label": "Wörter",
+  "admin_servers_terms_hint": "Ein Wort oder eine Wendung pro Zeile.",
+  "admin_servers_terms_save": "Wörter speichern",
+  "admin_servers_terms_saved": "Gesperrte Wörter gespeichert"
 }

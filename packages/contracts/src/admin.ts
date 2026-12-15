@@ -465,6 +465,7 @@ export const SITE_SETTING_KEYS = [
   'limits',
   'kelvinseek',
   'featureFlags',
+  'serverDirectory',
 ] as const;
 export const SiteSettingKey = z.enum(SITE_SETTING_KEYS);
 export type SiteSettingKey = z.infer<typeof SiteSettingKey>;
@@ -514,6 +515,10 @@ export const SITE_SETTING_SCHEMAS = {
     timeoutMs: z.number().int().min(1000).max(30_000),
   }),
   featureFlags: z.record(z.string().regex(/^[a-zA-Z0-9_.-]{1,60}$/), z.boolean()),
+  /** Server directory (T2-09): words that unlist a server when its title, MOTD, description or tags use them. */
+  serverDirectory: z.strictObject({
+    blockedTerms: z.array(z.string().trim().min(2).max(60)).max(1000),
+  }),
 } as const satisfies Record<SiteSettingKey, z.ZodType>;
 
 export const SiteSettingDTO = dto(

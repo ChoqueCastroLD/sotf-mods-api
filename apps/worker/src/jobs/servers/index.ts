@@ -5,9 +5,10 @@
  *   (`IGameServersService/GetServerList`, filter `\appid\1326470\addr\<ip>:<queryPort>`) about the
  *   online dedicated servers that are new or were last checked 10 minutes ago. Two misses in a row
  *   unlist a server («not visible on Steam»). A no-op without `STEAM_WEB_API_KEY`.
- * - `cleanup.servers` (daily): deletes servers without a heartbeat for 7 days.
+ * - `cleanup.servers` (daily): deletes servers without a heartbeat for 7 days, with their pictures.
  */
 import { purgeServers, type SteamServerLookup, steamServerLookup, verifyServers } from '@sotf/core/servers/index';
+import { createStorage, storageConfigFromEnv } from '@sotf/core/storage/index';
 import { defineJob, defineJobGroup } from '../../define-job.ts';
 
 export interface ServerJobOptions {
@@ -32,8 +33,10 @@ export function createServerJobs(options: ServerJobOptions = {}) {
       }),
       defineJob({
         queue: 'cleanup.servers',
-        handler: async (_data, { ctx }) => {
-          const result = await purgeServers(ctx);
+        handler: async (_data, { ctx, services }) => {
+          const config = storageConfigFromEnv(services.env);
+          const storage = config ? createStorage(config) : null;
+          const result = await purgeServers(ctx, storage).finally(() => storage?.destroy());
           ctx.log.info(result, 'offline directory servers deleted');
           return result;
         },

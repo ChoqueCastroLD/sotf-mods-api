@@ -279,8 +279,9 @@ export const serverBansQuery = queryOptions({
 });
 
 export const serversApi = {
-  update: (id: string, body: { featured?: boolean; hidden?: boolean }) =>
+  update: (id: string, body: { promoted?: boolean; hidden?: boolean }) =>
     api.servers.adminUpdate({ params: { id }, body }),
+  removeImage: (id: string) => api.servers.adminRemoveImage({ params: { id } }),
   ban: (ipHash: string, reason: string) => api.servers.adminBan({ body: { ipHash, reason } }),
   unban: (ipHash: string) => api.servers.adminUnban({ params: { ipHash } }),
 };

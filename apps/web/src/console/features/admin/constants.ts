@@ -28,6 +28,8 @@ export const SITE_SETTING_KEYS = [
   // Still a key of the API contract (deprecated endpoint); the console has no screen for it.
   'kelvinseek',
   'featureFlags',
+  // Server directory word list: edited on the Servers screen.
+  'serverDirectory',
 ] as const;
 export type SiteSettingKey = (typeof SITE_SETTING_KEYS)[number];
 

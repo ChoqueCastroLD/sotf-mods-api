@@ -3,7 +3,7 @@
   "servers_title": "Sunucular",
   "servers_meta_title": "Modlu Sons of the Forest sunucuları",
   "servers_description": "Şu anda çevrim içi modlu Sons of the Forest sunucuları: oyuncular, mod ve her birinin kullandığı modlar. SotF Mods Manager ile katıl.",
-  "servers_intro": "Server Listing modunu kullanan ve şu anda çevrim içi olan sunucular. SotF Mods Manager ile katıldığında sunucunun kullandığı modların aynısını kurar.",
+  "servers_intro": "SotF Mods Launcher Server modunu kullanan ve şu anda çevrim içi olan sunucular. SotF Mods Manager ile katıldığında sunucunun kullandığı modların aynısını kurar.",
   "servers_search_label": "Sunucu ara",
   "servers_search_placeholder": "Sunucuları ada göre ara",
   "servers_sort_label": "Sırala",
@@ -38,8 +38,11 @@
   "servers_vote_gone": "Bu sunucu çevrim dışı oldu",
   "servers_empty_title": "Şu anda çevrim içi sunucu yok",
   "servers_empty_query_title": "“{query}” ile eşleşen sunucu yok",
-  "servers_empty_text": "Sunucu sahipleri Server Listing modu ile sunucularını listeleyebilir. Liste her dakika yenilenir.",
+  "servers_empty_text": "Sunucu sahipleri SotF Mods Launcher Server modu ile sunucularını listeleyebilir. Liste her dakika yenilenir.",
   "servers_error_title": "Sunucular yüklenemedi",
   "servers_error_text": "Birazdan tekrar dene.",
-  "servers_clear": "Aramayı temizle"
+  "servers_clear": "Aramayı temizle",
+  "servers_about": "Bu sunucu hakkında",
+  "servers_website": "Web sitesi",
+  "servers_playing": "Şu anda oynayanlar: {names}"
 }

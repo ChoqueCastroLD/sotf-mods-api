@@ -566,3 +566,69 @@ html[data-signed-in] [data-account-slot]:not(:has([data-account-user]:not([hidde
     cursor: not-allowed;
   }
 }
+
+/* ---- Rich text of game servers (title, MOTD, description; `@sotf/contracts/server-markup`).
+   `markupHtml` emits these classes; per-letter effects get `--i` on each `.rt-l`. Only transform,
+   opacity and colour change; with reduced motion every effect is drawn still. */
+.rich-text .rt-l {
+  display: inline-block;
+  white-space: pre;
+}
+.rich-text .rt-u {
+  text-decoration: underline;
+}
+.rich-text .rt-gradient {
+  background-image: linear-gradient(90deg, var(--rt-gradient));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.rich-text .rt-glow {
+  text-shadow: 0 0 6px var(--rt-glow), 0 0 12px var(--rt-glow);
+}
+.rich-text .rt-rainbow .rt-l {
+  color: hsl(calc(var(--i) * 24) 85% 62%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rich-text .rt-rainbow .rt-l {
+    animation: rt-hue 3s linear infinite;
+    animation-delay: calc(var(--i) * -0.12s);
+  }
+  .rich-text .rt-wave .rt-l {
+    animation: rt-wave 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+  .rich-text .rt-shake .rt-l {
+    animation: rt-shake 0.35s linear infinite;
+    animation-delay: calc(var(--i) * -0.05s);
+  }
+  .rich-text .rt-pulse {
+    animation: rt-pulse 2.2s ease-in-out infinite;
+  }
+  .rich-text .rt-typewriter .rt-l {
+    opacity: 0;
+    animation: rt-type 0.05s linear forwards;
+    animation-delay: calc(var(--i) * 0.05s);
+  }
+}
+@keyframes rt-hue {
+  from { color: hsl(calc(var(--i) * 24) 85% 62%); }
+  50% { color: hsl(calc(var(--i) * 24 + 180) 85% 62%); }
+  to { color: hsl(calc(var(--i) * 24 + 360) 85% 62%); }
+}
+@keyframes rt-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.18em); }
+}
+@keyframes rt-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(0.04em, -0.04em); }
+  75% { transform: translate(-0.04em, 0.04em); }
+}
+@keyframes rt-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes rt-type {
+  to { opacity: 1; }
+}

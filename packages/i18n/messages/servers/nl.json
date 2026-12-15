@@ -3,7 +3,7 @@
   "servers_title": "Servers",
   "servers_meta_title": "Sons of the Forest-servers met mods",
   "servers_description": "Sons of the Forest-servers met mods die nu online zijn: spelers, modus en precies welke mods ze draaien. Doe mee met SotF Mods Manager.",
-  "servers_intro": "Servers met de mod Server Listing die nu online zijn. Doe je mee via SotF Mods Manager, dan installeert die precies de mods die de server gebruikt.",
+  "servers_intro": "Servers met de mod SotF Mods Launcher Server die nu online zijn. Doe je mee via SotF Mods Manager, dan installeert die precies de mods die de server gebruikt.",
   "servers_search_label": "Servers zoeken",
   "servers_search_placeholder": "Servers zoeken op naam",
   "servers_sort_label": "Sorteren",
@@ -38,8 +38,11 @@
   "servers_vote_gone": "Deze server is offline gegaan",
   "servers_empty_title": "Er zijn nu geen servers online",
   "servers_empty_query_title": "Geen servers gevonden voor ‘{query}’",
-  "servers_empty_text": "Servereigenaren kunnen hun server toevoegen met de mod Server Listing. De lijst wordt elke minuut ververst.",
+  "servers_empty_text": "Servereigenaren kunnen hun server toevoegen met de mod SotF Mods Launcher Server. De lijst wordt elke minuut ververst.",
   "servers_error_title": "Kan de servers niet laden",
   "servers_error_text": "Probeer het zo meteen opnieuw.",
-  "servers_clear": "Zoekopdracht wissen"
+  "servers_clear": "Zoekopdracht wissen",
+  "servers_about": "Over deze server",
+  "servers_website": "Website",
+  "servers_playing": "Speelt nu: {names}"
 }

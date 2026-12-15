@@ -4,6 +4,7 @@
  * a keyed hash, never the IP). Search, filters and page live in the URL; banned hashes are listed
  * below with «Lift ban».
  */
+import { markupHtml } from '@sotf/contracts/server-markup';
 import { m } from '@sotf/i18n/messages';
 import { Badge } from '@sotf/ui/badge';
 import { Button } from '@sotf/ui/button';
@@ -15,13 +16,15 @@ import { Icon } from '@sotf/ui/icons';
 import { Input } from '@sotf/ui/input';
 import { Menu } from '@sotf/ui/menu';
 import { Skeleton, SkeletonGroup } from '@sotf/ui/skeleton';
+import { Textarea } from '@sotf/ui/textarea';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Ban, Eye, EyeOff, MoreHorizontal, Search, Server, Star, StarOff } from 'lucide-react';
+import { Ban, Eye, EyeOff, ImageOff, MoreHorizontal, Search, Server, Star, StarOff } from 'lucide-react';
 import { type FormEvent, useId, useState } from 'react';
 import { notify } from '../../lib/notify.ts';
 import { FilterBar, FilterSelect, PageNav, SearchField, useListSearch } from '../ranger/controls.tsx';
 import {
   type AdminServer,
+  adminApi,
   adminKeys,
   SERVER_PAGE_SIZES,
   type ServerKindFilter,
@@ -30,6 +33,8 @@ import {
   serverBansQuery,
   serversApi,
   serversPageQuery,
+  settingQuery,
+  storeSetting,
 } from './api.ts';
 import {
   AdminHeader,
@@ -103,8 +108,17 @@ export function ServersScreen({ search }: { search: ServersSearch }) {
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: adminKeys.servers });
 
+  const removeImage = useMutation({
+    mutationFn: (server: AdminServer) => serversApi.removeImage(server.id),
+    onSuccess: async (server) => {
+      await refresh();
+      notify.success(m.admin_servers_image_removed({ name: server.name }));
+    },
+    onError: (error) => reportFailure(error, m.admin_servers_save_failed()),
+  });
+
   const update = useMutation({
-    mutationFn: ({ server, body }: { server: AdminServer; body: { featured?: boolean; hidden?: boolean } }) =>
+    mutationFn: ({ server, body }: { server: AdminServer; body: { promoted?: boolean; hidden?: boolean } }) =>
       serversApi.update(server.id, body),
     onSuccess: async (server) => {
       await refresh();
@@ -210,33 +224,69 @@ export function ServersScreen({ search }: { search: ServersSearch }) {
                 {data.items.map((server) => (
                   <tr key={server.id} className="border-t border-border">
                     <th scope="row" className={`${tdClasses} text-start font-normal`}>
-                      <span className="flex flex-wrap items-center gap-2 font-semibold text-fg">
-                        {server.name}
-                        {server.featured ? (
-                          <Badge variant="featured" size="sm" icon={<Icon icon={Star} size={12} />}>
-                            {m.admin_servers_featured()}
-                          </Badge>
+                      <span className="flex items-start gap-3">
+                        {server.thumb ? (
+                          <img
+                            src={server.thumb}
+                            alt=""
+                            width={96}
+                            height={54}
+                            loading="lazy"
+                            className="hidden aspect-video w-24 shrink-0 rounded-sm object-cover sm:block"
+                          />
                         ) : null}
-                        {server.verified ? (
-                          <Badge variant="success" size="sm">
-                            {m.admin_servers_verified()}
-                          </Badge>
-                        ) : null}
-                      </span>
-                      <span className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-fg-muted">
-                        <span>
-                          {server.kind === 'dedicated'
-                            ? m.admin_servers_kind_dedicated()
-                            : m.admin_servers_kind_lobby()}
-                        </span>
-                        {server.address ? (
-                          <span className="font-mono">
-                            {server.address}:{server.gamePort}
+                        <span className="grid min-w-0 gap-0.5">
+                          <span className="flex flex-wrap items-center gap-2 font-semibold text-fg">
+                            {server.icon ? (
+                              <img
+                                src={server.icon}
+                                alt=""
+                                width={20}
+                                height={20}
+                                loading="lazy"
+                                className="size-5 rounded-xs"
+                              />
+                            ) : null}
+                            <span
+                              className="rich-text"
+                              title={server.name}
+                              // biome-ignore lint/security/noDangerouslySetInnerHtml: markupHtml escapes every text and only emits its own tags
+                              dangerouslySetInnerHTML={{ __html: markupHtml(server.title) }}
+                            />
+                            {server.promoted ? (
+                              <Badge variant="featured" size="sm" icon={<Icon icon={Star} size={12} />}>
+                                {m.admin_servers_promoted()}
+                              </Badge>
+                            ) : null}
+                            {server.verified ? (
+                              <Badge variant="success" size="sm">
+                                {m.admin_servers_verified()}
+                              </Badge>
+                            ) : null}
                           </span>
-                        ) : null}
-                        <span>{m.admin_servers_mods({ count: server.modsCount })}</span>
-                        <span className="font-mono" title={server.ipHash}>
-                          {server.ipHash.slice(0, 12)}
+                          <span className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-fg-muted">
+                            <span>
+                              {server.kind === 'dedicated'
+                                ? m.admin_servers_kind_dedicated()
+                                : m.admin_servers_kind_lobby()}
+                            </span>
+                            {server.address ? (
+                              <span className="font-mono">
+                                {server.address}:{server.gamePort}
+                              </span>
+                            ) : null}
+                            <span>{m.admin_servers_mods({ count: server.modsCount })}</span>
+                            <span className="font-mono" title={server.ipHash}>
+                              {server.ipHash.slice(0, 12)}
+                            </span>
+                          </span>
+                          {server.motd ? (
+                            <span
+                              className="rich-text line-clamp-2 text-xs text-fg-muted"
+                              // biome-ignore lint/security/noDangerouslySetInnerHtml: markupHtml escapes every text and only emits its own tags
+                              dangerouslySetInnerHTML={{ __html: markupHtml(server.motd) }}
+                            />
+                          ) : null}
                         </span>
                       </span>
                     </th>
@@ -260,10 +310,20 @@ export function ServersScreen({ search }: { search: ServersSearch }) {
                         items={[
                           {
                             type: 'item',
-                            label: server.featured ? m.admin_servers_unfeature() : m.admin_servers_feature(),
-                            icon: <Icon icon={server.featured ? StarOff : Star} size={16} />,
-                            onSelect: () => update.mutate({ server, body: { featured: !server.featured } }),
+                            label: server.promoted ? m.admin_servers_unpromote() : m.admin_servers_promote(),
+                            icon: <Icon icon={server.promoted ? StarOff : Star} size={16} />,
+                            onSelect: () => update.mutate({ server, body: { promoted: !server.promoted } }),
                           },
+                          ...(server.image
+                            ? [
+                                {
+                                  type: 'item' as const,
+                                  label: m.admin_servers_remove_image(),
+                                  icon: <Icon icon={ImageOff} size={16} />,
+                                  onSelect: () => removeImage.mutate(server),
+                                },
+                              ]
+                            : []),
                           {
                             type: 'item',
                             label: server.hidden ? m.admin_servers_unhide() : m.admin_servers_hide(),
@@ -302,6 +362,7 @@ export function ServersScreen({ search }: { search: ServersSearch }) {
         </div>
       )}
 
+      <BlockedTermsPanel />
       <BansPanel />
       <BanDialog server={banning} onClose={() => setBanning(null)} onDone={refresh} />
     </div>
@@ -438,6 +499,54 @@ function BansPanel() {
             </tbody>
           </table>
         </TableScroller>
+      )}
+    </Panel>
+  );
+}
+
+/** The `serverDirectory` setting: words that unlist a server («title rejected»…). One per line. */
+function BlockedTermsPanel() {
+  const queryClient = useQueryClient();
+  const setting = useQuery(settingQuery('serverDirectory'));
+  const [draft, setDraft] = useState<string | null>(null);
+  const stored = ((setting.data?.value as { blockedTerms?: string[] } | undefined)?.blockedTerms ?? []).join('\n');
+  const value = draft ?? stored;
+  const terms = value
+    .split('\n')
+    .map((term) => term.trim())
+    .filter((term) => term.length >= 2);
+  const save = useMutation({
+    mutationFn: () => adminApi.putSetting('serverDirectory', { blockedTerms: [...new Set(terms)] }),
+    onSuccess: (saved) => {
+      storeSetting(queryClient, saved);
+      setDraft(null);
+      notify.success(m.admin_servers_terms_saved());
+    },
+    onError: (error) => reportFailure(error, m.admin_servers_save_failed()),
+  });
+  return (
+    <Panel title={m.admin_servers_terms_title()} description={m.admin_servers_terms_description()}>
+      {setting.isPending ? (
+        <Skeleton className="h-28 w-full" />
+      ) : setting.isError ? (
+        <PanelError error={setting.error} onRetry={() => void setting.refetch()} />
+      ) : (
+        <form
+          className="grid gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            save.mutate();
+          }}
+        >
+          <Field label={m.admin_servers_terms_label()} description={m.admin_servers_terms_hint()}>
+            <Textarea minRows={6} value={value} onChange={(event) => setDraft(event.target.value)} />
+          </Field>
+          <div className="flex justify-end">
+            <Button type="submit" loading={save.isPending} disabled={draft === null}>
+              {m.admin_servers_terms_save()}
+            </Button>
+          </div>
+        </form>
       )}
     </Panel>
   );

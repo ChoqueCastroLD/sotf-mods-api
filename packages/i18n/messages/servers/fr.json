@@ -3,7 +3,7 @@
   "servers_title": "Serveurs",
   "servers_meta_title": "Serveurs Sons of the Forest avec mods",
   "servers_description": "Serveurs Sons of the Forest moddés en ligne : joueurs, mode et mods exacts de chacun. Rejoignez-les avec SotF Mods Manager.",
-  "servers_intro": "Les serveurs qui utilisent le mod Server Listing et sont en ligne en ce moment. Si vous rejoignez avec SotF Mods Manager, il installe exactement les mods du serveur.",
+  "servers_intro": "Les serveurs qui utilisent le mod SotF Mods Launcher Server et sont en ligne en ce moment. Si vous rejoignez avec SotF Mods Manager, il installe exactement les mods du serveur.",
   "servers_search_label": "Rechercher des serveurs",
   "servers_search_placeholder": "Rechercher un serveur par nom",
   "servers_sort_label": "Trier",
@@ -38,8 +38,11 @@
   "servers_vote_gone": "Ce serveur s’est déconnecté",
   "servers_empty_title": "Aucun serveur en ligne pour le moment",
   "servers_empty_query_title": "Aucun serveur ne correspond à « {query} »",
-  "servers_empty_text": "Les propriétaires de serveurs peuvent ajouter le leur avec le mod Server Listing. La liste est actualisée chaque minute.",
+  "servers_empty_text": "Les propriétaires de serveurs peuvent ajouter le leur avec le mod SotF Mods Launcher Server. La liste est actualisée chaque minute.",
   "servers_error_title": "Impossible de charger les serveurs",
   "servers_error_text": "Réessayez dans un instant.",
-  "servers_clear": "Effacer la recherche"
+  "servers_clear": "Effacer la recherche",
+  "servers_about": "À propos de ce serveur",
+  "servers_website": "Site web",
+  "servers_playing": "En jeu : {names}"
 }
