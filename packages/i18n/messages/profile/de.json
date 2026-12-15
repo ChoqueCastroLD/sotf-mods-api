@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} auf SOTF Mods, der Modding-Community für Sons of the Forest: {reviews, plural, one {# Bewertung} other {# Bewertungen}}.",
   "profile_cards_empty_text": "{name} hat hier noch nichts veröffentlicht.",
   "profile_follow_done": "Du folgst jetzt. Du wirst benachrichtigt, wenn etwas Neues erscheint.",
-  "profile_search_type_users": "Nutzer"
+  "profile_search_type_users": "Nutzer",
+  "profile_milestones_title": "Entwickler-Meilensteine",
+  "profile_milestone_none": "Noch kein Meilenstein",
+  "profile_milestone_progress": "{downloads} von {target} Downloads",
+  "profile_milestone_remaining": "Noch {count} bis {name}",
+  "profile_milestone_top": "Höchster Meilenstein erreicht",
+  "profile_milestone_reached": "Erreicht"
 }

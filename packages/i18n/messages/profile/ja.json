@@ -51,5 +51,11 @@
   "profile_meta_description_user": "Sons of the Forest の MOD コミュニティ SOTF Mods の {name}：{reviews, plural, other {レビュー # 件}}。",
   "profile_cards_empty_text": "{name} はまだここに何も公開していません。",
   "profile_follow_done": "フォローしました。新しいリリースがあると通知が届きます。",
-  "profile_search_type_users": "ユーザー"
+  "profile_search_type_users": "ユーザー",
+  "profile_milestones_title": "開発者マイルストーン",
+  "profile_milestone_none": "まだマイルストーンはありません",
+  "profile_milestone_progress": "{downloads} / {target} ダウンロード",
+  "profile_milestone_remaining": "{name} まであと {count}",
+  "profile_milestone_top": "最高のマイルストーンに到達",
+  "profile_milestone_reached": "到達"
 }

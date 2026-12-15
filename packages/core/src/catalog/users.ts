@@ -6,7 +6,9 @@
  * activity heatmap, `hideKits` is reported so the kits tab (WP-42) can respect it. Deleted
  * accounts answer 410, banned ones 404. Lists only contain published, non-NSFW items.
  */
+
 import type { ActivityDayDTO, CreatorCardDTO, ModSort, UserPublicDTO, UserReviewDTO } from '@sotf/contracts/catalog';
+import { developerMilestone } from '@sotf/contracts/milestones';
 import { decodeCursor, encodeCursor, totalPages } from '@sotf/contracts/pagination';
 import { profilePath } from '@sotf/contracts/seo';
 import type { MediaVariant, UserLink, UserPrivacy } from '@sotf/db';
@@ -195,6 +197,7 @@ export async function getUserProfile(ctx: Ctx, config: CatalogConfig, handle: st
         .slice(0, 3)
         .map((e) => e.card);
       const ratingAvg = numOrNull(user.ratingAvg);
+      const downloadsTotal = [...mods, ...builds].reduce((sum, e) => sum + e.downloads, 0);
       const dto: UserPublicDTO = {
         id: user.id,
         handle: user.slug,
@@ -214,7 +217,7 @@ export async function getUserProfile(ctx: Ctx, config: CatalogConfig, handle: st
         stats: {
           modsCount: mods.length,
           buildsCount: builds.length,
-          downloadsTotal: [...mods, ...builds].reduce((sum, e) => sum + e.downloads, 0),
+          downloadsTotal,
           followersCount: num(user.followersCount),
           followingCount: num(user.followingCount),
           ratingAvg: ratingAvg === null ? null : Math.round(ratingAvg * 100) / 100,
@@ -222,6 +225,7 @@ export async function getUserProfile(ctx: Ctx, config: CatalogConfig, handle: st
           helpfulVotes: num(user.helpfulVotes),
           compatReportsCount: num(user.compatReportsCount),
         },
+        developerMilestone: developerMilestone(downloadsTotal),
         pinnedMods: pinned,
         featuredBadgeKeys: badges.map((b) => b.key),
         privacy,

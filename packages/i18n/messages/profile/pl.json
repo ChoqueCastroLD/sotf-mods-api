@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} na SOTF Mods, w społeczności moderskiej Sons of the Forest: {reviews, plural, one {# recenzja} few {# recenzje} many {# recenzji} other {# recenzji}}.",
   "profile_cards_empty_text": "{name} nie opublikował(a) tu jeszcze niczego.",
   "profile_follow_done": "Obserwujesz. Dostaniesz powiadomienie, gdy pojawi się coś nowego.",
-  "profile_search_type_users": "Użytkownicy"
+  "profile_search_type_users": "Użytkownicy",
+  "profile_milestones_title": "Osiągnięcia twórcy",
+  "profile_milestone_none": "Jeszcze bez progu",
+  "profile_milestone_progress": "{downloads} z {target} pobrań",
+  "profile_milestone_remaining": "Brakuje {count} do {name}",
+  "profile_milestone_top": "Osiągnięto najwyższy próg",
+  "profile_milestone_reached": "Osiągnięto"
 }

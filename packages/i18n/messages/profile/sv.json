@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} på SOTF Mods, moddinggemenskapen för Sons of the Forest: {reviews, plural, one {# recension} other {# recensioner}}.",
   "profile_cards_empty_text": "{name} har inte publicerat något här än.",
   "profile_follow_done": "Du följer nu. Du får en avisering när något nytt släpps.",
-  "profile_search_type_users": "Användare"
+  "profile_search_type_users": "Användare",
+  "profile_milestones_title": "Milstolpar för skapare",
+  "profile_milestone_none": "Ingen milstolpe än",
+  "profile_milestone_progress": "{downloads} av {target} nedladdningar",
+  "profile_milestone_remaining": "{count} kvar till {name}",
+  "profile_milestone_top": "Högsta milstolpen nådd",
+  "profile_milestone_reached": "Uppnådd"
 }

@@ -6,6 +6,7 @@
  * reachable by direct URL with flags; `archived` by URL with a banner; `rejected` → 404 and
  * `removed` → 410. NSFW is excluded unless `nsfw=1` and the viewer opted in.
  */
+
 import { z } from 'zod';
 import { cache } from './cache.ts';
 import {
@@ -49,6 +50,7 @@ import { dto, exampleOf, examplesOf, wireFlag, wireInt, wireList, wireOneOrMany 
 import { API_V2_PREFIX, defineEndpoint } from './endpoint.ts';
 import { ModGame, ModLoader } from './games.ts';
 import { BuildMetaDTO } from './manifest.ts';
+import { DeveloperMilestoneDTO } from './milestones.ts';
 import { CursorQuery, cursorPageOf, PageQuery, pageOf } from './pagination.ts';
 import { ReviewDTO, ReviewsSummaryDTO } from './reviews.ts';
 import { CardLocalizedDTO } from './translations.ts';
@@ -544,6 +546,9 @@ export const UserPublicDTO = dto(
     survivorRank: SurvivorRankKey.nullable().describe('null when hidden by privacy settings'),
     xp: Count.nullable().describe('null when hidden by privacy settings'),
     stats: UserStatsDTO,
+    developerMilestone: DeveloperMilestoneDTO.optional().describe(
+      'Download milestone (Discord role names); absent in answers of older API versions',
+    ),
     pinnedMods: z.array(ModCardDTO).max(3),
     featuredBadgeKeys: z.array(z.string()),
     privacy: z.object({ hideActivity: z.boolean(), hideKits: z.boolean(), hideRank: z.boolean() }),
@@ -570,6 +575,7 @@ export const UserPublicDTO = dto(
         survivorRank: 'veteran',
         xp: 6_420,
         stats: exampleOf(UserStatsDTO),
+        developerMilestone: exampleOf(DeveloperMilestoneDTO),
         pinnedMods: [exampleOf(ModCardDTO)],
         featuredBadgeKeys: ['original-survivor-2023', 'crash-landing'],
         privacy: { hideActivity: false, hideKits: false, hideRank: false },

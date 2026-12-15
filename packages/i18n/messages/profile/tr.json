@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name}, Sons of the Forest mod topluluğu SOTF Mods’ta: {reviews, plural, one {# inceleme} other {# inceleme}}.",
   "profile_cards_empty_text": "{name} burada henüz bir şey yayınlamadı.",
   "profile_follow_done": "Takip ediyorsun. Yeni bir şey yayınladığında bildirim alacaksın.",
-  "profile_search_type_users": "Kullanıcılar"
+  "profile_search_type_users": "Kullanıcılar",
+  "profile_milestones_title": "Geliştirici kilometre taşları",
+  "profile_milestone_none": "Henüz kilometre taşı yok",
+  "profile_milestone_progress": "{target} indirmenin {downloads} kadarı",
+  "profile_milestone_remaining": "{name} için {count} kaldı",
+  "profile_milestone_top": "En yüksek kilometre taşına ulaşıldı",
+  "profile_milestone_reached": "Ulaşıldı"
 }

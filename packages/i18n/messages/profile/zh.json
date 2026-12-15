@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} 在 SOTF Mods（Sons of the Forest 模组社区）：{reviews, plural, other {# 条评价}}。",
   "profile_cards_empty_text": "{name} 还没有在这里发布内容。",
   "profile_follow_done": "已关注。有新发布时你会收到通知。",
-  "profile_search_type_users": "用户"
+  "profile_search_type_users": "用户",
+  "profile_milestones_title": "开发者里程碑",
+  "profile_milestone_none": "尚未达到里程碑",
+  "profile_milestone_progress": "{downloads} / {target} 次下载",
+  "profile_milestone_remaining": "距离 {name} 还差 {count}",
+  "profile_milestone_top": "已达到最高里程碑",
+  "profile_milestone_reached": "已达成"
 }

@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} op SOTF Mods, de moddingcommunity van Sons of the Forest: {reviews, plural, one {# review} other {# reviews}}.",
   "profile_cards_empty_text": "{name} heeft hier nog niets gepubliceerd.",
   "profile_follow_done": "Je volgt nu. Je krijgt een melding als er iets nieuws uitkomt.",
-  "profile_search_type_users": "Gebruikers"
+  "profile_search_type_users": "Gebruikers",
+  "profile_milestones_title": "Mijlpalen voor makers",
+  "profile_milestone_none": "Nog geen mijlpaal",
+  "profile_milestone_progress": "{downloads} van {target} downloads",
+  "profile_milestone_remaining": "Nog {count} tot {name}",
+  "profile_milestone_top": "Hoogste mijlpaal bereikt",
+  "profile_milestone_reached": "Bereikt"
 }

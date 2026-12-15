@@ -4,6 +4,8 @@
  * role, @handle and member since, bio, links, one row of stats and the actions (follow, share,
  * and «Edit profile» revealed by `profile-page.ts` on your own profile).
  */
+
+import { DEVELOPER_MILESTONES, developerMilestone } from '@sotf/contracts/milestones';
 import { formatCompactNumber, formatNumber } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { localizeHtml } from '@sotf/markdown/labels';
@@ -12,6 +14,7 @@ import { buttonClasses } from '@sotf/ui/button';
 import { ProseLocator } from '@sotf/ui/domain';
 import { Icon, type LucideIcon } from '@sotf/ui/icons';
 import {
+  Check,
   CodeXml,
   Coffee,
   Globe,
@@ -46,6 +49,12 @@ const name = user.displayName || user.handle;
 const stats = user.stats;
 const role = user.role === 'admin' ? m.profile_role_admin() : user.role === 'moderator' ? m.profile_role_moderator() : null;
 const trusted = user.verifiedCreator;
+// Developer milestones: creators only (same thresholds and names as the Discord roles).
+const milestone =
+  stats.modsCount + stats.buildsCount > 0 ? (user.developerMilestone ?? developerMilestone(stats.downloadsTotal)) : null;
+const milestoneTarget = milestone?.next?.downloads ?? milestone?.current?.downloads ?? 1;
+const milestonePercent = milestone ? Math.min(100, (milestone.downloads / milestoneTarget) * 100) : 0;
+const compactThreshold = (value: number) => formatCompactNumber(locale, value);
 
 const LINK_ICONS: Record<string, LucideIcon> = {
   website: Globe,
@@ -215,4 +224,63 @@ if (stats.ratingAvg !== null) {
       ))
     }
   </dl>
+
+  {
+    milestone && (
+      <section aria-labelledby="profile-milestones-title" class="grid gap-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="profile-milestones-title" class="text-sm font-semibold text-fg-muted">
+            {m.profile_milestones_title()}
+          </h2>
+          <p class="text-sm text-fg-muted tabular-nums">
+            {milestone.next
+              ? m.profile_milestone_remaining({ count: formatNumber(locale, milestone.remaining), name: milestone.next.name })
+              : m.profile_milestone_top()}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class:list={['text-lg font-bold', milestone.current ? 'text-fg' : 'text-fg-muted']}>
+            {milestone.current?.name ?? m.profile_milestone_none()}
+          </span>
+          {milestone.next && (
+            <span class="text-sm text-fg-muted tabular-nums">
+              {m.profile_milestone_progress({
+                downloads: formatNumber(locale, milestone.downloads),
+                target: formatNumber(locale, milestone.next.downloads),
+              })}
+            </span>
+          )}
+        </div>
+        <div
+          role="progressbar"
+          aria-labelledby="profile-milestones-title"
+          aria-valuemin="0"
+          aria-valuemax={milestoneTarget}
+          aria-valuenow={Math.min(milestone.downloads, milestoneTarget)}
+          class="h-2 overflow-hidden rounded-full bg-fg/10"
+        >
+          <div class="h-full rounded-full bg-primary" style={`width:${milestonePercent.toFixed(2)}%`}></div>
+        </div>
+        <ol class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3 md:grid-cols-5">
+          {
+            DEVELOPER_MILESTONES.map((step) => {
+              const reached = milestone.downloads >= step.downloads;
+              return (
+                <li class:list={['flex min-w-0 items-center gap-1.5', reached ? 'text-fg' : 'text-fg-subtle']}>
+                  {reached ? (
+                    <Icon icon={Check} size={16} className="shrink-0 text-primary" />
+                  ) : (
+                    <span aria-hidden="true" class="size-4 shrink-0 rounded-full border border-border-strong" />
+                  )}
+                  <span class="truncate font-medium">{step.name}</span>
+                  <span class="shrink-0 tabular-nums text-fg-subtle">{compactThreshold(step.downloads)}</span>
+                  {reached && <span class="sr-only">{m.profile_milestone_reached()}</span>}
+                </li>
+              );
+            })
+          }
+        </ol>
+      </section>
+    )
+  }
 </header>

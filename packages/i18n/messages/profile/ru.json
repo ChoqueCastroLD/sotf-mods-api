@@ -51,5 +51,11 @@
   "profile_meta_description_user": "{name} на SOTF Mods, в сообществе моддинга Sons of the Forest: {reviews, plural, one {# отзыв} few {# отзыва} many {# отзывов} other {# отзыва}}.",
   "profile_cards_empty_text": "{name} ещё ничего здесь не опубликовал(а).",
   "profile_follow_done": "Вы подписаны. Мы уведомим вас, когда выйдет что-то новое.",
-  "profile_search_type_users": "Пользователи"
+  "profile_search_type_users": "Пользователи",
+  "profile_milestones_title": "Этапы разработчика",
+  "profile_milestone_none": "Пока без этапа",
+  "profile_milestone_progress": "{downloads} из {target} загрузок",
+  "profile_milestone_remaining": "Ещё {count} до {name}",
+  "profile_milestone_top": "Достигнут высший этап",
+  "profile_milestone_reached": "Достигнут"
 }
