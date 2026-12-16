@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Completa il breve controllo di sicurezza qui sotto, poi accedi di nuovo.",
   "auth_logout_heading": "Uscire?",
   "auth_logout_text": "Un altro sito ti ha mandato qui. Conferma per uscire da SOTF Mods su questo dispositivo.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Invio non riuscito. Riprova tra un attimo.",
   "auth_menu_signed_in_as": "Accesso effettuato come",
   "auth_menu_unread": "Non letti:",

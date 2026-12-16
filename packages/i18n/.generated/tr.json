@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Aşağıdaki kısa güvenlik kontrolünü tamamla, sonra tekrar giriş yap.",
   "auth_logout_heading": "Çıkış yapılsın mı?",
   "auth_logout_text": "Seni buraya başka bir site gönderdi. Bu cihazda SOTF Mods’tan çıkmak için onayla.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Gönderilemedi. Birazdan tekrar dene.",
   "auth_menu_signed_in_as": "Giriş yapan",
   "auth_menu_unread": "Okunmamış:",

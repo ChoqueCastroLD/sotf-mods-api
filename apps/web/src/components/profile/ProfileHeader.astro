@@ -11,7 +11,7 @@ import { m } from '@sotf/i18n/messages';
 import { localizeHtml } from '@sotf/markdown/labels';
 import { Avatar } from '@sotf/ui/avatar';
 import { buttonClasses } from '@sotf/ui/button';
-import { ProseLocator } from '@sotf/ui/domain';
+import { MilestoneEmblem, ProseLocator } from '@sotf/ui/domain';
 import { Icon, type LucideIcon } from '@sotf/ui/icons';
 import {
   Check,
@@ -98,6 +98,7 @@ if (stats.ratingAvg !== null) {
 <header class="grid gap-6">
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
     <div class="flex min-w-0 items-center gap-4 md:gap-5">
+      <span class="relative inline-flex shrink-0">
       {
         user.avatar ? (
           <Picture
@@ -113,6 +114,16 @@ if (stats.ratingAvg !== null) {
           <Avatar name={name} id={user.id} size={96} className="size-18 shrink-0 md:size-24" />
         )
       }
+        {
+          milestone?.current && (
+            <MilestoneEmblem
+              milestone={milestone.current.key}
+              size={28}
+              className="absolute right-0 bottom-0 ring-3 ring-bg max-md:size-6"
+            />
+          )
+        }
+      </span>
       <div class="grid min-w-0 gap-1">
         <div class="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
           <h1 id="profile-name" class="text-2xl font-bold break-words text-fg md:text-3xl">{name}</h1>

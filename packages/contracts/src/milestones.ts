@@ -16,8 +16,25 @@ export const DEVELOPER_MILESTONES = [
 
 export type DeveloperMilestoneKey = (typeof DEVELOPER_MILESTONES)[number]['key'];
 
+/** Key of a milestone: the small emblem on a creator's avatar (cards, mod pages, the account menu). */
+export const DeveloperMilestoneKeyEnum = z.enum(
+  DEVELOPER_MILESTONES.map((m) => m.key) as [DeveloperMilestoneKey, ...DeveloperMilestoneKey[]],
+);
+
+/** Highest milestone reached with this many downloads, or null below the first. */
+export function milestoneKeyFor(downloads: number): DeveloperMilestoneKey | null {
+  let key: DeveloperMilestoneKey | null = null;
+  for (const milestone of DEVELOPER_MILESTONES) if (downloads >= milestone.downloads) key = milestone.key;
+  return key;
+}
+
+/** Display name of a milestone key (`Master Modder`). */
+export function milestoneName(key: DeveloperMilestoneKey): string {
+  return DEVELOPER_MILESTONES.find((m) => m.key === key)?.name ?? key;
+}
+
 export const DeveloperMilestoneRefDTO = z.object({
-  key: z.enum(DEVELOPER_MILESTONES.map((m) => m.key) as [DeveloperMilestoneKey, ...DeveloperMilestoneKey[]]),
+  key: DeveloperMilestoneKeyEnum,
   name: z.string(),
   downloads: z.number().int().positive().describe('Downloads needed to reach it'),
 });

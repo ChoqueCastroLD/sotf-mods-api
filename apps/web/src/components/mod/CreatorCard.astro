@@ -9,7 +9,7 @@ import type { CoAuthorDTO } from '@sotf/contracts/mod-knowledge';
 import { profilePath } from '@sotf/contracts/seo';
 import { m } from '@sotf/i18n/messages';
 import { Avatar } from '@sotf/ui/avatar';
-import { TrustedMark } from '@sotf/ui/domain';
+import { AvatarEmblem, TrustedMark } from '@sotf/ui/domain';
 import { Icon } from '@sotf/ui/icons';
 import { ExternalLink } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
@@ -33,7 +33,9 @@ const profileHref = href(profilePath(author.handle), locale);
 <section aria-labelledby="creator-title" class={SIDE_BLOCK_CLASSES}>
   <h2 id="creator-title" class={SIDE_TITLE_CLASSES}>{m.mod_creator_title()}</h2>
   <div class="flex items-center gap-3">
-    <Avatar name={name} id={author.id} src={author.avatarUrl} size={40} />
+    <AvatarEmblem milestone={author.milestone} size={16}>
+          <Avatar name={name} id={author.id} src={author.avatarUrl} size={40} />
+        </AvatarEmblem>
     <span class="grid min-w-0 gap-0.5">
       <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <a href={profileHref} class="truncate font-semibold text-fg hover:underline underline-offset-3">{name}</a>

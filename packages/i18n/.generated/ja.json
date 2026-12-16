@@ -972,6 +972,7 @@
   "auth_login_turnstile_hint": "下の簡単なセキュリティチェックを完了してから、もう一度ログインしてください。",
   "auth_logout_heading": "ログアウトしますか？",
   "auth_logout_text": "別のサイトからこのページに移動しました。このデバイスで SOTF Mods からログアウトするには確認してください。",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "送信できませんでした。少し待ってからもう一度お試しください。",
   "auth_menu_signed_in_as": "ログイン中",
   "auth_menu_unread": "未読：",

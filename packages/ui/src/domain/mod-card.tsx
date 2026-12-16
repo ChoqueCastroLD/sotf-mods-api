@@ -37,6 +37,7 @@ import {
   useProfileHref,
   withSlot,
 } from './i18n.ts';
+import { AvatarEmblem } from './milestone-emblem.tsx';
 import { CardLink, Cover, cardClasses, cardControlClasses, Placeholder } from './shared.tsx';
 import { TrustedMark } from './stamps.tsx';
 
@@ -561,6 +562,14 @@ function TrustedPill({ label }: { label: string }) {
 }
 
 function Avatar({ mod }: { mod: ModCardDTO }) {
+  return (
+    <AvatarEmblem milestone={mod.userMilestone} size={11}>
+      <AuthorPicture mod={mod} />
+    </AvatarEmblem>
+  );
+}
+
+function AuthorPicture({ mod }: { mod: ModCardDTO }) {
   if (mod.userAvatarUrl) {
     return (
       <img

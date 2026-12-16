@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Gör den korta säkerhetskontrollen nedan och logga sedan in igen.",
   "auth_logout_heading": "Logga ut?",
   "auth_logout_text": "En annan webbplats skickade dig hit. Bekräfta för att logga ut från SOTF Mods på den här enheten.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Det gick inte att skicka. Försök igen om en stund.",
   "auth_menu_signed_in_as": "Inloggad som",
   "auth_menu_unread": "Olästa:",

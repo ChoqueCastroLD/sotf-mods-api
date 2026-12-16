@@ -35,6 +35,7 @@ import {
   type UserRefDTO,
 } from '@sotf/contracts/common';
 import { MOD_GAMES, MOD_LOADERS, type ModGame, type ModLoader } from '@sotf/contracts/games';
+import { milestoneKeyFor } from '@sotf/contracts/milestones';
 import { bayesianRating } from '@sotf/contracts/reviews';
 import { modPath } from '@sotf/contracts/seo';
 import type { Database, LocalizedNames, MediaVariant, UserPrivacy } from '@sotf/db';
@@ -667,6 +668,19 @@ export async function loadSnapshot(ctx: Ctx, config: CatalogConfig): Promise<Cat
       ref,
     });
   }
+
+  // Developer milestone of each author: downloads of their published, listable mods and builds
+  // (the same sum as the public profile).
+  const authorDownloads = new Map<number, number>();
+  for (const e of entries) {
+    if (e.status !== 'published' || e.nsfw || authors.get(e.userId)?.hidden) continue;
+    authorDownloads.set(e.userId, (authorDownloads.get(e.userId) ?? 0) + e.downloads);
+  }
+  for (const [userId, author] of authors) {
+    const total = authorDownloads.get(userId);
+    author.ref.milestone = total === undefined ? null : milestoneKeyFor(total);
+  }
+  for (const e of entries) e.card.userMilestone = authors.get(e.userId)?.ref.milestone ?? null;
 
   const byId = new Map(entries.map((e) => [e.id, e]));
   const byManifestId = new Map(entries.map((e) => [e.manifestId, e]));

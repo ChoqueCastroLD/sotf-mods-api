@@ -99,5 +99,6 @@
   "auth_twofactor_passkey": "Stattdessen einen Passkey verwenden",
   "auth_twofactor_back": "Zurück zur Anmeldung",
   "auth_twofactor_expired": "Dieser Schritt ist abgelaufen. Melde dich erneut an, um einen neuen zu erhalten.",
-  "auth_twofactor_wrong": "Dieser Code ist nicht korrekt. Versuche es erneut."
+  "auth_twofactor_wrong": "Dieser Code ist nicht korrekt. Versuche es erneut.",
+  "auth_menu_modder": "Modder"
 }

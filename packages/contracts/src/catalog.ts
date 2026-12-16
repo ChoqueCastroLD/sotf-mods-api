@@ -50,7 +50,7 @@ import { dto, exampleOf, examplesOf, wireFlag, wireInt, wireList, wireOneOrMany 
 import { API_V2_PREFIX, defineEndpoint } from './endpoint.ts';
 import { ModGame, ModLoader } from './games.ts';
 import { BuildMetaDTO } from './manifest.ts';
-import { DeveloperMilestoneDTO } from './milestones.ts';
+import { DeveloperMilestoneDTO, DeveloperMilestoneKeyEnum } from './milestones.ts';
 import { CursorQuery, cursorPageOf, PageQuery, pageOf } from './pagination.ts';
 import { ReviewDTO, ReviewsSummaryDTO } from './reviews.ts';
 import { CardLocalizedDTO } from './translations.ts';
@@ -98,6 +98,9 @@ export const ModCardDTO = dto(
     userAvatarUrl: HttpUrl.nullable()
       .optional()
       .describe('Avatar of the author (96 px); absent in answers of older API versions'),
+    userMilestone: DeveloperMilestoneKeyEnum.nullable()
+      .optional()
+      .describe('Developer milestone of the author (by total downloads); null below the first'),
     verifiedCreator: z.boolean(),
     category: CategoryRefDTO.nullable(),
     shortDescription: z.string(),

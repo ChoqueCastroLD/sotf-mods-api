@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Complete the quick security check below, then log in again.",
   "auth_logout_heading": "Log out?",
   "auth_logout_text": "Another site sent you here. Confirm to log out of SOTF Mods on this device.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Couldn’t send it. Try again in a moment.",
   "auth_menu_signed_in_as": "Logged in as",
   "auth_menu_unread": "Unread:",

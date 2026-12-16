@@ -99,5 +99,6 @@
   "auth_twofactor_passkey": "Usa invece una passkey",
   "auth_twofactor_back": "Torna all’accesso",
   "auth_twofactor_expired": "Questo passaggio è scaduto. Accedi di nuovo per ottenerne uno nuovo.",
-  "auth_twofactor_wrong": "Il codice non è corretto. Riprova."
+  "auth_twofactor_wrong": "Il codice non è corretto. Riprova.",
+  "auth_menu_modder": "Modder"
 }

@@ -15,7 +15,9 @@
  *
  * Sign-out is a real form (`POST /logout`), so it works even if the script failed.
  */
+import { DEVELOPER_MILESTONES } from '@sotf/contracts/milestones';
 import { m } from '@sotf/i18n/messages';
+import { MilestoneEmblem } from '@sotf/ui/domain';
 import { Icon } from '@sotf/ui/icons';
 import {
   Bell,
@@ -35,6 +37,8 @@ import { PATHS } from '../layout/nav-items.ts';
 const locale = Astro.locals.locale;
 const next = Astro.locals.pagePath;
 const loginHref = `${href(PATHS.login, locale)}?next=${encodeURIComponent(next)}`;
+const pillClass =
+  'inline-flex h-[1.125rem] items-center rounded-sm border border-border px-1.5 text-2xs leading-none font-semibold text-fg-muted';
 const itemClass =
   'flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm text-fg hover:bg-fg/8 focus-visible:bg-fg/8 md:min-h-10';
 ---
@@ -63,10 +67,17 @@ const itemClass =
     data-account-user
     hidden
     popovertarget="account-menu"
-    class="inline-flex size-10 items-center justify-center overflow-hidden rounded-full border border-border-strong bg-raised text-sm font-semibold text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    class="relative inline-flex size-10 items-center justify-center rounded-full border border-border-strong bg-raised text-sm font-semibold text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
   >
     <span data-account-name class="sr-only">{m.common_account_menu()}</span>
     <span data-account-initials aria-hidden="true"></span>
+    {
+      DEVELOPER_MILESTONES.map((milestone) => (
+        <span data-account-emblem={milestone.key} hidden class="absolute -right-1 -bottom-1">
+          <MilestoneEmblem milestone={milestone.key} size={16} className="block ring-2 ring-bg" />
+        </span>
+      ))
+    }
   </button>
 </div>
 
@@ -82,6 +93,22 @@ const itemClass =
       <span class="text-xs text-fg-muted">{m.auth_menu_signed_in_as()}</span>
       <span data-menu-name class="truncate font-semibold"></span>
       <span data-menu-handle class="truncate text-sm text-fg-muted"></span>
+      <span data-menu-badges hidden class="mt-1.5 flex flex-wrap items-center gap-1.5">
+        <span data-menu-role="admin" hidden class={pillClass}>{m.profile_role_admin()}</span>
+        <span data-menu-role="moderator" hidden class={pillClass}>{m.profile_role_moderator()}</span>
+        <span data-menu-trusted hidden class:list={[pillClass, 'border-primary/40 bg-primary/10 text-link']}>
+          {m.profile_trusted()}
+        </span>
+        <span data-menu-modder hidden class={pillClass}>{m.auth_menu_modder()}</span>
+        {
+          DEVELOPER_MILESTONES.map((milestone) => (
+            <span data-menu-milestone={milestone.key} hidden class="inline-flex items-center gap-1 text-xs font-semibold text-fg">
+              <MilestoneEmblem milestone={milestone.key} size={14} />
+              {milestone.name}
+            </span>
+          ))
+        }
+      </span>
     </div>
     <p data-menu-unverified hidden class="mt-2 grid gap-1 rounded-md bg-warning/10 p-3 text-sm">
       <span class="flex items-start gap-2">

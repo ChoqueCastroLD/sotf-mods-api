@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Completa la comprobación de seguridad de abajo y vuelve a iniciar sesión.",
   "auth_logout_heading": "¿Cerrar sesión?",
   "auth_logout_text": "Otro sitio te ha traído hasta aquí. Confirma para cerrar tu sesión de SOTF Mods en este dispositivo.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "No se pudo enviar. Inténtalo de nuevo en un momento.",
   "auth_menu_signed_in_as": "Sesión iniciada como",
   "auth_menu_unread": "Sin leer:",

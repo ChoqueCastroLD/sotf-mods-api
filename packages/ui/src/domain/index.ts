@@ -78,6 +78,12 @@ export {
 } from './i18n.ts';
 export { formatIcu, type IcuParams, parseIcu } from './icu.ts';
 export {
+  AvatarEmblem,
+  type AvatarEmblemProps,
+  MilestoneEmblem,
+  type MilestoneEmblemProps,
+} from './milestone-emblem.tsx';
+export {
   displayName,
   displayShortDescription,
   GameTag,

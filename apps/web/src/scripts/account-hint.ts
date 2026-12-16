@@ -46,10 +46,14 @@ function paint(doc: Document, summary: MeSummary): void {
     img.width = 40;
     img.height = 40;
     img.decoding = 'async';
-    img.className = 'size-10 object-cover';
+    img.className = 'size-full rounded-full object-cover';
     initials?.replaceWith(img);
   } else if (initials) {
     initials.textContent = initialsOf(summary.displayName || summary.handle);
+  }
+  // Developer milestone of a creator: the small emblem on the corner of the avatar.
+  for (const emblem of user.querySelectorAll<HTMLElement>('[data-account-emblem]')) {
+    emblem.hidden = emblem.dataset.accountEmblem !== summary.milestone;
   }
   user.hidden = false;
   if (guest) guest.hidden = true;

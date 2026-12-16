@@ -8,6 +8,7 @@
  */
 import { z } from 'zod';
 import { dto, wireInt } from './dto.ts';
+import { DeveloperMilestoneKeyEnum } from './milestones.ts';
 
 // -----------------------------------------------------------------------------------------------
 // Scalars
@@ -253,6 +254,9 @@ export const UserRefDTO = dto(
     role: Role,
     creatorTier: CreatorTierKey.nullable(),
     survivorRank: SurvivorRankKey.nullable().describe('null when the user hides their rank'),
+    milestone: DeveloperMilestoneKeyEnum.nullable()
+      .optional()
+      .describe('Developer milestone of a creator (by total downloads); null below the first or without mods'),
   }),
   {
     description: 'Compact public reference to a user.',

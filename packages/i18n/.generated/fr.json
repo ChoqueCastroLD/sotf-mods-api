@@ -1039,6 +1039,7 @@
   "auth_login_turnstile_hint": "Effectuez la vérification de sécurité ci-dessous, puis reconnectez-vous.",
   "auth_logout_heading": "Se déconnecter ?",
   "auth_logout_text": "Un autre site vous a envoyé ici. Confirmez pour vous déconnecter de SOTF Mods sur cet appareil.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Échec de l’envoi. Réessayez dans un instant.",
   "auth_menu_signed_in_as": "Connecté en tant que",
   "auth_menu_unread": "Non lus :",

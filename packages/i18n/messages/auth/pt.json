@@ -99,5 +99,6 @@
   "auth_twofactor_passkey": "Usar uma chave de acesso",
   "auth_twofactor_back": "Voltar ao login",
   "auth_twofactor_expired": "Esta etapa expirou. Entre novamente para obter uma nova.",
-  "auth_twofactor_wrong": "Esse código não está correto. Tente de novo."
+  "auth_twofactor_wrong": "Esse código não está correto. Tente de novo.",
+  "auth_menu_modder": "Modder"
 }

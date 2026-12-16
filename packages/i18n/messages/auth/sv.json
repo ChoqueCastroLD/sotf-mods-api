@@ -99,5 +99,6 @@
   "auth_twofactor_passkey": "Använd en passkey istället",
   "auth_twofactor_back": "Tillbaka till inloggning",
   "auth_twofactor_expired": "Det här steget har gått ut. Logga in igen för att få ett nytt.",
-  "auth_twofactor_wrong": "Koden stämmer inte. Försök igen."
+  "auth_twofactor_wrong": "Koden stämmer inte. Försök igen.",
+  "auth_menu_modder": "Modder"
 }

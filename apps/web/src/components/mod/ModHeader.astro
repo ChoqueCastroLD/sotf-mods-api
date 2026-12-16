@@ -10,7 +10,7 @@ import { categoryPath, profilePath } from '@sotf/contracts/seo';
 import { formatCompactNumber, formatNumber } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { Avatar } from '@sotf/ui/avatar';
-import { displayName, GalleryStrip, StarRating, TrustedMark } from '@sotf/ui/domain';
+import { AvatarEmblem, displayName, GalleryStrip, StarRating, TrustedMark } from '@sotf/ui/domain';
 import { href } from '../../lib/i18n.ts';
 import { loadModTranslation } from '../../lib/mod-translation.ts';
 import LocalDate from '../common/LocalDate.astro';
@@ -143,7 +143,9 @@ import { BETA_TAG_SLUG } from '@sotf/contracts/common';
         href={href(profilePath(author.handle), locale)}
         class="inline-flex min-h-6 items-center gap-2 font-semibold text-fg hover:underline underline-offset-3"
       >
-        <Avatar name={authorName} id={author.id} src={author.avatarUrl} size={24} />
+        <AvatarEmblem milestone={author.milestone} size={12}>
+          <Avatar name={authorName} id={author.id} src={author.avatarUrl} size={24} />
+        </AvatarEmblem>
         <span>{authorName}</span>
       </a>
       {author.verifiedCreator && <TrustedMark />}

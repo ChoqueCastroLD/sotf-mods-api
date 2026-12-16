@@ -12,7 +12,7 @@ import { profilePath } from '@sotf/contracts/seo';
 import { formatCompactNumber, formatNumber } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { Avatar } from '@sotf/ui/avatar';
-import { DownloadSplitButton, displayName, downloadOptionOf, StarRating, TrustedMark } from '@sotf/ui/domain';
+import { AvatarEmblem, DownloadSplitButton, displayName, downloadOptionOf, StarRating, TrustedMark } from '@sotf/ui/domain';
 import { Icon } from '@sotf/ui/icons';
 import { Flag, Heart, Link2, ListOrdered } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
@@ -90,7 +90,9 @@ const LINK =
       href={href(profilePath(build.userHandle), locale)}
       class="inline-flex min-h-6 items-center gap-2 font-semibold text-fg underline-offset-3 hover:underline"
     >
-      <Avatar name={authorName} id={build.userId} src={build.userAvatarUrl} size={24} />
+      <AvatarEmblem milestone={build.userMilestone} size={12}>
+          <Avatar name={authorName} id={build.userId} src={build.userAvatarUrl} size={24} />
+        </AvatarEmblem>
       <span>{authorName}</span>
     </a>
     {build.verifiedCreator && <TrustedMark />}

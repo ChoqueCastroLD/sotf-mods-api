@@ -48,6 +48,8 @@ const {
   StarRating,
   StatTile,
   TrustedMark,
+  AvatarEmblem,
+  MilestoneEmblem,
   GameTag,
   VersionTable,
   ViewToggle,
@@ -127,6 +129,14 @@ const cases: Record<string, Case[]> = {
       'the forest modapi overlay',
       () => <GameTag mod={{ game: 'the-forest', modLoader: 'modapi' }} placement="overlay" />,
     ],
+  ],
+  AvatarEmblem: [
+    ['with a milestone', () => <AvatarEmblem milestone="master">x</AvatarEmblem>],
+    ['without', () => <AvatarEmblem milestone={null}>x</AvatarEmblem>],
+  ],
+  MilestoneEmblem: [
+    ['rising', () => <MilestoneEmblem milestone="rising" />],
+    ['legend', () => <MilestoneEmblem milestone="legend" size={28} />],
   ],
   TrustedMark: [
     ['icon', () => <TrustedMark />],

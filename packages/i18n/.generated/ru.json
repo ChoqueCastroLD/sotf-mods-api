@@ -1075,6 +1075,7 @@
   "auth_login_turnstile_hint": "Пройдите короткую проверку безопасности ниже и войдите снова.",
   "auth_logout_heading": "Выйти?",
   "auth_logout_text": "Вас направил сюда другой сайт. Подтвердите выход из SOTF Mods на этом устройстве.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Не удалось отправить. Попробуйте чуть позже.",
   "auth_menu_signed_in_as": "Вы вошли как",
   "auth_menu_unread": "Непрочитанные:",

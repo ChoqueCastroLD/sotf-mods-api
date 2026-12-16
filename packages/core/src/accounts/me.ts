@@ -31,6 +31,7 @@ import {
   type UserPrivacyDTO,
   type UserSettingsDTO,
 } from '@sotf/contracts/me';
+import { milestoneKeyFor } from '@sotf/contracts/milestones';
 import { type Executor, type User, type UserPrivacy, type UserSettings, user } from '@sotf/db';
 import { eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
@@ -243,6 +244,12 @@ export async function getMeSummary(
   userId: number,
 ): Promise<z.infer<typeof MeSummaryDTO>> {
   const row = await requireUser(db, userId);
+  // Published mods and builds only (the public profile counts the same ones).
+  const stats = await db.execute<{ n: number; downloads: string | number }>(sql`
+    SELECT count(*)::int AS "n", coalesce(sum(coalesce(s."downloadsTotal", m."downloads")), 0) AS "downloads"
+      FROM "Mod" m LEFT JOIN "ModStats" s ON s."modId" = m."id"
+     WHERE m."userId" = ${row.id} AND m."status" = 'published' AND m."isNSFW" = false`);
+  const creator = Number(stats.rows[0]?.n ?? 0) > 0;
   return {
     id: row.id,
     handle: row.slug,
@@ -251,6 +258,9 @@ export async function getMeSummary(
     role: row.role,
     emailVerified: row.emailVerifiedAt !== null,
     unreadNotifications: await unreadNotifications(db, row.id),
+    verifiedCreator: row.verifiedCreator,
+    creator,
+    milestone: creator ? milestoneKeyFor(Number(stats.rows[0]?.downloads ?? 0)) : null,
   };
 }
 

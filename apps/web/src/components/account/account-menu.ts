@@ -1,7 +1,7 @@
 /**
  * Account menu of the header (vanilla, public pages: PLAN §8.2 JS ≤ 15 KB). Fills the menu rendered
  * by `HeaderAccount.astro` from the `sotf:account` event of `scripts/account-hint.ts`:
- * name and handle, the profile link, the unread notification count, Moderation for moderators and admins,
+ * name and handle, the role, Trusted or Modder and the developer milestone, the profile link, the unread notification count, Moderation for moderators and admins,
  * and the «verify your email» reminder with a resend button. The native `popover` gives Esc,
  * light dismiss and focus return; the sign-out form keeps the page to come back to.
  */
@@ -35,6 +35,21 @@ export function fillAccountMenu(menu: HTMLElement, summary: MeSummary): void {
   if (tabBadge) tabBadge.textContent = unread > 99 ? '99+' : String(unread);
   show(tabBadge, unread > 0);
   show(menu.querySelector('[data-menu-moderation]'), STAFF_ROLES.has(summary.role));
+  // Who they are on the site: staff role, Trusted or Modder (creators), and the developer milestone.
+  const trusted = summary.verifiedCreator === true;
+  const modder = summary.creator === true && !trusted;
+  for (const pill of menu.querySelectorAll<HTMLElement>('[data-menu-role]')) {
+    pill.hidden = pill.dataset.menuRole !== summary.role;
+  }
+  show(menu.querySelector('[data-menu-trusted]'), trusted);
+  show(menu.querySelector('[data-menu-modder]'), modder);
+  for (const item of menu.querySelectorAll<HTMLElement>('[data-menu-milestone]')) {
+    item.hidden = item.dataset.menuMilestone !== summary.milestone;
+  }
+  show(
+    menu.querySelector('[data-menu-badges]'),
+    trusted || modder || STAFF_ROLES.has(summary.role) || Boolean(summary.milestone),
+  );
   show(menu.querySelector('[data-menu-unverified]'), !summary.emailVerified);
 }
 

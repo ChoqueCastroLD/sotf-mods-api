@@ -25,6 +25,7 @@ import { dto, exampleOf } from './dto.ts';
 import { API_V2_PREFIX, defineEndpoint } from './endpoint.ts';
 import { OnboardingDTO } from './gamification.ts';
 import { KitCardDTO } from './kits.ts';
+import { DeveloperMilestoneKeyEnum } from './milestones.ts';
 
 /** Permission keys computed by core `can()` for the UI (the server always re-checks). */
 export const PERMISSIONS = [
@@ -171,6 +172,9 @@ export const MeSummaryDTO = dto(
     role: SelfUserDTO.shape.role,
     emailVerified: z.boolean(),
     unreadNotifications: Count,
+    verifiedCreator: z.boolean().optional().describe('Trusted creator'),
+    creator: z.boolean().optional().describe('Has at least one published mod or build'),
+    milestone: DeveloperMilestoneKeyEnum.nullable().optional().describe('Developer milestone (creators only)'),
   }),
   {
     description: 'Lightweight header data (called only when the `sotf_li` hint cookie exists).',

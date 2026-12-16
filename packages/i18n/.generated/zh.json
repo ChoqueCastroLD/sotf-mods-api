@@ -972,6 +972,7 @@
   "auth_login_turnstile_hint": "请完成下方的安全验证，然后重新登录。",
   "auth_logout_heading": "要退出登录吗？",
   "auth_logout_text": "你是从其他网站跳转过来的。确认后将在此设备上退出 SOTF Mods。",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "发送失败，请稍后重试。",
   "auth_menu_signed_in_as": "当前登录",
   "auth_menu_unread": "未读：",

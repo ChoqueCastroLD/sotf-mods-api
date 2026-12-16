@@ -1075,6 +1075,7 @@
   "auth_login_turnstile_hint": "Przejdź krótką kontrolę bezpieczeństwa poniżej, a potem zaloguj się ponownie.",
   "auth_logout_heading": "Wylogować się?",
   "auth_logout_text": "Inna strona przysłała cię tutaj. Potwierdź, aby wylogować się z SOTF Mods na tym urządzeniu.",
+  "auth_menu_modder": "Modder",
   "auth_menu_resend_failed": "Nie udało się wysłać. Spróbuj ponownie za chwilę.",
   "auth_menu_signed_in_as": "Zalogowano jako",
   "auth_menu_unread": "Nieprzeczytane:",
