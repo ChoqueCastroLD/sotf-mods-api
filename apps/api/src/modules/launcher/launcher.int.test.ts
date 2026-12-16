@@ -33,7 +33,7 @@ const batch = (install: string, events: unknown[]) => ({
 });
 
 beforeAll(async () => {
-  t = await buildTestApp();
+  t = await buildTestApp({ env: { LAUNCHER_DEV_TOKEN: 'dev-secret-token' } });
   f = createFactories(t.db.db);
   adminId = (await f.user({ role: 'admin' } as any)).id;
 }, 240_000);
@@ -182,6 +182,61 @@ describe('admin', () => {
       headers: asAdmin,
     });
     expect(missing.statusCode).toBe(404);
+  });
+});
+
+describe('launcher developer access', () => {
+  const dev = { authorization: 'Bearer dev-secret-token' };
+
+  it('needs the shared secret', async () => {
+    for (const url of ['/stats', '/errors', '/crashes', '/crashes/SML-7KQ2-M4XD']) {
+      const path = `/api/v2/launcher/dev${url}`;
+      expect((await t.app.inject({ method: 'GET', url: path })).statusCode).toBe(401);
+      const wrong = await t.app.inject({ method: 'GET', url: path, headers: { authorization: 'Bearer nope' } });
+      expect(wrong.statusCode).toBe(401);
+      expect((await t.app.inject({ method: 'GET', url: path, headers: dev })).statusCode).toBe(200);
+    }
+  });
+
+  it('groups errors and crash reports and gives the logs', async () => {
+    const errors = (
+      await t.app.inject({ method: 'GET', url: '/api/v2/launcher/dev/errors?where=join&q=time', headers: dev })
+    ).json() as any;
+    expect(errors.groups).toEqual([
+      expect.objectContaining({ where: 'join', reason: 'timeout', count: 1, installs: 1, versions: ['1.6.3'] }),
+    ]);
+    expect(errors.items[0]).toMatchObject({ install: 'inst-a', where: 'join', reason: 'timeout' });
+    const none = (
+      await t.app.inject({ method: 'GET', url: '/api/v2/launcher/dev/errors?where=mods', headers: dev })
+    ).json() as any;
+    expect(none.groups).toEqual([]);
+
+    const crashes = (
+      await t.app.inject({
+        method: 'GET',
+        url: '/api/v2/launcher/dev/crashes?suspect=BringThePrinter&q=nullref',
+        headers: dev,
+      })
+    ).json() as any;
+    expect(crashes.total).toBe(1);
+    expect(crashes.firstErrors[0]).toMatchObject({
+      firstError: 'NullReferenceException',
+      count: 1,
+      codes: ['SML-7KQ2-M4XD'],
+    });
+    expect(crashes.items[0]).toMatchObject({ code: 'SML-7KQ2-M4XD', install: 'inst-a' });
+    expect(
+      (
+        (
+          await t.app.inject({ method: 'GET', url: '/api/v2/launcher/dev/crashes?kind=errors', headers: dev })
+        ).json() as any
+      ).total,
+    ).toBe(0);
+
+    const one = (
+      await t.app.inject({ method: 'GET', url: '/api/v2/launcher/dev/crashes/SML-7KQ2-M4XD', headers: dev })
+    ).json() as any;
+    expect(one.logs.errors).toBe('line 1\nline 2');
   });
 });
 

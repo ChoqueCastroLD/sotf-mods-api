@@ -291,7 +291,184 @@ export const LauncherCrashDTO = dto(
   },
 );
 
+// ── Launcher developer access (read-only, shared secret) ──────────────────────────────────────
+
+const devBase = `${base}/dev`;
+
+export const LauncherDevCrashesDTO = dto(
+  'LauncherDevCrashesDTO',
+  z.object({
+    range: z.enum(LAUNCHER_RANGES),
+    total: Count.describe('Reports matching the filters in the range'),
+    firstErrors: z
+      .array(
+        z.object({
+          firstError: z.string(),
+          count: Count,
+          installs: Count,
+          lastAt: IsoDateTime,
+          codes: z.array(z.string()).describe('Up to 5 report codes with this first error, newest first'),
+        }),
+      )
+      .describe('Reports grouped by their first error, most repeated first (top 50)'),
+    suspects: z.array(z.object({ mod: z.string(), crashes: Count, installs: Count })),
+    items: z.array(CrashSummary.extend({ install: z.string().nullable(), os: z.string().nullable() })),
+  }),
+  {
+    description: 'Launcher crash and error reports for the launcher developer: grouped by first error and listed.',
+    examples: [
+      {
+        range: '30d',
+        total: 14,
+        firstErrors: [
+          {
+            firstError: 'NullReferenceException in BringThePrinter.Plugin.OnUpdate',
+            count: 6,
+            installs: 4,
+            lastAt: '2026-12-16T18:00:00.000Z',
+            codes: ['SML-7KQ2-M4XD'],
+          },
+        ],
+        suspects: [{ mod: 'BringThePrinter', crashes: 4, installs: 3 }],
+        items: [
+          {
+            code: 'SML-7KQ2-M4XD',
+            kind: 'crash',
+            createdAt: '2026-12-16T18:00:00.000Z',
+            launcher: '1.6.3',
+            profileKind: 'modpack',
+            errorCount: 3,
+            firstError: 'NullReferenceException',
+            suspects: ['BringThePrinter'],
+            install: '6f1c2a9e4b7d',
+            os: 'Windows 10.0.26100',
+          },
+        ],
+      },
+    ],
+  },
+);
+
+export const LauncherDevErrorsDTO = dto(
+  'LauncherDevErrorsDTO',
+  z.object({
+    range: z.enum(LAUNCHER_RANGES),
+    groups: z
+      .array(
+        z.object({
+          where: z.string(),
+          reason: z.string(),
+          count: Count,
+          installs: Count,
+          firstAt: IsoDateTime,
+          lastAt: IsoDateTime,
+          versions: z.array(z.string()).describe('Launcher versions that sent it'),
+        }),
+      )
+      .describe('Error events grouped by place and reason, most repeated first (top 200)'),
+    items: z
+      .array(
+        z.object({
+          at: IsoDateTime,
+          install: z.string(),
+          session: z.string(),
+          launcher: z.string().nullable(),
+          where: z.string(),
+          reason: z.string(),
+        }),
+      )
+      .describe('The newest error events matching the filters'),
+  }),
+  {
+    description: 'Launcher error events for the launcher developer: grouped and the newest ones.',
+    examples: [
+      {
+        range: '30d',
+        groups: [
+          {
+            where: 'join',
+            reason: 'timeout',
+            count: 12,
+            installs: 9,
+            firstAt: '2026-12-10T18:00:00.000Z',
+            lastAt: '2026-12-16T18:00:00.000Z',
+            versions: ['1.6.3'],
+          },
+        ],
+        items: [
+          {
+            at: '2026-12-16T18:00:00.000Z',
+            install: '6f1c2a9e4b7d',
+            session: 'a1b2',
+            launcher: '1.6.3',
+            where: 'join',
+            reason: 'timeout',
+          },
+        ],
+      },
+    ],
+  },
+);
+
+const devRead = {
+  owner: 'WP-LNCH',
+  method: 'GET',
+  auth: 'public',
+  errors: ['UNAUTHENTICATED', 'NOT_FOUND', 'RATE_LIMITED'],
+  cache: cache.noStore,
+} as const;
+const DEV_NOTE = 'Needs `Authorization: Bearer <launcher developer token>` (given by the site owner).';
+
 export const launcherEndpoints = {
+  devStats: defineEndpoint({
+    ...devRead,
+    id: 'launcher.devStats',
+    path: `${devBase}/stats`,
+    summary: 'Launcher usage, errors and crashes (launcher developer)',
+    description: `The same numbers as the admin dashboard. ${DEV_NOTE}`,
+    query: z.object({ range: z.enum(LAUNCHER_RANGES).default('30d') }),
+    response: LauncherStatsDTO,
+  }),
+  devErrors: defineEndpoint({
+    ...devRead,
+    id: 'launcher.devErrors',
+    path: `${devBase}/errors`,
+    summary: 'Launcher error events, grouped and newest (launcher developer)',
+    description: `Filter with \`where\`, \`q\` (text inside the reason) and \`launcher\` (exact version). ${DEV_NOTE}`,
+    query: z.object({
+      range: z.enum(LAUNCHER_RANGES).default('30d'),
+      where: z.string().trim().max(32).optional(),
+      q: z.string().trim().max(100).optional(),
+      launcher: z.string().trim().max(32).optional(),
+      limit: z.coerce.number().int().min(1).max(500).default(100),
+    }),
+    response: LauncherDevErrorsDTO,
+  }),
+  devCrashes: defineEndpoint({
+    ...devRead,
+    id: 'launcher.devCrashes',
+    path: `${devBase}/crashes`,
+    summary: 'Launcher crash reports, grouped and listed (launcher developer)',
+    description: `Filter with \`kind\` (crash, errors), \`suspect\` (mod id), \`q\` (text inside the first error) and \`launcher\` (exact version). Logs come with one report: \`GET /launcher/dev/crashes/{code}\`. ${DEV_NOTE}`,
+    query: z.object({
+      range: z.enum(LAUNCHER_RANGES).default('30d'),
+      kind: z.enum(['crash', 'errors']).optional(),
+      suspect: z.string().trim().max(64).optional(),
+      q: z.string().trim().max(100).optional(),
+      launcher: z.string().trim().max(32).optional(),
+      limit: z.coerce.number().int().min(1).max(500).default(100),
+    }),
+    response: LauncherDevCrashesDTO,
+  }),
+  devCrash: defineEndpoint({
+    ...devRead,
+    id: 'launcher.devCrash',
+    path: `${devBase}/crashes/:code`,
+    summary: 'One crash report with its logs (launcher developer)',
+    description: DEV_NOTE,
+    params: z.object({ code: CrashCode }),
+    response: LauncherCrashDTO,
+  }),
   telemetry: defineEndpoint({
     id: 'launcher.telemetry',
     owner: 'WP-LNCH',

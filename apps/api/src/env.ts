@@ -106,6 +106,8 @@ export const apiEnvSchema = z.object({
   DISCORD_CLIENT_SECRET: envOptional,
   /** Link with Hub of the Forest (`GET /me/hub-link`): secret shared with Hub; off when empty. */
   HUB_LINK_SECRET: envOptional,
+  /** Read-only access of the launcher developer to launcher errors and crash reports (`/launcher/dev/*`); off when empty. */
+  LAUNCHER_DEV_TOKEN: envOptional,
   /** Hub's link page (default https://huboftheforest.com/linksotfmods). */
   HUB_LINK_URL: envOptional,
   OPENAI_API_KEY: envOptional,

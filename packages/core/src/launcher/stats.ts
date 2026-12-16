@@ -2,7 +2,13 @@
  * Admin «Launcher» dashboard (`GET /admin/launcher`, `GET /admin/launcher/crashes/{code}`): read
  * straight from the telemetry tables (90 days at most, so no rollup). Days are UTC.
  */
-import type { LAUNCHER_RANGES, LauncherCrashDTO, LauncherStatsDTO } from '@sotf/contracts/launcher';
+import type {
+  LAUNCHER_RANGES,
+  LauncherCrashDTO,
+  LauncherDevCrashesDTO,
+  LauncherDevErrorsDTO,
+  LauncherStatsDTO,
+} from '@sotf/contracts/launcher';
 import { sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { utcDay } from '../kernel/clock.ts';
@@ -261,5 +267,131 @@ export async function launcherCrash(ctx: Ctx, code: string): Promise<Crash> {
       unityCrash: typeof logs.unityCrash === 'string' ? logs.unityCrash : '',
     },
     otherReports: n(row.other_reports),
+  };
+}
+
+// ── Launcher developer access ─────────────────────────────────────────────────────────────────
+
+type DevCrashes = z.infer<typeof LauncherDevCrashesDTO>;
+type DevErrors = z.infer<typeof LauncherDevErrorsDTO>;
+
+function sinceOf(ctx: Ctx, range: Range): Date {
+  return new Date(ctx.clock.now().getTime() - RANGE_DAYS[range] * DAY_MS);
+}
+
+const like = (text: string) => `%${text.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
+
+export interface DevErrorsQuery {
+  range: Range;
+  where?: string | undefined;
+  q?: string | undefined;
+  launcher?: string | undefined;
+  limit: number;
+}
+
+/** `GET /launcher/dev/errors`: error events grouped by place and reason, and the newest ones. */
+export async function launcherDevErrors(ctx: Ctx, query: DevErrorsQuery): Promise<DevErrors> {
+  const conditions = [sql`"type" = 'error'`, sql`"at" >= ${sinceOf(ctx, query.range)}`];
+  if (query.where) conditions.push(sql`"data"->>'where' = ${query.where}`);
+  if (query.q) conditions.push(sql`"data"->>'reason' ILIKE ${like(query.q)}`);
+  if (query.launcher) conditions.push(sql`"launcher" = ${query.launcher}`);
+  const filter = sql.join(conditions, sql` AND `);
+  const [groups, items] = await Promise.all([
+    rows<Record<string, unknown>>(
+      ctx,
+      sql`
+      SELECT coalesce("data"->>'where', 'unknown') AS "where", coalesce("data"->>'reason', 'unknown') AS reason,
+             count(*) AS count, count(DISTINCT "install") AS installs, min("at") AS first_at, max("at") AS last_at,
+             array_remove(array_agg(DISTINCT "launcher"), NULL) AS versions
+        FROM "launcher_events" WHERE ${filter}
+       GROUP BY 1, 2 ORDER BY 3 DESC, 6 DESC LIMIT 200`,
+    ),
+    rows<Record<string, unknown>>(
+      ctx,
+      sql`
+      SELECT "at", "install", "session", "launcher", coalesce("data"->>'where', 'unknown') AS "where",
+             coalesce("data"->>'reason', 'unknown') AS reason
+        FROM "launcher_events" WHERE ${filter} ORDER BY "at" DESC LIMIT ${query.limit}`,
+    ),
+  ]);
+  return {
+    range: query.range,
+    groups: groups.map((r) => ({
+      where: String(r.where),
+      reason: String(r.reason),
+      count: n(r.count),
+      installs: n(r.installs),
+      firstAt: iso(r.first_at),
+      lastAt: iso(r.last_at),
+      versions: Array.isArray(r.versions) ? (r.versions as string[]) : [],
+    })),
+    items: items.map((r) => ({
+      at: iso(r.at),
+      install: String(r.install),
+      session: String(r.session ?? ''),
+      launcher: (r.launcher as string | null) ?? null,
+      where: String(r.where),
+      reason: String(r.reason),
+    })),
+  };
+}
+
+export interface DevCrashesQuery {
+  range: Range;
+  kind?: 'crash' | 'errors' | undefined;
+  suspect?: string | undefined;
+  q?: string | undefined;
+  launcher?: string | undefined;
+  limit: number;
+}
+
+/** `GET /launcher/dev/crashes`: reports grouped by first error and by suspect mod, and the newest ones. */
+export async function launcherDevCrashes(ctx: Ctx, query: DevCrashesQuery): Promise<DevCrashes> {
+  const conditions = [sql`"createdAt" >= ${sinceOf(ctx, query.range)}`];
+  if (query.kind) conditions.push(sql`"kind" = ${query.kind}`);
+  if (query.suspect) conditions.push(sql`${query.suspect} = ANY("suspects")`);
+  if (query.q) conditions.push(sql`"firstError" ILIKE ${like(query.q)}`);
+  if (query.launcher) conditions.push(sql`"launcher" = ${query.launcher}`);
+  const filter = sql.join(conditions, sql` AND `);
+  const [total, firstErrors, suspects, items] = await Promise.all([
+    rows<{ c: unknown }>(ctx, sql`SELECT count(*) AS c FROM "launcher_crash_reports" WHERE ${filter}`),
+    rows<Record<string, unknown>>(
+      ctx,
+      sql`
+      SELECT coalesce("firstError", '') AS first_error, count(*) AS count, count(DISTINCT "install") AS installs,
+             max("createdAt") AS last_at, (array_agg("code" ORDER BY "createdAt" DESC))[1:5] AS codes
+        FROM "launcher_crash_reports" WHERE ${filter}
+       GROUP BY 1 ORDER BY 2 DESC, 4 DESC LIMIT 50`,
+    ),
+    rows<Record<string, unknown>>(
+      ctx,
+      sql`
+      SELECT s AS mod, count(*) AS crashes, count(DISTINCT "install") AS installs
+        FROM "launcher_crash_reports", unnest("suspects") s
+       WHERE ${filter} GROUP BY 1 ORDER BY 2 DESC LIMIT 50`,
+    ),
+    rows<Record<string, unknown>>(
+      ctx,
+      sql`
+      SELECT "code", "kind", "createdAt", "launcher", "profileKind", "errorCount", "firstError", "suspects", "install", "os"
+        FROM "launcher_crash_reports" WHERE ${filter} ORDER BY "createdAt" DESC LIMIT ${query.limit}`,
+    ),
+  ]);
+  return {
+    range: query.range,
+    total: n(total[0]?.c),
+    firstErrors: firstErrors.map((r) => ({
+      firstError: String(r.first_error),
+      count: n(r.count),
+      installs: n(r.installs),
+      lastAt: iso(r.last_at),
+      codes: Array.isArray(r.codes) ? (r.codes as string[]) : [],
+    })),
+    suspects: suspects.map((r) => ({ mod: String(r.mod), crashes: n(r.crashes), installs: n(r.installs) })),
+    items: items.map((r) => ({
+      ...crashSummary(r),
+      install: (r.install as string | null) ?? null,
+      os: (r.os as string | null) ?? null,
+    })),
   };
 }
