@@ -17,6 +17,7 @@ import { initSignalsBell } from '../../islands/signals/mount.ts';
 import { initAccountHint } from '../../scripts/account-hint.ts';
 import { initDisplayPreferences } from '../../scripts/account-settings.ts';
 import { initBeacon } from '../../scripts/beacon.ts';
+import { initLauncherMissing } from '../../scripts/launcher-missing.ts';
 import { initReloginBanner } from '../../scripts/legacy-cleanup.ts';
 import { initLocalTime } from '../../scripts/local-time.ts';
 import { initLocalePreference } from '../../scripts/locale-pref.ts';
@@ -75,6 +76,7 @@ export function boot(): void {
   safely(() => initChrome());
   safely(() => initSheets());
   safely(() => initInstall());
+  safely(() => initLauncherMissing());
   safely(() => initPullToRefresh());
   safely(() => initReloginBanner());
   safely(() => initViewTransitions());

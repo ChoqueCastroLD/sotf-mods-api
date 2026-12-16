@@ -14,6 +14,7 @@ export * from './v2/community.ts';
 export * from './v2/compat.ts';
 export * from './v2/content.ts';
 export * from './v2/gamification.ts';
+export * from './v2/launcher.ts';
 export * from './v2/migrations.ts';
 export * from './v2/moderation.ts';
 export * from './v2/notifications.ts';

@@ -55,6 +55,7 @@ import { Route as ModerationAdminAnnouncementsRouteImport } from './routes/moder
 import { Route as ModerationAdminEcosystemRouteImport } from './routes/moderation/admin/ecosystem.tsx'
 import { Route as ModerationAdminGameBuildsRouteImport } from './routes/moderation/admin/game-builds.tsx'
 import { Route as ModerationAdminIntegrationsRouteImport } from './routes/moderation/admin/integrations.tsx'
+import { Route as ModerationAdminLauncherRouteImport } from './routes/moderation/admin/launcher.tsx'
 import { Route as ModerationAdminOperationsRouteImport } from './routes/moderation/admin/operations.tsx'
 import { Route as ModerationAdminPerformanceRouteImport } from './routes/moderation/admin/performance.tsx'
 import { Route as ModerationAdminRecategorizeRouteImport } from './routes/moderation/admin/recategorize.tsx'
@@ -303,6 +304,11 @@ const ModerationAdminIntegrationsRoute =
     path: '/integrations',
     getParentRoute: () => ModerationAdminRouteRoute,
   } as any)
+const ModerationAdminLauncherRoute = ModerationAdminLauncherRouteImport.update({
+  id: '/launcher',
+  path: '/launcher',
+  getParentRoute: () => ModerationAdminRouteRoute,
+} as any)
 const ModerationAdminOperationsRoute =
   ModerationAdminOperationsRouteImport.update({
     id: '/operations',
@@ -415,6 +421,7 @@ export interface FileRoutesByFullPath {
   '/moderation/admin/ecosystem': typeof ModerationAdminEcosystemRoute
   '/moderation/admin/game-builds': typeof ModerationAdminGameBuildsRoute
   '/moderation/admin/integrations': typeof ModerationAdminIntegrationsRoute
+  '/moderation/admin/launcher': typeof ModerationAdminLauncherRoute
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
@@ -470,6 +477,7 @@ export interface FileRoutesByTo {
   '/moderation/admin/ecosystem': typeof ModerationAdminEcosystemRoute
   '/moderation/admin/game-builds': typeof ModerationAdminGameBuildsRoute
   '/moderation/admin/integrations': typeof ModerationAdminIntegrationsRoute
+  '/moderation/admin/launcher': typeof ModerationAdminLauncherRoute
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
@@ -532,6 +540,7 @@ export interface FileRoutesById {
   '/moderation/admin/ecosystem': typeof ModerationAdminEcosystemRoute
   '/moderation/admin/game-builds': typeof ModerationAdminGameBuildsRoute
   '/moderation/admin/integrations': typeof ModerationAdminIntegrationsRoute
+  '/moderation/admin/launcher': typeof ModerationAdminLauncherRoute
   '/moderation/admin/operations': typeof ModerationAdminOperationsRoute
   '/moderation/admin/performance': typeof ModerationAdminPerformanceRoute
   '/moderation/admin/recategorize': typeof ModerationAdminRecategorizeRoute
@@ -595,6 +604,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/ecosystem'
     | '/moderation/admin/game-builds'
     | '/moderation/admin/integrations'
+    | '/moderation/admin/launcher'
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
@@ -650,6 +660,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/ecosystem'
     | '/moderation/admin/game-builds'
     | '/moderation/admin/integrations'
+    | '/moderation/admin/launcher'
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
@@ -711,6 +722,7 @@ export interface FileRouteTypes {
     | '/moderation/admin/ecosystem'
     | '/moderation/admin/game-builds'
     | '/moderation/admin/integrations'
+    | '/moderation/admin/launcher'
     | '/moderation/admin/operations'
     | '/moderation/admin/performance'
     | '/moderation/admin/recategorize'
@@ -1064,6 +1076,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ModerationAdminIntegrationsRouteImport
       parentRoute: typeof ModerationAdminRouteRoute
     }
+    '/moderation/admin/launcher': {
+      id: '/moderation/admin/launcher'
+      path: '/launcher'
+      fullPath: '/moderation/admin/launcher'
+      preLoaderRoute: typeof ModerationAdminLauncherRouteImport
+      parentRoute: typeof ModerationAdminRouteRoute
+    }
     '/moderation/admin/operations': {
       id: '/moderation/admin/operations'
       path: '/operations'
@@ -1221,6 +1240,7 @@ interface ModerationAdminRouteRouteChildren {
   ModerationAdminEcosystemRoute: typeof ModerationAdminEcosystemRoute
   ModerationAdminGameBuildsRoute: typeof ModerationAdminGameBuildsRoute
   ModerationAdminIntegrationsRoute: typeof ModerationAdminIntegrationsRoute
+  ModerationAdminLauncherRoute: typeof ModerationAdminLauncherRoute
   ModerationAdminOperationsRoute: typeof ModerationAdminOperationsRoute
   ModerationAdminPerformanceRoute: typeof ModerationAdminPerformanceRoute
   ModerationAdminRecategorizeRoute: typeof ModerationAdminRecategorizeRoute
@@ -1236,6 +1256,7 @@ const ModerationAdminRouteRouteChildren: ModerationAdminRouteRouteChildren = {
   ModerationAdminEcosystemRoute: ModerationAdminEcosystemRoute,
   ModerationAdminGameBuildsRoute: ModerationAdminGameBuildsRoute,
   ModerationAdminIntegrationsRoute: ModerationAdminIntegrationsRoute,
+  ModerationAdminLauncherRoute: ModerationAdminLauncherRoute,
   ModerationAdminOperationsRoute: ModerationAdminOperationsRoute,
   ModerationAdminPerformanceRoute: ModerationAdminPerformanceRoute,
   ModerationAdminRecategorizeRoute: ModerationAdminRecategorizeRoute,

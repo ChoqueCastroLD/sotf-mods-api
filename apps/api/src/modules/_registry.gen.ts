@@ -21,6 +21,7 @@ import followsModule from './follows/index.ts';
 import jamsModule from './jams/index.ts';
 import kitSocialModule from './kit-social/index.ts';
 import kitsModule from './kits/index.ts';
+import launcherModule from './launcher/index.ts';
 import legacyModule from './legacy/index.ts';
 import logsModule from './logs/index.ts';
 import markdownPreviewModule from './markdown-preview/index.ts';
@@ -67,6 +68,7 @@ export const modules = [
   jamsModule,
   kitSocialModule,
   kitsModule,
+  launcherModule,
   legacyModule,
   logsModule,
   markdownPreviewModule,

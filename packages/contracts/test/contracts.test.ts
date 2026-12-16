@@ -347,6 +347,7 @@ describe('endpoint contracts', () => {
         'kits',
         'legacy',
         'logs',
+        'launcher',
         'me',
         'modKnowledge',
         'moderation',

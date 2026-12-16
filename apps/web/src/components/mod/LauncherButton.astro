@@ -5,7 +5,7 @@
  * SotF Mods Manager is kept, so the launcher answers the same links). «Needs SotF Mods Launcher»
  * under it links to `/launcher`. Only for approved Sons of the Forest mods and builds with a
  * downloadable latest version; hidden on phones (Windows only). Clicks are counted by the beacon
- * (`manager_open_click`).
+ * (`manager_open_click`). Without the launcher, `scripts/launcher-missing.ts` points to `/launcher`.
  */
 import { m } from '@sotf/i18n/messages';
 import { buttonClasses } from '@sotf/ui/button';
@@ -31,6 +31,9 @@ const show = approved && mod.game === 'sotf' && mod.latestVersion?.status === 'a
       <a
         href={launcherLink(kind, mod.userHandle, mod.slug)}
         data-manager-placement={kind}
+        data-launcher-missing={m.launcher_missing()}
+        data-launcher-missing-cta={m.launcher_missing_cta()}
+        data-launcher-missing-href={href(LAUNCHER.path, Astro.locals.locale)}
         class={buttonClasses({ variant: 'secondary', size: 'md' })}
       >
         <Icon icon={MonitorDown} size={16} />

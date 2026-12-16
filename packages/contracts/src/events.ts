@@ -161,8 +161,10 @@ export const ANALYTICS_EVENT_KINDS = [
   'manager_download_click',
   /** «Install with SotF Mods Manager» / «Open in SotF Mods Manager» (`sotfmm://` links). */
   'manager_open_click',
-  /** Server: first request of a SotF Mods Manager install in the day (props: `version`). */
+  /** Server: first request of a SotF Mods Manager or Launcher install in the day (props: `version`, `app`). */
   'manager_active',
+  /** Server: first request of the SotF Mods Launcher installer in the day (props: `version`). */
+  'launcher_setup',
   /** Server: a modpack `.sotfprofile` was downloaded. */
   'modpack_download',
 ] as const;
@@ -176,6 +178,7 @@ export const SERVER_ONLY_EVENT_KINDS: readonly AnalyticsEventKind[] = [
   'email_verified',
   'version_publish',
   'manager_active',
+  'launcher_setup',
   'modpack_download',
 ];
 

@@ -3,7 +3,7 @@ export type Launcher_Install_1Inputs = {};
 /**
 * | output |
 * | --- |
-* | "Download the zip with the button above." |
+* | "Download the installer with the button above." |
 *
 * @param {Launcher_Install_1Inputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

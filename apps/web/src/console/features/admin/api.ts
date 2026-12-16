@@ -182,6 +182,27 @@ export const trafficQuery = (range: TrafficRange) =>
     staleTime: 5 * 60_000,
   });
 
+export type LauncherRange = '7d' | '30d' | '90d';
+export type LauncherStats = Awaited<ReturnType<typeof api.launcher.adminStats>>;
+export type LauncherCrash = Awaited<ReturnType<typeof api.launcher.adminCrash>>;
+
+/** Launcher dashboard (read live from the telemetry tables). */
+export const launcherStatsQuery = (range: LauncherRange) =>
+  queryOptions({
+    queryKey: ['admin', 'launcher', range] as const,
+    queryFn: ({ signal }) => api.launcher.adminStats({ query: { range } }, { signal }),
+    staleTime: 60_000,
+  });
+
+/** One crash report by its `SML-…` code. */
+export const launcherCrashQuery = (code: string) =>
+  queryOptions({
+    queryKey: ['admin', 'launcher', 'crash', code] as const,
+    queryFn: ({ signal }) => api.launcher.adminCrash({ params: { code } }, { signal }),
+    staleTime: 60_000,
+    retry: false,
+  });
+
 export const rumQuery = (range: RumRange) =>
   queryOptions({
     queryKey: adminKeys.rum(range),

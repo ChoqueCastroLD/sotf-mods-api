@@ -172,7 +172,7 @@ function whenActivated(run: () => void): void {
 
 /**
  * SotF Mods Manager clicks: download links (`data-manager-cta="<placement>"`) and `sotfmm://` links
- * (one-click install of a mod or a modpack). Delegated, so links rendered later count too.
+ * (one-click install of a mod, a modpack or joining a server). Delegated, so links rendered later count too.
  */
 function trackManagerClicks(): void {
   document.addEventListener(
@@ -182,7 +182,7 @@ function trackManagerClicks(): void {
       if (!(link instanceof HTMLAnchorElement)) return;
       const placement = clip(link.dataset.managerCta ?? link.dataset.managerPlacement ?? 'other', 40);
       if (link.href.startsWith('sotfmm:')) {
-        const kind = link.href.startsWith('sotfmm://modpack/') ? 'modpack' : 'mod';
+        const kind = /^sotfmm:\/\/(modpack|server)\//.exec(link.href)?.[1] ?? 'mod';
         track('manager_open_click', { ...pageEntity(), props: { placement, kind } });
       } else {
         track('manager_download_click', { props: { placement } });

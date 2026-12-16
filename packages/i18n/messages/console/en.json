@@ -84,5 +84,6 @@
   "console_nav_manager": "SotF Mods Launcher",
   "console_nav_traffic": "Traffic",
   "console_nav_api": "API",
-  "console_nav_servers": "Servers"
+  "console_nav_servers": "Servers",
+  "console_nav_launcher": "Launcher"
 }

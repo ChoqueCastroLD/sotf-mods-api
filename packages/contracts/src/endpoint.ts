@@ -66,6 +66,13 @@ export const RATE_LIMITS = {
     key: 'ip',
     extra: 'plus 1 heartbeat per 20 s per server and 10 active servers per IP',
   },
+  launcherTelemetry: {
+    max: 30,
+    window: '1 minute',
+    key: 'ip',
+    extra: 'the launcher keeps refused batches and retries',
+  },
+  launcherCrash: { max: 20, window: '1 hour', key: 'ip' },
   kitsWrite: { max: 60, window: '1 hour', key: 'user' },
   markdownPreview: { max: 30, window: '1 minute', key: 'user' },
   kelvinseek: { max: 20, window: '1 minute', key: 'chat', extra: '300/day per chat_id + IP and a global daily budget' },

@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Launcher_Install_3Inputs */
 
 const en_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Extract everything from the zip into that folder. If Windows asks, replace the existing files.`)
+	return /** @type {LocalizedString} */ (`Press Play in Steam. The launcher opens.`)
 };
 
 const es_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Extrae todo el contenido del zip en esa carpeta. Si Windows lo pregunta, reemplaza los archivos existentes.`)
+	return /** @type {LocalizedString} */ (`Pulsa Play en Steam. Se abre el launcher.`)
 };
 
 const de_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Entpacke den gesamten Inhalt des Zips in diesen Ordner. Wenn Windows fragt, ersetze die vorhandenen Dateien.`)
+	return /** @type {LocalizedString} */ (`Drücke in Steam auf Play. Der Launcher öffnet sich.`)
 };
 
 const fr_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Extrayez tout le contenu du zip dans ce dossier. Si Windows le demande, remplacez les fichiers existants.`)
+	return /** @type {LocalizedString} */ (`Appuyez sur Play dans Steam. Le launcher s’ouvre.`)
 };
 
 const it_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Estrai tutto il contenuto dello zip in quella cartella. Se Windows lo chiede, sostituisci i file esistenti.`)
+	return /** @type {LocalizedString} */ (`Premi Play su Steam. Si apre il launcher.`)
 };
 
 const nl_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pak alles uit de zip uit in die map. Vraagt Windows erom, vervang dan de bestaande bestanden.`)
+	return /** @type {LocalizedString} */ (`Druk in Steam op Play. De launcher opent.`)
 };
 
 const pl_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Wypakuj całą zawartość pliku zip do tego folderu. Jeśli Windows zapyta, zastąp istniejące pliki.`)
+	return /** @type {LocalizedString} */ (`Kliknij Play w Steam. Otworzy się launcher.`)
 };
 
 const pt_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Extraia todo o conteúdo do zip nessa pasta. Se o Windows perguntar, substitua os arquivos existentes.`)
+	return /** @type {LocalizedString} */ (`Clique em Play na Steam. O launcher abre.`)
 };
 
 const ru_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Распакуйте всё содержимое архива в эту папку. Если Windows спросит, замените существующие файлы.`)
+	return /** @type {LocalizedString} */ (`Нажмите Play в Steam. Откроется лаунчер.`)
 };
 
 const sv_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Packa upp allt från zip-filen till den mappen. Om Windows frågar ersätter du de befintliga filerna.`)
+	return /** @type {LocalizedString} */ (`Tryck på Play i Steam. Launchern öppnas.`)
 };
 
 const tr_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Zip dosyasındaki her şeyi bu klasöre çıkar. Windows sorarsa mevcut dosyaların üzerine yaz.`)
+	return /** @type {LocalizedString} */ (`Steam'de Play'e bas. Başlatıcı açılır.`)
 };
 
 const zh_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`把 zip 中的所有内容解压到这个文件夹。如果 Windows 询问，请替换现有文件。`)
+	return /** @type {LocalizedString} */ (`在 Steam 中点击 Play，启动器随即打开。`)
 };
 
 const ja_launcher_install_3 = /** @type {(inputs: Launcher_Install_3Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`zip の中身をすべてそのフォルダに展開します。Windows に確認されたら、既存のファイルを置き換えてください。`)
+	return /** @type {LocalizedString} */ (`Steam で Play を押します。ランチャーが開きます。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Extract everything from the zip into that folder. If Windows asks, replace the existing files." |
+* | "Press Play in Steam. The launcher opens." |
 *
 * @param {Launcher_Install_3Inputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

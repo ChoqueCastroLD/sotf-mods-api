@@ -17,6 +17,7 @@ import indexnowJobs from './indexnow/index.ts';
 import inspectionJobs from './inspection/index.ts';
 import jamsJobs from './jams/index.ts';
 import kelvinseekJobs from './kelvinseek/index.ts';
+import launcherJobs from './launcher/index.ts';
 import legacyCountersJobs from './legacy-counters/index.ts';
 import legacyMentionsJobs from './legacy-mentions/index.ts';
 import logsJobs from './logs/index.ts';
@@ -50,6 +51,7 @@ export const jobGroups = [
   inspectionJobs,
   jamsJobs,
   kelvinseekJobs,
+  launcherJobs,
   legacyCountersJobs,
   legacyMentionsJobs,
   logsJobs,

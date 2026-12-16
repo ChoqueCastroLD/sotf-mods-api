@@ -7,8 +7,8 @@
  * - page views: `total`, `type` (page type from the path), `country`, `device`, `referrer`,
  *   `locale`, `auth` (`member` / `guest`), `page` (the 100 most viewed paths of the day);
  * - `event`: beacon and server events (manager clicks, download clicks, searches, modpack downloads);
- * - `manager` (`active`, `downloads`, `api_calls`) and `manager_version`: SotF Mods Manager, told
- *   apart by its `SotfModsManager/<version>` User-Agent;
+ * - `manager` (`active`, `downloads`, `api_calls`) and `manager_version`: SotF Mods Manager and
+ *   Launcher, told apart by their User-Agent (launcher versions start with `launcher `);
  * - `downloads`: mod downloads per channel (+ `all`); `content`: new members, mods and versions.
  */
 import type { Database } from '@sotf/db';
@@ -22,8 +22,20 @@ import { visitorHash } from './ingest.ts';
 /** Handles that may open the owner dashboard (the site owner only). */
 export const SITE_OWNER_HANDLES: readonly string[] = ['shokocc'];
 
-/** User-Agent prefix of SotF Mods Manager (`SotfModsManager/0.7.0`). */
-export const MANAGER_UA = /^SotfModsManager\/([\w.+-]{1,32})/i;
+/**
+ * User-Agent prefixes of the desktop apps: SotF Mods Manager (`SotfModsManager/0.7.0`), SotF Mods
+ * Launcher (`SotfModsLauncher/1.6.3`) and its installer (`SotfModsLauncherSetup/1.0.0`).
+ */
+export const MANAGER_UA = /^Sotf(ModsManager|ModsLauncherSetup|ModsLauncher)\/([\w.+-]{1,32})/i;
+
+/** Which app a desktop User-Agent belongs to, or null. */
+export function desktopAppOf(userAgent: string): { app: 'manager' | 'launcher' | 'setup'; version: string } | null {
+  const match = MANAGER_UA.exec(userAgent.trim());
+  if (!match?.[1] || !match[2]) return null;
+  const name = match[1].toLowerCase();
+  const app = name === 'modsmanager' ? 'manager' : name === 'modslaunchersetup' ? 'setup' : 'launcher';
+  return { app, version: match[2] };
+}
 
 /** Beacon and server events counted per day in the `event` dimension. */
 export const TRAFFIC_EVENT_KINDS = [
@@ -36,18 +48,18 @@ export const TRAFFIC_EVENT_KINDS = [
 ] as const;
 
 /**
- * Records the first request of a SotF Mods Manager install in the UTC day (`manager_active`, with
- * its version). `seen` keeps the visitor hashes already recorded by this process today, so a busy
- * launcher costs one insert a day; several API processes may each insert once (the report counts
- * distinct hashes).
+ * Records the first request of a desktop app install in the UTC day: `manager_active` (props
+ * `version`, `app` = manager or launcher) or, for the launcher installer, `launcher_setup` (new
+ * installs). `seen` keeps the visitor hashes already recorded by this process today, so a busy app
+ * costs one insert a day; several API processes may each insert once (reports count distinct hashes).
  */
 export async function recordManagerActive(
   ctx: Ctx,
   userAgent: string,
   seen: { day: string; hashes: Set<string> },
 ): Promise<boolean> {
-  const version = MANAGER_UA.exec(userAgent.trim())?.[1];
-  if (!version || !ctx.ip) return false;
+  const desktop = desktopAppOf(userAgent);
+  if (!desktop || !ctx.ip) return false;
   const now = ctx.clock.now();
   const day = utcDay(now);
   if (seen.day !== day) {
@@ -57,10 +69,12 @@ export async function recordManagerActive(
   const hash = visitorHash(ctx.appSecret, ctx.ip, userAgent.trim().slice(0, 512), day);
   if (seen.hashes.has(hash) || seen.hashes.size > 100_000) return false;
   seen.hashes.add(hash);
+  const kind = desktop.app === 'setup' ? 'launcher_setup' : 'manager_active';
+  const props = desktop.app === 'setup' ? { version: desktop.version } : { version: desktop.version, app: desktop.app };
   await ctx.db.execute(sql`
     INSERT INTO "AnalyticsEvent" ("ts", "kind", "path", "country", "device", "visitorHash", "props")
-    VALUES (${now.toISOString()}::timestamptz, 'manager_active', '/', ${ctx.country}, 'desktop', ${hash},
-            ${JSON.stringify({ version })}::jsonb)`);
+    VALUES (${now.toISOString()}::timestamptz, ${kind}, '/', ${ctx.country}, 'desktop', ${hash},
+            ${JSON.stringify(props)}::jsonb)`);
   return true;
 }
 
@@ -148,7 +162,8 @@ export async function rollupTrafficDay(exec: Database, day: string): Promise<voi
          WHERE "kind" = 'manager_active' AND "ts" >= ${from}::timestamptz AND "ts" < ${to}::timestamptz
         HAVING count(*) > 0
         UNION ALL
-        SELECT 'manager_version', coalesce("props"->>'version', '?'), count(*), count(DISTINCT "visitorHash")
+        SELECT 'manager_version',
+               CASE WHEN "props"->>'app' = 'launcher' THEN 'launcher ' ELSE '' END || coalesce("props"->>'version', '?'), count(*), count(DISTINCT "visitorHash")
           FROM "AnalyticsEvent"
          WHERE "kind" = 'manager_active' AND "ts" >= ${from}::timestamptz AND "ts" < ${to}::timestamptz
          GROUP BY 2

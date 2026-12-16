@@ -3,7 +3,7 @@ export type Launcher_Install_3Inputs = {};
 /**
 * | output |
 * | --- |
-* | "Extract everything from the zip into that folder. If Windows asks, replace the existing files." |
+* | "Press Play in Steam. The launcher opens." |
 *
 * @param {Launcher_Install_3Inputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

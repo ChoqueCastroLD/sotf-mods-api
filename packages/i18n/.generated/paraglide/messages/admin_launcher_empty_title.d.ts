@@ -1,16 +1,16 @@
 export type LocalizedString = import('../runtime.js').LocalizedString;
-export type Launcher_Install_4Inputs = {};
+export type Admin_Launcher_Empty_TitleInputs = {};
 /**
 * | output |
 * | --- |
-* | "Press Play in Steam. The launcher opens." |
+* | "No launcher data yet" |
 *
-* @param {Launcher_Install_4Inputs} inputs
+* @param {Admin_Launcher_Empty_TitleInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
 * @returns {LocalizedString}
 */
-export declare const launcher_install_4: ((inputs?: Launcher_Install_4Inputs, options?: {
+export declare const admin_launcher_empty_title: ((inputs?: Admin_Launcher_Empty_TitleInputs, options?: {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
-}) => LocalizedString) & import('../runtime.js').MessageMetadata<Launcher_Install_4Inputs, {
+}) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Launcher_Empty_TitleInputs, {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
 }, {}>;

@@ -40,13 +40,23 @@ export const LAUNCHER = {
   name: 'SotF Mods Launcher',
   /** The site page (download, install steps, coming from the manager). */
   path: '/launcher',
-  /** Always the zip of the latest release (`pages/launcher/download.ts` resolves the asset). */
+  /** Always the installer of the latest release (`pages/launcher/download.ts` redirects to `setupUrl`). */
   downloadPath: '/launcher/download',
+  /** Fixed GitHub URL of the newest installer: finds the game, installs Visual C++, downloads the launcher. */
+  setupUrl:
+    'https://github.com/ChoqueCastroLD/sotf-mods-launcher/releases/latest/download/SotF-Mods-Launcher-Setup.exe',
+  /** Visual C++ x64 runtime, needed for a manual (zip) install. */
+  vcRedistUrl: 'https://aka.ms/vs/17/release/vc_redist.x64.exe',
   releaseUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
   repoUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher',
   issuesUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/issues',
   latestApi: 'https://api.github.com/repos/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
 } as const;
+
+/** Join link of a server of the directory (`sotfmm://server/{id}`): the launcher installs its mods and joins. */
+export function launcherServerLink(id: string): string {
+  return `sotfmm://server/${encodeURIComponent(id)}`;
+}
 
 /** One-click install link of a mod or build page (`sotfmm://mod|build/{user}/{slug}`). */
 export function launcherLink(kind: 'mod' | 'build', userHandle: string, slug: string): string {

@@ -108,7 +108,10 @@ const INVISIBLE_RANGES: ReadonlyArray<readonly [number, number]> = [
   [0xfeff, 0xfeff],
 ];
 const hex4 = (n: number) => `\\u${n.toString(16).padStart(4, '0')}`;
-const INVISIBLE = new RegExp(`[${INVISIBLE_RANGES.map(([a, b]) => (a === b ? hex4(a) : `${hex4(a)}-${hex4(b)}`)).join('')}]`, 'g');
+const INVISIBLE = new RegExp(
+  `[${INVISIBLE_RANGES.map(([a, b]) => (a === b ? hex4(a) : `${hex4(a)}-${hex4(b)}`)).join('')}]`,
+  'g',
+);
 
 /**
  * Parses and validates a field. `allowLineBreaks: false` turns any `\n` into an error (title).
@@ -205,10 +208,19 @@ export function parseMarkup(
   closeCodes();
   if (stack.length > 1) return { ok: false, error: { code: 'unbalanced', tag: top().tag } };
 
-  const plain = plainOf(root.children).replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
+  const plain = plainOf(root.children)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .trim();
   return {
     ok: true,
-    value: { markup: serialize(root.children), nodes: root.children, plain, lines: plain ? plain.split('\n') : [], tags },
+    value: {
+      markup: serialize(root.children),
+      nodes: root.children,
+      plain,
+      lines: plain ? plain.split('\n') : [],
+      tags,
+    },
   };
 }
 

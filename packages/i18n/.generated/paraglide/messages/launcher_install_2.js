@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Launcher_Install_2Inputs */
 
 const en_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`In Steam, right-click Sons Of The Forest, then choose Manage and Browse local files. The folder with SonsOfTheForest.exe opens.`)
+	return /** @type {LocalizedString} */ (`Run SotF-Mods-Launcher-Setup.exe. It finds the game on any drive or Steam library, installs Visual C++ if it is missing and downloads the launcher after checking its checksum.`)
 };
 
 const es_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`En Steam, haz clic derecho en Sons Of The Forest y elige Manage y luego Browse local files. Se abre la carpeta con SonsOfTheForest.exe.`)
+	return /** @type {LocalizedString} */ (`Ejecuta SotF-Mods-Launcher-Setup.exe. Encuentra el juego en cualquier disco o biblioteca de Steam, instala Visual C++ si falta y descarga el launcher tras comprobar su checksum.`)
 };
 
 const de_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Klicke in Steam mit der rechten Maustaste auf Sons Of The Forest und wähle Manage und dann Browse local files. Der Ordner mit SonsOfTheForest.exe öffnet sich.`)
+	return /** @type {LocalizedString} */ (`Starte SotF-Mods-Launcher-Setup.exe. Er findet das Spiel auf jedem Laufwerk oder in jeder Steam-Bibliothek, installiert Visual C++, falls es fehlt, und lädt den Launcher nach einer Prüfsummenprüfung herunter.`)
 };
 
 const fr_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dans Steam, faites un clic droit sur Sons Of The Forest, puis choisissez Manage et Browse local files. Le dossier contenant SonsOfTheForest.exe s’ouvre.`)
+	return /** @type {LocalizedString} */ (`Lancez SotF-Mods-Launcher-Setup.exe. Il trouve le jeu sur n’importe quel disque ou bibliothèque Steam, installe Visual C++ s’il manque et télécharge le launcher après avoir vérifié sa somme de contrôle.`)
 };
 
 const it_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Su Steam, fai clic destro su Sons Of The Forest, poi scegli Manage e Browse local files. Si apre la cartella con SonsOfTheForest.exe.`)
+	return /** @type {LocalizedString} */ (`Esegui SotF-Mods-Launcher-Setup.exe. Trova il gioco su qualsiasi disco o libreria Steam, installa Visual C++ se manca e scarica il launcher dopo aver verificato il checksum.`)
 };
 
 const nl_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Klik in Steam met de rechtermuisknop op Sons Of The Forest en kies Manage en daarna Browse local files. De map met SonsOfTheForest.exe opent.`)
+	return /** @type {LocalizedString} */ (`Start SotF-Mods-Launcher-Setup.exe. Het vindt de game op elke schijf of Steam-bibliotheek, installeert Visual C++ als het ontbreekt en downloadt de launcher nadat de checksum is gecontroleerd.`)
 };
 
 const pl_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`W Steam kliknij prawym przyciskiem Sons Of The Forest, a potem wybierz Manage i Browse local files. Otworzy się folder z plikiem SonsOfTheForest.exe.`)
+	return /** @type {LocalizedString} */ (`Uruchom SotF-Mods-Launcher-Setup.exe. Znajdzie grę na dowolnym dysku lub w bibliotece Steam, zainstaluje Visual C++, jeśli go brakuje, i pobierze launcher po sprawdzeniu sumy kontrolnej.`)
 };
 
 const pt_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Na Steam, clique com o botão direito em Sons Of The Forest e escolha Manage e depois Browse local files. A pasta com o SonsOfTheForest.exe vai abrir.`)
+	return /** @type {LocalizedString} */ (`Execute o SotF-Mods-Launcher-Setup.exe. Ele encontra o jogo em qualquer disco ou biblioteca da Steam, instala o Visual C++ se estiver faltando e baixa o launcher depois de verificar o checksum.`)
 };
 
 const ru_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`В Steam нажмите правой кнопкой мыши на Sons Of The Forest и выберите Manage, затем Browse local files. Откроется папка с SonsOfTheForest.exe.`)
+	return /** @type {LocalizedString} */ (`Запустите SotF-Mods-Launcher-Setup.exe. Он найдёт игру на любом диске или в любой библиотеке Steam, установит Visual C++, если его нет, и скачает лаунчер после проверки контрольной суммы.`)
 };
 
 const sv_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Högerklicka på Sons Of The Forest i Steam och välj Manage och sedan Browse local files. Mappen med SonsOfTheForest.exe öppnas.`)
+	return /** @type {LocalizedString} */ (`Kör SotF-Mods-Launcher-Setup.exe. Det hittar spelet på vilken disk eller Steam-bibliotek som helst, installerar Visual C++ om det saknas och laddar ned launchern efter att ha kontrollerat dess checksumma.`)
 };
 
 const tr_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Steam'de Sons Of The Forest'a sağ tıkla, sonra Manage ve Browse local files seçeneklerini seç. SonsOfTheForest.exe dosyasının bulunduğu klasör açılır.`)
+	return /** @type {LocalizedString} */ (`SotF-Mods-Launcher-Setup.exe dosyasını çalıştır. Oyunu herhangi bir sürücüde veya Steam kitaplığında bulur, eksikse Visual C++ kurar ve checksum doğrulamasından sonra başlatıcıyı indirir.`)
 };
 
 const zh_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`在 Steam 中右键点击 Sons Of The Forest，然后选择 Manage 和 Browse local files。包含 SonsOfTheForest.exe 的文件夹会打开。`)
+	return /** @type {LocalizedString} */ (`运行 SotF-Mods-Launcher-Setup.exe。它会在任意磁盘或 Steam 库中找到游戏，缺少 Visual C++ 时自动安装，并在校验 checksum 后下载启动器。`)
 };
 
 const ja_launcher_install_2 = /** @type {(inputs: Launcher_Install_2Inputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Steam で Sons Of The Forest を右クリックし、Manage から Browse local files を選びます。SonsOfTheForest.exe のあるフォルダが開きます。`)
+	return /** @type {LocalizedString} */ (`SotF-Mods-Launcher-Setup.exe を実行します。どのドライブや Steam ライブラリにあるゲームも検出し、Visual C++ がなければインストールして、checksum を確認してからランチャーをダウンロードします。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "In Steam, right-click Sons Of The Forest, then choose Manage and Browse local files. The folder with SonsOfTheForest.exe opens." |
+* | "Run SotF-Mods-Launcher-Setup.exe. It finds the game on any drive or Steam library, installs Visual C++ if it is missing and downloads the launcher after chec..." |
 *
 * @param {Launcher_Install_2Inputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -84,5 +84,6 @@
   "console_nav_manager": "SotF Mods Launcher",
   "console_nav_traffic": "流量",
   "console_nav_api": "API",
-  "console_nav_servers": "服务器"
+  "console_nav_servers": "服务器",
+  "console_nav_launcher": "启动器"
 }

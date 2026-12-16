@@ -31,6 +31,7 @@ export * from './jams.ts';
 export * from './jobs.ts';
 export * from './kit-social.ts';
 export * from './kits.ts';
+export * from './launcher.ts';
 export * from './legacy.ts';
 export * from './manifest.ts';
 export * from './me.ts';

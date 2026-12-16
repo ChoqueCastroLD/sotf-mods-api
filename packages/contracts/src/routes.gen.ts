@@ -359,6 +359,12 @@ export const API_ROUTES = {
     search: { id: 'search.search', method: 'GET', path: "/api/v2/search", kind: 'json', bodyKind: null },
     index: { id: 'search.index', method: 'GET', path: "/api/v2/search/index", kind: 'json', bodyKind: null },
   },
+  launcher: {
+    telemetry: { id: 'launcher.telemetry', method: 'POST', path: "/api/v2/launcher/telemetry", kind: 'empty', bodyKind: 'json' },
+    crash: { id: 'launcher.crash', method: 'POST', path: "/api/v2/launcher/crash", kind: 'empty', bodyKind: 'json' },
+    adminStats: { id: 'launcher.adminStats', method: 'GET', path: "/api/v2/admin/launcher", kind: 'json', bodyKind: null },
+    adminCrash: { id: 'launcher.adminCrash', method: 'GET', path: "/api/v2/admin/launcher/crashes/:code", kind: 'json', bodyKind: null },
+  },
   security: {
     verifyTwoFactor: { id: 'security.verifyTwoFactor', method: 'POST', path: "/api/v2/auth/2fa/verify", kind: 'json', bodyKind: 'json' },
     passkeyLoginOptions: { id: 'security.passkeyLoginOptions', method: 'POST', path: "/api/v2/auth/passkey/options", kind: 'json', bodyKind: 'json' },

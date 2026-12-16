@@ -20,6 +20,7 @@ import { internalEndpoints } from './internal.ts';
 import { jamsEndpoints } from './jams.ts';
 import { kitSocialEndpoints } from './kit-social.ts';
 import { kitsEndpoints } from './kits.ts';
+import { launcherEndpoints } from './launcher.ts';
 import { legacyEndpoints } from './legacy.ts';
 import { logsEndpoints } from './logs.ts';
 import { meEndpoints } from './me.ts';
@@ -69,6 +70,7 @@ export const apiContracts = {
   requests: requestsEndpoints,
   reviews: reviewsEndpoints,
   search: searchEndpoints,
+  launcher: launcherEndpoints,
   security: securityEndpoints,
   servers: { ...serversEndpoints, ...serverVoteEndpoints },
   seo: seoEndpoints,

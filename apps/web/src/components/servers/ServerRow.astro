@@ -4,7 +4,7 @@
  * it into a toggle for signed-in visitors), name and badges, description, the facts (players, mode,
  * password, game build), the mods it runs (a disclosure, linked to their pages when they are on
  * the site) and the actions: copy the address (dedicated servers only), Discord, join with
- * SotF Mods Launcher.
+ * SotF Mods Launcher (`sotfmm://server/{id}`; without the launcher a toast points to `/launcher`).
  */
 import { markupHtml } from '@sotf/contracts/server-markup';
 import type { ServerDTO } from '@sotf/contracts/servers';
@@ -12,6 +12,7 @@ import { m } from '@sotf/i18n/messages';
 import { Icon } from '@sotf/ui/icons';
 import { ChevronUp, Copy, Gamepad2, Globe, Lock, MonitorDown, Puzzle, ShieldCheck, Star, Users } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
+import { LAUNCHER, launcherServerLink } from '../../lib/site.ts';
 import { DISCORD_ICON_PATH } from '../layout/nav-items.ts';
 
 interface Props {
@@ -28,6 +29,13 @@ const languageName = (code: string) => {
   } catch {
     return code;
   }
+};
+const joinHref = launcherServerLink(server.id);
+const join = {
+  'data-manager-placement': 'server',
+  'data-launcher-missing': m.launcher_missing(),
+  'data-launcher-missing-cta': m.launcher_missing_cta(),
+  'data-launcher-missing-href': href(LAUNCHER.path, locale),
 };
 const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-xs font-semibold';
 ---
@@ -192,7 +200,8 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
 
     <div class="flex flex-wrap items-center gap-2 md:hidden">
       <a
-        href={href('/launcher', locale)}
+        href={joinHref}
+        {...join}
         class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong px-4 text-sm font-semibold text-fg"
       >
         <Icon icon={MonitorDown} size={16} className="text-primary" />
@@ -232,7 +241,8 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
 
   <div class="flex shrink-0 flex-col items-end gap-2 max-md:hidden">
     <a
-      href={href('/launcher', locale)}
+      href={joinHref}
+        {...join}
       class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong px-4 text-sm font-semibold whitespace-nowrap text-fg hover:border-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <Icon icon={MonitorDown} size={16} className="text-primary" />

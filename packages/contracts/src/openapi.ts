@@ -64,6 +64,8 @@ export const DOMAIN_DESCRIPTIONS: Readonly<Record<ContractDomain, string>> = {
   requests: 'Mod request board: requests, votes, comments, adoption by a creator and the link to the fulfilling mod.',
   reviews: 'Reviews, helpful votes and author replies.',
   search: 'Search and the compact Cmd+K index.',
+  launcher:
+    'SotF Mods Launcher: anonymous usage events and crash reports sent by the launcher, and the admin dashboard that reads them.',
   security: 'Two-factor authentication (TOTP, recovery codes), passkeys and the second step of a sign-in.',
   servers:
     'Server directory: heartbeats from the Server Listing mod, the public list of online servers with their mods, and moderation.',

@@ -361,6 +361,24 @@ export const TABLE_POLICIES = {
     writers: ['admin'],
     note: 'IP hashes whose servers are hidden from the directory.',
   },
+  launcher_installs: {
+    exposure: 'staff',
+    writers: ['system'],
+    retention: '90 days after the last event',
+    note: 'SotF Mods Launcher installs by their random id (no IP, no account); site owner dashboard only.',
+  },
+  launcher_events: {
+    exposure: 'staff',
+    writers: ['system'],
+    retention: '90 days',
+    note: 'Anonymous launcher usage events (start, menu, play, error, report); site owner dashboard only.',
+  },
+  launcher_crash_reports: {
+    exposure: 'staff',
+    writers: ['system'],
+    retention: '90 days',
+    note: 'Launcher crash and error reports with their logs, found by the SML code the player shares.',
+  },
   SiteStat: { exposure: 'public', writers: ['system', 'legacy'], note: 'Public site counters.' },
   UserActivityDaily: {
     exposure: 'public_filtered',

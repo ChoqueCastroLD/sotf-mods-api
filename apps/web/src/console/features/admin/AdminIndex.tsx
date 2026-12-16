@@ -9,6 +9,7 @@ import { t } from '../../lib/messages.ts';
 import { findArea, isSiteOwner } from '../../lib/navigation.ts';
 
 const TONES: Readonly<Record<string, IconTone>> = {
+  '/moderation/admin/launcher': 'success',
   '/moderation/admin/game-builds': 'signal',
   '/moderation/admin/servers': 'signal',
   '/moderation/admin/ecosystem': 'signal',

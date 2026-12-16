@@ -29,6 +29,7 @@ import {
   PgListener,
   systemClock,
 } from '@sotf/core';
+import { MANAGER_UA, recordManagerActive } from '@sotf/core/analytics/index';
 import { HttpStatusRecorder } from '@sotf/core/ops/index';
 import { createDb, type Database, type DbHandle } from '@sotf/db';
 import Fastify, { type FastifyInstance, LogController } from 'fastify';
@@ -274,6 +275,18 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   });
   await setupModLiveStream(app, hub);
   await setupKitLiveStream(app, hub);
+
+  // Desktop apps (SotF Mods Manager, Launcher and its installer) seen today, told apart by their
+  // User-Agent on any route (owner dashboards); never blocks the response.
+  const desktopSeen = { day: '', hashes: new Set<string>() };
+  app.addHook('onResponse', async (request) => {
+    const ua = request.headers['user-agent'];
+    if (ua && MANAGER_UA.test(ua) && request.ctx) {
+      void recordManagerActive(request.ctx, ua, desktopSeen).catch((error: unknown) =>
+        app.log.warn({ err: error }, 'desktop app visit not recorded'),
+      );
+    }
+  });
 
   const implemented = new Map<string, string>();
   for (const module of options.modules ?? registeredModules) {
