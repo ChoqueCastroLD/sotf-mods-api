@@ -11,7 +11,7 @@ import type { ModCardDTO } from '@sotf/contracts/catalog';
 import { formatNumber, type Locale, localizePath } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { cn } from '@sotf/ui/cn';
-import { Cover, displayName } from '@sotf/ui/domain';
+import { AvatarEmblem, Cover, displayName } from '@sotf/ui/domain';
 import { Icon } from '@sotf/ui/icons';
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import type { SiteStats } from './aside.ts';
@@ -44,16 +44,18 @@ function modHref(mod: ModCardDTO, locale: Locale): string {
 function Avatar({ mod, size }: { mod: ModCardDTO; size: number }) {
   if (mod.userAvatarUrl) {
     return (
-      <img
-        src={mod.userAvatarUrl}
-        alt=""
-        width={size}
-        height={size}
-        loading="lazy"
-        decoding="async"
-        className="shrink-0 rounded-full bg-raised object-cover"
-        style={{ width: size, height: size }}
-      />
+      <AvatarEmblem milestone={mod.userMilestone} size={Math.max(11, Math.round(size * 0.45))}>
+        <img
+          src={mod.userAvatarUrl}
+          alt=""
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+          className="shrink-0 rounded-full bg-raised object-cover"
+          style={{ width: size, height: size }}
+        />
+      </AvatarEmblem>
     );
   }
   return null;

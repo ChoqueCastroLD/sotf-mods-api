@@ -37,7 +37,7 @@ import {
   useProfileHref,
   withSlot,
 } from './i18n.ts';
-import { AvatarEmblem } from './milestone-emblem.tsx';
+import { AvatarEmblem, MilestoneEmblem } from './milestone-emblem.tsx';
 import { CardLink, Cover, cardClasses, cardControlClasses, Placeholder } from './shared.tsx';
 import { TrustedMark } from './stamps.tsx';
 
@@ -244,6 +244,9 @@ function Byline({ mod, className, tile = false }: { mod: ModCardDTO; className?:
           </a>,
         )}
       </span>
+      {mod.userMilestone ? (
+        <MilestoneEmblem milestone={mod.userMilestone} size={14} className={cardControlClasses} />
+      ) : null}
       {mod.verifiedCreator ? <TrustedMark size={14} className={cardControlClasses} /> : null}
       {category ? (
         <span className="flex min-w-0 items-center gap-1" {...(tile ? { 'data-byline-extra': '' } : {})}>
