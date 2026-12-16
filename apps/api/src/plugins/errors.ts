@@ -156,6 +156,10 @@ export function sendError(request: FastifyRequest, reply: FastifyReply, rendered
 export function setupErrors(app: FastifyInstance, reporter: ErrorReporter = noopReporter): void {
   app.setErrorHandler((error, request, reply) => {
     const rendered = renderError(error);
+    // Endpoints whose external client contract says 400 for validation (the server directory).
+    if (rendered.code === 'VALIDATION_FAILED' && request.routeOptions?.config?.endpoint?.validationStatus === 400) {
+      rendered.status = 400;
+    }
     if (rendered.status >= 500) {
       request.log.error({ err: error }, 'request failed');
       reporter.captureRequestError(error, {

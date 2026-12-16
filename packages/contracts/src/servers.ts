@@ -14,7 +14,8 @@
  * - Admin: list, promote/hide, remove a picture, bans by IP hash.
  *
  * `title`, `motd` and `description` use the rich text of `server-markup.ts` (§6). Validation
- * errors are the usual v2 `VALIDATION_FAILED` (422) with the field in `errors[].path`.
+ * errors of the heartbeat and the picture uploads are `VALIDATION_FAILED` with status 400 (the mod's
+ * contract), the field in `errors[].path`.
  *
  * The list answers `{ data, meta }` (the shape the launcher was built against), not the usual
  * `{ items, page, … }` of other v2 lists.
@@ -653,6 +654,7 @@ const pictureEndpoint = (kind: ServerPicture) =>
     params: z.object({ id: Uuid }),
     response: kind === 'image' ? ServerImageDTO : ServerIconDTO,
     errors: ['UNAUTHENTICATED', 'VALIDATION_FAILED', 'UNSUPPORTED_MEDIA_TYPE', 'RATE_LIMITED'],
+    validationStatus: 400,
     cache: cache.noStore,
   });
 
@@ -671,6 +673,7 @@ export const serversEndpoints = {
     errors: ['VALIDATION_FAILED', 'UNAUTHENTICATED', 'RATE_LIMITED'],
     cache: cache.noStore,
     rateLimit: 'serverHeartbeat',
+    validationStatus: 400,
   }),
   putImage: pictureEndpoint('image'),
   putIcon: pictureEndpoint('icon'),

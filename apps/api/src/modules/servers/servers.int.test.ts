@@ -160,12 +160,12 @@ describe('POST /servers/heartbeat', () => {
     ];
     for (const [body, field] of cases) {
       const res = await beat(body, '198.51.100.200');
-      // VALIDATION_FAILED is 422 everywhere in v2.
-      expect(res.statusCode, field).toBe(422);
+      // The mod contract asks for 400 (VALIDATION_FAILED, field in errors[].path).
+      expect(res.statusCode, field).toBe(400);
       expect((res.json() as any).code).toBe('VALIDATION_FAILED');
     }
     const empty = await beat(dedicated({ name: '<i></i>' }), '198.51.100.200');
-    expect(empty.statusCode).toBe(422);
+    expect(empty.statusCode).toBe(400);
   });
 
   it('refuses bodies over 64 KB', async () => {
@@ -478,7 +478,7 @@ describe('rev 2', () => {
     ];
     for (const [overrides, field] of cases) {
       const res = await beat(dedicated(overrides), '198.51.100.210');
-      expect(res.statusCode, field).toBe(422);
+      expect(res.statusCode, field).toBe(400);
       expect((res.json() as any).errors.map((e: any) => e.path).join(' '), field).toContain(field);
     }
   });
@@ -544,7 +544,7 @@ describe('rev 2', () => {
       });
 
     expect((await put('image', picture, 'sotfm_srv_wrong')).statusCode).toBe(401);
-    expect((await put('image', Buffer.from('not an image'))).statusCode).toBe(422);
+    expect((await put('image', Buffer.from('not an image'))).statusCode).toBe(400);
     expect((await put('image', picture, created.token, 'image/gif')).statusCode).toBe(415);
 
     const image = await put('image', picture);

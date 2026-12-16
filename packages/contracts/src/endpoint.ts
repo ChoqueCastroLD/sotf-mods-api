@@ -115,6 +115,11 @@ export interface EndpointConfig {
   errors?: readonly ErrorCode[];
   /** `problem` = RFC 9457 `ProblemDTO` (v2); `legacy` = `{status:false,error,message}` (`/api/*`). */
   errorFormat?: 'problem' | 'legacy';
+  /**
+   * Status of `VALIDATION_FAILED` (default 422). 400 only where an external client contract asks
+   * for it (the server directory mod).
+   */
+  validationStatus?: 400 | 422;
   cache: CachePolicy;
   rateLimit?: RateLimitBucket;
   deprecated?: boolean;
