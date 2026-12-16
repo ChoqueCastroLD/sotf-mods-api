@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Меню готово за {value} мс (медиана)",
   "admin_launcher_crashes": "Сбои",
   "admin_launcher_errors": "Ошибки",
-  "admin_launcher_errors_count": "Ошибок: {count}",
   "admin_launcher_installs_title": "Установки по дням",
   "admin_launcher_usage_title": "Сессии и часы в игре",
   "admin_launcher_problems_title": "Ошибки и сбои",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Сбой Unity",
   "admin_launcher_copy_log": "Копировать лог",
   "admin_launcher_no_logs": "Отчёт пришёл без логов.",
-  "admin_launcher_close": "Закрыть"
+  "admin_launcher_close": "Закрыть",
+  "admin_launcher_version_filter": "Версия лаунчера",
+  "admin_launcher_all_versions": "Все версии",
+  "admin_launcher_reports_hint": "И ещё {count} отчётов об ошибках",
+  "admin_launcher_error_reports": "Отчёты об ошибках",
+  "admin_launcher_errors_hint": "События ошибок, отправленные лаунчером"
 }

@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Menyn redo på {value} ms (median)",
   "admin_launcher_crashes": "Krascher",
   "admin_launcher_errors": "Fel",
-  "admin_launcher_errors_count": "{count} fel",
   "admin_launcher_installs_title": "Installationer per dag",
   "admin_launcher_usage_title": "Sessioner och speltimmar",
   "admin_launcher_problems_title": "Fel och krascher",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Unity-krasch",
   "admin_launcher_copy_log": "Kopiera logg",
   "admin_launcher_no_logs": "Rapporten kom utan loggar.",
-  "admin_launcher_close": "Stäng"
+  "admin_launcher_close": "Stäng",
+  "admin_launcher_version_filter": "Launcherversion",
+  "admin_launcher_all_versions": "Alla versioner",
+  "admin_launcher_reports_hint": "Plus {count} felrapporter",
+  "admin_launcher_error_reports": "Felrapporter",
+  "admin_launcher_errors_hint": "Felhändelser som launchern skickat"
 }

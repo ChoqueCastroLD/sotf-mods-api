@@ -35,7 +35,14 @@ function asRows(list: { key: unknown; count: unknown; installs: unknown }[]): Ro
   return list.map((r) => ({ key: String(r.key ?? '?'), count: n(r.count), installs: n(r.installs) }));
 }
 
-export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
+/**
+ * `launcher` narrows everything to one launcher version (events and reports carry the version
+ * that sent them; installs their latest one). The version list itself and the installer runs
+ * are never narrowed.
+ */
+export async function launcherStats(ctx: Ctx, range: Range, launcher?: string): Promise<Stats> {
+  const v = launcher ? sql` AND "launcher" = ${launcher}` : sql``;
+  const ve = launcher ? sql` AND e."launcher" = ${launcher}` : sql``;
   const now = ctx.clock.now();
   const days = RANGE_DAYS[range];
   const to = utcDay(now);
@@ -54,29 +61,31 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
                count(DISTINCT "install" || '|' || "session") FILTER (WHERE "type" = 'start') AS sessions,
                coalesce(sum(("data"->>'minutes')::numeric) FILTER (WHERE "type" = 'play'), 0) / 60 AS play_hours,
                count(*) FILTER (WHERE "type" = 'error') AS errors
-          FROM "launcher_events" WHERE "at" >= ${since} GROUP BY 1),
+          FROM "launcher_events" WHERE "at" >= ${since}${v} GROUP BY 1),
       ni AS (SELECT ("firstSeen" AT TIME ZONE 'UTC')::date AS day, count(*) AS c
-               FROM "launcher_installs" WHERE "firstSeen" >= ${since} GROUP BY 1),
-      cr AS (SELECT ("createdAt" AT TIME ZONE 'UTC')::date AS day, count(*) AS c
-               FROM "launcher_crash_reports" WHERE "createdAt" >= ${since} GROUP BY 1),
+               FROM "launcher_installs" WHERE "firstSeen" >= ${since}${v} GROUP BY 1),
+      cr AS (SELECT ("createdAt" AT TIME ZONE 'UTC')::date AS day,
+                    count(*) FILTER (WHERE "kind" = 'crash') AS c, count(*) FILTER (WHERE "kind" <> 'crash') AS r
+               FROM "launcher_crash_reports" WHERE "createdAt" >= ${since}${v} GROUP BY 1),
       su AS (SELECT ("ts" AT TIME ZONE 'UTC')::date AS day, count(DISTINCT "visitorHash") AS c
                FROM "AnalyticsEvent" WHERE "kind" = 'launcher_setup' AND "ts" >= ${since} GROUP BY 1)
       SELECT to_char(d.day, 'YYYY-MM-DD') AS day, coalesce(ev.active, 0) AS active,
              coalesce(ev.sessions, 0) AS sessions, coalesce(ev.play_hours, 0) AS play_hours,
              coalesce(ev.errors, 0) AS errors, coalesce(ni.c, 0) AS new_installs,
-             coalesce(cr.c, 0) AS crashes, coalesce(su.c, 0) AS setups
+             coalesce(cr.c, 0) AS crashes, coalesce(cr.r, 0) AS error_reports, coalesce(su.c, 0) AS setups
         FROM d LEFT JOIN ev USING (day) LEFT JOIN ni USING (day) LEFT JOIN cr USING (day) LEFT JOIN su USING (day)
        ORDER BY d.day`,
     ),
     rows<Record<string, unknown>>(
       ctx,
       sql`
-      SELECT (SELECT count(*) FROM "launcher_installs") AS installs,
-             (SELECT count(*) FROM "launcher_installs" WHERE "firstSeen" >= ${since}) AS new_installs,
-             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(1)}) AS active1d,
-             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(7)}) AS active7d,
-             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(30)}) AS active30d,
-             (SELECT count(*) FROM "launcher_crash_reports" WHERE "createdAt" >= ${since}) AS crashes`,
+      SELECT (SELECT count(*) FROM "launcher_installs" WHERE true${v}) AS installs,
+             (SELECT count(*) FROM "launcher_installs" WHERE "firstSeen" >= ${since}${v}) AS new_installs,
+             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(1)}${v}) AS active1d,
+             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(7)}${v}) AS active7d,
+             (SELECT count(DISTINCT "install") FROM "launcher_events" WHERE "at" >= ${ago(30)}${v}) AS active30d,
+             (SELECT count(*) FROM "launcher_crash_reports" WHERE "kind" = 'crash' AND "createdAt" >= ${since}${v}) AS crashes,
+             (SELECT count(*) FROM "launcher_crash_reports" WHERE "kind" <> 'crash' AND "createdAt" >= ${since}${v}) AS error_reports`,
     ),
     rows<Record<string, unknown>>(
       ctx,
@@ -90,7 +99,7 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
              avg(("data"->>'minutes')::numeric) FILTER (WHERE "type" = 'play' AND "data" ? 'minutes') AS play_avg,
              percentile_cont(0.5) WITHIN GROUP (ORDER BY ("data"->>'readyMs')::numeric)
                FILTER (WHERE "type" = 'start' AND "data" ? 'readyMs') AS ready_median
-        FROM "launcher_events" WHERE "at" >= ${since}`,
+        FROM "launcher_events" WHERE "at" >= ${since}${v}`,
     ),
   ]);
 
@@ -98,13 +107,15 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
     rows<{ key: unknown; count: unknown; installs: unknown }>(
       ctx,
       sql`SELECT coalesce(${sql.identifier(column)}, '?') AS key, count(*) AS count, count(*) AS installs
-            FROM "launcher_installs" WHERE "lastSeen" >= ${since} GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
+            FROM "launcher_installs" WHERE "lastSeen" >= ${since}${column === 'launcher' ? sql`` : v}
+           GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
     );
   const eventDim = (type: string, field: string) =>
     rows<{ key: unknown; count: unknown; installs: unknown }>(
       ctx,
       sql`SELECT coalesce("data"->>${field}, '?') AS key, count(*) AS count, count(DISTINCT "install") AS installs
-            FROM "launcher_events" WHERE "type" = ${type} AND "at" >= ${since} GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
+            FROM "launcher_events" WHERE "type" = ${type} AND "at" >= ${since}${v}
+           GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
     );
 
   const [version, os, lang, profileKind, choice, frequency, used, mods, errorRows, suspects, crashes] =
@@ -118,7 +129,7 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
         ctx,
         sql`
       WITH per AS (SELECT "install", count(DISTINCT ("at" AT TIME ZONE 'UTC')::date) AS d
-                     FROM "launcher_events" WHERE "at" >= ${since} GROUP BY 1)
+                     FROM "launcher_events" WHERE "at" >= ${since}${v} GROUP BY 1)
       SELECT CASE WHEN d = 1 THEN '1' WHEN d <= 3 THEN '2-3' WHEN d <= 7 THEN '4-7'
                   WHEN d <= 14 THEN '8-14' ELSE '15+' END AS key,
              count(*) AS count, count(*) AS installs, min(d) AS o
@@ -129,7 +140,7 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
         sql`
       SELECT u.key AS key, sum(u.value::numeric) AS count, count(DISTINCT e."install") AS installs
         FROM "launcher_events" e, jsonb_each_text(e."data"->'used') u
-       WHERE e."type" = 'menu' AND e."at" >= ${since} AND jsonb_typeof(e."data"->'used') = 'object'
+       WHERE e."type" = 'menu' AND e."at" >= ${since}${ve} AND jsonb_typeof(e."data"->'used') = 'object'
        GROUP BY 1 ORDER BY 2 DESC LIMIT 60`,
       ),
       rows<{ id: unknown; installs: unknown; enabled: unknown }>(
@@ -138,7 +149,7 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
       WITH latest AS (
         SELECT DISTINCT ON ("install") "install", "data"->'mods' AS mods
           FROM "launcher_events"
-         WHERE "type" = 'start' AND "at" >= ${since} AND jsonb_typeof("data"->'mods') = 'array'
+         WHERE "type" = 'start' AND "at" >= ${since}${v} AND jsonb_typeof("data"->'mods') = 'array'
          ORDER BY "install", "at" DESC)
       SELECT m->>'id' AS id, count(DISTINCT l."install") AS installs,
              count(DISTINCT l."install") FILTER (WHERE (m->>'on')::boolean IS NOT FALSE) AS enabled
@@ -151,21 +162,22 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
         sql`
       SELECT coalesce("data"->>'where', 'unknown') AS "where", coalesce("data"->>'reason', 'unknown') AS reason,
              count(*) AS count, count(DISTINCT "install") AS installs, max("at") AS last_at
-        FROM "launcher_events" WHERE "type" = 'error' AND "at" >= ${since}
+        FROM "launcher_events" WHERE "type" = 'error' AND "at" >= ${since}${v}
        GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 100`,
       ),
       rows<Record<string, unknown>>(
         ctx,
         sql`
-      SELECT s AS mod, count(*) AS crashes, count(DISTINCT "install") AS installs
+      SELECT s AS mod, count(*) FILTER (WHERE "kind" = 'crash') AS crashes,
+             count(*) FILTER (WHERE "kind" <> 'crash') AS error_reports, count(DISTINCT "install") AS installs
         FROM "launcher_crash_reports", unnest("suspects") s
-       WHERE "createdAt" >= ${since} GROUP BY 1 ORDER BY 2 DESC LIMIT 50`,
+       WHERE "createdAt" >= ${since}${v} GROUP BY 1 ORDER BY count(*) DESC LIMIT 50`,
       ),
       rows<Record<string, unknown>>(
         ctx,
         sql`
       SELECT "code", "kind", "createdAt", "launcher", "profileKind", "errorCount", "firstError", "suspects"
-        FROM "launcher_crash_reports" ORDER BY "createdAt" DESC LIMIT 50`,
+        FROM "launcher_crash_reports" WHERE true${v} ORDER BY "createdAt" DESC LIMIT 50`,
       ),
     ]);
 
@@ -180,12 +192,14 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
     playHours: round(r.play_hours),
     errors: n(r.errors),
     crashes: n(r.crashes),
+    errorReports: n(r.error_reports),
   }));
   const sum = (key: 'sessions' | 'setups' | 'errors' | 'playHours') => dayRows.reduce((acc, d) => acc + d[key], 0);
   const activeInRange = n(u.installs);
 
   return {
     range,
+    launcher: launcher ?? null,
     from,
     to,
     totals: {
@@ -198,6 +212,7 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
       sessions: sum('sessions'),
       playHours: round(sum('playHours')),
       crashes: n(t.crashes),
+      errorReports: n(t.error_reports),
       errors: sum('errors'),
     },
     usage: {
@@ -225,7 +240,12 @@ export async function launcherStats(ctx: Ctx, range: Range): Promise<Stats> {
       installs: n(r.installs),
       lastAt: iso(r.last_at),
     })),
-    suspects: suspects.map((r) => ({ mod: String(r.mod), crashes: n(r.crashes), installs: n(r.installs) })),
+    suspects: suspects.map((r) => ({
+      mod: String(r.mod),
+      crashes: n(r.crashes),
+      errorReports: n(r.error_reports),
+      installs: n(r.installs),
+    })),
     crashes: crashes.map((r) => crashSummary(r)),
     updatedAt: now.toISOString(),
   };

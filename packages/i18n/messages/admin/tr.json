@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Menü {value} ms içinde hazır (ortanca)",
   "admin_launcher_crashes": "Çökmeler",
   "admin_launcher_errors": "Hatalar",
-  "admin_launcher_errors_count": "{count} hata",
   "admin_launcher_installs_title": "Günlük kurulumlar",
   "admin_launcher_usage_title": "Oturumlar ve oynanan saat",
   "admin_launcher_problems_title": "Hatalar ve çökmeler",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Unity çökmesi",
   "admin_launcher_copy_log": "Günlüğü kopyala",
   "admin_launcher_no_logs": "Rapor günlüksüz geldi.",
-  "admin_launcher_close": "Kapat"
+  "admin_launcher_close": "Kapat",
+  "admin_launcher_version_filter": "Launcher sürümü",
+  "admin_launcher_all_versions": "Tüm sürümler",
+  "admin_launcher_reports_hint": "Ayrıca {count} hata raporu",
+  "admin_launcher_error_reports": "Hata raporları",
+  "admin_launcher_errors_hint": "Launcher’ın gönderdiği hata olayları"
 }

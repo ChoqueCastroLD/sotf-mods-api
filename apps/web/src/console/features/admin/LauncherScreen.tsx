@@ -43,6 +43,7 @@ type Row = LauncherStats['breakdowns'][string][number];
 
 const RANGES: readonly LauncherRange[] = ['7d', '30d', '90d'];
 const CODE = /^SML-[A-Z0-9]{2,12}(-[A-Z0-9]{2,12}){0,3}$/i;
+const ALL = 'all';
 const LOGS = ['errors', 'game', 'unityCrash'] as const;
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
@@ -139,8 +140,10 @@ function Table({ label, head, children }: { label: string; head: readonly string
 
 const num = cn(tdClasses, 'text-end tabular-nums');
 
-export function LauncherScreen({ range, code }: { range: LauncherRange; code: string }) {
-  const { data } = useSuspenseQuery(launcherStatsQuery(range));
+export function LauncherScreen({ range, code, launcher }: { range: LauncherRange; code: string; launcher: string }) {
+  const { data } = useSuspenseQuery(launcherStatsQuery(range, launcher));
+  const versions = (data.breakdowns.version ?? []).map((row) => row.key).filter((key) => key !== '?');
+  if (launcher && !versions.includes(launcher)) versions.unshift(launcher);
   const navigate = useNavigate();
   const open = useCallback(
     (next: string) =>
@@ -152,7 +155,7 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
   );
   const t = data.totals;
   const u = data.usage;
-  const empty = t.installs === 0 && data.crashes.length === 0;
+  const empty = !launcher && t.installs === 0 && data.crashes.length === 0;
 
   return (
     <div className="grid gap-6">
@@ -160,22 +163,40 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
         title={m.admin_launcher_title()}
         description={m.admin_launcher_description()}
         actions={
-          <Select<LauncherRange>
-            label={m.admin_traffic_range()}
-            size="sm"
-            value={range}
-            onValueChange={(next) => {
-              if (next)
-                void navigate({
-                  to: '/moderation/admin/launcher',
-                  search: (prev: Record<string, unknown>) => ({ ...prev, range: next === '30d' ? undefined : next }),
-                });
-            }}
-            options={RANGES.map((value) => ({
-              value,
-              label: m.admin_traffic_range_days({ days: Number.parseInt(value, 10) }),
-            }))}
-          />
+          <div className="flex flex-wrap items-end gap-2">
+            <Select<string>
+              label={m.admin_launcher_version_filter()}
+              size="sm"
+              value={launcher || ALL}
+              onValueChange={(next) => {
+                if (next)
+                  void navigate({
+                    to: '/moderation/admin/launcher',
+                    search: (prev: Record<string, unknown>) => ({ ...prev, launcher: next === ALL ? undefined : next }),
+                  });
+              }}
+              options={[
+                { value: ALL, label: m.admin_launcher_all_versions() },
+                ...versions.map((value) => ({ value, label: value })),
+              ]}
+            />
+            <Select<LauncherRange>
+              label={m.admin_traffic_range()}
+              size="sm"
+              value={range}
+              onValueChange={(next) => {
+                if (next)
+                  void navigate({
+                    to: '/moderation/admin/launcher',
+                    search: (prev: Record<string, unknown>) => ({ ...prev, range: next === '30d' ? undefined : next }),
+                  });
+              }}
+              options={RANGES.map((value) => ({
+                value,
+                label: m.admin_traffic_range_days({ days: Number.parseInt(value, 10) }),
+              }))}
+            />
+          </div>
         }
       />
 
@@ -197,7 +218,7 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
         <EmptyState title={m.admin_launcher_empty_title()} description={m.admin_launcher_empty()} />
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
             <Stat label={m.admin_launcher_active_1d()} value={formatCount(t.active1d)} />
             <Stat label={m.admin_launcher_active_7d()} value={formatCount(t.active7d)} />
             <Stat label={m.admin_launcher_active_30d()} value={formatCount(t.active30d)} />
@@ -229,7 +250,12 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
             <Stat
               label={m.admin_launcher_crashes()}
               value={formatCount(t.crashes)}
-              hint={m.admin_launcher_errors_count({ count: formatCount(t.errors) })}
+              hint={m.admin_launcher_reports_hint({ count: formatCount(t.errorReports) })}
+            />
+            <Stat
+              label={m.admin_launcher_errors()}
+              value={formatCount(t.errors)}
+              hint={m.admin_launcher_errors_hint()}
             />
           </div>
 
@@ -265,6 +291,7 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
                 kind="bar"
                 series={[
                   { key: 'errors', label: m.admin_launcher_errors() },
+                  { key: 'errorReports', label: m.admin_launcher_error_reports() },
                   { key: 'crashes', label: m.admin_launcher_crashes() },
                 ]}
               />
@@ -352,12 +379,18 @@ export function LauncherScreen({ range, code }: { range: LauncherRange; code: st
             <Panel title={m.admin_launcher_suspects_title()} description={m.admin_launcher_suspects_description()}>
               <Table
                 label={m.admin_launcher_suspects_title()}
-                head={[m.admin_launcher_mod(), m.admin_launcher_crashes(), m.admin_launcher_installs()]}
+                head={[
+                  m.admin_launcher_mod(),
+                  m.admin_launcher_crashes(),
+                  m.admin_launcher_error_reports(),
+                  m.admin_launcher_installs(),
+                ]}
               >
                 {data.suspects.map((row) => (
                   <tr key={row.mod}>
                     <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>{row.mod}</td>
                     <td className={num}>{formatCount(row.crashes)}</td>
+                    <td className={num}>{formatCount(row.errorReports)}</td>
                     <td className={num}>{formatCount(row.installs)}</td>
                   </tr>
                 ))}

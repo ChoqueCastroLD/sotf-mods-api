@@ -187,10 +187,11 @@ export type LauncherStats = Awaited<ReturnType<typeof api.launcher.adminStats>>;
 export type LauncherCrash = Awaited<ReturnType<typeof api.launcher.adminCrash>>;
 
 /** Launcher dashboard (read live from the telemetry tables). */
-export const launcherStatsQuery = (range: LauncherRange) =>
+export const launcherStatsQuery = (range: LauncherRange, launcher = '') =>
   queryOptions({
-    queryKey: ['admin', 'launcher', range] as const,
-    queryFn: ({ signal }) => api.launcher.adminStats({ query: { range } }, { signal }),
+    queryKey: ['admin', 'launcher', range, launcher] as const,
+    queryFn: ({ signal }) =>
+      api.launcher.adminStats({ query: { range, ...(launcher ? { launcher } : {}) } }, { signal }),
     staleTime: 60_000,
   });
 

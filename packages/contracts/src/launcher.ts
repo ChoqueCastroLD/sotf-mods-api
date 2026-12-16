@@ -152,6 +152,7 @@ export const LauncherStatsDTO = dto(
   'LauncherStatsDTO',
   z.object({
     range: z.enum(LAUNCHER_RANGES),
+    launcher: z.string().nullable().describe('Launcher version the numbers are narrowed to; null = all'),
     from: z.string(),
     to: z.string(),
     totals: z.object({
@@ -163,8 +164,9 @@ export const LauncherStatsDTO = dto(
       setups: Count.describe('Installer runs in the range (SotfModsLauncherSetup User-Agent)'),
       sessions: Count,
       playHours: z.number(),
-      crashes: Count,
-      errors: Count,
+      crashes: Count.describe('Reports of kind `crash`'),
+      errorReports: Count.describe('Reports of kind `errors`'),
+      errors: Count.describe('Error events'),
     }),
     usage: z.object({
       sessionsPerInstall: z.number(),
@@ -183,6 +185,7 @@ export const LauncherStatsDTO = dto(
         playHours: z.number(),
         errors: Count,
         crashes: Count,
+        errorReports: Count,
       }),
     ),
     breakdowns: z
@@ -194,7 +197,7 @@ export const LauncherStatsDTO = dto(
     errors: z.array(
       z.object({ where: z.string(), reason: z.string(), count: Count, installs: Count, lastAt: IsoDateTime }),
     ),
-    suspects: z.array(z.object({ mod: z.string(), crashes: Count, installs: Count })),
+    suspects: z.array(z.object({ mod: z.string(), crashes: Count, errorReports: Count, installs: Count })),
     crashes: z.array(CrashSummary).describe('The 50 newest reports'),
     updatedAt: IsoDateTime,
   }),
@@ -203,6 +206,7 @@ export const LauncherStatsDTO = dto(
     examples: [
       {
         range: '30d',
+        launcher: null,
         from: '2026-11-17',
         to: '2026-12-16',
         totals: {
@@ -215,6 +219,7 @@ export const LauncherStatsDTO = dto(
           sessions: 2600,
           playHours: 3100.5,
           crashes: 14,
+          errorReports: 40,
           errors: 60,
         },
         usage: {
@@ -234,12 +239,13 @@ export const LauncherStatsDTO = dto(
             playHours: 120.5,
             errors: 2,
             crashes: 1,
+            errorReports: 3,
           },
         ],
         breakdowns: { version: [{ key: '1.6.3', count: 300, installs: 300 }] },
         mods: [{ id: 'BringThePrinter', installs: 120, enabled: 110 }],
         errors: [{ where: 'join', reason: 'timeout', count: 12, installs: 9, lastAt: '2026-12-16T18:00:00.000Z' }],
-        suspects: [{ mod: 'BringThePrinter', crashes: 4, installs: 3 }],
+        suspects: [{ mod: 'BringThePrinter', crashes: 4, errorReports: 2, installs: 3 }],
         crashes: [
           {
             code: 'SML-7KQ2-M4XD',
@@ -410,6 +416,11 @@ export const LauncherDevErrorsDTO = dto(
   },
 );
 
+const LauncherStatsQuery = z.object({
+  range: z.enum(LAUNCHER_RANGES).default('30d'),
+  launcher: z.string().trim().min(1).max(32).optional().describe('Only this launcher version'),
+});
+
 const devRead = {
   owner: 'WP-LNCH',
   method: 'GET',
@@ -426,7 +437,7 @@ export const launcherEndpoints = {
     path: `${devBase}/stats`,
     summary: 'Launcher usage, errors and crashes (launcher developer)',
     description: `The same numbers as the admin dashboard. ${DEV_NOTE}`,
-    query: z.object({ range: z.enum(LAUNCHER_RANGES).default('30d') }),
+    query: LauncherStatsQuery,
     response: LauncherStatsDTO,
   }),
   devErrors: defineEndpoint({
@@ -508,7 +519,7 @@ export const launcherEndpoints = {
     path: adminBase,
     summary: 'Launcher dashboard (admin)',
     auth: 'admin',
-    query: z.object({ range: z.enum(LAUNCHER_RANGES).default('30d') }),
+    query: LauncherStatsQuery,
     response: LauncherStatsDTO,
     errors: ['FORBIDDEN'],
     cache: cache.private,

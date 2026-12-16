@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Menu klaar in {value} ms (mediaan)",
   "admin_launcher_crashes": "Crashes",
   "admin_launcher_errors": "Fouten",
-  "admin_launcher_errors_count": "{count} fouten",
   "admin_launcher_installs_title": "Installaties per dag",
   "admin_launcher_usage_title": "Sessies en gespeelde uren",
   "admin_launcher_problems_title": "Fouten en crashes",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Unity-crash",
   "admin_launcher_copy_log": "Log kopiëren",
   "admin_launcher_no_logs": "Het rapport kwam zonder logs.",
-  "admin_launcher_close": "Sluiten"
+  "admin_launcher_close": "Sluiten",
+  "admin_launcher_version_filter": "Launcherversie",
+  "admin_launcher_all_versions": "Alle versies",
+  "admin_launcher_reports_hint": "Plus {count} foutrapporten",
+  "admin_launcher_error_reports": "Foutrapporten",
+  "admin_launcher_errors_hint": "Foutgebeurtenissen die de launcher stuurt"
 }

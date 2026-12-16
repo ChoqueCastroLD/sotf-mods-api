@@ -49,7 +49,7 @@ export default defineModule({
     };
     m.implement(launcherEndpoints.devStats, async ({ query, ctx, request }) => {
       assertDev(request.headers.authorization);
-      return launcherStats(ctx, query.range);
+      return launcherStats(ctx, query.range, query.launcher);
     });
     m.implement(launcherEndpoints.devErrors, async ({ query, ctx, request }) => {
       assertDev(request.headers.authorization);
@@ -64,7 +64,9 @@ export default defineModule({
       return launcherCrash(ctx, params.code);
     });
 
-    m.implement(launcherEndpoints.adminStats, async ({ query, ctx }) => launcherStats(ctx, query.range));
+    m.implement(launcherEndpoints.adminStats, async ({ query, ctx }) =>
+      launcherStats(ctx, query.range, query.launcher),
+    );
     m.implement(launcherEndpoints.adminCrash, async ({ params, ctx }) => launcherCrash(ctx, params.code));
   },
 });

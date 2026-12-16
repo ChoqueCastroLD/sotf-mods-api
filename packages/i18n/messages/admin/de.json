@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Menü bereit in {value} ms (Median)",
   "admin_launcher_crashes": "Abstürze",
   "admin_launcher_errors": "Fehler",
-  "admin_launcher_errors_count": "{count} Fehler",
   "admin_launcher_installs_title": "Installationen pro Tag",
   "admin_launcher_usage_title": "Sitzungen und gespielte Stunden",
   "admin_launcher_problems_title": "Fehler und Abstürze",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Unity-Absturz",
   "admin_launcher_copy_log": "Log kopieren",
   "admin_launcher_no_logs": "Der Bericht kam ohne Logs.",
-  "admin_launcher_close": "Schließen"
+  "admin_launcher_close": "Schließen",
+  "admin_launcher_version_filter": "Launcher-Version",
+  "admin_launcher_all_versions": "Alle Versionen",
+  "admin_launcher_reports_hint": "Dazu {count} Fehlerberichte",
+  "admin_launcher_error_reports": "Fehlerberichte",
+  "admin_launcher_errors_hint": "Vom Launcher gesendete Fehlerereignisse"
 }

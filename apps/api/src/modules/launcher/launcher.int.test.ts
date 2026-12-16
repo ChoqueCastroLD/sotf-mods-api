@@ -167,7 +167,20 @@ describe('admin', () => {
     expect(body.breakdowns.used).toEqual([{ key: 'page.mods', count: 3, installs: 1 }]);
     expect(body.breakdowns.version).toEqual([{ key: '1.6.3', count: 1, installs: 1 }]);
     expect(body.errors[0]).toMatchObject({ where: 'join', reason: 'timeout', count: 1, installs: 1 });
-    expect(body.suspects).toEqual([{ mod: 'BringThePrinter', crashes: 1, installs: 1 }]);
+    expect(body.suspects).toEqual([{ mod: 'BringThePrinter', crashes: 1, errorReports: 0, installs: 1 }]);
+    expect(body.totals.errorReports).toBe(0);
+
+    // One launcher version: everything but the version list is narrowed.
+    const other = (
+      await t.app.inject({ method: 'GET', url: '/api/v2/admin/launcher?range=7d&launcher=9.9.9', headers: asAdmin })
+    ).json() as any;
+    expect(other.launcher).toBe('9.9.9');
+    expect(other.totals).toMatchObject({ installs: 0, sessions: 0, crashes: 0, errors: 0 });
+    expect(other.breakdowns.version).toEqual([{ key: '1.6.3', count: 1, installs: 1 }]);
+    const same = (
+      await t.app.inject({ method: 'GET', url: '/api/v2/admin/launcher?range=7d&launcher=1.6.3', headers: asAdmin })
+    ).json() as any;
+    expect(same.totals).toMatchObject({ installs: 1, sessions: 1, crashes: 1, errors: 1 });
 
     const crash = await t.app.inject({
       method: 'GET',

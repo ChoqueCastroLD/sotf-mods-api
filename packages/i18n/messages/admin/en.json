@@ -587,7 +587,6 @@
   "admin_launcher_ready_ms": "Menu ready in {value} ms (median)",
   "admin_launcher_crashes": "Crashes",
   "admin_launcher_errors": "Errors",
-  "admin_launcher_errors_count": "{count} errors",
   "admin_launcher_installs_title": "Installs per day",
   "admin_launcher_usage_title": "Sessions and hours played",
   "admin_launcher_problems_title": "Errors and crashes",
@@ -630,5 +629,10 @@
   "admin_launcher_log_unity": "Unity crash",
   "admin_launcher_copy_log": "Copy log",
   "admin_launcher_no_logs": "The report came without logs.",
-  "admin_launcher_close": "Close"
+  "admin_launcher_close": "Close",
+  "admin_launcher_version_filter": "Launcher version",
+  "admin_launcher_all_versions": "All versions",
+  "admin_launcher_reports_hint": "Plus {count} error reports",
+  "admin_launcher_error_reports": "Error reports",
+  "admin_launcher_errors_hint": "Error events sent by the launcher"
 }
