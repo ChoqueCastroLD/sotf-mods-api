@@ -30,24 +30,30 @@ export const ORG_LOGO_PATH = '/brand/logo.png';
 export const SIGNED_IN_HINT_COOKIE = 'sotf_li';
 
 /**
- * SotF Mods Manager (2026-11), the site's own mod manager: installs mods and modpacks in one click
- * through `sotfmm://mod|build|modpack/:user/:slug` links. Download links carry
- * `data-manager-cta="<placement>"` and the beacon records clicks (`manager_download_click`,
- * `manager_open_click`) for the owner dashboard.
+ * SotF Mods Launcher (2026-12), the successor of SotF Mods Manager: RedLoader 0.8.6 with a launcher
+ * menu inside the game (mods, modpacks, builds, profiles, servers). It answers the same
+ * `sotfmm://mod|build|modpack/:user/:slug` links the manager did, so «Install with launcher» buttons
+ * keep working. Download links carry `data-manager-cta="<placement>"` and the beacon records clicks
+ * (`manager_download_click`, `manager_open_click`: the event names are kept for the dashboard).
  */
-export const MANAGER = {
-  name: 'SotF Mods Manager',
-  releaseUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-manager/releases/latest',
-  /** The exe of the latest release (GitHub redirects to the file). */
-  downloadUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-manager/releases/latest/download/SotfModsManager.exe',
-  repoUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-manager',
+export const LAUNCHER = {
+  name: 'SotF Mods Launcher',
+  /** The site page (download, install steps, coming from the manager). */
+  path: '/launcher',
+  /** Always the zip of the latest release (`pages/launcher/download.ts` resolves the asset). */
+  downloadPath: '/launcher/download',
+  releaseUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
+  repoUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher',
+  issuesUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/issues',
+  latestApi: 'https://api.github.com/repos/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
 } as const;
 
 /** One-click install link of a mod or build page (`sotfmm://mod|build/{user}/{slug}`). */
-export function managerLink(kind: 'mod' | 'build', userHandle: string, slug: string): string {
+export function launcherLink(kind: 'mod' | 'build', userHandle: string, slug: string): string {
   return `sotfmm://${kind}/${encodeURIComponent(userHandle)}/${encodeURIComponent(slug)}`;
 }
 
-export function managerModpackLink(userHandle: string, slug: string): string {
+/** One-click install link of a modpack (`sotfmm://modpack/{user}/{slug}`). */
+export function launcherModpackLink(userHandle: string, slug: string): string {
   return `sotfmm://modpack/${encodeURIComponent(userHandle)}/${encodeURIComponent(slug)}`;
 }

@@ -3,7 +3,7 @@ export type Modpacks_Open_In_ManagerInputs = {};
 /**
 * | output |
 * | --- |
-* | "Open in SotF Mods Manager" |
+* | "Open in SotF Mods Launcher" |
 *
 * @param {Modpacks_Open_In_ManagerInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

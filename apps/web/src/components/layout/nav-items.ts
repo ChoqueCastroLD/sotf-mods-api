@@ -31,7 +31,7 @@ export const SITE_PATHS = {
   mods: '/mods',
   builds: '/builds',
   modpacks: '/modpacks',
-  manager: '/manager',
+  launcher: '/launcher',
   jams: '/jams',
   search: '/search',
   install: '/install',
@@ -133,7 +133,7 @@ export function mainNav(): BarItem[] {
 /** «More» in the header: always there, after whatever the bar could not fit. */
 export function moreNav(): NavItem[] {
   return [
-    { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown, highlight: true },
+    { id: 'launcher', path: PATHS.launcher, label: m.launcher_nav(), icon: MonitorDown, highlight: true },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
     { id: 'install', path: PATHS.install, label: m.shell_more_install_guide(), icon: BookOpen },
     { id: 'logs', path: PATHS.logs, label: m.logs_nav_link(), icon: ScrollText },
@@ -145,7 +145,7 @@ export function moreNav(): NavItem[] {
 /** Rows of the phone menu sheet: what the bottom tab bar does not carry. */
 export function menuNav(): NavItem[] {
   return [
-    { id: 'manager', path: PATHS.manager, label: m.manager_nav(), icon: MonitorDown },
+    { id: 'launcher', path: PATHS.launcher, label: m.launcher_nav(), icon: MonitorDown },
     { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
     { id: 'servers', path: PATHS.servers, label: m.servers_nav(), icon: Server },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },

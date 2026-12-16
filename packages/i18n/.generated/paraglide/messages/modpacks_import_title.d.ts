@@ -3,7 +3,7 @@ export type Modpacks_Import_TitleInputs = {};
 /**
 * | output |
 * | --- |
-* | "Import from SotF Mods Manager" |
+* | "Import from SotF Mods Launcher" |
 *
 * @param {Modpacks_Import_TitleInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

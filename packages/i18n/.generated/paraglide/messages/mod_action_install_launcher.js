@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Mod_Action_Install_LauncherInputs */
 
 const en_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Install with launcher`)
+	return /** @type {LocalizedString} */ (`Install with SotF Mods Launcher`)
 };
 
 const es_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Instalar con el launcher`)
+	return /** @type {LocalizedString} */ (`Instalar con SotF Mods Launcher`)
 };
 
 const de_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Mit Launcher installieren`)
+	return /** @type {LocalizedString} */ (`Mit SotF Mods Launcher installieren`)
 };
 
 const fr_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Installer avec le launcher`)
+	return /** @type {LocalizedString} */ (`Installer avec SotF Mods Launcher`)
 };
 
 const it_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Installa con il launcher`)
+	return /** @type {LocalizedString} */ (`Installa con SotF Mods Launcher`)
 };
 
 const nl_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Installeren met launcher`)
+	return /** @type {LocalizedString} */ (`Installeren met SotF Mods Launcher`)
 };
 
 const pl_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Zainstaluj launcherem`)
+	return /** @type {LocalizedString} */ (`Zainstaluj przez SotF Mods Launcher`)
 };
 
 const pt_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Instalar com o launcher`)
+	return /** @type {LocalizedString} */ (`Instalar com o SotF Mods Launcher`)
 };
 
 const ru_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Установить через лаунчер`)
+	return /** @type {LocalizedString} */ (`Установить через SotF Mods Launcher`)
 };
 
 const sv_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Installera med launchern`)
+	return /** @type {LocalizedString} */ (`Installera med SotF Mods Launcher`)
 };
 
 const tr_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Başlatıcıyla kur`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher ile kur`)
 };
 
 const zh_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`用启动器安装`)
+	return /** @type {LocalizedString} */ (`用 SotF Mods Launcher 安装`)
 };
 
 const ja_mod_action_install_launcher = /** @type {(inputs: Mod_Action_Install_LauncherInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ランチャーでインストール`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher でインストール`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Install with launcher" |
+* | "Install with SotF Mods Launcher" |
 *
 * @param {Mod_Action_Install_LauncherInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

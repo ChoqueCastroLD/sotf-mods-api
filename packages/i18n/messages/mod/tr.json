@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader modu açılışta yükler. Mod listesini görmek için ana menüde F1’e bas.",
   "mod_install_multiplayer": "Çok oyunculu: {role}.",
   "mod_install_conflicts_title": "Şunlarla birlikte kullanma:",
-  "mod_install_manager_tip": "SotF Mods Manager modları ve bağımlılıklarını senin için kurar ve günceller.",
+  "mod_install_manager_tip": "SotF Mods Launcher modları ve bağımlılıklarını senin için kurar ve günceller.",
   "mod_install_full_guide": "Tam kurulum rehberi",
   "mod_dependencies_title": "Bağımlılıklar",
   "mod_dependency_unavailable": "Sitede mevcut değil",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "{name} onayı kaldırılsın mı?",
   "mod_unapprove_text": "Onay bekliyor durumuna döner: ana listeden çıkar ve yeni modlar kuyruğuna geri girer.",
   "mod_unapprove_done": "{name} yeniden onay bekliyor",
-  "mod_action_install_launcher": "Başlatıcıyla kur",
-  "mod_install_launcher_needs": "SotF Mods Manager gerekir"
+  "mod_action_install_launcher": "SotF Mods Launcher ile kur",
+  "mod_install_launcher_needs": "SotF Mods Launcher gerekir"
 }

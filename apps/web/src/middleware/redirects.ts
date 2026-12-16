@@ -42,6 +42,8 @@ export function trailingSlashTarget(pathname: string): string | null {
 /** Exact legacy paths (without locale) → v2 path. Targets are localized when they are pages. */
 export const LEGACY_EXACT: Readonly<Record<string, string>> = {
   '/loader': '/install',
+  // SotF Mods Manager was replaced by SotF Mods Launcher (2026-12).
+  '/manager': '/launcher',
   '/upload': '/dashboard/new/mod',
   '/upload-build': '/dashboard/new/build',
   // 2023 era (research/01 §4.4)

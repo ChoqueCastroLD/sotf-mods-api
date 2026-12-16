@@ -84,6 +84,7 @@ describe('entryDecision (server entry, before routing)', () => {
 describe('legacy redirect table (PLAN §4.6)', () => {
   const cases: Array<[string, string]> = [
     ['/loader', '/install'],
+    ['/manager', '/launcher'],
     ['/upload', '/dashboard/new/mod'],
     ['/upload-build', '/dashboard/new/build'],
     ['/user/login', '/login'],

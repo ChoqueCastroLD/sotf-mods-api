@@ -3,7 +3,7 @@ export type Modpacks_Get_ManagerInputs = {};
 /**
 * | output |
 * | --- |
-* | "Get SotF Mods Manager" |
+* | "Get SotF Mods Launcher" |
 *
 * @param {Modpacks_Get_ManagerInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -3,7 +3,7 @@ export type Modpacks_DescriptionInputs = {};
 /**
 * | output |
 * | --- |
-* | "Sons of the Forest modpacks made by the community. Download one and SotF Mods Manager installs every mod in it." |
+* | "Sons of the Forest modpacks made by the community. Download one and SotF Mods Launcher installs every mod in it." |
 *
 * @param {Modpacks_DescriptionInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

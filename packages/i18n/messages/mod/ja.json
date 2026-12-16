@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader が起動時に MOD を読み込みます。メインメニューで F1 を押すと MOD 一覧が表示されます。",
   "mod_install_multiplayer": "マルチプレイ：{role}。",
   "mod_install_conflicts_title": "次の MOD とは併用しないでください：",
-  "mod_install_manager_tip": "SotF Mods Manager が Mod とその依存関係のインストールと更新を行います。",
+  "mod_install_manager_tip": "SotF Mods Launcher が Mod とその依存関係のインストールと更新を行います。",
   "mod_install_full_guide": "導入ガイドを見る",
   "mod_dependencies_title": "前提 MOD",
   "mod_dependency_unavailable": "このサイトにはありません",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "{name} の承認を取り消しますか？",
   "mod_unapprove_text": "承認待ちに戻ります。メインの一覧から外れ、新規MODのキューに戻ります。",
   "mod_unapprove_done": "{name} は再び承認待ちになりました",
-  "mod_action_install_launcher": "ランチャーでインストール",
-  "mod_install_launcher_needs": "SotF Mods Manager が必要です"
+  "mod_action_install_launcher": "SotF Mods Launcher でインストール",
+  "mod_install_launcher_needs": "SotF Mods Launcher が必要です"
 }

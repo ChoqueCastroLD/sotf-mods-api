@@ -470,7 +470,7 @@
   "basecamp_latest_only_label": "Yalnızca en son sürüm",
   "basecamp_latest_only_hint": "Oyuncular yalnızca en yeni sürümü indirebilir. Eski sürümler değişiklik notlarıyla listede kalır, ancak indirme bağlantıları çalışmaz. Eski sürümlerde insanların geri dönmesini istemediğin hatalar varsa bunu kullan.",
   "basecamp_compat_incompatible": "Uyumsuz modlar",
-  "basecamp_compat_incompatible_hint": "Bununla birlikte kurulduğunda bozulan modlar. SotF Mods Manager kurulumdan önce oyuncuları uyarır.",
+  "basecamp_compat_incompatible_hint": "Bununla birlikte kurulduğunda bozulan modlar. SotF Mods Launcher kurulumdan önce oyuncuları uyarır.",
   "basecamp_compat_incompatible_none": "Uyumsuz mod yok.",
   "basecamp_compat_incompatible_search": "Uyumsuz olarak işaretlenecek modları ara",
   "basecamp_compat_incompatible_no_results": "Mod bulunamadı.",

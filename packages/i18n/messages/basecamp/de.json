@@ -470,7 +470,7 @@
   "basecamp_latest_only_label": "Nur neueste Version",
   "basecamp_latest_only_hint": "Spieler können nur die neueste Version herunterladen. Ältere Versionen bleiben mit ihren Änderungsprotokollen sichtbar, ihre Download-Links funktionieren aber nicht mehr. Nutze das, wenn ältere Versionen Fehler haben, zu denen niemand zurückkehren soll.",
   "basecamp_compat_incompatible": "Inkompatible Mods",
-  "basecamp_compat_incompatible_hint": "Mods, die zusammen mit diesem nicht funktionieren. SotF Mods Manager warnt Spieler vor der Installation.",
+  "basecamp_compat_incompatible_hint": "Mods, die zusammen mit diesem nicht funktionieren. SotF Mods Launcher warnt Spieler vor der Installation.",
   "basecamp_compat_incompatible_none": "Keine inkompatiblen Mods.",
   "basecamp_compat_incompatible_search": "Mods suchen, die inkompatibel sind",
   "basecamp_compat_incompatible_no_results": "Keine Mods gefunden.",

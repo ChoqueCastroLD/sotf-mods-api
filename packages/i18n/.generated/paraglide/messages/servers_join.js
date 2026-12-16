@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Servers_JoinInputs */
 
 const en_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Join with SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Join with SotF Mods Launcher`)
 };
 
 const es_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Unirse con SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Unirse con SotF Mods Launcher`)
 };
 
 const de_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Mit SotF Mods Manager beitreten`)
+	return /** @type {LocalizedString} */ (`Mit SotF Mods Launcher beitreten`)
 };
 
 const fr_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Rejoindre avec SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Rejoindre avec SotF Mods Launcher`)
 };
 
 const it_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Entra con SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Entra con SotF Mods Launcher`)
 };
 
 const nl_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Meedoen met SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Meedoen met SotF Mods Launcher`)
 };
 
 const pl_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dołącz przez SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Dołącz przez SotF Mods Launcher`)
 };
 
 const pt_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Entrar com o SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Entrar com o SotF Mods Launcher`)
 };
 
 const ru_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Подключиться через SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Подключиться через SotF Mods Launcher`)
 };
 
 const sv_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Gå med via SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Gå med via SotF Mods Launcher`)
 };
 
 const tr_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager ile katıl`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher ile katıl`)
 };
 
 const zh_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`通过 SotF Mods Manager 加入`)
+	return /** @type {LocalizedString} */ (`通过 SotF Mods Launcher 加入`)
 };
 
 const ja_servers_join = /** @type {(inputs: Servers_JoinInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager で参加`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher で参加`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Join with SotF Mods Manager" |
+* | "Join with SotF Mods Launcher" |
 *
 * @param {Servers_JoinInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

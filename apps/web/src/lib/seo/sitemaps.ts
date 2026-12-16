@@ -34,6 +34,7 @@ export const STATIC_PATHS: readonly string[] = [
   '/builds',
   '/modpacks',
   '/servers',
+  '/launcher',
   '/categories',
   '/tags',
   '/logs',

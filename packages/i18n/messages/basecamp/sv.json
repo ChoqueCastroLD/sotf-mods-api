@@ -470,7 +470,7 @@
   "basecamp_latest_only_label": "Endast senaste versionen",
   "basecamp_latest_only_hint": "Spelare kan bara ladda ner den senaste versionen. Äldre versioner finns kvar i listan med sina ändringsloggar, men deras nedladdningslänkar slutar fungera. Använd det här om äldre versioner har buggar som du inte vill att folk går tillbaka till.",
   "basecamp_compat_incompatible": "Inkompatibla moddar",
-  "basecamp_compat_incompatible_hint": "Moddar som inte fungerar tillsammans med den här. SotF Mods Manager varnar spelare innan installation.",
+  "basecamp_compat_incompatible_hint": "Moddar som inte fungerar tillsammans med den här. SotF Mods Launcher varnar spelare innan installation.",
   "basecamp_compat_incompatible_none": "Inga inkompatibla moddar.",
   "basecamp_compat_incompatible_search": "Sök moddar att markera som inkompatibla",
   "basecamp_compat_incompatible_no_results": "Inga moddar hittades.",

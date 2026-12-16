@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader lädt den Mod beim Start. Drücke im Hauptmenü F1, um die Mod-Liste zu sehen.",
   "mod_install_multiplayer": "Mehrspieler: {role}.",
   "mod_install_conflicts_title": "Nicht zusammen verwenden mit:",
-  "mod_install_manager_tip": "SotF Mods Manager installiert und aktualisiert Mods und ihre Abhängigkeiten für dich.",
+  "mod_install_manager_tip": "SotF Mods Launcher installiert und aktualisiert Mods und ihre Abhängigkeiten für dich.",
   "mod_install_full_guide": "Vollständige Installationsanleitung",
   "mod_dependencies_title": "Abhängigkeiten",
   "mod_dependency_unavailable": "Nicht auf der Seite verfügbar",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "Freigabe von {name} zurückziehen?",
   "mod_unapprove_text": "Sie geht zurück auf „Wartet auf Freigabe“: Sie verschwindet aus der Hauptliste und kommt zurück in die Warteschlange „Neue Mods“.",
   "mod_unapprove_done": "{name} wartet wieder auf Freigabe",
-  "mod_action_install_launcher": "Mit Launcher installieren",
-  "mod_install_launcher_needs": "Benötigt SotF Mods Manager"
+  "mod_action_install_launcher": "Mit SotF Mods Launcher installieren",
+  "mod_install_launcher_needs": "Benötigt SotF Mods Launcher"
 }

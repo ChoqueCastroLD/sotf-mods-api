@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader laddar moden vid start. Tryck F1 i huvudmenyn för att se listan med moddar.",
   "mod_install_multiplayer": "Flerspelare: {role}.",
   "mod_install_conflicts_title": "Använd inte tillsammans med:",
-  "mod_install_manager_tip": "SotF Mods Manager installerar och uppdaterar moddar och deras beroenden åt dig.",
+  "mod_install_manager_tip": "SotF Mods Launcher installerar och uppdaterar moddar och deras beroenden åt dig.",
   "mod_install_full_guide": "Fullständig installationsguide",
   "mod_dependencies_title": "Beroenden",
   "mod_dependency_unavailable": "Finns inte på sajten",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "Dra tillbaka godkännandet av {name}?",
   "mod_unapprove_text": "Den går tillbaka till Väntar på godkännande: den försvinner från huvudlistan och hamnar i kön för nya moddar.",
   "mod_unapprove_done": "{name} väntar på godkännande igen",
-  "mod_action_install_launcher": "Installera med launchern",
-  "mod_install_launcher_needs": "Kräver SotF Mods Manager"
+  "mod_action_install_launcher": "Installera med SotF Mods Launcher",
+  "mod_install_launcher_needs": "Kräver SotF Mods Launcher"
 }

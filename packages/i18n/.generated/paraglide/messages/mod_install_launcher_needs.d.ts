@@ -3,7 +3,7 @@ export type Mod_Install_Launcher_NeedsInputs = {};
 /**
 * | output |
 * | --- |
-* | "Needs SotF Mods Manager" |
+* | "Needs SotF Mods Launcher" |
 *
 * @param {Mod_Install_Launcher_NeedsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

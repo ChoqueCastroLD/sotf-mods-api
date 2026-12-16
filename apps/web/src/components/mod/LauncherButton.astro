@@ -1,17 +1,18 @@
 ---
 /**
- * «Install with launcher» next to Download on mod and build pages: a plain `sotfmm://mod|build/
- * {user}/{slug}` link that Windows hands to SotF Mods Manager (it confirms the dependencies and
- * installs; for builds it also installs BuildShare and places the build). «Needs SotF Mods
- * Manager» under it links to the latest release. Only for approved Sons of the Forest mods and
- * builds with a downloadable latest version (the launcher only lists approved ones); hidden on
- * phones (the launcher is Windows only). Clicks are counted by the beacon (`manager_open_click`).
+ * «Install with SotF Mods Launcher» next to Download on mod and build pages: a plain
+ * `sotfmm://mod|build/{user}/{slug}` link that Windows hands to the installed launcher (the scheme of
+ * SotF Mods Manager is kept, so the launcher answers the same links). «Needs SotF Mods Launcher»
+ * under it links to `/launcher`. Only for approved Sons of the Forest mods and builds with a
+ * downloadable latest version; hidden on phones (Windows only). Clicks are counted by the beacon
+ * (`manager_open_click`).
  */
 import { m } from '@sotf/i18n/messages';
 import { buttonClasses } from '@sotf/ui/button';
 import { Icon } from '@sotf/ui/icons';
 import { MonitorDown } from 'lucide-react';
-import { MANAGER, managerLink } from '../../lib/site.ts';
+import { href } from '../../lib/i18n.ts';
+import { LAUNCHER, launcherLink } from '../../lib/site.ts';
 import type { ModDetailDTO } from './data.ts';
 
 interface Props {
@@ -28,7 +29,7 @@ const show = approved && mod.game === 'sotf' && mod.latestVersion?.status === 'a
   show && (
     <div class="grid justify-items-start gap-1 max-md:hidden">
       <a
-        href={managerLink(kind, mod.userHandle, mod.slug)}
+        href={launcherLink(kind, mod.userHandle, mod.slug)}
         data-manager-placement={kind}
         class={buttonClasses({ variant: 'secondary', size: 'md' })}
       >
@@ -36,9 +37,8 @@ const show = approved && mod.game === 'sotf' && mod.latestVersion?.status === 'a
         <span>{m.mod_action_install_launcher()}</span>
       </a>
       <a
-        href={MANAGER.releaseUrl}
+        href={href(LAUNCHER.path, Astro.locals.locale)}
         data-manager-cta={`${kind}-needs`}
-        rel="noopener"
         class="text-xs text-fg-muted underline underline-offset-2 hover:text-fg"
       >
         {m.mod_install_launcher_needs()}

@@ -30,7 +30,7 @@ const SITE_LINKS: ReadonlyArray<{ path: string; label: () => string; icon: Lucid
   { path: '/mods', label: () => t('common_term_mods'), icon: Package },
   { path: '/modpacks', label: () => t('console_nav_modpacks'), icon: Layers },
   { path: '/builds', label: () => t('common_term_builds'), icon: Hammer },
-  { path: '/manager', label: () => t('console_nav_manager'), icon: MonitorDown },
+  { path: '/launcher', label: () => t('console_nav_manager'), icon: MonitorDown },
 ];
 
 function SiteLinks() {

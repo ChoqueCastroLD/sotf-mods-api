@@ -4,7 +4,7 @@
  * it into a toggle for signed-in visitors), name and badges, description, the facts (players, mode,
  * password, game build), the mods it runs (a disclosure, linked to their pages when they are on
  * the site) and the actions: copy the address (dedicated servers only), Discord, join with
- * SotF Mods Manager.
+ * SotF Mods Launcher.
  */
 import { markupHtml } from '@sotf/contracts/server-markup';
 import type { ServerDTO } from '@sotf/contracts/servers';
@@ -192,7 +192,7 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
 
     <div class="flex flex-wrap items-center gap-2 md:hidden">
       <a
-        href={href('/manager', locale)}
+        href={href('/launcher', locale)}
         class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong px-4 text-sm font-semibold text-fg"
       >
         <Icon icon={MonitorDown} size={16} className="text-primary" />
@@ -232,7 +232,7 @@ const pill = 'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 tex
 
   <div class="flex shrink-0 flex-col items-end gap-2 max-md:hidden">
     <a
-      href={href('/manager', locale)}
+      href={href('/launcher', locale)}
       class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong px-4 text-sm font-semibold whitespace-nowrap text-fg hover:border-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <Icon icon={MonitorDown} size={16} className="text-primary" />

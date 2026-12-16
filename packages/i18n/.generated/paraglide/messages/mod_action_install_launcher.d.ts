@@ -3,7 +3,7 @@ export type Mod_Action_Install_LauncherInputs = {};
 /**
 * | output |
 * | --- |
-* | "Install with launcher" |
+* | "Install with SotF Mods Launcher" |
 *
 * @param {Mod_Action_Install_LauncherInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

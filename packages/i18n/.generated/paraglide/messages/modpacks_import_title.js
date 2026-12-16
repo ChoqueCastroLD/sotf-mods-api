@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_Import_TitleInputs */
 
 const en_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Import from SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Import from SotF Mods Launcher`)
 };
 
 const es_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importar desde SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importar desde SotF Mods Launcher`)
 };
 
 const de_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Aus SotF Mods Manager importieren`)
+	return /** @type {LocalizedString} */ (`Aus SotF Mods Launcher importieren`)
 };
 
 const fr_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importer depuis SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importer depuis SotF Mods Launcher`)
 };
 
 const it_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importa da SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importa da SotF Mods Launcher`)
 };
 
 const nl_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importeren uit SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importeren uit SotF Mods Launcher`)
 };
 
 const pl_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Import z SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Import z SotF Mods Launcher`)
 };
 
 const pt_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importar do SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importar do SotF Mods Launcher`)
 };
 
 const ru_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Импорт из SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Импорт из SotF Mods Launcher`)
 };
 
 const sv_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Importera från SotF Mods Manager`)
+	return /** @type {LocalizedString} */ (`Importera från SotF Mods Launcher`)
 };
 
 const tr_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager'dan içe aktar`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher'dan içe aktar`)
 };
 
 const zh_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`从 SotF Mods Manager 导入`)
+	return /** @type {LocalizedString} */ (`从 SotF Mods Launcher 导入`)
 };
 
 const ja_modpacks_import_title = /** @type {(inputs: Modpacks_Import_TitleInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager からインポート`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher からインポート`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Import from SotF Mods Manager" |
+* | "Import from SotF Mods Launcher" |
 *
 * @param {Modpacks_Import_TitleInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

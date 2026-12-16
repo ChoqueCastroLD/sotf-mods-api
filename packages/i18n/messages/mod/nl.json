@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader laadt de mod bij het opstarten. Druk in het hoofdmenu op F1 om de lijst met mods te zien.",
   "mod_install_multiplayer": "Multiplayer: {role}.",
   "mod_install_conflicts_title": "Niet samen gebruiken met:",
-  "mod_install_manager_tip": "SotF Mods Manager installeert en werkt mods en hun afhankelijkheden voor je bij.",
+  "mod_install_manager_tip": "SotF Mods Launcher installeert en werkt mods en hun afhankelijkheden voor je bij.",
   "mod_install_full_guide": "Volledige installatiegids",
   "mod_dependencies_title": "Afhankelijkheden",
   "mod_dependency_unavailable": "Niet beschikbaar op de site",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "Goedkeuring van {name} intrekken?",
   "mod_unapprove_text": "De mod gaat terug naar Wacht op goedkeuring: hij verdwijnt uit de hoofdlijst en keert terug in de wachtrij voor nieuwe mods.",
   "mod_unapprove_done": "{name} wacht weer op goedkeuring",
-  "mod_action_install_launcher": "Installeren met launcher",
-  "mod_install_launcher_needs": "Vereist SotF Mods Manager"
+  "mod_action_install_launcher": "Installeren met SotF Mods Launcher",
+  "mod_install_launcher_needs": "Vereist SotF Mods Launcher"
 }

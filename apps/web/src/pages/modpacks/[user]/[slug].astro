@@ -4,7 +4,7 @@
  *
  * - Header: the cover (only when it is at least 640 px wide; otherwise a collage of its mods'
  *   pictures), name, author with avatar, counts (mods, downloads, followers, updated), the button
- *   group (Open in SotF Mods Manager, Download .sotfprofile) and Follow, Copy link, Report.
+ *   group (Open in SotF Mods Launcher, Download .sotfprofile) and Follow, Copy link, Report.
  * - Body: the ordered mods (picture, author, version, dependency and unavailable marks), the
  *   description and the comments; the side column lists the details (mods, total size,
  *   multiplayer support, downloads, dates). Incompatible pairs and unavailable mods are noted.
@@ -35,7 +35,7 @@ import { pageCache } from '../../../lib/cache/policy.ts';
 import { loadEnv } from '../../../lib/env.ts';
 import { href } from '../../../lib/i18n.ts';
 import { itemListJsonLd } from '../../../lib/seo/jsonld.ts';
-import { managerModpackLink } from '../../../lib/site.ts';
+import { launcherModpackLink } from '../../../lib/site.ts';
 
 export const prerender = false;
 
@@ -246,7 +246,7 @@ const ACTION =
             </ul>
             <div class="grid grid-cols-1 overflow-hidden rounded-lg border border-border-strong sm:grid-cols-[minmax(0,1fr)_auto]">
               <a
-                href={managerModpackLink(pack.owner.handle, pack.slug)}
+                href={launcherModpackLink(pack.owner.handle, pack.slug)}
                 data-manager-placement="modpack"
                 class="flex h-12 items-center justify-center gap-2 bg-primary px-5 text-base font-bold text-primary-fg transition-colors hover:bg-primary-hover focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
               >
@@ -267,7 +267,7 @@ const ACTION =
               <Icon icon={Info} size={16} className="mt-0.5 shrink-0" />
               <span>
                 {m.modpacks_howto()}{' '}
-                <a href={href('/manager', locale)} class="font-medium text-link underline underline-offset-3">{m.modpacks_get_manager()}</a>
+                <a href={href('/launcher', locale)} class="font-medium text-link underline underline-offset-3">{m.modpacks_get_manager()}</a>
               </span>
             </p>
             <div class="-ms-2.5 flex flex-wrap items-center gap-1">

@@ -68,7 +68,12 @@ export function llmsTxt(input: {
       url('/create.md'),
       'the same guide as plain Markdown, written to be read by AI assistants too',
     ),
-    link('Modpacks', url('/modpacks'), 'ready-made sets of mods that SotF Mods Manager installs in one go'),
+    link('Modpacks', url('/modpacks'), 'ready-made sets of mods that SotF Mods Launcher installs in one go'),
+    link(
+      'SotF Mods Launcher',
+      url('/launcher'),
+      'a launcher inside the game: mods, modpacks, builds, profiles and a server browser; it replaces SotF Mods Manager',
+    ),
     link('Share logs', url('/logs'), 'paste a RedLoader log and get a private link to share when asking for help'),
     '',
     '## Categories',

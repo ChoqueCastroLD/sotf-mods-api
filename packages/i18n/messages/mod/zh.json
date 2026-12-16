@@ -74,7 +74,7 @@
   "mod_install_step_launch_text": "RedLoader 会在启动时加载模组。在主菜单按 F1 查看模组列表。",
   "mod_install_multiplayer": "多人游戏：{role}。",
   "mod_install_conflicts_title": "请勿与以下模组同时使用：",
-  "mod_install_manager_tip": "SotF Mods Manager 会为你安装和更新模组及其依赖。",
+  "mod_install_manager_tip": "SotF Mods Launcher 会为你安装和更新模组及其依赖。",
   "mod_install_full_guide": "完整安装指南",
   "mod_dependencies_title": "前置",
   "mod_dependency_unavailable": "本站未收录",
@@ -222,6 +222,6 @@
   "mod_unapprove_title": "要取消批准 {name} 吗？",
   "mod_unapprove_text": "它将回到“待批准”状态：从主列表移除，并返回新模组队列。",
   "mod_unapprove_done": "{name} 已重新变为待批准",
-  "mod_action_install_launcher": "用启动器安装",
-  "mod_install_launcher_needs": "需要 SotF Mods Manager"
+  "mod_action_install_launcher": "用 SotF Mods Launcher 安装",
+  "mod_install_launcher_needs": "需要 SotF Mods Launcher"
 }

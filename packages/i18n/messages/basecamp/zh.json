@@ -470,7 +470,7 @@
   "basecamp_latest_only_label": "仅最新版本",
   "basecamp_latest_only_hint": "玩家只能下载最新版本。旧版本仍会连同更新日志一起显示，但其下载链接将失效。如果旧版本存在你不希望玩家退回的错误，请使用此选项。",
   "basecamp_compat_incompatible": "不兼容的模组",
-  "basecamp_compat_incompatible_hint": "与此模组一起安装会出问题的模组。SotF Mods Manager 会在安装前提醒玩家。",
+  "basecamp_compat_incompatible_hint": "与此模组一起安装会出问题的模组。SotF Mods Launcher 会在安装前提醒玩家。",
   "basecamp_compat_incompatible_none": "没有不兼容的模组。",
   "basecamp_compat_incompatible_search": "搜索要标记为不兼容的模组",
   "basecamp_compat_incompatible_no_results": "未找到模组。",

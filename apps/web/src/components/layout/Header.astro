@@ -1,12 +1,12 @@
 ---
 /**
  * Site header: logo, then the main links (Mods, Modpacks, Builds, Create) followed by «More», and on
- * the right the compact SOTF Mod Manager button, Discord, the search icon (opens the Ctrl+K
+ * the right the compact SotF Mods Launcher button, Discord, the search icon (opens the Ctrl+K
  * palette), the language switcher and the account area (`HeaderAccount.astro`).
  *
  * The main links are a priority list (`mainNav`): the nav is a size container and each link leaves
  * the bar below its own width, lowest priority first, reappearing at the top of «More». «More» also
- * repeats the Manager and Discord on purpose and holds the secondary pages (`moreNav`).
+ * repeats the Launcher and Discord on purpose and holds the secondary pages (`moreNav`).
  *
  * Phones get a compact bar: logo, search and the menu button (the menu sheet is `MoreSheet.astro`);
  * account, notifications and the rest live in the bottom tab bar. Sticky; on phones the bar slides
@@ -141,13 +141,13 @@ const languages = languageLinks(Astro.locals.pagePath);
 
     <div class="ms-auto flex items-center gap-1 md:ms-0 md:gap-2" data-topbar-actions>
       <a
-        href={href(PATHS.manager, locale)}
-        title={m.manager_nav()}
-        aria-current={isCurrent(PATHS.manager) ? 'page' : undefined}
+        href={href(PATHS.launcher, locale)}
+        title={m.launcher_nav()}
+        aria-current={isCurrent(PATHS.launcher) ? 'page' : undefined}
         class="hidden h-9 shrink-0 items-center gap-2 rounded-full border border-primary/45 bg-primary/12 px-2.5 text-sm font-semibold whitespace-nowrap text-fg transition-colors duration-(--dur-fast) hover:border-primary hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-[current=page]:border-primary aria-[current=page]:bg-primary/25 md:flex lg:px-3.5"
       >
         <span class="flex text-primary"><Icon icon={MonitorDown} size={17} /></span>
-        <span class="sr-only lg:not-sr-only">Manager</span>
+        <span class="sr-only lg:not-sr-only">{m.launcher_nav_short()}</span>
       </a>
 
       <a

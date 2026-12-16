@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Mod_Install_Manager_TipInputs */
 
 const en_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installs and updates mods and their dependencies for you.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installs and updates mods and their dependencies for you.`)
 };
 
 const es_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager instala y actualiza los mods y sus dependencias por ti.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher instala y actualiza los mods y sus dependencias por ti.`)
 };
 
 const de_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installiert und aktualisiert Mods und ihre Abhängigkeiten für dich.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installiert und aktualisiert Mods und ihre Abhängigkeiten für dich.`)
 };
 
 const fr_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installe et met à jour les mods et leurs dépendances pour vous.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installe et met à jour les mods et leurs dépendances pour vous.`)
 };
 
 const it_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installa e aggiorna le mod e le loro dipendenze per te.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installa e aggiorna le mod e le loro dipendenze per te.`)
 };
 
 const nl_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installeert en werkt mods en hun afhankelijkheden voor je bij.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installeert en werkt mods en hun afhankelijkheden voor je bij.`)
 };
 
 const pl_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager instaluje i aktualizuje mody oraz ich zależności za ciebie.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher instaluje i aktualizuje mody oraz ich zależności za ciebie.`)
 };
 
 const pt_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`O SotF Mods Manager instala e atualiza os mods e suas dependências para você.`)
+	return /** @type {LocalizedString} */ (`O SotF Mods Launcher instala e atualiza os mods e suas dependências para você.`)
 };
 
 const ru_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager устанавливает и обновляет моды и их зависимости за вас.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher устанавливает и обновляет моды и их зависимости за вас.`)
 };
 
 const sv_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installerar och uppdaterar moddar och deras beroenden åt dig.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installerar och uppdaterar moddar och deras beroenden åt dig.`)
 };
 
 const tr_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager modları ve bağımlılıklarını senin için kurar ve günceller.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher modları ve bağımlılıklarını senin için kurar ve günceller.`)
 };
 
 const zh_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager 会为你安装和更新模组及其依赖。`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher 会为你安装和更新模组及其依赖。`)
 };
 
 const ja_mod_install_manager_tip = /** @type {(inputs: Mod_Install_Manager_TipInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager が Mod とその依存関係のインストールと更新を行います。`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher が Mod とその依存関係のインストールと更新を行います。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "SotF Mods Manager installs and updates mods and their dependencies for you." |
+* | "SotF Mods Launcher installs and updates mods and their dependencies for you." |
 *
 * @param {Mod_Install_Manager_TipInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

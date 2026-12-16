@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_HowtoInputs */
 
 const en_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installs every mod of the modpack as a new profile. You can also download the .sotfprofile file and import it.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installs every mod of the modpack as a new profile. You can also download the .sotfprofile file and import it.`)
 };
 
 const es_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager instala todos los mods del modpack como un perfil nuevo. También puedes descargar el archivo .sotfprofile e importarlo.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher instala todos los mods del modpack como un perfil nuevo. También puedes descargar el archivo .sotfprofile e importarlo.`)
 };
 
 const de_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installiert alle Mods des Modpacks als neues Profil. Du kannst auch die .sotfprofile-Datei herunterladen und importieren.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installiert alle Mods des Modpacks als neues Profil. Du kannst auch die .sotfprofile-Datei herunterladen und importieren.`)
 };
 
 const fr_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installe tous les mods du modpack dans un nouveau profil. Vous pouvez aussi télécharger le fichier .sotfprofile et l’importer.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installe tous les mods du modpack dans un nouveau profil. Vous pouvez aussi télécharger le fichier .sotfprofile et l’importer.`)
 };
 
 const it_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installa tutte le mod del modpack come nuovo profilo. Puoi anche scaricare il file .sotfprofile e importarlo.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installa tutte le mod del modpack come nuovo profilo. Puoi anche scaricare il file .sotfprofile e importarlo.`)
 };
 
 const nl_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installeert alle mods van de modpack als een nieuw profiel. Je kunt ook het .sotfprofile-bestand downloaden en importeren.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installeert alle mods van de modpack als een nieuw profiel. Je kunt ook het .sotfprofile-bestand downloaden en importeren.`)
 };
 
 const pl_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager instaluje wszystkie mody modpacka jako nowy profil. Możesz też pobrać plik .sotfprofile i go zaimportować.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher instaluje wszystkie mody modpacka jako nowy profil. Możesz też pobrać plik .sotfprofile i go zaimportować.`)
 };
 
 const pt_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`O SotF Mods Manager instala todos os mods do modpack como um novo perfil. Você também pode baixar o arquivo .sotfprofile e importá-lo.`)
+	return /** @type {LocalizedString} */ (`O SotF Mods Launcher instala todos os mods do modpack como um novo perfil. Você também pode baixar o arquivo .sotfprofile e importá-lo.`)
 };
 
 const ru_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager устанавливает все моды модпака как новый профиль. Можно также скачать файл .sotfprofile и импортировать его.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher устанавливает все моды модпака как новый профиль. Можно также скачать файл .sotfprofile и импортировать его.`)
 };
 
 const sv_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager installerar alla moddar i modpaketet som en ny profil. Du kan också ladda ner .sotfprofile-filen och importera den.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher installerar alla moddar i modpaketet som en ny profil. Du kan också ladda ner .sotfprofile-filen och importera den.`)
 };
 
 const tr_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager mod paketindeki tüm modları yeni bir profil olarak kurar. .sotfprofile dosyasını indirip içe de aktarabilirsin.`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher mod paketindeki tüm modları yeni bir profil olarak kurar. .sotfprofile dosyasını indirip içe de aktarabilirsin.`)
 };
 
 const zh_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager 会把整合包的所有模组安装为一个新配置。你也可以下载 .sotfprofile 文件后导入。`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher 会把整合包的所有模组安装为一个新配置。你也可以下载 .sotfprofile 文件后导入。`)
 };
 
 const ja_modpacks_howto = /** @type {(inputs: Modpacks_HowtoInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`SotF Mods Manager は Modパックのすべての Mod を新しいプロファイルとしてインストールします。.sotfprofile ファイルをダウンロードしてインポートすることもできます。`)
+	return /** @type {LocalizedString} */ (`SotF Mods Launcher は Modパックのすべての Mod を新しいプロファイルとしてインストールします。.sotfprofile ファイルをダウンロードしてインポートすることもできます。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "SotF Mods Manager installs every mod of the modpack as a new profile. You can also download the .sotfprofile file and import it." |
+* | "SotF Mods Launcher installs every mod of the modpack as a new profile. You can also download the .sotfprofile file and import it." |
 *
 * @param {Modpacks_HowtoInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

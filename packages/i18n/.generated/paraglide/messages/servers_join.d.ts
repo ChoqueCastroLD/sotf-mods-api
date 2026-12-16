@@ -3,7 +3,7 @@ export type Servers_JoinInputs = {};
 /**
 * | output |
 * | --- |
-* | "Join with SotF Mods Manager" |
+* | "Join with SotF Mods Launcher" |
 *
 * @param {Servers_JoinInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
