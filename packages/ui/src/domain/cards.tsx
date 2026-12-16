@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../cn.ts';
 import type { ModCardDTO } from './contracts.ts';
 import { formatCompact, formatCount, SLOT, useDomainI18n, useProfileHref, withSlot } from './i18n.ts';
+import { MilestoneEmblem } from './milestone-emblem.tsx';
 import { displayName, OriginalName } from './mod-card.tsx';
 import { CardLink, Cover, cardClasses, cardControlClasses, Placeholder } from './shared.tsx';
 import { TrustedMark } from './stamps.tsx';
@@ -116,6 +117,9 @@ export function BuildCard({
                 <AuthorLink handle={build.userHandle} name={build.userDisplayName} />,
               )}
             </span>
+            {build.userMilestone ? (
+              <MilestoneEmblem milestone={build.userMilestone} size={14} className={cardControlClasses} />
+            ) : null}
             {build.verifiedCreator ? <TrustedMark size={14} className={cardControlClasses} /> : null}
           </p>
           <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-fg-muted">
