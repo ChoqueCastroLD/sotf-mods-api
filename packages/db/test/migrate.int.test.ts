@@ -175,7 +175,7 @@ describe('an existing legacy database (production-like)', () => {
       expect(bySlug.get('library')?.updatedAt.toISOString()).toBe('2023-03-01T10:00:00.000Z');
       expect(rows.filter((r) => !r.retired)).toHaveLength(12);
       const tags = await db.client.query(`SELECT count(*)::int AS n FROM "Tag" WHERE "isCurated"`);
-      expect(tags.rows[0]).toEqual({ n: 40 });
+      expect(tags.rows[0]).toEqual({ n: 42 });
       const loader = await db.client.query(`SELECT "name", "version" FROM "LoaderRelease"`);
       expect(loader.rows).toEqual([{ name: 'RedLoader', version: '0.8.6' }]);
     } finally {

@@ -145,6 +145,13 @@ function useBadges(mod: ModCardDTO, isNew: boolean, now: ModCardProps['now']): R
       </Badge>,
     );
   }
+  if (mod.outdated) {
+    badges.push(
+      <Badge key="outdated" variant="outdated" size="sm" title={t('ui_domain_badge_outdated_hint')}>
+        {t('ui_domain_badge_outdated')}
+      </Badge>,
+    );
+  }
   if (mod.beta) {
     badges.push(
       <Badge key="beta" variant="beta" size="sm" title={t('ui_domain_badge_beta_hint')}>
@@ -683,6 +690,16 @@ function ListCard(props: ModCardProps & { Heading: 'h2' | 'h3' | 'h4' }) {
           </Heading>
           {mod.latestVersion ? (
             <span className="shrink-0 font-mono text-xs text-fg-subtle">{mod.latestVersion}</span>
+          ) : null}
+          {mod.outdated ? (
+            <Badge
+              variant="outdated"
+              size="sm"
+              className="shrink-0 self-center"
+              title={t('ui_domain_badge_outdated_hint')}
+            >
+              {t('ui_domain_badge_outdated')}
+            </Badge>
           ) : null}
           {mod.beta ? (
             <Badge variant="beta" size="sm" className="shrink-0 self-center" title={t('ui_domain_badge_beta_hint')}>

@@ -102,5 +102,7 @@
   "ui_domain_version_latest_only": "Alleen nieuwste versie",
   "ui_domain_loader_other": "Andere loader",
   "ui_domain_badge_beta": "Bèta",
-  "ui_domain_badge_beta_hint": "Werkt, maar is volgens de maker nog niet af"
+  "ui_domain_badge_beta_hint": "Werkt, maar is volgens de maker nog niet af",
+  "ui_domain_badge_outdated": "Verouderd",
+  "ui_domain_badge_outdated_hint": "Werkt niet meer met de huidige versie van het spel"
 }

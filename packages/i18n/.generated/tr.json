@@ -7813,6 +7813,8 @@
   "ui_domain_badge_featured": "Öne çıkan",
   "ui_domain_badge_new": "Yeni",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "Güncel değil",
+  "ui_domain_badge_outdated_hint": "Oyunun güncel sürümünde artık çalışmıyor",
   "ui_domain_badge_updated": "Güncellendi",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

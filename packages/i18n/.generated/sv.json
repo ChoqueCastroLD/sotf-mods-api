@@ -7813,6 +7813,8 @@
   "ui_domain_badge_featured": "Utvalt",
   "ui_domain_badge_new": "Nya",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "Föråldrad",
+  "ui_domain_badge_outdated_hint": "Fungerar inte längre med spelets nuvarande version",
   "ui_domain_badge_updated": "Uppdaterad",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

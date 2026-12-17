@@ -102,5 +102,7 @@
   "ui_domain_version_latest_only": "仅限最新版本",
   "ui_domain_loader_other": "其他加载器",
   "ui_domain_badge_beta": "测试版",
-  "ui_domain_badge_beta_hint": "可以使用，但作者表示尚未完善"
+  "ui_domain_badge_beta_hint": "可以使用，但作者表示尚未完善",
+  "ui_domain_badge_outdated": "已过时",
+  "ui_domain_badge_outdated_hint": "在当前游戏版本中已无法使用"
 }

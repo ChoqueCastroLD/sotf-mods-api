@@ -362,7 +362,7 @@ export async function recategorize(
                WHERE "id" = ${row.id}`,
         );
       }
-      if (tagsChanged && tags) await setModTags(tx, row.id, tags);
+      if (tagsChanged && tags) await setModTags(tx, row.id, tags, { staff: true });
       await recordAudit(tx, ctx, {
         action: 'mod.recategorize',
         targetType: 'mod',

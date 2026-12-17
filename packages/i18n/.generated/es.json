@@ -7813,6 +7813,8 @@
   "ui_domain_badge_featured": "Destacada",
   "ui_domain_badge_new": "Nuevos",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "Desactualizado",
+  "ui_domain_badge_outdated_hint": "Ya no funciona en la versión actual del juego",
   "ui_domain_badge_updated": "Actualizado",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

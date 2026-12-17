@@ -102,5 +102,7 @@
   "ui_domain_version_latest_only": "Solo la última versión",
   "ui_domain_loader_other": "Otro cargador",
   "ui_domain_badge_beta": "Beta",
-  "ui_domain_badge_beta_hint": "Funciona, pero el autor indica que aún no está pulido"
+  "ui_domain_badge_beta_hint": "Funciona, pero el autor indica que aún no está pulido",
+  "ui_domain_badge_outdated": "Desactualizado",
+  "ui_domain_badge_outdated_hint": "Ya no funciona en la versión actual del juego"
 }

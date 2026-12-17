@@ -8249,6 +8249,8 @@
   "ui_domain_badge_featured": "Избранный",
   "ui_domain_badge_new": "Новые",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "Устарел",
+  "ui_domain_badge_outdated_hint": "Больше не работает в текущей версии игры",
   "ui_domain_badge_updated": "Обновлён",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

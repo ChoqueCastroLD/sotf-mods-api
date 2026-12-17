@@ -364,6 +364,15 @@ export const ManifestId = z.string().min(1).max(128);
 /** Curated tag that marks a mod as beta (works, not polished yet); cards and pages show a badge. */
 export const BETA_TAG_SLUG = 'beta';
 
+/**
+ * Curated tag set by staff on a mod that no longer works on the current game for anyone; cards and
+ * pages show an «Outdated» badge. Authors can neither add nor remove it.
+ */
+export const OUTDATED_TAG_SLUG = 'outdated';
+
+/** Tags only staff may add or remove (an author's edit leaves them as they are). */
+export const STAFF_TAG_SLUGS: readonly string[] = [OUTDATED_TAG_SLUG];
+
 export const CATEGORY_SLUGS = [
   'quality-of-life',
   'gameplay',

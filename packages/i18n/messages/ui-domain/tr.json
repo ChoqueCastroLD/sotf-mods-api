@@ -102,5 +102,7 @@
   "ui_domain_version_latest_only": "Yalnızca en son sürüm",
   "ui_domain_loader_other": "Diğer yükleyici",
   "ui_domain_badge_beta": "Beta",
-  "ui_domain_badge_beta_hint": "Çalışıyor ama yapımcısına göre henüz cilalanmadı"
+  "ui_domain_badge_beta_hint": "Çalışıyor ama yapımcısına göre henüz cilalanmadı",
+  "ui_domain_badge_outdated": "Güncel değil",
+  "ui_domain_badge_outdated_hint": "Oyunun güncel sürümünde artık çalışmıyor"
 }

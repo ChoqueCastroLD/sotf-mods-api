@@ -7813,6 +7813,8 @@
   "ui_domain_badge_featured": "Uitgelicht",
   "ui_domain_badge_new": "Nieuw",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "Verouderd",
+  "ui_domain_badge_outdated_hint": "Werkt niet meer met de huidige versie van het spel",
   "ui_domain_badge_updated": "Bijgewerkt",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

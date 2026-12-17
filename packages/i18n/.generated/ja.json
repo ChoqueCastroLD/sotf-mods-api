@@ -7183,6 +7183,8 @@
   "ui_domain_badge_featured": "注目",
   "ui_domain_badge_new": "新着",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "非対応",
+  "ui_domain_badge_outdated_hint": "現在のゲームバージョンでは動作しません",
   "ui_domain_badge_updated": "更新あり",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

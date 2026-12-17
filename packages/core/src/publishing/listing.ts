@@ -3,10 +3,12 @@
  * (PLAN §5.2, §7.5 step 2): validated input → `"Mod"` columns (v2 and their legacy mirrors), tags
  * (`"_ModToTag"`) and the facts the preflight and the quality score need.
  */
+
+import { STAFF_TAG_SLUGS } from '@sotf/contracts/common';
 import { normalizeWhere } from '@sotf/contracts/where';
 import type { NewMod } from '@sotf/db';
 import { type Executor, modToTag } from '@sotf/db';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, notInArray, sql } from 'drizzle-orm';
 import { errors } from '../kernel/errors.ts';
 import { legacyModSide, legacyMultiplayer, type MultiplayerRoleValue, type PlatformValue } from './legacy.ts';
 import type { ListingFacts, PublicationKind } from './preflight.ts';
@@ -173,10 +175,34 @@ export async function resolveListing(
   return { columns, tagIds, fields };
 }
 
-/** Replaces the tags of a mod. */
-export async function setModTags(tx: Executor, modId: number, tagIds: readonly number[]): Promise<void> {
-  await tx.delete(modToTag).where(eq(modToTag.A, modId));
-  const unique = [...new Set(tagIds)];
+/**
+ * Replaces the tags of a mod. Staff-only tags (`STAFF_TAG_SLUGS`: «Outdated») are left as they are
+ * unless `staff` is set: an author's edit can neither add nor remove them.
+ */
+export async function setModTags(
+  tx: Executor,
+  modId: number,
+  tagIds: readonly number[],
+  options: { staff?: boolean } = {},
+): Promise<void> {
+  let unique = [...new Set(tagIds)];
+  if (options.staff) {
+    await tx.delete(modToTag).where(eq(modToTag.A, modId));
+  } else {
+    const reserved = await tx.execute<{ id: number }>(
+      sql`SELECT "id" FROM "Tag" WHERE "slug" IN (${sql.join(
+        STAFF_TAG_SLUGS.map((slug) => sql`${slug}`),
+        sql`, `,
+      )})`,
+    );
+    const staffIds = new Set(reserved.rows.map((r) => Number(r.id)));
+    unique = unique.filter((id) => !staffIds.has(id));
+    await tx
+      .delete(modToTag)
+      .where(
+        staffIds.size > 0 ? and(eq(modToTag.A, modId), notInArray(modToTag.B, [...staffIds])) : eq(modToTag.A, modId),
+      );
+  }
   if (unique.length > 0) await tx.insert(modToTag).values(unique.map((B) => ({ A: modId, B })));
 }
 

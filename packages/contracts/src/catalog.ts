@@ -122,6 +122,10 @@ export const ModCardDTO = dto(
       .boolean()
       .optional()
       .describe('The author marks the mod as beta (tag `beta`): it works but is not polished yet'),
+    outdated: z
+      .boolean()
+      .optional()
+      .describe('Staff marked the mod as outdated (tag `outdated`): it no longer works on the current game'),
     awards: z.array(AwardRefDTO),
     lastReleasedAt: IsoDateTime,
     nsfw: z.boolean(),

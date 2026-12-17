@@ -7183,6 +7183,8 @@
   "ui_domain_badge_featured": "精选",
   "ui_domain_badge_new": "最新",
   "ui_domain_badge_nsfw": "18+",
+  "ui_domain_badge_outdated": "已过时",
+  "ui_domain_badge_outdated_hint": "在当前游戏版本中已无法使用",
   "ui_domain_badge_updated": "已更新",
   "ui_domain_build_buildshare": "BuildShare {version}",
   "ui_domain_build_pieces": [

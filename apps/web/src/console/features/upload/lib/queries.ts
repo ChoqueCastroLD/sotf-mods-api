@@ -3,6 +3,7 @@
  * (`lib/query-keys.ts`): drafts and the creator's own mods under `['studio', …]`, so the SSE
  * invalidation of Basecamp reaches them.
  */
+import { STAFF_TAG_SLUGS } from '@sotf/contracts/common';
 import type { DraftDTO } from '@sotf/contracts/studio';
 import { keepPreviousData, queryOptions } from '@tanstack/react-query';
 import { api } from '../../../lib/api.ts';
@@ -61,6 +62,8 @@ export const tagsQuery = queryOptions({
   queryKey: uploadKeys.tags,
   queryFn: ({ signal }) => api.catalog.tags({}, { signal }),
   staleTime: TAXONOMY_STALE_MS,
+  // Staff-only tags («Outdated») are not offered to authors.
+  select: (data) => ({ ...data, items: data.items.filter((tag) => !STAFF_TAG_SLUGS.includes(tag.slug)) }),
 });
 
 export const gameBuildsQuery = queryOptions({

@@ -7,7 +7,14 @@
  */
 
 import type { ModCardDTO } from '@sotf/contracts/catalog';
-import { BETA_TAG_SLUG, COMPAT_STATUSES, type ImageDTO, MULTIPLAYER_ROLES, PLATFORMS } from '@sotf/contracts/common';
+import {
+  BETA_TAG_SLUG,
+  COMPAT_STATUSES,
+  type ImageDTO,
+  MULTIPLAYER_ROLES,
+  OUTDATED_TAG_SLUG,
+  PLATFORMS,
+} from '@sotf/contracts/common';
 import type { CompatSummaryDTO } from '@sotf/contracts/compat';
 import { MOD_GAMES, MOD_LOADERS } from '@sotf/contracts/games';
 import type { Executor } from '@sotf/db';
@@ -106,6 +113,7 @@ export async function loadModCards(
            m."latestVersion", m."downloads", m."lastWeekDownloads", m."favoritesCount", m."averageRating",
            m."reviewsCount", m."compatStatus", m."multiplayerRole", m."platform", m."isFeatured", m."game", m."modLoader",
            EXISTS (SELECT 1 FROM "_ModToTag" mt JOIN "Tag" t ON t."id" = mt."B" WHERE mt."A" = m."id" AND t."slug" = ${BETA_TAG_SLUG}) AS "isBeta",
+           EXISTS (SELECT 1 FROM "_ModToTag" mt JOIN "Tag" t ON t."id" = mt."B" WHERE mt."A" = m."id" AND t."slug" = ${OUTDATED_TAG_SLUG}) AS "isOutdated",
            m."lastReleasedAt", m."isNSFW", m."status", m."buildGuid", m."buildShareVersion", m."numberOfElements",
            lv."buildMeta",
            u."slug" AS "ownerSlug", coalesce(nullif(u."displayName", ''), u."name") AS "ownerName",
@@ -193,6 +201,7 @@ export async function loadModCards(
       modLoader: oneOf(MOD_LOADERS, row.modLoader) ?? 'redloader',
       isFeatured: row.isFeatured === true,
       beta: row.isBeta === true,
+      outdated: row.isOutdated === true,
       awards: (row.awards as ModCardDTO['awards']) ?? [],
       lastReleasedAt: iso(row.lastReleasedAt),
       nsfw: row.isNSFW === true,
