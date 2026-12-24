@@ -5197,24 +5197,6 @@
   "mod_nsfw_text": "Этот мод помечен 18+. Подтвердите, что вам есть 18, чтобы его увидеть.",
   "mod_nsfw_title": "Контент для взрослых",
   "mod_og_alt": "{name} на SOTF Mods",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__plural = count: plural",
-        "local count__number = count: number"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "Сейчас на {count__number} сервере",
-        "count__plural=few": "Сейчас на {count__number} серверах",
-        "count__plural=many": "Сейчас на {count__number} серверах",
-        "count__plural=*": "Сейчас на {count__number} сервера"
-      }
-    }
-  ],
   "mod_original_author": "Оригинальный автор: {name}",
   "mod_platform_client": "Клиент",
   "mod_platform_server": "Хост или сервер",
@@ -7034,7 +7016,6 @@
     }
   ],
   "servers_website": "Сайт",
-  "servers_with_mod": "Серверы с модом",
   "settings_2fa_cancel": "Отмена",
   "settings_2fa_code": "Код из приложения",
   "settings_2fa_code_or_recovery": "Код из приложения или код восстановления",

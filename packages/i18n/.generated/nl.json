@@ -4933,22 +4933,6 @@
   "mod_nsfw_text": "Deze mod is gemarkeerd als 18+. Bevestig dat je volwassen bent om hem te zien.",
   "mod_nsfw_title": "Inhoud voor volwassenen",
   "mod_og_alt": "{name} op SOTF Mods",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__plural = count: plural",
-        "local count__number = count: number"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "Draait nu op {count__number} server",
-        "count__plural=*": "Draait nu op {count__number} servers"
-      }
-    }
-  ],
   "mod_original_author": "Oorspronkelijke auteur: {name}",
   "mod_platform_client": "Client",
   "mod_platform_server": "Host of server",
@@ -6632,7 +6616,6 @@
     }
   ],
   "servers_website": "Website",
-  "servers_with_mod": "Servers met",
   "settings_2fa_cancel": "Annuleren",
   "settings_2fa_code": "Code uit je app",
   "settings_2fa_code_or_recovery": "Code uit je app of een herstelcode",

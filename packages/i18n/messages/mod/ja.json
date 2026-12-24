@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "自分のゲームではなく、サーバーの Mods フォルダーに入れます。プレイヤーは不要です。",
   "mod_in_modpacks_title": "収録している MOD パック",
   "mod_health_fine": "{players} 人中 {fine} 人が問題なく動作：",
-  "mod_health_hint": "過去 14 日間に最新版を使い、この MOD のエラーが出なかったプレイヤー",
-  "mod_on_servers": "{count, plural, other {現在 # 台のサーバーで使用中}}"
+  "mod_health_hint": "過去 14 日間に最新版を使い、この MOD のエラーが出なかったプレイヤー"
 }

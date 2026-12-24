@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Umieść go w folderze Mods serwera, nie we własnej grze. Gracze go nie instalują.",
   "mod_in_modpacks_title": "W tych modpackach",
   "mod_health_fine": "Działa dobrze u {fine} z {players} graczy w",
-  "mod_health_hint": "Gracze, którzy używali najnowszej wersji w ciągu ostatnich 14 dni, bez błędu tego moda",
-  "mod_on_servers": "{count, plural, one {Działa teraz na # serwerze} few {Działa teraz na # serwerach} many {Działa teraz na # serwerach} other {Działa teraz na # serwera}}"
+  "mod_health_hint": "Gracze, którzy używali najnowszej wersji w ciągu ostatnich 14 dni, bez błędu tego moda"
 }

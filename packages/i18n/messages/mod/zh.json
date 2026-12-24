@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "请放入服务器的 Mods 文件夹，而不是你自己的游戏。玩家无需安装。",
   "mod_in_modpacks_title": "收录于以下模组包",
   "mod_health_fine": "{players} 名玩家中有 {fine} 名运行正常，数据来自",
-  "mod_health_hint": "最近 14 天使用最新版本且未因该模组报错的玩家",
-  "mod_on_servers": "{count, plural, other {当前有 # 个服务器使用}}"
+  "mod_health_hint": "最近 14 天使用最新版本且未因该模组报错的玩家"
 }

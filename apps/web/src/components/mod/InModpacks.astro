@@ -1,22 +1,17 @@
 ---
-/**
- * Where the mod is already in use: public modpacks that contain it and how many servers of the
- * directory run it now (optional calls; nothing when there are none).
- */
+/** «In these modpacks»: public modpacks that contain the mod (optional call; hidden when none). */
 import { m } from '@sotf/i18n/messages';
 import { Icon } from '@sotf/ui/icons';
-import { Layers, Server } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
 import type { OverviewExtras } from './data.ts';
 import { SIDE_BLOCK_CLASSES, SIDE_TITLE_CLASSES } from './styles.ts';
 
 interface Props {
   modpacks: OverviewExtras['modpacks'];
-  servers: number;
-  manifestId: string;
 }
 
-const { modpacks, servers, manifestId } = Astro.props;
+const { modpacks } = Astro.props;
 const locale = Astro.locals.locale;
 ---
 
@@ -47,19 +42,5 @@ const locale = Astro.locals.locale;
         })}
       </ul>
     </section>
-  )
-}
-{
-  servers > 0 && (
-    <p class={SIDE_BLOCK_CLASSES}>
-      <a
-        href={`${href('/servers', locale)}?mod=${encodeURIComponent(manifestId)}`}
-        rel="nofollow"
-        class="inline-flex items-center gap-2 text-sm font-medium text-fg underline-offset-3 hover:underline"
-      >
-        <Icon icon={Server} size={16} className="text-fg-subtle" />
-        {m.mod_on_servers({ count: servers })}
-      </a>
-    </p>
   )
 }

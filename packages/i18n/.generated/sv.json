@@ -4933,22 +4933,6 @@
   "mod_nsfw_text": "Den här moden är märkt 18+. Bekräfta att du är vuxen för att se den.",
   "mod_nsfw_title": "Vuxeninnehåll",
   "mod_og_alt": "{name} på SOTF Mods",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__plural = count: plural",
-        "local count__number = count: number"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "Körs på {count__number} server nu",
-        "count__plural=*": "Körs på {count__number} servrar nu"
-      }
-    }
-  ],
   "mod_original_author": "Ursprunglig upphovsperson: {name}",
   "mod_platform_client": "Klient",
   "mod_platform_server": "Värd eller server",
@@ -6632,7 +6616,6 @@
     }
   ],
   "servers_website": "Webbplats",
-  "servers_with_mod": "Servrar med",
   "settings_2fa_cancel": "Avbryt",
   "settings_2fa_code": "Kod från din app",
   "settings_2fa_code_or_recovery": "Kod från din app eller en återställningskod",

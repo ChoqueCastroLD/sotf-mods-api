@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Lägg den i serverns Mods-mapp, inte i ditt eget spel. Spelare installerar den inte.",
   "mod_in_modpacks_title": "I dessa modpaket",
   "mod_health_fine": "Fungerar bra för {fine} av {players} spelare i",
-  "mod_health_hint": "Spelare som använt den senaste versionen de senaste 14 dagarna utan fel från modden",
-  "mod_on_servers": "{count, plural, one {Körs på # server nu} other {Körs på # servrar nu}}"
+  "mod_health_hint": "Spelare som använt den senaste versionen de senaste 14 dagarna utan fel från modden"
 }

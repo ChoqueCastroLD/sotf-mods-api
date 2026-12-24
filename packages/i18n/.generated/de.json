@@ -4933,22 +4933,6 @@
   "mod_nsfw_text": "Dieser Mod ist ab 18 markiert. Bestätige, dass du volljährig bist, um ihn zu sehen.",
   "mod_nsfw_title": "Inhalte für Erwachsene",
   "mod_og_alt": "{name} auf SOTF Mods",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__plural = count: plural",
-        "local count__number = count: number"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "Läuft gerade auf {count__number} Server",
-        "count__plural=*": "Läuft gerade auf {count__number} Servern"
-      }
-    }
-  ],
   "mod_original_author": "Ursprünglicher Autor: {name}",
   "mod_platform_client": "Client",
   "mod_platform_server": "Host oder Server",
@@ -6632,7 +6616,6 @@
     }
   ],
   "servers_website": "Website",
-  "servers_with_mod": "Server mit",
   "settings_2fa_cancel": "Abbrechen",
   "settings_2fa_code": "Code aus deiner App",
   "settings_2fa_code_or_recovery": "Code aus deiner App oder ein Wiederherstellungscode",

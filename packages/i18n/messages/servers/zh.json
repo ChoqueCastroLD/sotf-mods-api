@@ -45,6 +45,5 @@
   "servers_about": "关于此服务器",
   "servers_website": "网站",
   "servers_playing": "正在游戏：{names}",
-  "servers_with_mod": "使用该模组的服务器：",
   "servers_list_yours": "添加你的服务器"
 }

@@ -58,7 +58,7 @@ const kinds: Array<{ value: ServerKind | null; label: string }> = [
   { value: 'dedicated', label: m.servers_kind_dedicated() },
   { value: 'lobby', label: m.servers_kind_lobby() },
 ];
-const filtered = view.q !== '' || view.mod !== '' || view.kind !== null || view.sort !== 'default' || view.page > 1;
+const filtered = view.q !== '' || view.kind !== null || view.sort !== 'default' || view.page > 1;
 const first = (view.page - 1) * SERVERS_PAGE_SIZE + 1;
 const rangeText = total > 0 ? m.servers_range({ from: first, to: first + items.length - 1, total }) : '';
 const messages = {
@@ -104,7 +104,6 @@ const tab = (active: boolean) =>
     <search><form method="get" action={base} class="flex items-stretch gap-2">
       {view.kind && <input type="hidden" name="kind" value={view.kind} />}
       {view.sort !== 'default' && <input type="hidden" name="sort" value={view.sort} />}
-      {view.mod && <input type="hidden" name="mod" value={view.mod} />}
       <div class="relative min-w-0 flex-1">
         <span class="pointer-events-none absolute inset-y-0 start-4 flex items-center text-fg-subtle">
           <Icon icon={Search} size={20} />
@@ -142,23 +141,6 @@ const tab = (active: boolean) =>
         <span class="max-sm:sr-only">{m.servers_search_label()}</span>
       </button>
     </form></search>
-
-    {
-      view.mod && (
-        <p class="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
-          {m.servers_with_mod()}
-          <a
-            href={urlOf({ mod: '' })}
-            rel="nofollow"
-            class="inline-flex h-8 items-center gap-1.5 rounded-full border border-border-strong ps-3 pe-2.5 font-medium text-fg hover:bg-fg/6"
-          >
-            {view.mod}
-            <Icon icon={X} size={14} />
-            <span class="sr-only">{m.servers_clear()}</span>
-          </a>
-        </p>
-      )
-    }
 
     <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border pb-2">
       <div class="flex flex-wrap items-center gap-x-8 gap-y-1">
@@ -211,8 +193,8 @@ const tab = (active: boolean) =>
             {view.q ? m.servers_empty_query_title({ query: view.q }) : m.servers_empty_title()}
           </p>
           <p class="max-w-(--container-prose) text-sm text-fg-muted">{m.servers_empty_text()}</p>
-          {(view.q || view.kind || view.mod) && (
-            <a href={urlOf({ q: '', kind: null, mod: '' })} rel="nofollow" class="text-sm font-medium text-link underline underline-offset-3">
+          {(view.q || view.kind) && (
+            <a href={urlOf({ q: '', kind: null })} rel="nofollow" class="text-sm font-medium text-link underline underline-offset-3">
               {m.servers_clear()}
             </a>
           )}

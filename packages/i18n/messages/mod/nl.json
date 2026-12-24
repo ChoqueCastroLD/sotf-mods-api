@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Zet het in de Mods-map van de server, niet in je eigen spel. Spelers installeren het niet.",
   "mod_in_modpacks_title": "In deze modpacks",
   "mod_health_fine": "Werkt goed voor {fine} van de {players} spelers op",
-  "mod_health_hint": "Spelers die de laatste versie in de afgelopen 14 dagen gebruikten, zonder fout van deze mod",
-  "mod_on_servers": "{count, plural, one {Draait nu op # server} other {Draait nu op # servers}}"
+  "mod_health_hint": "Spelers die de laatste versie in de afgelopen 14 dagen gebruikten, zonder fout van deze mod"
 }

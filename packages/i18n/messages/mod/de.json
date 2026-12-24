@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Er gehört in den Mods-Ordner des Servers, nicht in dein eigenes Spiel. Spieler installieren ihn nicht.",
   "mod_in_modpacks_title": "In diesen Modpacks",
   "mod_health_fine": "Läuft fehlerfrei bei {fine} von {players} Spielern im",
-  "mod_health_hint": "Spieler, die in den letzten 14 Tagen die neueste Version ohne Fehler dieses Mods genutzt haben",
-  "mod_on_servers": "{count, plural, one {Läuft gerade auf # Server} other {Läuft gerade auf # Servern}}"
+  "mod_health_hint": "Spieler, die in den letzten 14 Tagen die neueste Version ohne Fehler dieses Mods genutzt haben"
 }

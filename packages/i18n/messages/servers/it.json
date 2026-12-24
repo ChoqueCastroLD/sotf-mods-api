@@ -45,6 +45,5 @@
   "servers_about": "Informazioni su questo server",
   "servers_website": "Sito web",
   "servers_playing": "In gioco ora: {names}",
-  "servers_with_mod": "Server con",
   "servers_list_yours": "Aggiungi il tuo server"
 }

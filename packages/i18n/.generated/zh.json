@@ -4528,18 +4528,6 @@
   "mod_nsfw_text": "此模组被标记为 18+。请确认你已成年后再查看。",
   "mod_nsfw_title": "成人内容",
   "mod_og_alt": "SOTF Mods 上的 {name}",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__number = count: number"
-      ],
-      "selectors": [],
-      "match": {
-        "": "当前有 {count__number} 个服务器使用"
-      }
-    }
-  ],
   "mod_original_author": "原作者：{name}",
   "mod_platform_client": "客户端",
   "mod_platform_server": "房主或服务器",
@@ -6068,7 +6056,6 @@
     }
   ],
   "servers_website": "网站",
-  "servers_with_mod": "使用该模组的服务器：",
   "settings_2fa_cancel": "取消",
   "settings_2fa_code": "应用中的验证码",
   "settings_2fa_code_or_recovery": "应用中的验证码或恢复码",

@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Put it in the server’s Mods folder, not in your own game. Players don’t install it.",
   "mod_in_modpacks_title": "In these modpacks",
   "mod_health_fine": "Runs fine for {fine} of {players} players on",
-  "mod_health_hint": "Players who used the latest version in the last 14 days, without an error from this mod",
-  "mod_on_servers": "{count, plural, one {Running on # server now} other {Running on # servers now}}"
+  "mod_health_hint": "Players who used the latest version in the last 14 days, without an error from this mod"
 }

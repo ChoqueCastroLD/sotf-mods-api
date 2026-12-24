@@ -133,15 +133,13 @@ export interface OverviewExtras {
   knowledge: ModKnowledgeDTO | null;
   /** Public modpacks that contain it, most downloaded first. */
   modpacks: KitCardDTO[];
-  /** Servers of the directory that run it now. */
-  servers: number;
 }
 
 /** The optional blocks of the overview, fetched in parallel. */
 export async function loadOverviewExtras(mod: ModDetailDTO): Promise<OverviewExtras> {
   const api = serverApi();
   const id = mod.id;
-  const [versions, dependents, related, reviews, comments, stats, knowledge, modpacks, servers] = await Promise.all([
+  const [versions, dependents, related, reviews, comments, stats, knowledge, modpacks] = await Promise.all([
     loadVersionsOptional(id),
     mod.dependentsCount > 0
       ? optional((signal) => api.catalog.dependents({ params: { id } }, { signal }))
@@ -158,9 +156,6 @@ export async function loadOverviewExtras(mod: ModDetailDTO): Promise<OverviewExt
     mod.kitsCount > 0
       ? optional((signal) => api.kits.list({ query: { mod: id, sort: 'downloads', pageSize: 3 } }, { signal }))
       : Promise.resolve(null),
-    mod.kind !== 'build' && mod.game === 'sotf'
-      ? optional((signal) => api.servers.list({ query: { mod: mod.manifestId, limit: 1 } }, { signal }))
-      : Promise.resolve(null),
   ]);
   return {
     versions,
@@ -171,7 +166,6 @@ export async function loadOverviewExtras(mod: ModDetailDTO): Promise<OverviewExt
     stats,
     knowledge,
     modpacks: modpacks?.items ?? [],
-    servers: servers?.meta.total ?? 0,
   };
 }
 

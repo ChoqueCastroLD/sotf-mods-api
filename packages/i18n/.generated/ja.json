@@ -4528,18 +4528,6 @@
   "mod_nsfw_text": "この MOD は 18 歳以上向けです。表示するには成人であることを確認してください。",
   "mod_nsfw_title": "成人向けコンテンツ",
   "mod_og_alt": "SOTF Mods の {name}",
-  "mod_on_servers": [
-    {
-      "declarations": [
-        "input count",
-        "local count__number = count: number"
-      ],
-      "selectors": [],
-      "match": {
-        "": "現在 {count__number} 台のサーバーで使用中"
-      }
-    }
-  ],
   "mod_original_author": "原作者：{name}",
   "mod_platform_client": "クライアント",
   "mod_platform_server": "ホストまたはサーバー",
@@ -6068,7 +6056,6 @@
     }
   ],
   "servers_website": "ウェブサイト",
-  "servers_with_mod": "この MOD を使うサーバー：",
   "settings_2fa_cancel": "キャンセル",
   "settings_2fa_code": "アプリのコード",
   "settings_2fa_code_or_recovery": "アプリのコードまたはリカバリーコード",

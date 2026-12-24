@@ -230,6 +230,5 @@
   "mod_dedicated_note_text": "Kendi oyununa değil, sunucunun Mods klasörüne koy. Oyuncular kurmaz.",
   "mod_in_modpacks_title": "Bu mod paketlerinde",
   "mod_health_fine": "{players} oyuncunun {fine} tanesinde sorunsuz çalışıyor:",
-  "mod_health_hint": "Son 14 günde en son sürümü bu moddan hata almadan kullanan oyuncular",
-  "mod_on_servers": "{count, plural, one {Şu anda # sunucuda} other {Şu anda # sunucuda}}"
+  "mod_health_hint": "Son 14 günde en son sürümü bu moddan hata almadan kullanan oyuncular"
 }

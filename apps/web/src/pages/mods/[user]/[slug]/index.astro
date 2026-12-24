@@ -179,7 +179,7 @@ if (faq.length > 0) jsonLd.push(modFaqJsonLd(faq, pageUrl, locale));
     <ModDetails mod={mod} />
     <CreatorCard mod={mod} loginHref={loginHref} coAuthors={extras.knowledge?.coAuthors ?? []} />
     <StatsPanel mod={mod} stats={extras.stats} />
-    <InModpacks modpacks={extras.modpacks} servers={extras.servers} manifestId={mod.manifestId} />
+    <InModpacks modpacks={extras.modpacks} />
     <RequiredBy mod={mod} dependents={extras.dependents} />
     <RelatedMods related={extras.related} />
   </Fragment>
