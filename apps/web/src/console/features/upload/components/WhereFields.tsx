@@ -25,6 +25,9 @@ import { Reveal } from './Reveal.tsx';
 
 export type { WhereAnswers };
 
+/** «I don’t know» closes the list. */
+const ROLE_ORDER: readonly MultiplayerRole[] = [...MULTIPLAYER_ROLES.filter((role) => role !== 'unknown'), 'unknown'];
+
 export interface WhereFieldsProps {
   value: WhereAnswers;
   onChange: (answers: WhereAnswers) => void;
@@ -72,7 +75,7 @@ export function WhereFields({ value, onChange, platformOptional = false }: Where
           optional
           value={value.multiplayerRole}
           onValueChange={(multiplayerRole) => apply({ multiplayerRole })}
-          options={MULTIPLAYER_ROLES.filter((role) => roles.includes(role)).map((role) => ({
+          options={ROLE_ORDER.filter((role) => roles.includes(role)).map((role) => ({
             value: role,
             title: MULTIPLAYER_LABELS[role].title(),
             description: MULTIPLAYER_LABELS[role].description(),
