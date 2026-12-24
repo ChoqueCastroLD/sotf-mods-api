@@ -12,12 +12,14 @@
  *
  *   ut('upload_step_of', { current: 2, total: 6 })
  */
+
 import type { Locale } from '@sotf/i18n';
 import { toHtmlLang } from '@sotf/i18n';
 import { formatIcu, type IcuParams } from '@sotf/ui/domain';
 import { use } from 'react';
 import type english from '../../../../../../packages/i18n/messages/upload/en.json';
 import { useConsoleLocale } from '../../hooks/use-console-locale.ts';
+import { messagesLoaded } from '../../lib/message-version.ts';
 import { activeLocale } from '../../lib/messages.ts';
 
 export type UploadMessageKey = keyof typeof english;
@@ -45,6 +47,7 @@ export function loadUploadMessages(locale: Locale = activeLocale()): Promise<voi
     try {
       if (!load) throw new Error(`missing upload messages for ${locale}`);
       catalogs.set(locale, Object.freeze({ ...(await load()).default }));
+      messagesLoaded();
     } catch (error) {
       if (locale === 'en') throw error;
       await loadUploadMessages('en');

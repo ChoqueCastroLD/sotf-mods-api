@@ -2,12 +2,14 @@
  * Messages of the mod knowledge screens (known issues, FAQ, co-authors: `packages/i18n/messages/mod-knowledge/<locale>.json`),
  * loaded for the active locale only, like `i18n.ts` (Basecamp). `kt(key, params)` formats one message.
  */
+
 import type { Locale } from '@sotf/i18n';
 import { toHtmlLang } from '@sotf/i18n';
 import { formatIcu, type IcuParams } from '@sotf/ui/domain';
 import { use } from 'react';
 import type english from '../../../../../../packages/i18n/messages/mod-knowledge/en.json';
 import { useConsoleLocale } from '../../hooks/use-console-locale.ts';
+import { messagesLoaded } from '../../lib/message-version.ts';
 import { activeLocale } from '../../lib/messages.ts';
 
 export type KnowledgeMessageKey = Exclude<keyof typeof english, '$schema'>;
@@ -35,6 +37,7 @@ export function loadKnowledgeMessages(locale: Locale = activeLocale()): Promise<
     try {
       if (!load) throw new Error(`missing mod-knowledge messages for ${locale}`);
       catalogs.set(locale, Object.freeze({ ...(await load()).default }));
+      messagesLoaded();
     } catch (error) {
       if (locale === 'en') throw error;
       await loadKnowledgeMessages('en');

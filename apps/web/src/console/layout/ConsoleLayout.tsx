@@ -8,9 +8,9 @@
 import { Banner } from '@sotf/ui/banner';
 import { Motif } from '@sotf/ui/motif';
 import { SkipLink } from '@sotf/ui/skip-link';
-import { Outlet, useMatches, useRouter, useRouterState } from '@tanstack/react-router';
+import { Outlet, useMatches, useRouterState } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
-import { type CSSProperties, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Fab } from '../components/Fab.tsx';
 import { PullToRefresh } from '../components/PullToRefresh.tsx';
 import { applyDisplayPreferences } from '../features/settings/display.ts';
@@ -22,6 +22,7 @@ import { ShortcutsProvider } from '../hooks/use-shortcuts.tsx';
 import { useSidebar } from '../hooks/use-sidebar.ts';
 import { StreamStatusContext, useStream } from '../hooks/use-stream.ts';
 import { userLocale } from '../lib/locale.ts';
+import { useMessagesVersion } from '../lib/message-version.ts';
 import { t } from '../lib/messages.ts';
 import { areaOf, isPushedRoute, type Viewer } from '../lib/navigation.ts';
 import { GlobalShortcuts } from './GlobalShortcuts.tsx';
@@ -53,22 +54,14 @@ function useStaticTitle(pathname: string): string | undefined {
   // The title can be read before the route's loader has fetched its messages (it would show the
   // message key): read it again once the navigation settles.
   const status = useRouterState({ select: (state) => state.status });
-  // The saved language can arrive after the first load: the loaders fetch their messages again and
-  // the title is read once more when they finish.
-  const router = useRouter();
-  const loadedLocale = useRef(locale);
-  const [reloads, setReloads] = useState(0);
-  useEffect(() => {
-    if (loadedLocale.current === locale) return;
-    loadedLocale.current = locale;
-    void router.invalidate({ sync: true }).then(() => setReloads((count) => count + 1));
-  }, [locale, router]);
+  // The saved language can arrive after the first load: read it again with its messages.
+  const messages = useMessagesVersion();
   const [text, setText] = useState(() => title?.());
   useLayoutEffect(() => {
     const next = title?.();
     setText(next);
     applyStaticTitle(next);
-  }, [title, pathname, locale, status, reloads]);
+  }, [title, pathname, locale, status, messages]);
   return text;
 }
 

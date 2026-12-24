@@ -5,6 +5,7 @@
  *
  *   tt('translations_saved')
  */
+import { messagesLoaded } from '../../../lib/message-version.ts';
 import type { Locale } from '@sotf/i18n';
 import { toHtmlLang } from '@sotf/i18n';
 import { formatIcu, type IcuParams } from '@sotf/ui/domain';
@@ -39,6 +40,7 @@ export function loadTranslationsMessages(locale: Locale = activeLocale()): Promi
     try {
       if (!load) throw new Error(`missing translations messages for ${locale}`);
       catalogs.set(locale, Object.freeze({ ...(await load()).default }));
+      messagesLoaded();
     } catch (error) {
       if (locale === 'en') throw error;
       await loadTranslationsMessages('en');
