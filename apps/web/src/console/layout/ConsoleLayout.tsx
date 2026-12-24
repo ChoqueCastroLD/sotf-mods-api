@@ -10,7 +10,7 @@ import { Motif } from '@sotf/ui/motif';
 import { SkipLink } from '@sotf/ui/skip-link';
 import { Outlet, useMatches, useRouter, useRouterState } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
-import { type CSSProperties, lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Fab } from '../components/Fab.tsx';
 import { PullToRefresh } from '../components/PullToRefresh.tsx';
 import { applyDisplayPreferences } from '../features/settings/display.ts';
@@ -39,7 +39,7 @@ export const MAIN_ID = 'console-main';
 const FAB_PATHS: ReadonlySet<string> = new Set(['/dashboard', '/dashboard/mods', '/dashboard/drafts']);
 
 /** Deepest static route title (`staticData.title`), applied unless a screen set its own. */
-function useStaticTitle(pathname: string): (() => string) | undefined {
+function useStaticTitle(pathname: string): string | undefined {
   const title = useMatches({
     select: (matches) => {
       for (let index = matches.length - 1; index >= 0; index -= 1) {
@@ -53,18 +53,23 @@ function useStaticTitle(pathname: string): (() => string) | undefined {
   // The title can be read before the route's loader has fetched its messages (it would show the
   // message key): read it again once the navigation settles.
   const status = useRouterState({ select: (state) => state.status });
-  // The saved language can arrive after the first load: the loaders fetch their messages again.
+  // The saved language can arrive after the first load: the loaders fetch their messages again and
+  // the title is read once more when they finish.
   const router = useRouter();
   const loadedLocale = useRef(locale);
+  const [reloads, setReloads] = useState(0);
   useEffect(() => {
     if (loadedLocale.current === locale) return;
     loadedLocale.current = locale;
-    void router.invalidate();
+    void router.invalidate({ sync: true }).then(() => setReloads((count) => count + 1));
   }, [locale, router]);
-  useEffect(() => {
-    applyStaticTitle(title?.());
-  }, [title, pathname, locale, status]);
-  return title;
+  const [text, setText] = useState(() => title?.());
+  useLayoutEffect(() => {
+    const next = title?.();
+    setText(next);
+    applyStaticTitle(next);
+  }, [title, pathname, locale, status, reloads]);
+  return text;
 }
 
 /**
@@ -73,7 +78,7 @@ function useStaticTitle(pathname: string): (() => string) | undefined {
  * visually hidden below `md` (`data-phone-dup`, see the `main` classes).
  */
 function useDuplicateHeading(mainId: string, title: string | undefined, active: boolean): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const main = document.getElementById(mainId);
     if (!main) return;
     const mark = () => {
@@ -85,16 +90,10 @@ function useDuplicateHeading(mainId: string, title: string | undefined, active: 
       else heading.removeAttribute('data-phone-dup');
     };
     mark();
-    let frame = 0;
-    const observer = new MutationObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(mark);
-    });
+    // Observers run before the next paint: the heading never shows and then collapses.
+    const observer = new MutationObserver(mark);
     observer.observe(main, { childList: true, subtree: true, characterData: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [mainId, title, active]);
 }
 
@@ -134,7 +133,7 @@ export function ConsoleLayout() {
   const itemOpen = useRouterState({ select: (state) => 'item' in (state.location.search as object) });
   const pushed = isPushedRoute(pathname) || itemOpen;
   const tabs = !pushed;
-  useDuplicateHeading(MAIN_ID, screenTitle?.(), pushed);
+  useDuplicateHeading(MAIN_ID, screenTitle, pushed);
 
   const viewer: Viewer = { role: me.user.role, handle: me.user.handle };
   const showShortcuts = () => {
@@ -176,7 +175,7 @@ export function ConsoleLayout() {
               area={area}
               pathname={pathname}
               pushed={pushed}
-              title={screenTitle?.()}
+              title={screenTitle}
               onShowShortcuts={showShortcuts}
             />
             {online && !me.flags.mustVerifyEmail ? null : (

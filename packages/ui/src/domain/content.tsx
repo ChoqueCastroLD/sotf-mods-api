@@ -71,8 +71,8 @@ export const PROSE_LOCATOR_CLASSES = [
   // Mentions.
   '[&_.md-mention]:rounded-xs [&_.md-mention]:bg-primary/10 [&_.md-mention]:px-1 [&_.md-mention]:font-medium [&_.md-mention]:no-underline',
   // Task lists.
-  '[&_.contains-task-list]:list-none [&_.contains-task-list]:ps-0 [&_.task-list-item]:flex [&_.task-list-item]:items-start [&_.task-list-item]:gap-2',
-  '[&_.task-list-item>input]:mt-1.5 [&_.task-list-item>input]:accent-(--color-primary)',
+  '[&_.contains-task-list]:list-none [&_.contains-task-list]:ps-0 [&_.task-list-item]:relative [&_.task-list-item]:ps-6',
+  '[&_.task-list-item>input]:absolute [&_.task-list-item>input]:start-0 [&_.task-list-item>input]:top-[0.45em] [&_.task-list-item>input]:m-0 [&_.task-list-item>input]:accent-(--color-primary)',
   // Details / summary.
   '[&_details]:my-4 [&_details]:rounded-md [&_details]:border [&_details]:border-border [&_details]:px-4 [&_details]:py-2',
   '[&_summary]:cursor-pointer [&_summary]:font-medium [&_summary]:text-fg [&_details[open]>summary]:mb-2',

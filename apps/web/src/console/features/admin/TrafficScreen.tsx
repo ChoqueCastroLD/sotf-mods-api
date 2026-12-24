@@ -79,7 +79,7 @@ function Series({
     return row;
   });
   return (
-    <ChartFigure title={title} series={specs} rows={rows} rowHeader={m.admin_traffic_day()} height={240}>
+    <ChartFigure title={title} hideTitle series={specs} rows={rows} rowHeader={m.admin_traffic_day()} height={240}>
       <TimeSeriesChart
         data={data}
         series={specs}

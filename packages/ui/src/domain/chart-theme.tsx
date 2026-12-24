@@ -123,6 +123,8 @@ export interface ChartSeries {
 
 export interface ChartFigureProps {
   title: ReactNode;
+  /** The section heading above already says it: keep the title for screen readers only. */
+  hideTitle?: boolean;
   /** Series shown in the chart (legend when ≥ 2; the table columns). */
   series: readonly ChartSeries[];
   /** Rows of the «View as table» alternative. */
@@ -136,12 +138,21 @@ export interface ChartFigureProps {
   className?: string;
 }
 
-export function ChartFigure({ title, series, rows, rowHeader, children, height = 240, className }: ChartFigureProps) {
+export function ChartFigure({
+  title,
+  hideTitle = false,
+  series,
+  rows,
+  rowHeader,
+  children,
+  height = 240,
+  className,
+}: ChartFigureProps) {
   const { t, locale } = useDomainI18n();
   return (
     <figure className={cn('flex flex-col gap-3', className)}>
       <figcaption className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-fg">{title}</span>
+        <span className={hideTitle ? 'sr-only' : 'text-sm font-semibold text-fg'}>{title}</span>
         {series.length >= 2 ? (
           <ul className="flex flex-wrap gap-3 text-xs text-fg-muted">
             {series.map((entry, index) => (

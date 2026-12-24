@@ -201,7 +201,7 @@ export function BackpackScreen({
                   return (
                     <li
                       key={item.mod.id}
-                      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 xl:flex-row xl:items-center"
+                      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 2xl:flex-row 2xl:items-center"
                     >
                       <div className="flex min-w-0 flex-1 items-start gap-3">
                         <ModThumb mod={item.mod} className="h-14 w-24" />
@@ -234,7 +234,7 @@ export function BackpackScreen({
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 xl:shrink-0 xl:justify-end">
+                      <div className="flex flex-wrap items-center gap-2 2xl:shrink-0 2xl:justify-end">
                         {href ? (
                           <a
                             href={href}

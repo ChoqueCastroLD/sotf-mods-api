@@ -85,7 +85,7 @@ function Series({
     return row;
   });
   return (
-    <ChartFigure title={title} series={specs} rows={rows} rowHeader={m.admin_traffic_day()} height={240}>
+    <ChartFigure title={title} hideTitle series={specs} rows={rows} rowHeader={m.admin_traffic_day()} height={240}>
       <TimeSeriesChart
         data={data}
         series={specs}
@@ -309,7 +309,7 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
                         <button
                           type="button"
                           onClick={() => open(crash.code)}
-                          className="font-mono text-xs font-semibold text-link hover:underline"
+                          className="min-h-6 font-mono text-xs font-semibold text-link hover:underline"
                         >
                           {crash.code}
                         </button>{' '}
@@ -317,7 +317,7 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
                           {crash.kind}
                         </Badge>
                       </td>
-                      <td className={cn(num, 'max-w-56 truncate')}>{crash.suspects.join(', ') || '–'}</td>
+                      <td className={cn(num, 'max-w-56 truncate')}>{crash.suspects.join(', ') || '-'}</td>
                       <td className={cn(num, 'whitespace-nowrap')}>
                         <time dateTime={crash.createdAt}>{formatInstant(crash.createdAt)}</time>
                       </td>
@@ -456,11 +456,11 @@ function CrashReport({ code, onClose }: { code: string; onClose: () => void }) {
   const facts: [string, string][] = [
     [m.admin_launcher_kind(), crash.kind],
     [m.admin_launcher_when(), formatInstant(crash.createdAt)],
-    [m.admin_launcher_version(), crash.launcher ?? '–'],
-    [m.admin_launcher_os(), crash.os ?? '–'],
-    [m.admin_launcher_profile(), crash.profileKind ?? '–'],
+    [m.admin_launcher_version(), crash.launcher ?? '-'],
+    [m.admin_launcher_os(), crash.os ?? '-'],
+    [m.admin_launcher_profile(), crash.profileKind ?? '-'],
     [m.admin_launcher_errors(), formatCount(crash.errorCount)],
-    [m.admin_launcher_install(), crash.install ?? '–'],
+    [m.admin_launcher_install(), crash.install ?? '-'],
     [m.admin_launcher_other_reports(), formatCount(crash.otherReports)],
   ];
   const available = LOGS.filter((name) => crash.logs[name] !== '');
