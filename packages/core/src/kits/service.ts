@@ -401,8 +401,6 @@ interface NewKit {
   visibility: string;
   coverMediaId: string | null;
   forkedFromId: number | null;
-  /** Default `published` (existing kits); new modpacks follow `initialApproval`. */
-  approvalStatus?: 'published' | 'pending';
 }
 
 /**
@@ -421,9 +419,9 @@ async function insertKit(tx: Transaction, kit: NewKit, now: Date): Promise<{ id:
     const inserted = await queryOne<{ id: number }>(
       tx,
       sql`INSERT INTO "Kit" ("ownerId", "slug", "name", "descriptionMd", "descriptionHtml", "visibility", "code",
-                             "coverMediaId", "forkedFromId", "revision", "itemsCount", "approvalStatus", "createdAt", "updatedAt")
+                             "coverMediaId", "forkedFromId", "revision", "itemsCount", "createdAt", "updatedAt")
           VALUES (${kit.ownerId}, ${slug}, ${kit.name}, ${kit.descriptionMd}, ${kit.descriptionHtml}, ${kit.visibility},
-                  ${code}, ${kit.coverMediaId}::uuid, ${kit.forkedFromId}, 1, 0, ${kit.approvalStatus ?? 'published'},
+                  ${code}, ${kit.coverMediaId}::uuid, ${kit.forkedFromId}, 1, 0,
                   ${at(now)}, ${at(now)})
           ON CONFLICT DO NOTHING RETURNING "id"`,
     );
@@ -561,16 +559,6 @@ async function emitUpdated(
   );
 }
 
-/**
- * Approval of a new modpack, like mods: verified creators and staff publish at once, everyone
- * else waits for a moderator.
- */
-export function initialApproval(actor: Actor): 'published' | 'pending' {
-  return actor.verifiedCreator === true || actor.role === 'moderator' || actor.role === 'admin'
-    ? 'published'
-    : 'pending';
-}
-
 /** A modpack name as stored: no control characters, single spaces, trimmed. */
 export function cleanKitName(name: string): string {
   return (
@@ -610,7 +598,6 @@ export async function createKit(ctx: Ctx, deps: KitsDeps, input: CreateInput): P
         visibility: input.visibility,
         coverMediaId,
         forkedFromId: null,
-        approvalStatus: initialApproval(actor),
       },
       now,
     );
@@ -812,7 +799,6 @@ export async function forkKit(ctx: Ctx, deps: KitsDeps, kitId: number, input: Fo
         visibility: input.visibility,
         coverMediaId: source.coverMediaId,
         forkedFromId: source.id,
-        approvalStatus: initialApproval(actor),
       },
       now,
     );
@@ -864,7 +850,7 @@ function assertModerator(ctx: Ctx): Actor {
   return actor;
 }
 
-/** `GET /kits/review`: modpacks waiting for approval, oldest first (moderators). */
+/** `GET /kits/review`: modpacks a moderator took down (`pending`), oldest first. */
 export async function listReviewKits(
   ctx: Ctx,
   deps: KitsDeps,
@@ -892,7 +878,7 @@ export async function getKitForReview(ctx: Ctx, deps: KitsDeps, kitId: number): 
   return respond(ctx, deps, ctx.db, kit, 'public');
 }
 
-/** `POST /kits/:id/approval`: publish a pending modpack or send a published one back (moderators). */
+/** `POST /kits/:id/approval`: take a published modpack down or publish it again (moderators). */
 export async function setKitApproval(ctx: Ctx, deps: KitsDeps, kitId: number, approved: boolean): Promise<KitResult> {
   const actor = assertModerator(ctx);
   const status = approved ? 'published' : 'pending';

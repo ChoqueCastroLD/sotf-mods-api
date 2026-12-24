@@ -123,7 +123,7 @@ export function TopBar({ me, viewer, area, pathname, pushed, title, onShowShortc
         <a
           href="/"
           className={cn('flex h-11 items-center text-fg md:hidden', pushed && 'hidden')}
-          aria-label={`${t('common_site_name')} · ${t('common_nav_home')}`}
+          aria-label={`${t('common_site_name')}, ${t('common_nav_home')}`}
         >
           <BrandLogo variant="mark" />
         </a>

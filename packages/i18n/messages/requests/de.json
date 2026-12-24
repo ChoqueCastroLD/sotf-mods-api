@@ -68,7 +68,7 @@
   "requests_new_description": "Stelle einen Wunsch für einen Sons-of-the-Forest-Mod ein und lass Creators ihn übernehmen.",
   "requests_new_guest_title": "Melde dich an, um einen Mod zu wünschen",
   "requests_field_title": "Titel",
-  "requests_field_title_hint": "{min, number}–{max, number} Zeichen. Sag, was der Mod tun soll.",
+  "requests_field_title_hint": "{min, number} bis {max, number} Zeichen. Sag, was der Mod tun soll.",
   "requests_field_body": "Details (optional)",
   "requests_body_placeholder": "Was soll er tun? Warum ist er nützlich? Mit welchen Mods soll er zusammenarbeiten?",
   "requests_submit_create": "Wunsch einstellen",

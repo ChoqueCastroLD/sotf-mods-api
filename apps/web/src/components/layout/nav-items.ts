@@ -146,7 +146,6 @@ export function moreNav(): NavItem[] {
 export function menuNav(): NavItem[] {
   return [
     { id: 'launcher', path: PATHS.launcher, label: m.launcher_nav(), icon: MonitorDown },
-    { id: 'modpacks', path: PATHS.modpacks, label: m.modpacks_nav(), icon: Layers },
     { id: 'servers', path: PATHS.servers, label: m.servers_nav(), icon: Server },
     { id: 'discord', external: DISCORD_URL, label: 'Discord', icon: 'discord' },
     { id: 'install', path: PATHS.install, label: m.shell_more_install_guide(), icon: BookOpen },

@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Keine Vorschläge} one {# Vorschlag, Pfeiltasten verwenden} other {# Vorschläge, Pfeiltasten verwenden}}",
   "social_editor_preview_loading": "Vorschau wird erstellt…",
   "social_editor_preview_empty": "Noch nichts für die Vorschau.",
-  "social_editor_hint": "Markdown: **fett**, *kursiv*, `Code`, [Link](URL), ||Spoiler||, @Erwähnungen · {modifier}+Enter zum Senden",
+  "social_editor_hint": "Markdown: **fett**, *kursiv*, `Code`, [Link](URL), ||Spoiler||, @Erwähnungen, {modifier}+Enter zum Senden",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Dein Kommentar",
   "social_comment_placeholder": "Frag nach, teile einen Tipp oder melde ein Problem…",

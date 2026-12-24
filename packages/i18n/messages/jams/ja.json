@@ -33,7 +33,7 @@
   "jams_guest_hint": "ログインすると、応募・フォロー・投票ができます。",
   "jams_sign_in": "ログイン",
   "jams_results_title": "結果",
-  "jams_results_summary": "{participants, plural, other {参加者 # 人}} · {voters, plural, other {投票者 # 人}}",
+  "jams_results_summary": "{participants, plural, other {参加者 # 人}}、{voters, plural, other {投票者 # 人}}",
   "jams_results_method": "スコアはベイズ平均で計算されます。順位が付くには少なくとも {min} 票が必要です。",
   "jams_about_title": "このジャムについて",
   "jams_rules_title": "ルール",

@@ -1,10 +1,9 @@
 ---
 /**
- * Bottom tab bar of phones (< md): Mods, Builds, Search, Notifications (Log in for guests) and
- * Account (Register for guests). Plain: five equal tabs, icon and label, the current one in the
- * accent colour. Real links (works without JavaScript); the Account tab opens the account menu
- * (`HeaderAccount.astro`, drawn as a bottom sheet on phones) and the Search tab opens the Ctrl+K
- * palette full screen (`islands/cmdk/Trigger.ts`).
+ * Bottom tab bar of phones (< md): Mods, Modpacks, Builds, then Servers and Log in for guests or
+ * Notifications and Account when signed in (search lives in the header). Plain: five equal tabs,
+ * icon and label, the current one in the accent colour. Real links (works without JavaScript); the Account tab opens the account menu
+ * (`HeaderAccount.astro`, drawn as a bottom sheet on phones).
  *
  * The page HTML is the same for everyone, so both the guest and the signed-in tabs are rendered:
  * `html[data-signed-in]` (set by `scripts/account-hint.ts`) decides which pair shows. The bar slides
@@ -13,7 +12,7 @@
  */
 import { m } from '@sotf/i18n/messages';
 import { Icon } from '@sotf/ui/icons';
-import { Bell, CircleUser, Hammer, LogIn, Package, Search, UserPlus } from 'lucide-react';
+import { Bell, CircleUser, Hammer, Layers, LogIn, Package, Server } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
 import { isCurrentPath, PATHS } from './nav-items.ts';
 
@@ -30,10 +29,16 @@ const accountPaths = [PATHS.dashboard, '/settings', '/me', PATHS.moderation, PAT
       <a
         href={href(PATHS.mods, locale)}
         class="tab"
-        aria-current={on(PATHS.mods, '/') && !on(PATHS.search) ? 'page' : undefined}
+        aria-current={on(PATHS.mods, '/') ? 'page' : undefined}
       >
         <Icon icon={Package} size={22} />
         <span class="tab-label">{m.common_term_mods()}</span>
+      </a>
+    </li>
+    <li>
+      <a href={href(PATHS.modpacks, locale)} class="tab" aria-current={on(PATHS.modpacks) ? 'page' : undefined}>
+        <Icon icon={Layers} size={22} />
+        <span class="tab-label">{m.modpacks_nav()}</span>
       </a>
     </li>
     <li>
@@ -42,22 +47,16 @@ const accountPaths = [PATHS.dashboard, '/settings', '/me', PATHS.moderation, PAT
         <span class="tab-label">{m.common_term_builds()}</span>
       </a>
     </li>
-    <li>
-      <a href={href(PATHS.search, locale)} class="tab" aria-current={on(PATHS.search) ? 'page' : undefined}>
-        <Icon icon={Search} size={22} />
-        <span class="tab-label">{m.shell_nav_search()}</span>
+    <li data-tab-guest>
+      <a href={href(PATHS.servers, locale)} class="tab" aria-current={on(PATHS.servers) ? 'page' : undefined}>
+        <Icon icon={Server} size={22} />
+        <span class="tab-label">{m.servers_nav()}</span>
       </a>
     </li>
     <li data-tab-guest>
       <a href={loginHref} class="tab" aria-current={on(PATHS.login) ? 'page' : undefined}>
         <Icon icon={LogIn} size={22} />
         <span class="tab-label">{m.shell_nav_login()}</span>
-      </a>
-    </li>
-    <li data-tab-guest>
-      <a href={href(PATHS.register, locale)} class="tab" aria-current={on(PATHS.register) ? 'page' : undefined}>
-        <Icon icon={UserPlus} size={22} />
-        <span class="tab-label">{m.shell_nav_register()}</span>
       </a>
     </li>
     <li data-tab-user>
@@ -125,6 +124,7 @@ const accountPaths = [PATHS.dashboard, '/settings', '/me', PATHS.moderation, PAT
   .tab {
     display: flex;
     flex: 1;
+    min-inline-size: 0;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -144,6 +144,10 @@ const accountPaths = [PATHS.dashboard, '/settings', '/me', PATHS.moderation, PAT
     color: var(--color-link);
   }
   .tab-label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     line-height: 1rem;
   }
 

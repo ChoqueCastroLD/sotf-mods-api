@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Basecamp_Mods_Col_DownloadsInputs */
 
 const en_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 7 d`)
+	return /** @type {LocalizedString} */ (`Downloads, 7 d`)
 };
 
 const es_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Descargas · 7 d`)
+	return /** @type {LocalizedString} */ (`Descargas, 7 d`)
 };
 
 const de_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 7 T.`)
+	return /** @type {LocalizedString} */ (`Downloads, 7 T.`)
 };
 
 const fr_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Téléchargements · 7 j`)
+	return /** @type {LocalizedString} */ (`Téléchargements, 7 j`)
 };
 
 const it_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Download · 7 g`)
+	return /** @type {LocalizedString} */ (`Download, 7 g`)
 };
 
 const nl_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 7 d`)
+	return /** @type {LocalizedString} */ (`Downloads, 7 d`)
 };
 
 const pl_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pobrania · 7 dni`)
+	return /** @type {LocalizedString} */ (`Pobrania, 7 dni`)
 };
 
 const pt_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 7 d`)
+	return /** @type {LocalizedString} */ (`Downloads, 7 d`)
 };
 
 const ru_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Загрузки · 7 дн.`)
+	return /** @type {LocalizedString} */ (`Загрузки, 7 дн.`)
 };
 
 const sv_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nedladdningar · 7 d`)
+	return /** @type {LocalizedString} */ (`Nedladdningar, 7 d`)
 };
 
 const tr_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`İndirme · 7 g`)
+	return /** @type {LocalizedString} */ (`İndirme, 7 g`)
 };
 
 const zh_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`下载 · 7 天`)
+	return /** @type {LocalizedString} */ (`下载、7 天`)
 };
 
 const ja_basecamp_mods_col_downloads = /** @type {(inputs: Basecamp_Mods_Col_DownloadsInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ダウンロード · 7 日`)
+	return /** @type {LocalizedString} */ (`ダウンロード、7 日`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Downloads · 7 d" |
+* | "Downloads, 7 d" |
 *
 * @param {Basecamp_Mods_Col_DownloadsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

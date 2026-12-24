@@ -118,16 +118,16 @@ export function PasskeysCard({ overview }: { overview: SecurityOverview }) {
                     passkey.lastUsedAt
                       ? m.settings_passkeys_last_used({ when: relativeTime(passkey.lastUsedAt) })
                       : m.settings_passkeys_never(),
-                  ].join(' · ')}
+                  ].join(', ')}
                 </p>
               </div>
               <Button variant="ghost" size="sm" onClick={() => open({ kind: 'rename', passkey })}>
                 {m.settings_passkeys_rename()}
-                <span className="sr-only"> · {passkey.name}</span>
+                <span className="sr-only">, {passkey.name}</span>
               </Button>
               <Button variant="secondary" size="sm" onClick={() => open({ kind: 'remove', passkey })}>
                 {m.settings_passkeys_remove()}
-                <span className="sr-only"> · {passkey.name}</span>
+                <span className="sr-only">, {passkey.name}</span>
               </Button>
             </li>
           ))}

@@ -33,7 +33,7 @@
   "jams_guest_hint": "Logga in för att skicka in bidrag, följa den här jammen och rösta.",
   "jams_sign_in": "Logga in",
   "jams_results_title": "Resultat",
-  "jams_results_summary": "{participants, plural, one {# deltagare} other {# deltagare}} · {voters, plural, one {# väljare} other {# väljare}}",
+  "jams_results_summary": "{participants, plural, one {# deltagare} other {# deltagare}}, {voters, plural, one {# väljare} other {# väljare}}",
   "jams_results_method": "Poängen är bayesianska medelvärden. Ett bidrag behöver minst {min} röster för att rankas.",
   "jams_about_title": "Om den här jammen",
   "jams_rules_title": "Regler",

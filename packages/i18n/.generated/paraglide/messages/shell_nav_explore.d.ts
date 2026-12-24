@@ -1,16 +1,16 @@
 export type LocalizedString = import('../runtime.js').LocalizedString;
-export type Content_About_EyebrowInputs = {};
+export type Shell_Nav_ExploreInputs = {};
 /**
 * | output |
 * | --- |
-* | "About" |
+* | "Explore" |
 *
-* @param {Content_About_EyebrowInputs} inputs
+* @param {Shell_Nav_ExploreInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
 * @returns {LocalizedString}
 */
-export declare const content_about_eyebrow: ((inputs?: Content_About_EyebrowInputs, options?: {
+export declare const shell_nav_explore: ((inputs?: Shell_Nav_ExploreInputs, options?: {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
-}) => LocalizedString) & import('../runtime.js').MessageMetadata<Content_About_EyebrowInputs, {
+}) => LocalizedString) & import('../runtime.js').MessageMetadata<Shell_Nav_ExploreInputs, {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
 }, {}>;

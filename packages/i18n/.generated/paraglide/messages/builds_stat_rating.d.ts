@@ -6,8 +6,8 @@ export type Builds_Stat_RatingInputs = {
 /**
 * | count__plural | output |
 * | --- | --- |
-* | "one" | "{rating} out of 5 · {count__number} review" |
-* | * | "{rating} out of 5 · {count__number} reviews" |
+* | "one" | "{rating} out of 5, {count__number} review" |
+* | * | "{rating} out of 5, {count__number} reviews" |
 *
 * @param {Builds_Stat_RatingInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -308,7 +308,7 @@ export function ModsTable({
                 className="border-t border-border align-middle transition-colors first:border-t-0 hover:bg-fg/4"
               >
                 <th scope="row" className="px-3 py-2 text-start font-normal">
-                  <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex min-w-48 items-center gap-3">
                     <ModThumb url={row.mod.thumbnail?.url} className="w-16" />
                     <span className="grid min-w-0">
                       <Link
@@ -320,7 +320,7 @@ export function ModsTable({
                       </Link>
                       <span className="block max-w-64 truncate text-xs text-fg-subtle">
                         {subtitle(row)}
-                        {row.mod.latestVersion ? <span className="font-mono"> · v{row.mod.latestVersion}</span> : null}
+                        {row.mod.latestVersion ? <span className="font-mono">, v{row.mod.latestVersion}</span> : null}
                       </span>
                     </span>
                   </span>
@@ -346,10 +346,10 @@ export function ModsTable({
                   <ToAnswerCell row={row} />
                 </td>
                 <td className="px-3 py-2">
-                  <span className="hidden lg:block">
+                  <span className="hidden 2xl:block">
                     <PrimaryActions row={row} />
                   </span>
-                  <span className="lg:hidden">
+                  <span className="2xl:hidden">
                     <PrimaryActions row={row} compactLayout />
                   </span>
                 </td>

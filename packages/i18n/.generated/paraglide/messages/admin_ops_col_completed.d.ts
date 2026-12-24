@@ -3,7 +3,7 @@ export type Admin_Ops_Col_CompletedInputs = {};
 /**
 * | output |
 * | --- |
-* | "Done · 1 h" |
+* | "Done, 1 h" |
 *
 * @param {Admin_Ops_Col_CompletedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

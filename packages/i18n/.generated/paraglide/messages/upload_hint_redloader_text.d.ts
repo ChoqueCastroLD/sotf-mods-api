@@ -3,7 +3,7 @@ export type Upload_Hint_Redloader_TextInputs = {};
 /**
 * | output |
 * | --- |
-* | "The zip has a RedLoader manifest.json. Sons of the Forest + RedLoader mods are installed by RedManager and get their name and version from the manifest." |
+* | "The zip has a RedLoader manifest.json. Sons of the Forest + RedLoader mods are installed by SotF Mods Launcher and get their name and version from the manifest." |
 *
 * @param {Upload_Hint_Redloader_TextInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

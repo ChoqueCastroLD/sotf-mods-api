@@ -3,7 +3,7 @@ export type Upload_Crop_KeyboardInputs = {};
 /**
 * | output |
 * | --- |
-* | "Arrows move · Shift moves faster · + and − resize" |
+* | "Arrows move, Shift moves faster, + and − resize" |
 *
 * @param {Upload_Crop_KeyboardInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

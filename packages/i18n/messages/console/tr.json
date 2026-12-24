@@ -70,7 +70,7 @@
   "console_pull_refreshing": "Yenileniyor…",
   "console_tab_basecamp": "Panel",
   "console_language_failed": "Dil değiştirilemedi",
-  "console_pager_range": "{total} içinde {from}–{to}",
+  "console_pager_range": "{total} sonuçtan {from} ile {to} arası",
   "console_pager_page_size": "Sayfa başına öğe",
   "console_pager_per_page": "Sayfada {count}",
   "console_pager_of": "Sayfa {page} / {pages}",

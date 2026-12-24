@@ -3,7 +3,7 @@ export type Modpacks_Review_DescriptionInputs = {};
 /**
 * | output |
 * | --- |
-* | "Modpacks from members who are not verified creators wait here until a moderator approves them." |
+* | "Modpacks are published as soon as members create them. Take one down if it breaks the rules." |
 *
 * @param {Modpacks_Review_DescriptionInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

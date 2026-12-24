@@ -5,7 +5,7 @@ export type Modpacks_Review_ApprovedInputs = {
 /**
 * | output |
 * | --- |
-* | "{name} approved" |
+* | "{name} is published again" |
 *
 * @param {Modpacks_Review_ApprovedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

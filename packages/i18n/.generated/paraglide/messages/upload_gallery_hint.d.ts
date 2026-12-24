@@ -5,7 +5,7 @@ export type Upload_Gallery_HintInputs = {
 /**
 * | output |
 * | --- |
-* | "Several at once · PNG, JPEG, WebP, AVIF or GIF · up to 10 MB each · {max} max" |
+* | "Several at once, PNG, JPEG, WebP, AVIF or GIF, up to 10 MB each, {max} max" |
 *
 * @param {Upload_Gallery_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

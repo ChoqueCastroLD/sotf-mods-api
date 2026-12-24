@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ time: NonNullable<unknown> }} Ranger_Sla_OverdueInputs */
 
 const en_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · overdue`)
+	return /** @type {LocalizedString} */ (`${i?.time}, overdue`)
 };
 
 const es_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · vencido`)
+	return /** @type {LocalizedString} */ (`${i?.time}, vencido`)
 };
 
 const de_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · überfällig`)
+	return /** @type {LocalizedString} */ (`${i?.time}, überfällig`)
 };
 
 const fr_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · en retard`)
+	return /** @type {LocalizedString} */ (`${i?.time}, en retard`)
 };
 
 const it_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · scaduto`)
+	return /** @type {LocalizedString} */ (`${i?.time}, scaduto`)
 };
 
 const nl_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · verlopen`)
+	return /** @type {LocalizedString} */ (`${i?.time}, verlopen`)
 };
 
 const pl_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · po terminie`)
+	return /** @type {LocalizedString} */ (`${i?.time}, po terminie`)
 };
 
 const pt_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · atrasado`)
+	return /** @type {LocalizedString} */ (`${i?.time}, atrasado`)
 };
 
 const ru_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · просрочено`)
+	return /** @type {LocalizedString} */ (`${i?.time}, просрочено`)
 };
 
 const sv_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · försenat`)
+	return /** @type {LocalizedString} */ (`${i?.time}, försenat`)
 };
 
 const tr_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · gecikti`)
+	return /** @type {LocalizedString} */ (`${i?.time}, gecikti`)
 };
 
 const zh_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · 已逾期`)
+	return /** @type {LocalizedString} */ (`${i?.time}、已逾期`)
 };
 
 const ja_ranger_sla_overdue = /** @type {(inputs: Ranger_Sla_OverdueInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.time} · 期限超過`)
+	return /** @type {LocalizedString} */ (`${i?.time}、期限超過`)
 };
 
 /**
 * | output |
 * | --- |
-* | "{time} · overdue" |
+* | "{time}, overdue" |
 *
 * @param {Ranger_Sla_OverdueInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

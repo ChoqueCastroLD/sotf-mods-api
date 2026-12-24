@@ -6,10 +6,10 @@ export type Jams_Results_SummaryInputs = {
 /**
 * | participants__plural | voters__plural | output |
 * | --- | --- | --- |
-* | "one" | "one" | "{participants__number} participant · {voters__number} voter" |
-* | "one" | * | "{participants__number} participant · {voters__number} voters" |
-* | * | "one" | "{participants__number} participants · {voters__number} voter" |
-* | * | * | "{participants__number} participants · {voters__number} voters" |
+* | "one" | "one" | "{participants__number} participant, {voters__number} voter" |
+* | "one" | * | "{participants__number} participant, {voters__number} voters" |
+* | * | "one" | "{participants__number} participants, {voters__number} voter" |
+* | * | * | "{participants__number} participants, {voters__number} voters" |
 *
 * @param {Jams_Results_SummaryInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

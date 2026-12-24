@@ -179,7 +179,7 @@ export function TokensPanel() {
                       token.expiresAt
                         ? m.tokens_meta_expires({ date: localDate(token.expiresAt) })
                         : m.tokens_meta_no_expiry(),
-                    ].join(' · ')}
+                    ].join(', ')}
                   </p>
                 </div>
                 <Button
@@ -189,7 +189,7 @@ export function TokensPanel() {
                   onClick={() => setRevoking(token)}
                 >
                   {m.tokens_revoke()}
-                  <span className="sr-only"> · {token.name}</span>
+                  <span className="sr-only">, {token.name}</span>
                 </Button>
               </li>
             ))}

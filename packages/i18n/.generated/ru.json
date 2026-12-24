@@ -329,8 +329,8 @@
   ],
   "admin_no_matches": "Под эти фильтры ничего не подходит",
   "admin_ops_col_active": "Выполняются",
-  "admin_ops_col_completed": "Готово · 1 ч",
-  "admin_ops_col_failed": "Ошибки · 24 ч",
+  "admin_ops_col_completed": "Готово, 1 ч",
+  "admin_ops_col_failed": "Ошибки, 24 ч",
   "admin_ops_col_oldest": "Самое долгое ожидание",
   "admin_ops_col_queue": "Очередь",
   "admin_ops_col_queued": "Ждут",
@@ -366,14 +366,14 @@
   "admin_ops_dl_title": "Неудачные задачи",
   "admin_ops_dl_unknown": "Неизвестная очередь",
   "admin_ops_dl_unknown_hint": "Очередь этих задач не найдена, поэтому их можно только удалить.",
-  "admin_ops_downloads_day": "Скачивания · последние 24 ч",
-  "admin_ops_downloads_hour": "Скачивания · последний час",
+  "admin_ops_downloads_day": "Скачивания, последние 24 ч",
+  "admin_ops_downloads_hour": "Скачивания, последний час",
   "admin_ops_filter_queues": "Фильтр очередей",
   "admin_ops_logs_note": "Доли ответов 404, 410 и 5xx не сохраняются: смотри их в логах API (docs/operations/monitoring.md).",
   "admin_ops_purge": "Последняя очистка CDN",
-  "admin_ops_purge_detail": "Очисток в очереди: {queued} · с ошибкой за 24 ч: {failed}",
+  "admin_ops_purge_detail": "Очисток в очереди: {queued}, с ошибкой за 24 ч: {failed}",
   "admin_ops_purge_never": "Никогда",
-  "admin_ops_queues_description": "Очереди с задачами за последние 24 ч, самые загруженные сверху. Ждут: {queued} · выполняются: {active} · с ошибкой за 24 ч: {failed}",
+  "admin_ops_queues_description": "Очереди с задачами за последние 24 ч, самые загруженные сверху. Ждут: {queued}, выполняются: {active}, с ошибкой за 24 ч: {failed}",
   "admin_ops_queues_empty": "За последние 24 часа задач не было.",
   "admin_ops_queues_title": "Очереди задач",
   "admin_ops_refresh": "Обновить",
@@ -386,7 +386,7 @@
   "admin_ops_title": "Эксплуатация",
   "admin_ops_updated": "Обновлено: {time}",
   "admin_panel_error_title": "Эта панель не загрузилась",
-  "admin_period": "{start} – {end}",
+  "admin_period": "с {start} по {end}",
   "admin_range_days": [
     {
       "declarations": [
@@ -568,10 +568,10 @@
         "visible__plural"
       ],
       "match": {
-        "visible__plural=one": "Показано строк: {visible__number} из {total} · выбрано: {selected}",
-        "visible__plural=few": "Показано строк: {visible__number} из {total} · выбрано: {selected}",
-        "visible__plural=many": "Показано строк: {visible__number} из {total} · выбрано: {selected}",
-        "visible__plural=*": "Показано строк: {visible__number} из {total} · выбрано: {selected}"
+        "visible__plural=one": "Показано строк: {visible__number} из {total}, выбрано: {selected}",
+        "visible__plural=few": "Показано строк: {visible__number} из {total}, выбрано: {selected}",
+        "visible__plural=many": "Показано строк: {visible__number} из {total}, выбрано: {selected}",
+        "visible__plural=*": "Показано строк: {visible__number} из {total}, выбрано: {selected}"
       }
     }
   ],
@@ -703,7 +703,7 @@
   "admin_rum_description": "Core Web Vitals от реальных посетителей: 75-й перцентиль по шаблонам страниц.",
   "admin_rum_empty_text": "Браузеры посетителей присылают замеры во время просмотра; загляните завтра.",
   "admin_rum_empty_title": "Полевых данных пока нет",
-  "admin_rum_legend": "Зелёный: хорошо · янтарный: нужно улучшить · красный: плохо (пороги Core Web Vitals). «мало»: меньше {samples} замеров, оценивайте осторожно.",
+  "admin_rum_legend": "Зелёный: хорошо, янтарный: нужно улучшить, красный: плохо (пороги Core Web Vitals). «мало»: меньше {samples} замеров, оценивайте осторожно.",
   "admin_rum_low_samples": "мало",
   "admin_rum_no_rows": "По этой стране данных нет.",
   "admin_rum_poor_summary": "Плохой p75: {list}",
@@ -722,10 +722,10 @@
         "templates__plural"
       ],
       "match": {
-        "templates__plural=one": "{templates__number} шаблон · замеров: {samples}",
-        "templates__plural=few": "{templates__number} шаблона · замеров: {samples}",
-        "templates__plural=many": "{templates__number} шаблонов · замеров: {samples}",
-        "templates__plural=*": "{templates__number} шаблона · замеров: {samples}"
+        "templates__plural=one": "{templates__number} шаблон, замеров: {samples}",
+        "templates__plural=few": "{templates__number} шаблона, замеров: {samples}",
+        "templates__plural=many": "{templates__number} шаблонов, замеров: {samples}",
+        "templates__plural=*": "{templates__number} шаблона, замеров: {samples}"
       }
     }
   ],
@@ -986,7 +986,7 @@
       }
     }
   ],
-  "admin_traffic_summary": "Участники дают {members} просмотров · {perVisitor} страниц на посетителя · {clicks} кликов по «Скачать» менеджера",
+  "admin_traffic_summary": "Участники дают {members} просмотров, {perVisitor} страниц на посетителя, {clicks} кликов по «Скачать» менеджера",
   "admin_traffic_title": "Трафик",
   "admin_traffic_top_mods": "Лучшие моды",
   "admin_traffic_top_pages": "Популярные страницы",
@@ -1382,7 +1382,6 @@
   "basecamp_editor_pending_title": "На проверке у модерации",
   "basecamp_editor_quality": "Качество страницы",
   "basecamp_editor_quality_ok": "Всё на месте: галерея, полное описание, исходный код, платформа, теги и лицензия.",
-  "basecamp_editor_readout": "Редактирование страницы",
   "basecamp_editor_rejected_reason": "Причина: {reason}",
   "basecamp_editor_rejected_text": "Модераторы попросили внести изменения. Исправьте страницу и отправьте её снова на вкладке «Статус».",
   "basecamp_editor_rejected_title": "Нужны изменения",
@@ -1400,7 +1399,7 @@
   "basecamp_empty_text": "Опубликуйте первый мод или постройку, и здесь вы будете следить за загрузками, отзывами и комментариями.",
   "basecamp_empty_title": "Пока ничего нет",
   "basecamp_errors_clean": "Ошибок этого мода нет. Отличная работа.",
-  "basecamp_errors_counts": "Игроки: {players} · Отчёты: {reports}",
+  "basecamp_errors_counts": "Игроки: {players}, Отчёты: {reports}",
   "basecamp_errors_crashes": "Игра закрылась: {count}",
   "basecamp_errors_failed": "Не удалось загрузить ошибки. Попробуйте чуть позже.",
   "basecamp_errors_intro": "Последняя версия, {days} дней, по данным SotF Mods Launcher. Данные анонимны. Ошибка может исходить и от другого мода, который затрагивает ваш.",
@@ -1467,10 +1466,10 @@
   "basecamp_kpi_delta_down": "На {percent} меньше, чем в прошлом периоде",
   "basecamp_kpi_delta_flat": "Без изменений по сравнению с прошлым периодом",
   "basecamp_kpi_delta_up": "На {percent} больше, чем в прошлом периоде",
-  "basecamp_kpi_downloads_30d": "Загрузки · 30 дней",
-  "basecamp_kpi_downloads_7d": "Загрузки · 7 дней",
+  "basecamp_kpi_downloads_30d": "Загрузки, 30 дней",
+  "basecamp_kpi_downloads_7d": "Загрузки, 7 дней",
   "basecamp_kpi_downloads_today": "Загрузки сегодня",
-  "basecamp_kpi_field_reports": "Полевые отчёты · работает",
+  "basecamp_kpi_field_reports": "Полевые отчёты, работает",
   "basecamp_kpi_followers": "Подписчики",
   "basecamp_kpi_pending": "Ожидает проверки",
   "basecamp_kpi_pending_detail": [
@@ -1543,7 +1542,7 @@
       }
     }
   ],
-  "basecamp_kpi_views_7d": "Просмотры · 7 дней",
+  "basecamp_kpi_views_7d": "Просмотры, 7 дней",
   "basecamp_kpi_yesterday": "Вчера: {count}",
   "basecamp_kpis_label": "Ключевые показатели",
   "basecamp_latest_only_hint": "Игроки смогут скачать только самую новую версию. Старые версии останутся в списке со списком изменений, но ссылки на их скачивание перестанут работать. Используйте это, если в старых версиях есть ошибки и вы не хотите, чтобы к ним возвращались.",
@@ -1602,10 +1601,10 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{display} загрузка · {name}",
-        "count__plural=few": "{display} загрузки · {name}",
-        "count__plural=many": "{display} загрузок · {name}",
-        "count__plural=*": "{display} загрузки · {name}"
+        "count__plural=one": "{display} загрузка, {name}",
+        "count__plural=few": "{display} загрузки, {name}",
+        "count__plural=many": "{display} загрузок, {name}",
+        "count__plural=*": "{display} загрузки, {name}"
       }
     }
   ],
@@ -1655,7 +1654,7 @@
   "basecamp_mods_category_label": "Категория",
   "basecamp_mods_clear_filters": "Сбросить фильтры",
   "basecamp_mods_col_actions": "Действия",
-  "basecamp_mods_col_downloads": "Загрузки · 7 дн.",
+  "basecamp_mods_col_downloads": "Загрузки, 7 дн.",
   "basecamp_mods_col_mod": "Мод",
   "basecamp_mods_col_rating": "Оценка",
   "basecamp_mods_col_reports": "Ждут ответа",
@@ -1845,7 +1844,7 @@
   "basecamp_versions_filter_all": "Все статусы",
   "basecamp_versions_intro": "Все выпущенные версии, включая те, что на проверке. Отзовите версию, чтобы предупредить игроков: её ссылка продолжит работать, но с предупреждением.",
   "basecamp_versions_latest": "Последняя",
-  "basecamp_versions_meta": "{date} · загрузок: {downloads} · {size}",
+  "basecamp_versions_meta": "{date}, загрузок: {downloads}, {size}",
   "basecamp_versions_no_match": "Нет версий, подходящих под фильтр.",
   "basecamp_versions_rejected_reason": "Не одобрена: {reason}",
   "basecamp_versions_scan_detections": "{positives} из {total} движков",
@@ -2116,10 +2115,10 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{rating} из 5 · {count__number} отзыв",
-        "count__plural=few": "{rating} из 5 · {count__number} отзыва",
-        "count__plural=many": "{rating} из 5 · {count__number} отзывов",
-        "count__plural=*": "{rating} из 5 · {count__number} отзыва"
+        "count__plural=one": "{rating} из 5, {count__number} отзыв",
+        "count__plural=few": "{rating} из 5, {count__number} отзыва",
+        "count__plural=many": "{rating} из 5, {count__number} отзывов",
+        "count__plural=*": "{rating} из 5, {count__number} отзыва"
       }
     }
   ],
@@ -2574,7 +2573,7 @@
   "console_pager_of": "Страница {page} из {pages}",
   "console_pager_page_size": "Элементов на странице",
   "console_pager_per_page": "{count} на странице",
-  "console_pager_range": "{from}–{to} из {total}",
+  "console_pager_range": "С {from} по {to} из {total}",
   "console_pull_refreshing": "Обновление…",
   "console_redirecting": "Переходим на страницу входа…",
   "console_session_expired": "Сеанс завершён. Войдите снова, чтобы продолжить.",
@@ -2619,7 +2618,6 @@
   "console_update_reload": "Перезагрузить",
   "console_update_title": "Вышла новая версия",
   "content_about_disclaimer_title": "Неофициальное фан-сообщество",
-  "content_about_eyebrow": "О проекте",
   "content_about_links_title": "Ссылки",
   "content_binding_note": "Этот перевод приведён для удобства. Если он расходится с английской версией, действует английская версия.",
   "content_create_ai_copied": "Промпт скопирован",
@@ -2627,7 +2625,6 @@
   "content_create_ai_copy_failed": "Не удалось скопировать. Выделите текст и скопируйте вручную.",
   "content_create_ai_text": "Вставьте этот промпт в ChatGPT, Claude, Cursor или другой помощник для программирования. Он направит ИИ к этому руководству в формате Markdown и к полному справочнику, чтобы тот следовал тем же правилам.",
   "content_create_ai_title": "Работа с ИИ-ассистентом",
-  "content_create_eyebrow": "Руководство по созданию модов",
   "content_create_link_md": "Руководство в Markdown",
   "content_create_link_skill": "Скилл для агентов на GitHub",
   "content_create_nav": "Создать",
@@ -2661,7 +2658,6 @@
   "content_dev_endpoints_title": "Публичные эндпоинты для чтения",
   "content_dev_errors_text": "Поле code ошибки принимает одно из этих значений. URI type каждой проблемы ведёт к её строке здесь.",
   "content_dev_errors_title": "Коды ошибок",
-  "content_dev_eyebrow": "Разработчикам",
   "content_dev_legacy_deprecated": "Заморожены и устарели",
   "content_dev_legacy_deprecated_text": "Эти маршруты отвечают до {date}, затем будут отключены. Их ответы содержат такие заголовки:",
   "content_dev_legacy_deviations": "Намеренные отличия от прежнего поведения",
@@ -2701,7 +2697,6 @@
   "content_fallback_binding": "Для юридических текстов действует английская версия.",
   "content_fallback_link": "Открыть страницу на языке «{original}»",
   "content_fallback_text": "Эта страница пока недоступна на языке «{language}», поэтому вы читаете оригинал на языке «{original}».",
-  "content_install_eyebrow": "Руководство по установке",
   "content_install_faq_nav": "Вопросы",
   "content_install_faq_title": "Частые вопросы",
   "content_install_get_redmanager": "Скачать SotF Mods Launcher",
@@ -2725,8 +2720,7 @@
     }
   ],
   "content_install_tldr": "Коротко",
-  "content_install_verified": "Проверено на игре {game} · RedLoader {loader}",
-  "content_legal_eyebrow": "Правовая информация",
+  "content_install_verified": "Проверено на игре {game}, RedLoader {loader}",
   "content_legal_other": "Другие правовые страницы",
   "content_md_alert_caution": "Осторожно",
   "content_md_alert_important": "Важно",
@@ -3884,7 +3878,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} из {total__number}"
+        "": "С {from__number} по {to__number} из {total__number}"
       }
     }
   ],
@@ -4321,22 +4315,22 @@
         "voters__plural"
       ],
       "match": {
-        "participants__plural=one, voters__plural=one": "{participants__number} участник · {voters__number} голосующий",
-        "participants__plural=one, voters__plural=few": "{participants__number} участник · {voters__number} голосующих",
-        "participants__plural=one, voters__plural=many": "{participants__number} участник · {voters__number} голосующих",
-        "participants__plural=one, voters__plural=*": "{participants__number} участник · {voters__number} голосующего",
-        "participants__plural=few, voters__plural=one": "{participants__number} участника · {voters__number} голосующий",
-        "participants__plural=few, voters__plural=few": "{participants__number} участника · {voters__number} голосующих",
-        "participants__plural=few, voters__plural=many": "{participants__number} участника · {voters__number} голосующих",
-        "participants__plural=few, voters__plural=*": "{participants__number} участника · {voters__number} голосующего",
-        "participants__plural=many, voters__plural=one": "{participants__number} участников · {voters__number} голосующий",
-        "participants__plural=many, voters__plural=few": "{participants__number} участников · {voters__number} голосующих",
-        "participants__plural=many, voters__plural=many": "{participants__number} участников · {voters__number} голосующих",
-        "participants__plural=many, voters__plural=*": "{participants__number} участников · {voters__number} голосующего",
-        "participants__plural=*, voters__plural=one": "{participants__number} участника · {voters__number} голосующий",
-        "participants__plural=*, voters__plural=few": "{participants__number} участника · {voters__number} голосующих",
-        "participants__plural=*, voters__plural=many": "{participants__number} участника · {voters__number} голосующих",
-        "participants__plural=*, voters__plural=*": "{participants__number} участника · {voters__number} голосующего"
+        "participants__plural=one, voters__plural=one": "{participants__number} участник, {voters__number} голосующий",
+        "participants__plural=one, voters__plural=few": "{participants__number} участник, {voters__number} голосующих",
+        "participants__plural=one, voters__plural=many": "{participants__number} участник, {voters__number} голосующих",
+        "participants__plural=one, voters__plural=*": "{participants__number} участник, {voters__number} голосующего",
+        "participants__plural=few, voters__plural=one": "{participants__number} участника, {voters__number} голосующий",
+        "participants__plural=few, voters__plural=few": "{participants__number} участника, {voters__number} голосующих",
+        "participants__plural=few, voters__plural=many": "{participants__number} участника, {voters__number} голосующих",
+        "participants__plural=few, voters__plural=*": "{participants__number} участника, {voters__number} голосующего",
+        "participants__plural=many, voters__plural=one": "{participants__number} участников, {voters__number} голосующий",
+        "participants__plural=many, voters__plural=few": "{participants__number} участников, {voters__number} голосующих",
+        "participants__plural=many, voters__plural=many": "{participants__number} участников, {voters__number} голосующих",
+        "participants__plural=many, voters__plural=*": "{participants__number} участников, {voters__number} голосующего",
+        "participants__plural=*, voters__plural=one": "{participants__number} участника, {voters__number} голосующий",
+        "participants__plural=*, voters__plural=few": "{participants__number} участника, {voters__number} голосующих",
+        "participants__plural=*, voters__plural=many": "{participants__number} участника, {voters__number} голосующих",
+        "participants__plural=*, voters__plural=*": "{participants__number} участника, {voters__number} голосующего"
       }
     }
   ],
@@ -4718,26 +4712,26 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} мод в подписках · всё актуально",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} мод в подписках · доступно {updates__number} обновление",
-        "count__plural=one, updates__exact=*, updates__plural=few": "{count__number} мод в подписках · доступно {updates__number} обновления",
-        "count__plural=one, updates__exact=*, updates__plural=many": "{count__number} мод в подписках · доступно {updates__number} обновлений",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} мод в подписках · доступно {updates__number} обновления",
-        "count__plural=few, updates__exact=0, updates__plural=*": "{count__number} мода в подписках · всё актуально",
-        "count__plural=few, updates__exact=*, updates__plural=one": "{count__number} мода в подписках · доступно {updates__number} обновление",
-        "count__plural=few, updates__exact=*, updates__plural=few": "{count__number} мода в подписках · доступно {updates__number} обновления",
-        "count__plural=few, updates__exact=*, updates__plural=many": "{count__number} мода в подписках · доступно {updates__number} обновлений",
-        "count__plural=few, updates__exact=*, updates__plural=*": "{count__number} мода в подписках · доступно {updates__number} обновления",
-        "count__plural=many, updates__exact=0, updates__plural=*": "{count__number} модов в подписках · всё актуально",
-        "count__plural=many, updates__exact=*, updates__plural=one": "{count__number} модов в подписках · доступно {updates__number} обновление",
-        "count__plural=many, updates__exact=*, updates__plural=few": "{count__number} модов в подписках · доступно {updates__number} обновления",
-        "count__plural=many, updates__exact=*, updates__plural=many": "{count__number} модов в подписках · доступно {updates__number} обновлений",
-        "count__plural=many, updates__exact=*, updates__plural=*": "{count__number} модов в подписках · доступно {updates__number} обновления",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} мода в подписках · всё актуально",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} мода в подписках · доступно {updates__number} обновление",
-        "count__plural=*, updates__exact=*, updates__plural=few": "{count__number} мода в подписках · доступно {updates__number} обновления",
-        "count__plural=*, updates__exact=*, updates__plural=many": "{count__number} мода в подписках · доступно {updates__number} обновлений",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} мода в подписках · доступно {updates__number} обновления"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} мод в подписках, всё актуально",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} мод в подписках, доступно {updates__number} обновление",
+        "count__plural=one, updates__exact=*, updates__plural=few": "{count__number} мод в подписках, доступно {updates__number} обновления",
+        "count__plural=one, updates__exact=*, updates__plural=many": "{count__number} мод в подписках, доступно {updates__number} обновлений",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} мод в подписках, доступно {updates__number} обновления",
+        "count__plural=few, updates__exact=0, updates__plural=*": "{count__number} мода в подписках, всё актуально",
+        "count__plural=few, updates__exact=*, updates__plural=one": "{count__number} мода в подписках, доступно {updates__number} обновление",
+        "count__plural=few, updates__exact=*, updates__plural=few": "{count__number} мода в подписках, доступно {updates__number} обновления",
+        "count__plural=few, updates__exact=*, updates__plural=many": "{count__number} мода в подписках, доступно {updates__number} обновлений",
+        "count__plural=few, updates__exact=*, updates__plural=*": "{count__number} мода в подписках, доступно {updates__number} обновления",
+        "count__plural=many, updates__exact=0, updates__plural=*": "{count__number} модов в подписках, всё актуально",
+        "count__plural=many, updates__exact=*, updates__plural=one": "{count__number} модов в подписках, доступно {updates__number} обновление",
+        "count__plural=many, updates__exact=*, updates__plural=few": "{count__number} модов в подписках, доступно {updates__number} обновления",
+        "count__plural=many, updates__exact=*, updates__plural=many": "{count__number} модов в подписках, доступно {updates__number} обновлений",
+        "count__plural=many, updates__exact=*, updates__plural=*": "{count__number} модов в подписках, доступно {updates__number} обновления",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} мода в подписках, всё актуально",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} мода в подписках, доступно {updates__number} обновление",
+        "count__plural=*, updates__exact=*, updates__plural=few": "{count__number} мода в подписках, доступно {updates__number} обновления",
+        "count__plural=*, updates__exact=*, updates__plural=many": "{count__number} мода в подписках, доступно {updates__number} обновлений",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} мода в подписках, доступно {updates__number} обновления"
       }
     }
   ],
@@ -4781,26 +4775,26 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} мод скачан · всё актуально",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} мод скачан · доступно {updates__number} обновление",
-        "count__plural=one, updates__exact=*, updates__plural=few": "{count__number} мод скачан · доступно {updates__number} обновления",
-        "count__plural=one, updates__exact=*, updates__plural=many": "{count__number} мод скачан · доступно {updates__number} обновлений",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} мод скачан · доступно {updates__number} обновления",
-        "count__plural=few, updates__exact=0, updates__plural=*": "{count__number} мода скачано · всё актуально",
-        "count__plural=few, updates__exact=*, updates__plural=one": "{count__number} мода скачано · доступно {updates__number} обновление",
-        "count__plural=few, updates__exact=*, updates__plural=few": "{count__number} мода скачано · доступно {updates__number} обновления",
-        "count__plural=few, updates__exact=*, updates__plural=many": "{count__number} мода скачано · доступно {updates__number} обновлений",
-        "count__plural=few, updates__exact=*, updates__plural=*": "{count__number} мода скачано · доступно {updates__number} обновления",
-        "count__plural=many, updates__exact=0, updates__plural=*": "{count__number} модов скачано · всё актуально",
-        "count__plural=many, updates__exact=*, updates__plural=one": "{count__number} модов скачано · доступно {updates__number} обновление",
-        "count__plural=many, updates__exact=*, updates__plural=few": "{count__number} модов скачано · доступно {updates__number} обновления",
-        "count__plural=many, updates__exact=*, updates__plural=many": "{count__number} модов скачано · доступно {updates__number} обновлений",
-        "count__plural=many, updates__exact=*, updates__plural=*": "{count__number} модов скачано · доступно {updates__number} обновления",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} мода скачано · всё актуально",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} мода скачано · доступно {updates__number} обновление",
-        "count__plural=*, updates__exact=*, updates__plural=few": "{count__number} мода скачано · доступно {updates__number} обновления",
-        "count__plural=*, updates__exact=*, updates__plural=many": "{count__number} мода скачано · доступно {updates__number} обновлений",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} мода скачано · доступно {updates__number} обновления"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} мод скачан, всё актуально",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} мод скачан, доступно {updates__number} обновление",
+        "count__plural=one, updates__exact=*, updates__plural=few": "{count__number} мод скачан, доступно {updates__number} обновления",
+        "count__plural=one, updates__exact=*, updates__plural=many": "{count__number} мод скачан, доступно {updates__number} обновлений",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} мод скачан, доступно {updates__number} обновления",
+        "count__plural=few, updates__exact=0, updates__plural=*": "{count__number} мода скачано, всё актуально",
+        "count__plural=few, updates__exact=*, updates__plural=one": "{count__number} мода скачано, доступно {updates__number} обновление",
+        "count__plural=few, updates__exact=*, updates__plural=few": "{count__number} мода скачано, доступно {updates__number} обновления",
+        "count__plural=few, updates__exact=*, updates__plural=many": "{count__number} мода скачано, доступно {updates__number} обновлений",
+        "count__plural=few, updates__exact=*, updates__plural=*": "{count__number} мода скачано, доступно {updates__number} обновления",
+        "count__plural=many, updates__exact=0, updates__plural=*": "{count__number} модов скачано, всё актуально",
+        "count__plural=many, updates__exact=*, updates__plural=one": "{count__number} модов скачано, доступно {updates__number} обновление",
+        "count__plural=many, updates__exact=*, updates__plural=few": "{count__number} модов скачано, доступно {updates__number} обновления",
+        "count__plural=many, updates__exact=*, updates__plural=many": "{count__number} модов скачано, доступно {updates__number} обновлений",
+        "count__plural=many, updates__exact=*, updates__plural=*": "{count__number} модов скачано, доступно {updates__number} обновления",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} мода скачано, всё актуально",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} мода скачано, доступно {updates__number} обновление",
+        "count__plural=*, updates__exact=*, updates__plural=few": "{count__number} мода скачано, доступно {updates__number} обновления",
+        "count__plural=*, updates__exact=*, updates__plural=many": "{count__number} мода скачано, доступно {updates__number} обновлений",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} мода скачано, доступно {updates__number} обновления"
       }
     }
   ],
@@ -5006,7 +5000,7 @@
   "mod_install_launcher_needs": "Нужен SotF Mods Launcher",
   "mod_install_manager_tip": "SotF Mods Launcher устанавливает и обновляет моды и их зависимости за вас.",
   "mod_install_multiplayer": "Мультиплеер: {role}.",
-  "mod_install_other_loader": "Этот мод сделан для {loader}. Устанавливайте его по инструкции в описании; RedManager его не устанавливает.",
+  "mod_install_other_loader": "Этот мод сделан для {loader}. Устанавливайте его по инструкции в описании; SotF Mods Launcher его не устанавливает.",
   "mod_install_redloader_not_bepinex": "Этому моду нужен RedLoader, а не BepInEx. Моды и гайды для BepInEx к Sons of the Forest не подходят.",
   "mod_install_step_dependencies_title": "Сначала установите зависимости",
   "mod_install_step_download": "Скачайте {name}",
@@ -5712,7 +5706,7 @@
   "modpacks_note_placeholder": "Заметка для игроков (необязательно): как использовать или настроить мод",
   "modpacks_open_in_manager": "Открыть в SotF Mods Launcher",
   "modpacks_optional": "необязательно",
-  "modpacks_pending_hint": "Модератор проверит этот модпак, прежде чем он появится на сайте.",
+  "modpacks_pending_hint": "Модератор убрал этот модпак с сайта. Его видите только вы.",
   "modpacks_range": [
     {
       "declarations": [
@@ -5725,23 +5719,21 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} из {total__number}"
+        "": "С {from__number} по {to__number} из {total__number}"
       }
     }
   ],
   "modpacks_remove_mod": "Убрать {name}",
   "modpacks_retry": "Повторить",
-  "modpacks_review_approve": "Одобрить",
-  "modpacks_review_approved": "{name} одобрен",
-  "modpacks_review_description": "Модпаки участников, которые не являются проверенными авторами, ждут здесь одобрения модератора.",
-  "modpacks_review_empty": "Нет модпаков на проверке.",
-  "modpacks_review_failed": "Не удалось изменить статус одобрения",
+  "modpacks_review_approve": "Опубликовать снова",
+  "modpacks_review_approved": "Модпак {name} снова опубликован",
+  "modpacks_review_description": "Модпаки публикуются сразу после создания. Снимайте с публикации те, что нарушают правила.",
+  "modpacks_review_empty": "Снятых модпаков нет.",
+  "modpacks_review_failed": "Не удалось обновить модпак",
   "modpacks_review_hide": "Скрыть моды",
   "modpacks_review_load_failed": "Не удалось загрузить модпаки.",
   "modpacks_review_loading": "Загрузка…",
-  "modpacks_review_pending_title": "Ожидают одобрения",
   "modpacks_review_published_empty": "Нет опубликованных модпаков.",
-  "modpacks_review_published_title": "Опубликованные модпаки",
   "modpacks_review_show": "Показать моды",
   "modpacks_review_tab_pending": [
     {
@@ -5751,14 +5743,14 @@
       ],
       "selectors": [],
       "match": {
-        "": "Ожидают ({count__number})"
+        "": "Снятые ({count__number})"
       }
     }
   ],
   "modpacks_review_tab_published": "Опубликованные",
   "modpacks_review_title": "Модпаки",
-  "modpacks_review_unapprove": "Снять одобрение",
-  "modpacks_review_unapproved": "{name} возвращён на проверку",
+  "modpacks_review_unapprove": "Снять с публикации",
+  "modpacks_review_unapproved": "Модпак {name} снят с публикации",
   "modpacks_save": "Сохранить",
   "modpacks_save_failed": "Не удалось сохранить модпак",
   "modpacks_saved": "Модпак сохранён",
@@ -5780,7 +5772,6 @@
       }
     }
   ],
-  "modpacks_saved_pending": "Модпак сохранён. Модератор проверит его перед публикацией.",
   "modpacks_search_empty": "Подходящих одобренных модов нет.",
   "modpacks_search_label": "Поиск модпаков",
   "modpacks_search_placeholder": "Поиск модпаков",
@@ -5789,7 +5780,7 @@
   "modpacks_sort_updated": "Недавно обновлённые",
   "modpacks_stat_downloads": "Скачивания",
   "modpacks_stat_updated": "Обновлён",
-  "modpacks_status_pending": "Ожидает одобрения",
+  "modpacks_status_pending": "Снят с публикации",
   "modpacks_status_published": "Опубликован",
   "modpacks_title": "Модпаки",
   "modpacks_unavailable": "Недоступен",
@@ -6330,8 +6321,8 @@
   "ranger_manifest_identical": "Манифест не изменился.",
   "ranger_media_alt": "Изображение {index}",
   "ranger_media_none": "Нет изображений.",
-  "ranger_metrics_mean": "Среднее время проверки · {days} дн.",
-  "ranger_metrics_median": "Медиана времени проверки · {days} дн.",
+  "ranger_metrics_mean": "Среднее время проверки, {days} дн.",
+  "ranger_metrics_median": "Медиана времени проверки, {days} дн.",
   "ranger_metrics_open_over_sla": "Очереди старше {hours} ч",
   "ranger_metrics_within_sla": "Решено за {hours} ч",
   "ranger_more_actions": "Другие действия",
@@ -6343,7 +6334,7 @@
   "ranger_open_reports": "Все жалобы",
   "ranger_page_n": "Страница {page}",
   "ranger_page_of": "Страница {page} из {total}",
-  "ranger_page_range": "{from}–{to} из {total}",
+  "ranger_page_range": "С {from} по {to} из {total}",
   "ranger_page_size": "На странице",
   "ranger_page_size_option": "По {count} на странице",
   "ranger_pagination": "Страницы",
@@ -6486,10 +6477,10 @@
   "ranger_shortcut_previous": "Предыдущий элемент",
   "ranger_shortcut_select": "Выбрать или снять выбор с открытого элемента",
   "ranger_sla_average": "Среднее ожидание",
-  "ranger_sla_due": "{time} · скоро истечёт срок",
+  "ranger_sla_due": "{time}, скоро истечёт срок",
   "ranger_sla_oldest": "Самый старый",
   "ranger_sla_over": "Больше {hours} ч",
-  "ranger_sla_overdue": "{time} · просрочено",
+  "ranger_sla_overdue": "{time}, просрочено",
   "ranger_sla_waiting": "Ждут в этой очереди",
   "ranger_sort": "Сортировка",
   "ranger_sort_newest": "Сначала новые",
@@ -6631,7 +6622,7 @@
   "ranger_users_filter_status_all": "Любой статус",
   "ranger_users_filter_verified": "Проверенный автор",
   "ranger_users_filter_verified_all": "Все, с проверкой и без",
-  "ranger_users_row_stats": "Моды: {mods} · Жалобы на него: {reports}",
+  "ranger_users_row_stats": "Моды: {mods}, Жалобы на него: {reports}",
   "ranger_users_search_label": "Поиск пользователей",
   "ranger_users_search_placeholder": "Ник, имя или email",
   "ranger_users_search_submit": "Найти",
@@ -6770,7 +6761,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{min__number}–{max__number} символов. Скажите, что должен делать мод."
+        "": "От {min__number} до {max__number} символов. Скажите, что должен делать мод."
       }
     }
   ],
@@ -7644,7 +7635,6 @@
   "shell_footer_github_backend": "Внести вклад в бэкенд проекта",
   "shell_footer_github_frontend": "Внести вклад в фронтенд проекта",
   "shell_footer_legal": "Правовая информация",
-  "shell_footer_partners": "Партнеры",
   "shell_footer_redloader": "Официальная вики по использованию RedLoader",
   "shell_footer_related": "Связанные сайты",
   "shell_footer_since": "Качественные моды с марта 2023 года",
@@ -7657,6 +7647,7 @@
   "shell_more_install_guide": "Руководство по установке",
   "shell_nav_account": "Аккаунт",
   "shell_nav_dashboard": "Панель",
+  "shell_nav_explore": "Обзор",
   "shell_nav_login": "Войти",
   "shell_nav_logout": "Выйти",
   "shell_nav_menu": "Меню",
@@ -7999,7 +7990,7 @@
   "social_editor_bold": "Жирный",
   "social_editor_code": "Код",
   "social_editor_counter": "{count} / {max}",
-  "social_editor_hint": "Markdown: **жирный**, *курсив*, `код`, [ссылка](url), ||спойлер||, @упоминания · {modifier}+Enter, чтобы отправить",
+  "social_editor_hint": "Markdown: **жирный**, *курсив*, `код`, [ссылка](url), ||спойлер||, @упоминания, {modifier}+Enter, чтобы отправить",
   "social_editor_italic": "Курсив",
   "social_editor_link": "Ссылка",
   "social_editor_link_text": "текст ссылки",
@@ -8310,7 +8301,7 @@
   "ui_domain_comment_badge_ranger": "Модератор",
   "ui_domain_comment_bug": "Сообщение об ошибке",
   "ui_domain_comment_bug_fixed_in": "Исправлено в v{version}",
-  "ui_domain_comment_bug_on": "Сообщение об ошибке · v{version}",
+  "ui_domain_comment_bug_on": "Сообщение об ошибке, v{version}",
   "ui_domain_comment_deleted": "Этот комментарий удалён.",
   "ui_domain_comment_image": "Изображение к комментарию",
   "ui_domain_comment_pending": "Ждёт проверки модератором.",
@@ -8336,7 +8327,7 @@
   "ui_domain_download_done_label": "Скачано",
   "ui_domain_download_other_versions": "Другие версии",
   "ui_domain_download_version": "Скачать v{version}",
-  "ui_domain_download_version_size": "Скачать v{version} · {size}",
+  "ui_domain_download_version_size": "Скачать v{version}, {size}",
   "ui_domain_downloads_count": [
     {
       "declarations": [
@@ -8635,7 +8626,7 @@
   "upload_cover_description": "Видна в карточках и вверху страницы, кадрируется в 16:9.",
   "upload_cover_drop": "Перетащите сюда картинку для обложки",
   "upload_cover_failed": "Не удалось загрузить обложку.",
-  "upload_cover_hint": "PNG, JPEG, WebP, AVIF или GIF · до 10 МБ · лучше от 1280 × 720",
+  "upload_cover_hint": "PNG, JPEG, WebP, AVIF или GIF, до 10 МБ, лучше от 1280 × 720",
   "upload_cover_label": "Обложка",
   "upload_cover_preview_alt": "Предпросмотр обложки",
   "upload_cover_remove": "Убрать обложку",
@@ -8644,7 +8635,7 @@
   "upload_crop_confirm": "Использовать этот кадр",
   "upload_crop_description": "Перетащите рамку или выделите её и двигайте стрелками. + и − меняют размер.",
   "upload_crop_frame": "Рамка кадрирования",
-  "upload_crop_keyboard": "Стрелки двигают · Shift двигает быстрее · + и − меняют размер",
+  "upload_crop_keyboard": "Стрелки двигают, Shift двигает быстрее, + и − меняют размер",
   "upload_crop_output": "Итог {width} × {height}",
   "upload_crop_position": "Слева {x} px, сверху {y} px",
   "upload_crop_size": "Размер рамки",
@@ -8725,13 +8716,13 @@
   "upload_drafts_ready": "Готов к отправке",
   "upload_drafts_resume": "Продолжить",
   "upload_drafts_start": "Начать публикацию",
-  "upload_drafts_step": "Шаг {current} из {total} · {label}",
+  "upload_drafts_step": "Шаг {current} из {total}, {label}",
   "upload_drafts_title": "Черновики",
   "upload_drafts_untitled": "Черновик без названия",
   "upload_drafts_untitled_version": "Новая версия",
   "upload_drafts_updated": "Изменён {when}",
   "upload_drop_button": "Выбрать файл",
-  "upload_drop_hint": "{type} · до {max}",
+  "upload_drop_hint": "{type}, до {max}",
   "upload_drop_replace": "Перетащите другой файл, чтобы заменить",
   "upload_drop_title_build": "Перетащите сюда файл постройки .json",
   "upload_drop_title_free": "Перетащите сюда файл мода",
@@ -8851,7 +8842,7 @@
   "upload_gallery_description": "До 10 скриншотов. Перетаскивайте их, чтобы задать порядок, и описывайте каждый для экранных чтецов.",
   "upload_gallery_drop": "Перетащите сюда скриншоты",
   "upload_gallery_full": "Галерея заполнена (максимум: {max}).",
-  "upload_gallery_hint": "Можно несколько сразу · PNG, JPEG, WebP, AVIF или GIF · до 10 МБ каждый · максимум {max}",
+  "upload_gallery_hint": "Можно несколько сразу, PNG, JPEG, WebP, AVIF или GIF, до 10 МБ каждый, максимум {max}",
   "upload_gallery_image": "Скриншот {n}",
   "upload_gallery_label": "Галерея",
   "upload_gallery_move_after": "Переместить изображение {n} позже",
@@ -8916,7 +8907,7 @@
   "upload_game_hint": "Для какой игры этот мод?",
   "upload_game_label": "Игра",
   "upload_hint_not_redloader": "В этом файле нет манифеста RedLoader. Если мод для другого загрузчика или для The Forest, выберите это выше, и тот же файл проверится заново.",
-  "upload_hint_redloader_text": "В zip есть manifest.json RedLoader. Моды Sons of the Forest + RedLoader устанавливаются через RedManager, имя и версия берутся из манифеста.",
+  "upload_hint_redloader_text": "В zip есть manifest.json RedLoader. Моды Sons of the Forest + RedLoader устанавливаются через SotF Mods Launcher, имя и версия берутся из манифеста.",
   "upload_hint_redloader_title": "Похоже на мод для RedLoader",
   "upload_image_no_preview": "Загружено (превью появится на странице после обработки)",
   "upload_image_reading": "Читаем изображение…",
@@ -9136,7 +9127,7 @@
   "upload_progress_direct": "Файл идёт напрямую в хранилище. Если связь оборвётся, загрузку можно продолжить.",
   "upload_progress_finishing": "Завершаем…",
   "upload_progress_label": "Ход загрузки",
-  "upload_progress_value": "{percent} · {loaded} из {total}",
+  "upload_progress_value": "{percent}, {loaded} из {total}",
   "upload_quality_description": "Описание от 300 символов",
   "upload_quality_gallery": "3 и больше изображений в галерее",
   "upload_quality_hint": "Полные карточки выше в списке модов и чаще скачиваются.",
@@ -9272,6 +9263,6 @@
   "viewer_no_webgl": "Ваш браузер не может показать 3D, поэтому остаётся вид сверху.",
   "viewer_pending": "Превью создаётся. Загляните через минуту.",
   "viewer_sampled": "Показано {shown} из {total} деталей.",
-  "viewer_stats": "{width} × {depth} × {height} м · деталей {pieces}",
+  "viewer_stats": "{width} × {depth} × {height} м, деталей {pieces}",
   "viewer_unavailable": "Для этой постройки нет превью."
 }

@@ -6,7 +6,7 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Admin_Tpl_Key_HintInputs */
 
 const en_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 lowercase letters, digits or underscores.`)
+	return /** @type {LocalizedString} */ (`2 to 60 lowercase letters, digits or underscores.`)
 };
 
 const es_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
@@ -14,7 +14,7 @@ const es_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => L
 };
 
 const de_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 Kleinbuchstaben, Ziffern oder Unterstriche.`)
+	return /** @type {LocalizedString} */ (`2 bis 60 Kleinbuchstaben, Ziffern oder Unterstriche.`)
 };
 
 const fr_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
@@ -26,7 +26,7 @@ const it_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => L
 };
 
 const nl_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 kleine letters, cijfers of underscores.`)
+	return /** @type {LocalizedString} */ (`2 tot 60 kleine letters, cijfers of underscores.`)
 };
 
 const pl_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
@@ -42,15 +42,15 @@ const ru_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => L
 };
 
 const sv_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 gemener, siffror eller understreck.`)
+	return /** @type {LocalizedString} */ (`2 till 60 gemener, siffror eller understreck.`)
 };
 
 const tr_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 küçük harf, rakam veya alt çizgi.`)
+	return /** @type {LocalizedString} */ (`2 ile 60 arası küçük harf, rakam veya alt çizgi.`)
 };
 
 const zh_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`2–60 个小写字母、数字或下划线。`)
+	return /** @type {LocalizedString} */ (`2 至 60 个小写字母、数字或下划线。`)
 };
 
 const ja_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => LocalizedString} */ () => {
@@ -60,7 +60,7 @@ const ja_admin_tpl_key_hint = /** @type {(inputs: Admin_Tpl_Key_HintInputs) => L
 /**
 * | output |
 * | --- |
-* | "2–60 lowercase letters, digits or underscores." |
+* | "2 to 60 lowercase letters, digits or underscores." |
 *
 * @param {Admin_Tpl_Key_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

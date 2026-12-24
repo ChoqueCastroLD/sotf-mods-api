@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "フォロー中",
   "me_backpack_description": "フォロー中のMODと、その最新のアップデート。",
-  "me_backpack_summary": "フォロー中のMOD {count, plural, other {# 個}} · {updates, plural, =0 {すべて最新} other {アップデート # 件}}",
+  "me_backpack_summary": "フォロー中のMOD {count, plural, other {# 個}}、{updates, plural, =0 {すべて最新} other {アップデート # 件}}",
   "me_backpack_empty_title": "フォロー中のMODはありません",
   "me_backpack_empty_text": "MODの ♥ をタップするとフォローでき、アップデートの通知が届きます。",
   "me_backpack_list_label": "フォロー中のMOD",
@@ -33,7 +33,7 @@
   "me_browse_mods": "MODを探す",
   "me_downloads_title": "ダウンロード履歴",
   "me_downloads_description": "ログイン中にダウンロードしたすべてのMODと、未入手のアップデート。",
-  "me_downloads_summary": "{count, plural, other {# 個のMODをダウンロード}} · {updates, plural, =0 {すべて最新} other {アップデート # 件}}",
+  "me_downloads_summary": "{count, plural, other {# 個のMODをダウンロード}}、{updates, plural, =0 {すべて最新} other {アップデート # 件}}",
   "me_downloads_keep_history": "ダウンロード履歴を保存する",
   "me_downloads_history_on": "ダウンロード履歴をオンにしました",
   "me_downloads_history_off": "ダウンロード履歴をオフにしました",

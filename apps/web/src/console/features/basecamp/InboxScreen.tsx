@@ -169,7 +169,7 @@ function Composer({
       {children}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs text-fg-subtle">
-          {bt('basecamp_counter', { count: number(body.length), max: number(LIMITS.replyMax) })} ·{' '}
+          {bt('basecamp_counter', { count: number(body.length), max: number(LIMITS.replyMax) })},{' '}
           {bt('basecamp_inbox_markdown_hint')}
         </span>
         <span className="flex gap-2">

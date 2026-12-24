@@ -8,10 +8,10 @@ import { type Locale, localizePath } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { type DomainI18n, formatCompact } from '@sotf/ui/domain';
 import { Icon } from '@sotf/ui/icons';
-import { ArrowRight, BookOpen, Download, Package, Ruler, User } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Layers, Package, Ruler, User } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-type SearchResultType = Exclude<SearchHitDTO['type'], 'kit'>;
+type SearchResultType = SearchHitDTO['type'];
 
 export interface SearchGroup {
   key: SearchResultType;
@@ -27,7 +27,7 @@ export interface SearchResultsProps {
   exploreLabel: string;
 }
 
-const TYPE_ICON = { mod: Package, build: Ruler, user: User, page: BookOpen } as const;
+const TYPE_ICON = { mod: Package, kit: Layers, build: Ruler, user: User, page: BookOpen } as const;
 
 /** «Stack»Mod → Stack (marked) + Mod. Unbalanced markers are shown as text. */
 export function highlight(text: string): ReactNode[] {

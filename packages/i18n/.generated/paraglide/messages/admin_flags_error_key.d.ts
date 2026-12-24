@@ -3,7 +3,7 @@ export type Admin_Flags_Error_KeyInputs = {};
 /**
 * | output |
 * | --- |
-* | "Use 1–60 letters, digits, dots, hyphens or underscores." |
+* | "Use 1 to 60 letters, digits, dots, hyphens or underscores." |
 *
 * @param {Admin_Flags_Error_KeyInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

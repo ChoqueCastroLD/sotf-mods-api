@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ name: NonNullable<unknown> }} Modpacks_Review_UnapprovedInputs */
 
 const en_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} moved back to pending`)
+	return /** @type {LocalizedString} */ (`${i?.name} was taken down`)
 };
 
 const es_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} volvió a pendiente`)
+	return /** @type {LocalizedString} */ (`${i?.name} se retiró del sitio`)
 };
 
 const de_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} wieder auf ausstehend gesetzt`)
+	return /** @type {LocalizedString} */ (`${i?.name} wurde heruntergenommen`)
 };
 
 const fr_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} remis en attente`)
+	return /** @type {LocalizedString} */ (`${i?.name} a été retiré`)
 };
 
 const it_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} rimesso in attesa`)
+	return /** @type {LocalizedString} */ (`${i?.name} è stato rimosso`)
 };
 
 const nl_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} terug naar in afwachting`)
+	return /** @type {LocalizedString} */ (`${i?.name} is offline gehaald`)
 };
 
 const pl_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} wrócił do oczekujących`)
+	return /** @type {LocalizedString} */ (`${i?.name} został wycofany`)
 };
 
 const pt_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} voltou para pendente`)
+	return /** @type {LocalizedString} */ (`${i?.name} foi retirado do site`)
 };
 
 const ru_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} возвращён на проверку`)
+	return /** @type {LocalizedString} */ (`Модпак ${i?.name} снят с публикации`)
 };
 
 const sv_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} flyttades tillbaka till väntande`)
+	return /** @type {LocalizedString} */ (`${i?.name} har tagits ner`)
 };
 
 const tr_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} beklemeye geri alındı`)
+	return /** @type {LocalizedString} */ (`${i?.name} kaldırıldı`)
 };
 
 const zh_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} 已退回待审核`)
+	return /** @type {LocalizedString} */ (`${i?.name} 已下架`)
 };
 
 const ja_modpacks_review_unapproved = /** @type {(inputs: Modpacks_Review_UnapprovedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.name} を承認待ちに戻しました`)
+	return /** @type {LocalizedString} */ (`${i?.name} を取り下げました`)
 };
 
 /**
 * | output |
 * | --- |
-* | "{name} moved back to pending" |
+* | "{name} was taken down" |
 *
 * @param {Modpacks_Review_UnapprovedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

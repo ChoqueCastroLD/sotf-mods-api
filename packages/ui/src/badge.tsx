@@ -38,7 +38,7 @@ const VARIANT: Record<BadgeVariant, string> = {
   /** Mods the author marks as beta: solid amber so it reads as a state, not a category. */
   beta: 'bg-[var(--color-solafite-300)] font-semibold text-[var(--color-solafite-950)]',
   /** Mods staff marked as no longer working: solid red, the strongest state a card carries. */
-  outdated: 'bg-danger font-semibold text-white',
+  outdated: 'bg-[#C92F33] font-semibold text-white',
   'outline-mono': 'border border-border-strong text-fg-muted',
 };
 

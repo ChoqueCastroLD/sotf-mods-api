@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {没有建议} other {# 条建议，使用方向键选择}}",
   "social_editor_preview_loading": "正在生成预览…",
   "social_editor_preview_empty": "还没有可预览的内容。",
-  "social_editor_hint": "Markdown：**粗体**、*斜体*、`代码`、[链接](url)、||剧透||、@提及 · {modifier}+Enter 发送",
+  "social_editor_hint": "Markdown：**粗体**、*斜体*、`代码`、[链接](url)、||剧透||、@提及、{modifier}+Enter 发送",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "你的评论",
   "social_comment_placeholder": "提问、分享技巧或报告问题…",

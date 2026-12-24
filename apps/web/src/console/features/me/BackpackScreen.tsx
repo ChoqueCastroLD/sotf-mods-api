@@ -201,7 +201,7 @@ export function BackpackScreen({
                   return (
                     <li
                       key={item.mod.id}
-                      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 sm:flex-row sm:items-center"
+                      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 xl:flex-row xl:items-center"
                     >
                       <div className="flex min-w-0 flex-1 items-start gap-3">
                         <ModThumb mod={item.mod} className="h-14 w-24" />
@@ -213,7 +213,7 @@ export function BackpackScreen({
                             {item.mod.name}
                           </a>
                           <p className="truncate text-xs text-fg-muted">
-                            {m.me_by_author({ author: item.mod.userDisplayName })} ·{' '}
+                            {m.me_by_author({ author: item.mod.userDisplayName })},{' '}
                             {m.me_followed_on({ date: localDate(item.followedAt) })}
                           </p>
                           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -234,7 +234,7 @@ export function BackpackScreen({
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                      <div className="flex flex-wrap items-center gap-2 xl:shrink-0 xl:justify-end">
                         {href ? (
                           <a
                             href={href}
@@ -250,7 +250,7 @@ export function BackpackScreen({
                           >
                             <Icon icon={Download} size={16} />
                             {item.hasUpdate ? m.me_action_update() : m.me_action_download()}
-                            <span className="sr-only"> · {item.mod.name}</span>
+                            <span className="sr-only">, {item.mod.name}</span>
                           </a>
                         ) : null}
                         <Button
@@ -262,7 +262,7 @@ export function BackpackScreen({
                           onClick={() => void toggleNotify(item)}
                         >
                           {item.notify ? m.me_notify_on() : m.me_notify_off()}
-                          <span className="sr-only"> · {item.mod.name}</span>
+                          <span className="sr-only">, {item.mod.name}</span>
                         </Button>
                         <Button
                           variant="ghost"
@@ -272,7 +272,7 @@ export function BackpackScreen({
                           onClick={() => void unfollow(item)}
                         >
                           {m.me_unfollow()}
-                          <span className="sr-only"> · {item.mod.name}</span>
+                          <span className="sr-only">, {item.mod.name}</span>
                         </Button>
                       </div>
                     </li>

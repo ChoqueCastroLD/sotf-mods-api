@@ -33,7 +33,7 @@
   "jams_guest_hint": "Melde dich an, um einen Beitrag einzureichen, diesem Jam zu folgen und abzustimmen.",
   "jams_sign_in": "Anmelden",
   "jams_results_title": "Ergebnisse",
-  "jams_results_summary": "{participants, plural, one {# Teilnehmer} other {# Teilnehmer}} · {voters, plural, one {# Abstimmender} other {# Abstimmende}}",
+  "jams_results_summary": "{participants, plural, one {# Teilnehmer} other {# Teilnehmer}}, {voters, plural, one {# Abstimmender} other {# Abstimmende}}",
   "jams_results_method": "Die Wertung nutzt bayessche Durchschnitte. Ein Beitrag braucht mindestens {min} Stimmen, um platziert zu werden.",
   "jams_about_title": "Über diese Jam",
   "jams_rules_title": "Regeln",

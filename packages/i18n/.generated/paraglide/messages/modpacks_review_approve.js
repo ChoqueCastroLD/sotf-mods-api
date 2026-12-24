@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_Review_ApproveInputs */
 
 const en_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Approve`)
+	return /** @type {LocalizedString} */ (`Publish again`)
 };
 
 const es_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Aprobar`)
+	return /** @type {LocalizedString} */ (`Volver a publicar`)
 };
 
 const de_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Freigeben`)
+	return /** @type {LocalizedString} */ (`Wieder veröffentlichen`)
 };
 
 const fr_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Approuver`)
+	return /** @type {LocalizedString} */ (`Republier`)
 };
 
 const it_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Approva`)
+	return /** @type {LocalizedString} */ (`Pubblica di nuovo`)
 };
 
 const nl_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Goedkeuren`)
+	return /** @type {LocalizedString} */ (`Opnieuw publiceren`)
 };
 
 const pl_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Zatwierdź`)
+	return /** @type {LocalizedString} */ (`Opublikuj ponownie`)
 };
 
 const pt_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Aprovar`)
+	return /** @type {LocalizedString} */ (`Publicar novamente`)
 };
 
 const ru_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Одобрить`)
+	return /** @type {LocalizedString} */ (`Опубликовать снова`)
 };
 
 const sv_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Godkänn`)
+	return /** @type {LocalizedString} */ (`Publicera igen`)
 };
 
 const tr_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Onayla`)
+	return /** @type {LocalizedString} */ (`Yeniden yayınla`)
 };
 
 const zh_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`批准`)
+	return /** @type {LocalizedString} */ (`重新发布`)
 };
 
 const ja_modpacks_review_approve = /** @type {(inputs: Modpacks_Review_ApproveInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`承認`)
+	return /** @type {LocalizedString} */ (`再公開`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Approve" |
+* | "Publish again" |
 *
 * @param {Modpacks_Review_ApproveInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

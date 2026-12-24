@@ -33,7 +33,7 @@
   "jams_guest_hint": "Log in to submit an entry, follow this jam and vote.",
   "jams_sign_in": "Log in",
   "jams_results_title": "Results",
-  "jams_results_summary": "{participants, plural, one {# participant} other {# participants}} · {voters, plural, one {# voter} other {# voters}}",
+  "jams_results_summary": "{participants, plural, one {# participant} other {# participants}}, {voters, plural, one {# voter} other {# voters}}",
   "jams_results_method": "Scores are Bayesian averages. An entry needs at least {min} votes to be ranked.",
   "jams_about_title": "About this jam",
   "jams_rules_title": "Rules",

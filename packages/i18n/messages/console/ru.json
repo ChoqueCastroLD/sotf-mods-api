@@ -70,7 +70,7 @@
   "console_pull_refreshing": "Обновление…",
   "console_tab_basecamp": "Панель",
   "console_language_failed": "Не удалось сменить язык",
-  "console_pager_range": "{from}–{to} из {total}",
+  "console_pager_range": "С {from} по {to} из {total}",
   "console_pager_page_size": "Элементов на странице",
   "console_pager_per_page": "{count} на странице",
   "console_pager_of": "Страница {page} из {pages}",

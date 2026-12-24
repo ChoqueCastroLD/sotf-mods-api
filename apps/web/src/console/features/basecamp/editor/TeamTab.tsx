@@ -41,7 +41,7 @@ function MemberRow({
         <div className="grid min-w-0">
           <span className="truncate font-semibold text-fg">{name}</span>
           <span className="truncate text-sm text-fg-muted">
-            @{member.user.handle} · {kt('mod_knowledge_team_since', { date: date(member.invitedAt) })}
+            @{member.user.handle}, {kt('mod_knowledge_team_since', { date: date(member.invitedAt) })}
           </span>
         </div>
         {member.status === 'pending' ? (
@@ -123,7 +123,7 @@ export function TeamTab({ modId }: { modId: number }) {
     <div className="grid gap-6">
       <section aria-labelledby="bc-team-title" className="grid gap-3 rounded-lg border border-border bg-surface p-4">
         <div className="grid gap-1">
-          <h2 id="bc-team-title" className="readout text-fg">
+          <h2 id="bc-team-title" className="text-base font-semibold text-fg">
             {kt('mod_knowledge_team_title')}
           </h2>
           <p className="text-sm text-fg-muted">{kt('mod_knowledge_team_hint')}</p>
@@ -163,7 +163,7 @@ export function TeamTab({ modId }: { modId: number }) {
             void invite();
           }}
         >
-          <h2 id="bc-team-invite-title" className="readout text-fg">
+          <h2 id="bc-team-invite-title" className="text-base font-semibold text-fg">
             {kt('mod_knowledge_team_invite_title')}
           </h2>
           <Field label={kt('mod_knowledge_team_handle')} description={kt('mod_knowledge_team_handle_hint')}>

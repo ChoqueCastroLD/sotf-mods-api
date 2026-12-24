@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ days: NonNullable<unknown> }} Ranger_Metrics_MeanInputs */
 
 const en_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Mean review time · ${i?.days} d`)
+	return /** @type {LocalizedString} */ (`Mean review time, ${i?.days} d`)
 };
 
 const es_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Tiempo medio de revisión · ${i?.days} d`)
+	return /** @type {LocalizedString} */ (`Tiempo medio de revisión, ${i?.days} d`)
 };
 
 const de_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Mittlere Prüfzeit · ${i?.days} T`)
+	return /** @type {LocalizedString} */ (`Mittlere Prüfzeit, ${i?.days} T`)
 };
 
 const fr_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Délai moyen de revue · ${i?.days} j`)
+	return /** @type {LocalizedString} */ (`Délai moyen de revue, ${i?.days} j`)
 };
 
 const it_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Tempo medio di revisione · ${i?.days} g`)
+	return /** @type {LocalizedString} */ (`Tempo medio di revisione, ${i?.days} g`)
 };
 
 const nl_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Gemiddelde beoordelingstijd · ${i?.days} d`)
+	return /** @type {LocalizedString} */ (`Gemiddelde beoordelingstijd, ${i?.days} d`)
 };
 
 const pl_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Średni czas weryfikacji · ${i?.days} dni`)
+	return /** @type {LocalizedString} */ (`Średni czas weryfikacji, ${i?.days} dni`)
 };
 
 const pt_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Tempo médio de revisão · ${i?.days} d`)
+	return /** @type {LocalizedString} */ (`Tempo médio de revisão, ${i?.days} d`)
 };
 
 const ru_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Среднее время проверки · ${i?.days} дн.`)
+	return /** @type {LocalizedString} */ (`Среднее время проверки, ${i?.days} дн.`)
 };
 
 const sv_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Snittid för granskning · ${i?.days} d`)
+	return /** @type {LocalizedString} */ (`Snittid för granskning, ${i?.days} d`)
 };
 
 const tr_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Ortalama inceleme süresi · ${i?.days} g`)
+	return /** @type {LocalizedString} */ (`Ortalama inceleme süresi, ${i?.days} g`)
 };
 
 const zh_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`平均审核时间 · ${i?.days} 天`)
+	return /** @type {LocalizedString} */ (`平均审核时间、${i?.days} 天`)
 };
 
 const ja_ranger_metrics_mean = /** @type {(inputs: Ranger_Metrics_MeanInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`平均審査時間 · ${i?.days} 日`)
+	return /** @type {LocalizedString} */ (`平均審査時間、${i?.days} 日`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Mean review time · {days} d" |
+* | "Mean review time, {days} d" |
 *
 * @param {Ranger_Metrics_MeanInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

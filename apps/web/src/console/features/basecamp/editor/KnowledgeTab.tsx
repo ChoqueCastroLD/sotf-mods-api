@@ -189,7 +189,7 @@ function IssuesEditor({
       }}
     >
       <div className="grid gap-1">
-        <h2 id={headingId} className="readout text-fg">
+        <h2 id={headingId} className="text-base font-semibold text-fg">
           {kt('mod_knowledge_issues_group')}
         </h2>
         <p className="text-sm text-fg-muted">{kt('mod_knowledge_issues_hint')}</p>
@@ -355,7 +355,7 @@ function FaqEditor({
       }}
     >
       <div className="grid gap-1">
-        <h2 id={headingId} className="readout text-fg">
+        <h2 id={headingId} className="text-base font-semibold text-fg">
           {kt('mod_knowledge_faq_group')}
         </h2>
         <p className="text-sm text-fg-muted">{kt('mod_knowledge_faq_hint')}</p>

@@ -6,7 +6,7 @@ export type Upload_Drop_HintInputs = {
 /**
 * | output |
 * | --- |
-* | "{type} · up to {max}" |
+* | "{type}, up to {max}" |
 *
 * @param {Upload_Drop_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

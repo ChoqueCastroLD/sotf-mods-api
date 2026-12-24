@@ -1,9 +1,11 @@
 ---
 /**
- * «On this page»: the `<h2>` sections of a document. Sticky beside the text from `lg`, a
- * collapsible block above it on smaller screens (no JavaScript needed).
+ * «On this page»: the `<h2>` sections of a document. Sticky beside the text from `lg`, a folded
+ * block above it on smaller screens (no JavaScript needed).
  */
 import { m } from '@sotf/i18n/messages';
+import { Icon } from '@sotf/ui/icons';
+import { ChevronDown } from 'lucide-react';
 import type { DocHeading } from './markdown.ts';
 
 interface Props {
@@ -13,33 +15,46 @@ interface Props {
 
 const { headings, id = 'toc' } = Astro.props;
 const sections = headings.filter((heading) => heading.level === 2);
+const listClasses = 'grid gap-1 border-s border-border ps-3 text-sm';
+const linkClasses =
+  '-ms-3 flex min-h-11 items-center border-s-2 border-transparent ps-3 text-fg-muted hover:border-primary hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:min-h-8';
 ---
 
 {
   sections.length > 1 && (
-    <nav aria-labelledby={`${id}-title`} class="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
-      <details class="group rounded-lg border border-border p-4 lg:border-0 lg:p-0" open>
-        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 lg:pointer-events-none lg:min-h-0">
-          <span id={`${id}-title`} class="text-sm font-bold text-fg">
-            {m.content_toc_title()}
-          </span>
-          <span aria-hidden="true" class="text-fg-subtle transition-transform group-open:rotate-180 lg:hidden">
-            ▾
+    <>
+      <details class="group rounded-lg border border-border px-4 lg:hidden">
+        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-fg [&::-webkit-details-marker]:hidden">
+          {m.content_toc_title()}
+          <span class="flex text-fg-subtle transition-transform group-open:rotate-180">
+            <Icon icon={ChevronDown} size={18} />
           </span>
         </summary>
-        <ol class="mt-3 grid gap-1 border-s border-border ps-3 text-sm">
+        <ol class:list={[listClasses, 'mt-0 mb-4']}>
           {sections.map((section) => (
             <li>
-              <a
-                href={`#${section.id}`}
-                class="-ms-3 flex min-h-8 items-center border-s-2 border-transparent ps-3 text-fg-muted hover:border-primary hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-              >
+              <a href={`#${section.id}`} class={linkClasses}>
                 {section.text}
               </a>
             </li>
           ))}
         </ol>
       </details>
-    </nav>
+      <nav
+        aria-labelledby={`${id}-title`}
+        class="max-lg:hidden lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+      >
+        <p id={`${id}-title`} class="text-sm font-bold text-fg">{m.content_toc_title()}</p>
+        <ol class:list={[listClasses, 'mt-3']}>
+          {sections.map((section) => (
+            <li>
+              <a href={`#${section.id}`} class={linkClasses}>
+                {section.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
   )
 }

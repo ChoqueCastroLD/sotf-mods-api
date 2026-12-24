@@ -3,7 +3,7 @@ export type Modpacks_Review_EmptyInputs = {};
 /**
 * | output |
 * | --- |
-* | "No modpacks are waiting." |
+* | "No modpack is taken down." |
 *
 * @param {Modpacks_Review_EmptyInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

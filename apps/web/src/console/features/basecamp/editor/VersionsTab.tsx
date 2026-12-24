@@ -297,7 +297,7 @@ function VersionCard({ modId, version, lang }: { modId: number; version: Version
       ) : null}
 
       <div className="grid gap-1">
-        <p className="readout">{bt('basecamp_versions_security')}</p>
+        <p className="text-xs text-fg-muted">{bt('basecamp_versions_security')}</p>
         <ScanReport scan={version.scan} />
       </div>
 

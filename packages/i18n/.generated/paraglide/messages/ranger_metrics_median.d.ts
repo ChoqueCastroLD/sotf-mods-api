@@ -5,7 +5,7 @@ export type Ranger_Metrics_MedianInputs = {
 /**
 * | output |
 * | --- |
-* | "Median review time · {days} d" |
+* | "Median review time, {days} d" |
 *
 * @param {Ranger_Metrics_MedianInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

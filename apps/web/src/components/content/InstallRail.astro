@@ -46,9 +46,7 @@ const locale = Astro.locals.locale;
                 {formatNumber(locale, item.step)}
               </span>
             ) : (
-              <span aria-hidden="true" class="hidden w-6 shrink-0 text-center text-fg-subtle lg:inline">
-                ·
-              </span>
+              <span aria-hidden="true" class="hidden w-6 shrink-0 lg:block" />
             )}
             <span class="whitespace-nowrap lg:whitespace-normal">
               {item.step !== undefined && (

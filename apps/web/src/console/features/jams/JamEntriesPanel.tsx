@@ -266,7 +266,7 @@ function EntryRow({
           <span>{m.jams_entries_submitted({ date: dateTime(entry.createdAt) })}</span>
           <span className="tabular-nums">
             {m.jams_votes_count({ count: entry.votes })}
-            {entry.excludedVotes > 0 ? ` · ${m.jams_entries_excluded({ count: entry.excludedVotes })}` : ''}
+            {entry.excludedVotes > 0 ? `, ${m.jams_entries_excluded({ count: entry.excludedVotes })}` : ''}
           </span>
         </p>
         {entry.statusReason ? <p className="text-xs text-fg-muted">{entry.statusReason}</p> : null}

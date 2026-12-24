@@ -1,7 +1,7 @@
 {
   "viewer_heading": "上からの表示",
   "viewer_alt": "{name} の上からのプレビュー：{pieces} 個のパーツ、{width} × {depth} × {height} メートル。",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} 個のパーツ",
+  "viewer_stats": "{width} × {depth} × {height} m、{pieces} 個のパーツ",
   "viewer_explore": "3D で見る",
   "viewer_back": "プレビューに戻る",
   "viewer_loading": "3D ビューを読み込み中…",

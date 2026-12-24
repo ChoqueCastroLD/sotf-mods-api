@@ -380,7 +380,7 @@ function CropArea({ source, crop, onCrop }: { source: Source; crop: CropRect; on
         />
       </label>
       <p className="text-xs text-fg-muted">
-        {ut('upload_crop_keyboard')} ·{' '}
+        {ut('upload_crop_keyboard')},{' '}
         <span className="readout">
           {ut('upload_crop_output', {
             width: Math.round(Math.min(1920, crop.width)),

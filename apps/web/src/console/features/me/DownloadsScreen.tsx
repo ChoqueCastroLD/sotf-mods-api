@@ -300,7 +300,7 @@ export function DownloadsScreen({
                               date: localDate(item.lastDownloaded.at),
                             })}
                             {item.downloadsCount > 1
-                              ? ` · ${m.me_downloads_times({ count: item.downloadsCount })}`
+                              ? `, ${m.me_downloads_times({ count: item.downloadsCount })}`
                               : null}
                           </p>
                           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -318,7 +318,7 @@ export function DownloadsScreen({
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                      <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end">
                         {href ? (
                           <a
                             href={href}
@@ -334,7 +334,7 @@ export function DownloadsScreen({
                           >
                             <Icon icon={Download} size={16} />
                             {item.hasUpdate ? m.me_action_update() : m.me_action_download()}
-                            <span className="sr-only"> · {item.mod.name}</span>
+                            <span className="sr-only">, {item.mod.name}</span>
                           </a>
                         ) : null}
                         {following === null ? null : (
@@ -347,7 +347,7 @@ export function DownloadsScreen({
                             onClick={() => void toggleFollow(item, following)}
                           >
                             {following ? m.me_unfollow() : m.me_follow()}
-                            <span className="sr-only"> · {item.mod.name}</span>
+                            <span className="sr-only">, {item.mod.name}</span>
                           </Button>
                         )}
                         <Button

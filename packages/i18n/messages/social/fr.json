@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Aucune suggestion} one {# suggestion, utilisez les flèches} other {# suggestions, utilisez les flèches}}",
   "social_editor_preview_loading": "Génération de l’aperçu…",
   "social_editor_preview_empty": "Rien à prévisualiser pour l’instant.",
-  "social_editor_hint": "Markdown : **gras**, *italique*, `code`, [lien](url), ||spoiler||, @mentions · {modifier}+Entrée pour envoyer",
+  "social_editor_hint": "Markdown : **gras**, *italique*, `code`, [lien](url), ||spoiler||, @mentions, {modifier}+Entrée pour envoyer",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Votre commentaire",
   "social_comment_placeholder": "Posez une question, partagez une astuce ou signalez un problème…",

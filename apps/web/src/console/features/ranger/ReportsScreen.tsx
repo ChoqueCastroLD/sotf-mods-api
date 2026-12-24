@@ -312,7 +312,7 @@ function ReportCard({
           {!open && report.resolution ? (
             <p className="text-sm text-fg-muted">
               {m.ranger_report_resolution({ note: report.resolution })}
-              {report.resolvedAt ? ` · ${dateTime(report.resolvedAt)}` : ''}
+              {report.resolvedAt ? `, ${dateTime(report.resolvedAt)}` : ''}
             </p>
           ) : null}
 

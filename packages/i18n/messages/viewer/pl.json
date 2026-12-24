@@ -1,7 +1,7 @@
 {
   "viewer_heading": "Widok z góry",
   "viewer_alt": "Widok z góry na {name}: {pieces} elementów, {width} na {depth} na {height} metra.",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} elementów",
+  "viewer_stats": "{width} × {depth} × {height} m, {pieces} elementów",
   "viewer_explore": "Zobacz w 3D",
   "viewer_back": "Wróć do podglądu",
   "viewer_loading": "Wczytywanie widoku 3D…",

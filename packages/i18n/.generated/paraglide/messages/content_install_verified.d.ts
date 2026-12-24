@@ -6,7 +6,7 @@ export type Content_Install_VerifiedInputs = {
 /**
 * | output |
 * | --- |
-* | "Verified with game {game} · RedLoader {loader}" |
+* | "Verified with game {game}, RedLoader {loader}" |
 *
 * @param {Content_Install_VerifiedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

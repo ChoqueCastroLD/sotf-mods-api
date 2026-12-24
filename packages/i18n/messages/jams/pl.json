@@ -33,7 +33,7 @@
   "jams_guest_hint": "Zaloguj się, aby zgłosić pracę, obserwować ten jam i głosować.",
   "jams_sign_in": "Zaloguj się",
   "jams_results_title": "Wyniki",
-  "jams_results_summary": "{participants, plural, one {# uczestnik} few {# uczestników} many {# uczestników} other {# uczestnika}} · {voters, plural, one {# głosujący} few {# głosujących} many {# głosujących} other {# głosującego}}",
+  "jams_results_summary": "{participants, plural, one {# uczestnik} few {# uczestników} many {# uczestników} other {# uczestnika}}, {voters, plural, one {# głosujący} few {# głosujących} many {# głosujących} other {# głosującego}}",
   "jams_results_method": "Wyniki to średnie bayesowskie. Zgłoszenie potrzebuje co najmniej {min} głosów, aby trafić do rankingu.",
   "jams_about_title": "O tym jamie",
   "jams_rules_title": "Zasady",

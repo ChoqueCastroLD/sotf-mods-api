@@ -29,7 +29,6 @@
   "shell_nav_menu": "Menü",
   "shell_nav_search": "Ara",
   "shell_search_placeholder": "Mod, yapı, kullanıcı ara",
-  "shell_footer_partners": "Ortaklar",
   "shell_footer_related": "İlgili siteler",
   "shell_footer_github_backend": "Projeye backend'de katkıda bulun",
   "shell_footer_github_frontend": "Projeye frontend'de katkıda bulun",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "Mod yükle",
   "shell_cmdk_go_upload_build": "Yapı yükle",
   "shell_cmdk_go_login": "Giriş yap",
-  "shell_nav_more": "Diğer"
+  "shell_nav_more": "Diğer",
+  "shell_nav_explore": "Keşfet"
 }

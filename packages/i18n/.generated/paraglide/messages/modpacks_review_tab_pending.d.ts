@@ -5,7 +5,7 @@ export type Modpacks_Review_Tab_PendingInputs = {
 /**
 * | output |
 * | --- |
-* | "Pending ({count__number})" |
+* | "Taken down ({count__number})" |
 *
 * @param {Modpacks_Review_Tab_PendingInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

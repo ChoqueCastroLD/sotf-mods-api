@@ -82,7 +82,7 @@ export function TranslationsSection({ modId }: { modId: number }) {
         <>
           <div className="flex flex-col gap-2 rounded-md border border-border bg-raised p-3">
             <span className="text-xs font-semibold text-fg-muted">
-              {tt('translations_original_heading')} · {languageName(data.sourceLocale, activeLocale())}
+              {tt('translations_original_heading')}, {languageName(data.sourceLocale, activeLocale())}
             </span>
             <p className="text-sm font-semibold text-fg">{data.originals.name}</p>
             {data.originals.shortDescription ? (
@@ -275,7 +275,7 @@ function FieldHint({ item, field, automatic }: { item: Item; field: TranslationF
   return (
     <span className="text-xs text-fg-subtle">
       {cell.source === 'author' ? tt('translations_source_author') : tt('translations_source_machine')}
-      {cell.stale ? ` · ${tt('translations_stale')}` : ''}
+      {cell.stale ? `, ${tt('translations_stale')}` : ''}
     </span>
   );
 }

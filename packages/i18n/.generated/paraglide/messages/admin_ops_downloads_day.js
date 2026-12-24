@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Admin_Ops_Downloads_DayInputs */
 
 const en_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · last 24 h`)
+	return /** @type {LocalizedString} */ (`Downloads, last 24 h`)
 };
 
 const es_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Descargas · últimas 24 h`)
+	return /** @type {LocalizedString} */ (`Descargas, últimas 24 h`)
 };
 
 const de_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · letzte 24 h`)
+	return /** @type {LocalizedString} */ (`Downloads, letzte 24 h`)
 };
 
 const fr_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Téléchargements · dernières 24 h`)
+	return /** @type {LocalizedString} */ (`Téléchargements, dernières 24 h`)
 };
 
 const it_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Download · ultime 24 h`)
+	return /** @type {LocalizedString} */ (`Download, ultime 24 h`)
 };
 
 const nl_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · afgelopen 24 u`)
+	return /** @type {LocalizedString} */ (`Downloads, afgelopen 24 u`)
 };
 
 const pl_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pobrania · ostatnie 24 h`)
+	return /** @type {LocalizedString} */ (`Pobrania, ostatnie 24 h`)
 };
 
 const pt_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · últimas 24 h`)
+	return /** @type {LocalizedString} */ (`Downloads, últimas 24 h`)
 };
 
 const ru_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Скачивания · последние 24 ч`)
+	return /** @type {LocalizedString} */ (`Скачивания, последние 24 ч`)
 };
 
 const sv_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nedladdningar · senaste 24 h`)
+	return /** @type {LocalizedString} */ (`Nedladdningar, senaste 24 h`)
 };
 
 const tr_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`İndirmeler · son 24 sa`)
+	return /** @type {LocalizedString} */ (`İndirmeler, son 24 sa`)
 };
 
 const zh_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`下载 · 最近 24 小时`)
+	return /** @type {LocalizedString} */ (`下载、最近 24 小时`)
 };
 
 const ja_admin_ops_downloads_day = /** @type {(inputs: Admin_Ops_Downloads_DayInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ダウンロード · 直近 24 時間`)
+	return /** @type {LocalizedString} */ (`ダウンロード、直近 24 時間`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Downloads · last 24 h" |
+* | "Downloads, last 24 h" |
 *
 * @param {Admin_Ops_Downloads_DayInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

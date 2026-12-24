@@ -234,7 +234,7 @@ function LimitsPanel({ onDirty }: { onDirty: DirtyReporter }) {
               const fallback = defaultOf(row.bucket.trim());
               return (
                 <li key={row.id} className="grid gap-2 rounded-md border border-border bg-raised p-3">
-                  <div className="grid items-end gap-3 sm:grid-cols-[2fr_1fr_1fr_auto]">
+                  <div className="grid grid-cols-[1fr_1fr_auto] items-end gap-3 max-sm:[&>:first-child]:col-span-3 sm:grid-cols-[2fr_1fr_1fr_auto]">
                     <Field label={m.admin_limits_bucket()} description={fallback ?? undefined}>
                       <Input
                         list={listId}
@@ -431,7 +431,7 @@ function TemplatesPanel({ onDirty }: { onDirty: DirtyReporter }) {
                   >
                     <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm">
                       <span className="font-mono font-medium text-fg">{row.key || m.admin_tpl_untitled()}</span>
-                      <span className="text-xs text-fg-muted">· {moderationActionLabel(row.action)}</span>
+                      <span className="text-xs text-fg-muted">{moderationActionLabel(row.action)}</span>
                       <span className="min-w-0 flex-1 truncate text-xs text-fg-muted">{row.english}</span>
                       {error ? <span className="text-xs font-medium text-danger">{error}</span> : null}
                     </summary>

@@ -7,7 +7,7 @@ export type Admin_Ops_Queues_DescriptionInputs = {
 /**
 * | output |
 * | --- |
-* | "Queues with any job in the last 24 h, busiest first. Waiting: {queued} · running: {active} · failed in 24 h: {failed}" |
+* | "Queues with any job in the last 24 h, busiest first. Waiting: {queued}, running: {active}, failed in 24 h: {failed}" |
 *
 * @param {Admin_Ops_Queues_DescriptionInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

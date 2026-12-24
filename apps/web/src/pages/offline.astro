@@ -37,7 +37,7 @@ const description = m.shell_offline_meta_description();
     data-back={m.shell_offline_back_online()}
     class="flex min-h-dvh flex-col items-center justify-center px-5 py-10"
   >
-    <main id="main" tabindex="-1" class="flex w-full max-w-md flex-col gap-5 outline-none">
+    <div class="flex w-full max-w-md flex-col gap-5">
       <SiteLogo variant="header" height={32} eager class="self-start" />
       <h1 class="text-2xl font-bold text-balance text-fg md:text-3xl">{m.shell_offline_title()}</h1>
       <p class="text-base text-fg-muted">{m.shell_offline_body()}</p>
@@ -70,7 +70,7 @@ const description = m.shell_offline_meta_description();
           </span>
         </a>
       </section>
-    </main>
+    </div>
   </div>
 </BaseLayout>
 

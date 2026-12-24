@@ -9,6 +9,7 @@
  */
 
 import { cacheTag } from '@sotf/contracts/cache';
+import { OUTDATED_TAG_SLUG } from '@sotf/contracts/common';
 import { m } from '@sotf/i18n/messages';
 import ExploreView from '../../components/explore/ExploreView.astro';
 import { loadListing } from '../../components/explore/load.ts';
@@ -57,6 +58,7 @@ if (list === null) {
 const count = list?.total ?? tag?.count ?? 0;
 const name = taxonomy.tagName(slug);
 const description = m.explore_meta_tag_description({ tag: name, count });
+const intro = slug === OUTDATED_TAG_SLUG ? m.ui_domain_badge_outdated_hint() : description;
 const title = pagedTitle(m.explore_meta_tag_title({ tag: name, count }), state.page);
 const seo = listingSeo(state, scope, list, { minItems: MIN_INDEXABLE_ITEMS });
 const siteUrl = loadEnv().siteUrl;
@@ -91,7 +93,7 @@ const jsonLd = list
   <ExploreView
     data={data}
     heading={m.explore_heading_tag({ tag: name })}
-    intro={description}
+    intro={intro}
     tabs={['mod', 'library', 'build', 'all']}
   />
 </PageLayout>

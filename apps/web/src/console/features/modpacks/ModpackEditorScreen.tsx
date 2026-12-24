@@ -15,7 +15,17 @@ import { Input } from '@sotf/ui/input';
 import { Textarea } from '@sotf/ui/textarea';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpRight, FileUp, ImagePlus, Search, Trash2 } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowDown,
+  ArrowLeft,
+  ArrowUp,
+  ArrowUpRight,
+  FileUp,
+  ImagePlus,
+  Search,
+  Trash2,
+} from 'lucide-react';
 import { type ChangeEvent, useDeferredValue, useId, useMemo, useRef, useState } from 'react';
 import { api } from '../../lib/api.ts';
 import { notify } from '../../lib/notify.ts';
@@ -237,7 +247,7 @@ export function ModpackEditorScreen({
       void queryClient.invalidateQueries({ queryKey: modpackKeys.mine });
       setCoverUploadId(undefined);
       notify.success(
-        saved.approvalStatus === 'pending' ? m.modpacks_saved_pending() : m.modpacks_saved(),
+        m.modpacks_saved(),
         saved.conflictPairs.length > 0
           ? { description: m.modpacks_saved_conflicts({ count: saved.conflictPairs.length }) }
           : undefined,
@@ -272,8 +282,12 @@ export function ModpackEditorScreen({
     <div className="grid gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid gap-1">
-          <Link to="/dashboard/modpacks" className="text-sm text-fg-muted hover:text-link">
-            ← {m.modpacks_mine_title()}
+          <Link
+            to="/dashboard/modpacks"
+            className="inline-flex min-h-6 items-center gap-1 justify-self-start text-sm text-fg-muted hover:text-link"
+          >
+            <Icon icon={ArrowLeft} size={16} className="rtl:rotate-180" />
+            {m.modpacks_mine_title()}
           </Link>
           <h1 className="text-2xl font-bold text-fg">{modpack ? modpack.name : m.modpacks_new_title()}</h1>
           {modpack ? (
@@ -501,7 +515,7 @@ export function ModpackEditorScreen({
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-sm font-medium text-fg">{mod.name}</span>
                       <span className="readout truncate text-fg-subtle">
-                        {mod.manifestId} · @{mod.userHandle}
+                        {mod.manifestId}, @{mod.userHandle}
                       </span>
                     </span>
                     <Button

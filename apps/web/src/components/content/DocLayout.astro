@@ -24,7 +24,6 @@ interface Props {
   template: string;
   /** Locale-less path of the page. */
   path: string;
-  eyebrow: string;
   doc: LocalizedDoc<{ title: string; description: string }>;
   /** Locales that have their own translation of the document. */
   translatedLocales: readonly string[];
@@ -45,7 +44,6 @@ interface Props {
 const {
   template,
   path,
-  eyebrow,
   doc,
   translatedLocales,
   updated,
@@ -82,7 +80,7 @@ const [updatedBefore = '', updatedAfter = ''] = m.content_updated_on({ date: DAT
 >
   <slot name="head" slot="head" />
   <article class="flex flex-col gap-6" aria-labelledby="doc-title">
-    <ContentHeader eyebrow={eyebrow} title={doc.frontmatter.title} id="doc-title">
+    <ContentHeader title={doc.frontmatter.title} id="doc-title">
       <span>
         {updatedBefore}<time datetime={updated}>{formatDate(locale, updated, 'long')}</time>{updatedAfter}
       </span>

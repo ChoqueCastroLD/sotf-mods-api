@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {No suggestions} one {# suggestion, use the arrow keys} other {# suggestions, use the arrow keys}}",
   "social_editor_preview_loading": "Rendering the preview…",
   "social_editor_preview_empty": "Nothing to preview yet.",
-  "social_editor_hint": "Markdown: **bold**, *italic*, `code`, [link](url), ||spoiler||, @mentions · {modifier}+Enter to send",
+  "social_editor_hint": "Markdown: **bold**, *italic*, `code`, [link](url), ||spoiler||, @mentions, {modifier}+Enter to send",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Your comment",
   "social_comment_placeholder": "Ask, share a tip or report a problem…",

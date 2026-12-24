@@ -1,12 +1,12 @@
 ---
 title: Como instalar mods de Sons of the Forest
-seoTitle: "Como instalar mods de Sons of the Forest (2026): Guia do RedLoader"
-description: Instale o RedLoader com o RedManager, coloque os mods na pasta Mods e confira no jogo. Guia passo a passo com soluções para antivírus e patches.
-tldr: Instale o RedLoader, o carregador de mods, com o RedManager (ou manualmente), coloque cada mod na pasta Mods dentro da pasta do jogo e abra o jogo. O RedManager instala qualquer mod do SOTF Mods com um clique. Leva uns três minutos, e o guia abaixo cobre cada passo e os problemas mais comuns.
+seoTitle: "Como instalar mods de Sons of the Forest (2026): passo a passo"
+description: Instale o SotF Mods Launcher e pegue mods de dentro do jogo, ou configure o RedLoader manualmente. Passo a passo, com soluções para antivírus e patches.
+tldr: Baixe o SotF Mods Launcher, execute o instalador e clique em Jogar na Steam. O launcher abre antes do jogo e instala qualquer mod ou modpack deste site junto com os mods necessários. O RedLoader, o carregador de mods, já vem incluído. Você também pode configurar tudo manualmente; o guia cobre as duas formas e os problemas mais comuns.
 anchors: [check, redloader, mods, verify, antivirus, bepinex, update, dedicated, troubleshooting, oneclick]
 nav:
   check: Confira seu jogo
-  redloader: Instale o RedLoader
+  redloader: Instale o launcher
   mods: Adicione mods
   verify: Confira no jogo
   antivirus: Alertas do antivírus
@@ -14,7 +14,7 @@ nav:
   update: Atualizar e desinstalar
   dedicated: Servidores dedicados
   troubleshooting: Solução de problemas
-  oneclick: Instalador de um clique
+  oneclick: Instaladores antigos
 faq:
   - q: Preciso ter o jogo na Steam?
     a: Sim. Os mods de Sons of the Forest funcionam na versão de PC do jogo. O RedLoader altera os arquivos do jogo na sua instalação da Steam, então você precisa do jogo instalado pela Steam no Windows (ou no Linux e no Steam Deck com o Proton).
@@ -23,7 +23,7 @@ faq:
   - q: Os mods vão quebrar meu save?
     a: A maioria dos mods não mexe no seu save. Mods que adicionam itens, construções ou mudanças no mundo podem deixar rastros se você removê-los no meio da partida; a página do mod diz se é seguro removê-lo. Faça backup da pasta de saves antes de testar mods grandes.
   - q: Por que nada acontece depois que instalo um mod?
-    a: Normalmente o RedLoader não está instalado ou está desatualizado, o mod foi extraído na pasta errada, falta uma biblioteca necessária ou o mod é para BepInEx. Siga as verificações da seção de solução de problemas, começando pelo console do RedLoader.
+    a: Normalmente o launcher ou o RedLoader não está instalado, o mod foi extraído na pasta errada, falta uma biblioteca necessária ou o mod é para BepInEx. Siga as verificações da seção de solução de problemas, começando pelo console do RedLoader.
   - q: Onde ficam os arquivos do jogo?
     a: Na Steam, clique com o botão direito em Sons of the Forest, escolha Gerenciar e depois Explorar arquivos locais. A pasta que abrir contém o SonsOfTheForest.exe; o RedLoader e seus mods vão ali.
   - q: Os mods funcionam depois de uma atualização do jogo?
@@ -32,39 +32,37 @@ faq:
 
 # Confira seu jogo
 
-Os mods funcionam com a **versão de PC de Sons of the Forest na Steam** (Windows, ou Linux e Steam Deck com o Proton). Atualize o jogo na Steam antes de começar: o RedLoader e a maioria dos mods acompanham o patch mais recente.
+Os mods funcionam com a **versão de PC de Sons of the Forest na Steam** (Windows, ou Linux e Steam Deck com o Proton). Atualize o jogo na Steam antes de começar: o launcher e a maioria dos mods acompanham o patch mais recente.
 
-Encontre a pasta do jogo: na Steam, clique com o botão direito em **Sons of the Forest** → **Gerenciar** → **Explorar arquivos locais**. A pasta que abrir contém o `SonsOfTheForest.exe`. Normalmente é:
+Encontre a pasta do jogo: na Steam, clique com o botão direito em **Sons of the Forest**, depois escolha **Gerenciar** e **Explorar arquivos locais**. A pasta que abrir contém o `SonsOfTheForest.exe`. Normalmente é:
 
 `C:\Program Files (x86)\Steam\steamapps\common\Sons Of The Forest`
 
 > [!TIP]
 > Acabou de sair uma atualização do jogo? Veja a página do mod, os comentários e as avaliações para saber se ele já funciona na nova versão.
 
-# Instale o RedLoader
+# Instale o launcher
 
-O RedLoader é o carregador de mods feito para Sons of the Forest. Todo mod do SOTF Mods precisa dele. Há duas formas de instalá-lo.
+Todo mod do SOTF Mods precisa do RedLoader, o carregador de mods feito para Sons of the Forest. O SotF Mods Launcher já vem com ele, então o launcher é a única coisa que você instala.
 
-## Opção A: RedManager (recomendado)
+## Opção A: SotF Mods Launcher (recomendado)
 
-O RedManager é o gerenciador de mods gratuito para o RedLoader, do mesmo desenvolvedor. Ele instala o RedLoader para você e pode instalar qualquer mod do SOTF Mods, com as dependências, em um clique.
+1. Baixe o instalador na [página do launcher](/launcher).
+2. Execute o `SotF-Mods-Launcher-Setup.exe`. Ele encontra o jogo em qualquer biblioteca da Steam, instala o Visual C++ se estiver faltando e baixa o launcher.
+3. Clique em **Jogar** na Steam. O launcher abre antes do jogo. A primeira inicialização leva alguns minutos enquanto o RedLoader prepara o jogo; depois disso, o menu aparece em cerca de um segundo.
 
-1. Baixe a versão mais recente do RedManager na [página oficial de versões](https://github.com/ToniMacaroni/RedManager/releases).
-2. Abra o programa. Ele encontra a pasta do jogo sozinho (ou deixa você escolher).
-3. Clique em **Install RedLoader** e espere terminar.
-
-## Opção B: instalação manual
+## Opção B: RedLoader manualmente
 
 1. Baixe o `RedLoader.zip` mais recente nas [versões oficiais do RedLoader](https://github.com/ToniMacaroni/RedLoader/releases).
 2. Extraia tudo na pasta do jogo, ao lado do `SonsOfTheForest.exe`.
 3. Abra o jogo uma vez. O RedLoader abre uma janela de console e cria as pastas dele: `_RedLoader`, `Mods` e `Libs`.
 
 > [!WARNING]
-> Baixe o RedLoader e o RedManager só das páginas oficiais deles no GitHub. Cópias em outros sites podem estar desatualizadas ou adulteradas.
+> Baixe o launcher só deste site ou da página dele no GitHub, e o RedLoader da página oficial dele no GitHub. Cópias em outros sites podem estar desatualizadas ou adulteradas.
 
 # Adicione mods
 
-**Com o RedManager:** procure o mod, clique em **Install** e o RedManager baixa o mod e as bibliotecas necessárias nas pastas certas.
+**Com o launcher:** abra **MODS**, encontre o mod e instale. Os mods de que ele precisa são instalados junto. Neste site, o botão de instalar de um mod ou modpack o abre direto no launcher.
 
 **Manualmente:**
 
@@ -78,7 +76,7 @@ O RedManager é o gerenciador de mods gratuito para o RedLoader, do mesmo desenv
 
 # Confira no jogo
 
-1. Abra o jogo pela Steam como sempre. O console do RedLoader abre ao lado do jogo e lista cada mod carregado; os erros aparecem em vermelho.
+1. Abra o jogo pela Steam como sempre. No launcher, confira se o mod está instalado e ativado no seu perfil. Com o RedLoader instalado manualmente, o console dele abre ao lado do jogo e lista cada mod carregado; os erros aparecem em vermelho.
 2. Na tela inicial, pressione **F1** para abrir o painel do RedLoader e confira se seus mods estão na lista. Mods com configurações mostram as opções ali.
 3. Comece ou carregue uma partida e teste o mod.
 
@@ -86,11 +84,11 @@ Se faltar algum mod na lista, vá para [Solução de problemas](#troubleshooting
 
 # Alertas do antivírus (falsos positivos)
 
-Alguns antivírus e o Windows SmartScreen marcam o RedLoader, o RedManager ou algum mod. Carregadores de mods injetam código no jogo, exatamente o que as heurísticas procuram, por isso os alertas são comuns mesmo com arquivos limpos.
+Alguns antivírus e o Windows SmartScreen marcam o launcher, o RedLoader ou algum mod. Carregadores de mods injetam código no jogo, exatamente o que as heurísticas procuram, por isso os alertas são comuns mesmo com arquivos limpos.
 
 Antes de confiar em um arquivo:
 
-- **Baixe só da fonte oficial**: a página do mod no SOTF Mods ou as versões oficiais do RedLoader e do RedManager no GitHub.
+- **Baixe só da fonte oficial**: a página do mod no SOTF Mods ou as versões oficiais do launcher e do RedLoader no GitHub.
 - **Compare o checksum.** Cada versão no SOTF Mods mostra o SHA-256 do arquivo. No Windows, rode `Get-FileHash .\arquivo.zip` no PowerShell (ou `certutil -hashfile arquivo.zip SHA256`) e compare o resultado.
 - **Confira a análise.** Cada versão publicada é analisada pelo VirusTotal; o relatório fica na página da versão. Você também pode enviar o arquivo ao [VirusTotal](https://www.virustotal.com).
 
@@ -105,13 +103,13 @@ O SOTF Mods lista mods para o **RedLoader**. Mods feitos para o BepInEx (comuns 
 
 # Atualizar e desinstalar
 
-**Atualizar um mod:** o RedManager mostra as atualizações disponíveis. Manualmente, baixe a nova versão e substitua os arquivos antigos. Leia antes o changelog: algumas atualizações pedem uma biblioteca nova ou uma configuração limpa.
+**Atualizar um mod:** o launcher mostra as atualizações dos seus mods e as instala. Manualmente, baixe a nova versão e substitua os arquivos antigos. Leia antes o changelog: algumas atualizações pedem uma biblioteca nova ou uma configuração limpa.
 
-**Atualizar o RedLoader:** use o RedManager ou extraia a nova versão por cima da antiga. Depois de um patch do jogo, se o jogo deixar de abrir, espere uma nova versão do RedLoader.
+**Atualizar o launcher ou o RedLoader:** o launcher se atualiza sozinho. Manualmente, extraia a nova versão por cima da antiga. Depois de um patch do jogo, se o jogo deixar de abrir, espere uma nova versão do RedLoader.
 
-**Remover um mod:** apague o `.dll` e a pasta dele em `Mods`. Veja antes a página do mod: alguns não podem ser removidos no meio da partida com segurança.
+**Remover um mod:** remova pelo launcher, ou apague o `.dll` e a pasta dele em `Mods`. Veja antes a página do mod: alguns não podem ser removidos no meio da partida com segurança.
 
-**Remover o RedLoader por completo:** apague `_RedLoader`, `Mods` e `Libs` e os outros arquivos que o zip do RedLoader colocou ao lado do `SonsOfTheForest.exe`; depois, na Steam, use **Propriedades → Arquivos instalados → Verificar integridade dos arquivos do jogo**.
+**Remover o RedLoader por completo:** apague `_RedLoader`, `Mods` e `Libs` e os outros arquivos que o zip do RedLoader colocou ao lado do `SonsOfTheForest.exe`; depois, na Steam, abra **Propriedades**, em seguida **Arquivos instalados**, e escolha **Verificar integridade dos arquivos do jogo**.
 
 # Servidores dedicados
 
@@ -127,7 +125,7 @@ Muitas empresas de hospedagem oferecem o RedLoader como opção de um clique no 
 
 ## Nada acontece: sem console e sem mods
 
-O RedLoader não está rodando. Confira se os arquivos dele estão ao lado do `SonsOfTheForest.exe` (não em uma subpasta), se você abriu o jogo pela Steam e se o antivírus não os colocou em quarentena. Na dúvida, reinstale o RedLoader.
+O launcher ou o RedLoader não está rodando. Confira se os arquivos deles estão ao lado do `SonsOfTheForest.exe` (não em uma subpasta), se você abriu o jogo pela Steam e se o antivírus não os colocou em quarentena. Na dúvida, execute o instalador de novo.
 
 ## O jogo trava ou fecha ao iniciar
 
@@ -139,18 +137,18 @@ Provavelmente ele está na pasta errada, falta uma biblioteca necessária ou é 
 
 ## “O Windows protegeu o computador”
 
-O SmartScreen avisa sobre programas que ele vê pouco. Se você baixou o RedManager da página oficial, clique em **Mais informações → Executar assim mesmo**. Veja [Alertas do antivírus](#antivirus).
+O SmartScreen avisa sobre programas que ele vê pouco. Se você baixou o instalador na [página do launcher](/launcher), clique em **Mais informações** e depois em **Executar assim mesmo**. Veja [Alertas do antivírus](#antivirus).
 
-## O RedManager não encontra o jogo
+## O instalador não encontra o jogo
 
-Defina manualmente a pasta do jogo nas configurações do RedManager: a pasta que contém o `SonsOfTheForest.exe`.
+Instale manualmente: a [página do launcher](/launcher) tem um zip para extrair na pasta do `SonsOfTheForest.exe`.
 
 ## Os jogadores não conseguem entrar ou há dessincronização
 
-Todos devem usar os mesmos mods e versões, a menos que um mod diga que só o host precisa dele. Comparem as listas de mods e atualizem para as mesmas versões.
+Entrar em um servidor pelo launcher instala as versões exatas dos mods que esse servidor usa. Sem ele, todos devem usar os mesmos mods e versões, a menos que um mod diga que só o host precisa dele. Comparem as listas de mods e atualizem para as mesmas versões.
 
-# O instalador de um clique foi descontinuado
+# Instaladores e gerenciadores antigos
 
-O antigo instalador **SOTF Mods One-Click** (`sotfmodsoneclick-setup`) não funciona mais com o site e não é mais oferecido. Se você o instalou, desinstale em **Configurações do Windows → Aplicativos**.
+O antigo instalador **SOTF Mods One-Click** (`sotfmodsoneclick-setup`) não funciona mais com o site. Se você o instalou, desinstale em **Configurações do Windows**, na parte de **Aplicativos**.
 
-Use o [RedManager](https://github.com/ToniMacaroni/RedManager/releases) no lugar: ele instala o RedLoader e qualquer mod do SOTF Mods, com as dependências, em um clique.
+O [SotF Mods Launcher](/launcher) substitui esse instalador e o SotF Mods Manager. Os mods que você já tem viram o perfil Default do launcher. O [RedManager](https://github.com/ToniMacaroni/RedManager/releases), o gerenciador de mods do desenvolvedor do RedLoader, continua funcionando se você preferir.

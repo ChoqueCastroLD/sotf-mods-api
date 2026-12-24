@@ -29,7 +29,6 @@
   "shell_nav_menu": "Меню",
   "shell_nav_search": "Поиск",
   "shell_search_placeholder": "Поиск модов, построек, пользователей",
-  "shell_footer_partners": "Партнеры",
   "shell_footer_related": "Связанные сайты",
   "shell_footer_github_backend": "Внести вклад в бэкенд проекта",
   "shell_footer_github_frontend": "Внести вклад в фронтенд проекта",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "Загрузить мод",
   "shell_cmdk_go_upload_build": "Загрузить постройку",
   "shell_cmdk_go_login": "Войти",
-  "shell_nav_more": "Ещё"
+  "shell_nav_more": "Ещё",
+  "shell_nav_explore": "Обзор"
 }

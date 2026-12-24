@@ -29,7 +29,6 @@
   "shell_nav_menu": "Meny",
   "shell_nav_search": "Sök",
   "shell_search_placeholder": "Sök moddar, byggen, användare",
-  "shell_footer_partners": "Partners",
   "shell_footer_related": "Relaterade webbplatser",
   "shell_footer_github_backend": "Bidra till projektets backend",
   "shell_footer_github_frontend": "Bidra till projektets frontend",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "Ladda upp en mod",
   "shell_cmdk_go_upload_build": "Ladda upp ett bygge",
   "shell_cmdk_go_login": "Logga in",
-  "shell_nav_more": "Mer"
+  "shell_nav_more": "Mer",
+  "shell_nav_explore": "Utforska"
 }

@@ -6,7 +6,7 @@ export type Admin_PeriodInputs = {
 /**
 * | output |
 * | --- |
-* | "{start} – {end}" |
+* | "{start} to {end}" |
 *
 * @param {Admin_PeriodInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

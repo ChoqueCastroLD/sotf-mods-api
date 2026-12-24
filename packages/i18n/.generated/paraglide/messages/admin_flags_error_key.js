@@ -6,7 +6,7 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Admin_Flags_Error_KeyInputs */
 
 const en_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Use 1–60 letters, digits, dots, hyphens or underscores.`)
+	return /** @type {LocalizedString} */ (`Use 1 to 60 letters, digits, dots, hyphens or underscores.`)
 };
 
 const es_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
@@ -14,7 +14,7 @@ const es_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs
 };
 
 const de_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nutze 1–60 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche.`)
+	return /** @type {LocalizedString} */ (`Nutze 1 bis 60 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche.`)
 };
 
 const fr_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
@@ -26,7 +26,7 @@ const it_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs
 };
 
 const nl_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Gebruik 1–60 letters, cijfers, punten, koppeltekens of underscores.`)
+	return /** @type {LocalizedString} */ (`Gebruik 1 tot 60 letters, cijfers, punten, koppeltekens of underscores.`)
 };
 
 const pl_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
@@ -42,15 +42,15 @@ const ru_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs
 };
 
 const sv_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Använd 1–60 bokstäver, siffror, punkter, bindestreck eller understreck.`)
+	return /** @type {LocalizedString} */ (`Använd 1 till 60 bokstäver, siffror, punkter, bindestreck eller understreck.`)
 };
 
 const tr_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`1–60 harf, rakam, nokta, tire veya alt çizgi kullan.`)
+	return /** @type {LocalizedString} */ (`1 ile 60 arası harf, rakam, nokta, tire veya alt çizgi kullan.`)
 };
 
 const zh_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`请使用 1–60 个字母、数字、点、连字符或下划线。`)
+	return /** @type {LocalizedString} */ (`请使用 1 至 60 个字母、数字、点、连字符或下划线。`)
 };
 
 const ja_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs) => LocalizedString} */ () => {
@@ -60,7 +60,7 @@ const ja_admin_flags_error_key = /** @type {(inputs: Admin_Flags_Error_KeyInputs
 /**
 * | output |
 * | --- |
-* | "Use 1–60 letters, digits, dots, hyphens or underscores." |
+* | "Use 1 to 60 letters, digits, dots, hyphens or underscores." |
 *
 * @param {Admin_Flags_Error_KeyInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -68,7 +68,7 @@
   "requests_new_description": "Lägg upp ett önskemål om en Sons of the Forest-mod och låt skapare ta sig an det.",
   "requests_new_guest_title": "Logga in för att önska en mod",
   "requests_field_title": "Titel",
-  "requests_field_title_hint": "{min, number}–{max, number} tecken. Säg vad modden ska göra.",
+  "requests_field_title_hint": "{min, number} till {max, number} tecken. Säg vad modden ska göra.",
   "requests_field_body": "Detaljer (valfritt)",
   "requests_body_placeholder": "Vad ska den göra? Varför är den användbar? Vilka moddar ska den funka med?",
   "requests_submit_create": "Lägg upp önskemålet",

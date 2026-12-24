@@ -7,7 +7,7 @@ export type Ranger_Page_RangeInputs = {
 /**
 * | output |
 * | --- |
-* | "{from}–{to} of {total}" |
+* | "{from} to {to} of {total}" |
 *
 * @param {Ranger_Page_RangeInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

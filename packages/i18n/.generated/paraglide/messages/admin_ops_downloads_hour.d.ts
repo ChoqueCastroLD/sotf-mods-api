@@ -3,7 +3,7 @@ export type Admin_Ops_Downloads_HourInputs = {};
 /**
 * | output |
 * | --- |
-* | "Downloads · last hour" |
+* | "Downloads, last hour" |
 *
 * @param {Admin_Ops_Downloads_HourInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

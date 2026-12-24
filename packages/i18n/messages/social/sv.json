@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Inga förslag} one {# förslag, använd piltangenterna} other {# förslag, använd piltangenterna}}",
   "social_editor_preview_loading": "Skapar förhandsgranskningen…",
   "social_editor_preview_empty": "Inget att förhandsgranska än.",
-  "social_editor_hint": "Markdown: **fet**, *kursiv*, `kod`, [länk](url), ||spoiler||, @omnämnanden · {modifier}+Enter för att skicka",
+  "social_editor_hint": "Markdown: **fet**, *kursiv*, `kod`, [länk](url), ||spoiler||, @omnämnanden, {modifier}+Enter för att skicka",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Din kommentar",
   "social_comment_placeholder": "Fråga, dela ett tips eller rapportera ett problem…",

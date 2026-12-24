@@ -49,7 +49,7 @@
   "settings_about_text": "Wie du auf deinem Profil, bei deinen Mods und in deinen Kommentaren erscheinst.",
   "settings_about_saved": "Profil gespeichert",
   "settings_display_name": "Anzeigename",
-  "settings_display_name_hint": "In jeder Sprache und mit allen Zeichen, 2–32 lang. Du kannst ihn jederzeit ändern.",
+  "settings_display_name_hint": "In jeder Sprache und mit allen Zeichen, 2 bis 32 lang. Du kannst ihn jederzeit ändern.",
   "settings_display_name_length": "Verwende {min, number} bis {max, number} Zeichen.",
   "settings_handle": "Handle",
   "settings_handle_hint": "Deine Profiladresse. Handles lassen sich noch nicht ändern.",

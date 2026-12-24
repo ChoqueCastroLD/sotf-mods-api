@@ -4,12 +4,14 @@
  * OpenAPI), and a prompt to paste into an AI coding assistant. The guide and the prompt come from
  * `lib/api-guide.ts`, the same source as `/developers/api.md`, and stay in English like the API.
  */
+
 import { m } from '@sotf/i18n/messages';
 import { Button } from '@sotf/ui/button';
 import { Icon } from '@sotf/ui/icons';
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import { agentPrompt } from '../../../lib/api-guide.ts';
+import { CodeBlock } from '../../components/CodeBlock.tsx';
 import { notify } from '../../lib/notify.ts';
 import { Panel } from '../admin/shared.tsx';
 import { TokensPanel } from '../settings/TokensScreen.tsx';
@@ -57,9 +59,9 @@ export function ApiScreen() {
 
       <Panel title={m.api_start_title()} description={m.api_start_description()}>
         <div className="grid gap-2">
-          <pre className="overflow-x-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs leading-5 text-fg">
+          <CodeBlock className="overflow-x-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs leading-5 text-fg">
             {check}
-          </pre>
+          </CodeBlock>
           <div>
             <CopyButton text={check} label={m.api_copy_command()} />
           </div>
@@ -85,9 +87,9 @@ export function ApiScreen() {
       </Panel>
 
       <Panel title={m.api_ai_title()} description={m.api_ai_description()}>
-        <pre className="max-h-80 overflow-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs leading-5 whitespace-pre-wrap text-fg">
+        <CodeBlock className="max-h-80 overflow-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs leading-5 whitespace-pre-wrap text-fg">
           {prompt}
-        </pre>
+        </CodeBlock>
         <div>
           <CopyButton text={prompt} label={m.api_copy_prompt()} />
         </div>

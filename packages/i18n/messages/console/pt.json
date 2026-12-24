@@ -70,7 +70,7 @@
   "console_pull_refreshing": "A atualizar…",
   "console_tab_basecamp": "Painel",
   "console_language_failed": "Não foi possível mudar o idioma",
-  "console_pager_range": "{from}–{to} de {total}",
+  "console_pager_range": "{from} a {to} de {total}",
   "console_pager_page_size": "Itens por página",
   "console_pager_per_page": "{count} por página",
   "console_pager_of": "Página {page} de {pages}",

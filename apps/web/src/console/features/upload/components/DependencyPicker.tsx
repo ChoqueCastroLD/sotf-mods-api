@@ -139,7 +139,7 @@ export function DependencyPicker({ id, selfId, manifestDependencies, value, onCh
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium text-fg">{mod.name}</span>
                     <span className="readout truncate text-fg-subtle">
-                      {mod.manifestId} · @{mod.userHandle}
+                      {mod.manifestId}, @{mod.userHandle}
                     </span>
                   </span>
                   <span className="flex gap-1.5">

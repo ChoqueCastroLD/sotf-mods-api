@@ -4,6 +4,7 @@
  * is used, the versions, and the most used mods, pages and buttons. A search by `SML-…` code opens
  * the full report with its logs. Data is anonymous (random install ids, no IP) and kept 90 days.
  */
+
 import { m } from '@sotf/i18n/messages';
 import { Badge } from '@sotf/ui/badge';
 import { Button } from '@sotf/ui/button';
@@ -15,6 +16,7 @@ import { Skeleton } from '@sotf/ui/skeleton';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
+import { CodeBlock } from '../../components/CodeBlock.tsx';
 import { DomainI18nBridge } from '../../components/DomainI18nBridge.tsx';
 import { CategoryFigure } from '../basecamp/charts/figures.tsx';
 import { type SeriesSpec, TimeSeriesChart } from '../basecamp/charts/lazy.tsx';
@@ -263,7 +265,7 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
               />
             </div>
 
-            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 2xl:grid-cols-2">
               <Panel
                 className={PAIRED}
                 title={m.admin_launcher_failing_title()}
@@ -363,7 +365,7 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
               />
             </Panel>
 
-            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 2xl:grid-cols-2">
               <Panel className={PAIRED} title={m.admin_launcher_problems_title()}>
                 <Series
                   title={m.admin_launcher_problems_title()}
@@ -400,7 +402,7 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
               </div>
             </Panel>
 
-            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 2xl:grid-cols-2">
               <Panel className={PAIRED} title={m.admin_launcher_top_mods()}>
                 <Table
                   label={m.admin_launcher_top_mods()}
@@ -540,9 +542,9 @@ function CrashReport({ code, onClose }: { code: string; onClose: () => void }) {
               {m.admin_launcher_copy_log()}
             </Button>
           </fieldset>
-          <pre className="max-h-[32rem] overflow-auto rounded-md bg-fg/5 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-fg">
+          <CodeBlock className="max-h-[32rem] overflow-auto rounded-md bg-fg/5 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words text-fg">
             {crash.logs[shown]}
-          </pre>
+          </CodeBlock>
         </div>
       ) : (
         <p className="text-sm text-fg-muted">{m.admin_launcher_no_logs()}</p>

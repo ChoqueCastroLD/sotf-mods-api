@@ -7,7 +7,7 @@
   "builds_blueprint_author": "Автор в файле постройки: {author}",
   "builds_original_author": "Первоначальный автор: {author}",
   "builds_stats_label": "Статистика постройки",
-  "builds_stat_rating": "{rating} из 5 · {count, plural, one {# отзыв} few {# отзыва} many {# отзывов} other {# отзыва}}",
+  "builds_stat_rating": "{rating} из 5, {count, plural, one {# отзыв} few {# отзыва} many {# отзывов} other {# отзыва}}",
   "builds_stat_pieces": "{count, plural, one {{display} деталь} few {{display} детали} many {{display} деталей} other {{display} детали}}",
   "builds_size_badge": "Размер {size}",
   "builds_size_name": "{size, select, S {Маленькая} M {Средняя} L {Большая} XL {Огромная} other {{size}}}",

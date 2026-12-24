@@ -4,7 +4,7 @@
  * leads here.
  */
 import { Avatar } from '@sotf/ui/avatar';
-import { Button } from '@sotf/ui/button';
+import { Button, buttonClasses } from '@sotf/ui/button';
 import { EmptyState } from '@sotf/ui/empty-state';
 import { Icon } from '@sotf/ui/icons';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
@@ -104,7 +104,7 @@ export function InvitesScreen() {
         title={kt('mod_knowledge_invites_title')}
         description={kt('mod_knowledge_invites_intro')}
         actions={
-          <Link to="/dashboard/mods" className="text-sm text-fg-muted hover:text-fg">
+          <Link to="/dashboard/mods" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
             {kt('mod_knowledge_invites_back')}
           </Link>
         }

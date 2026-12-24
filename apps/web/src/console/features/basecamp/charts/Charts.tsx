@@ -80,7 +80,7 @@ export function snapMarkers(days: readonly string[], markers: readonly ChartMark
     merged.set(
       key,
       existing
-        ? { ...existing, label: `${existing.label} · ${marker.label}` }
+        ? { ...existing, label: `${existing.label}, ${marker.label}` }
         : { day: bucket, label: marker.label, kind: marker.kind },
     );
   }
@@ -150,7 +150,7 @@ export function TimeSeriesChart({
     snapped
       .filter((marker) => marker.day === day)
       .map((marker) => marker.label)
-      .join(' · ');
+      .join(', ');
   const axes = [
     <CartesianGrid key="grid" {...chartTheme.grid} />,
     <XAxis
@@ -175,7 +175,7 @@ export function TimeSeriesChart({
       {...(kind === 'bar' ? { cursor: { fill: 'var(--color-fg)', fillOpacity: 0.05 } } : {})}
       labelFormatter={(label: unknown) => {
         const extra = markerNames(String(label));
-        return extra ? `${formatDayLong(String(label))} · ${extra}` : formatDayLong(String(label));
+        return extra ? `${formatDayLong(String(label))}, ${extra}` : formatDayLong(String(label));
       }}
       formatter={(value: unknown, name: unknown) => [
         typeof value === 'number' ? formatValue(value) : String(value ?? '-'),

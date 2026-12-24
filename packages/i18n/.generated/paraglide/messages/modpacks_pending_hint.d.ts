@@ -3,7 +3,7 @@ export type Modpacks_Pending_HintInputs = {};
 /**
 * | output |
 * | --- |
-* | "A moderator will review this modpack before it appears on the site." |
+* | "A moderator took this modpack off the site. Only you can see it." |
 *
 * @param {Modpacks_Pending_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

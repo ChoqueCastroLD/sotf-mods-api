@@ -444,8 +444,8 @@ export function SaveBar({
   onSave?: () => void;
 }) {
   return (
-    <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-bg/95 px-1 py-3 backdrop-blur">
-      <p className="me-auto text-sm text-fg-muted" aria-live="polite">
+    <div className="sticky bottom-0 z-10 -mx-1 flex items-center justify-end gap-2 border-t border-border bg-bg/95 px-1 py-3 backdrop-blur md:gap-3">
+      <p className="me-auto min-w-0 text-xs text-fg-muted md:text-sm" aria-live="polite">
         {invalid ? (
           <span className="text-danger">{bt('basecamp_save_invalid')}</span>
         ) : dirty ? (

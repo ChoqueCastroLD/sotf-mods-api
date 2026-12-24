@@ -5,7 +5,7 @@ export type Mod_Install_Other_LoaderInputs = {
 /**
 * | output |
 * | --- |
-* | "This mod is made for {loader}. Install it with the instructions in the description; RedManager does not install it." |
+* | "This mod is made for {loader}. Install it with the instructions in the description; SotF Mods Launcher does not install it." |
 *
 * @param {Mod_Install_Other_LoaderInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

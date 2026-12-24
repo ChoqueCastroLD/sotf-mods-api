@@ -121,7 +121,7 @@ export function failureDetail(error: unknown): string {
       return fields
         .slice(0, 3)
         .map((field) => (field.path ? `${field.path}: ${field.message}` : field.message))
-        .join(' · ');
+        .join(', ');
     }
     if (error.code === 'CONFLICT' && error.problem.detail) return error.problem.detail;
     return problemText(error.code).detail;

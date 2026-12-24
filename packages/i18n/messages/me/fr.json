@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Suivis",
   "me_backpack_description": "Les mods que vous suivez, avec leurs dernières mises à jour.",
-  "me_backpack_summary": "{count, plural, one {# mod suivi} other {# mods suivis}} · {updates, plural, =0 {tout est à jour} one {# mise à jour disponible} other {# mises à jour disponibles}}",
+  "me_backpack_summary": "{count, plural, one {# mod suivi} other {# mods suivis}}, {updates, plural, =0 {tout est à jour} one {# mise à jour disponible} other {# mises à jour disponibles}}",
   "me_backpack_empty_title": "Vous ne suivez aucun mod",
   "me_backpack_empty_text": "Touchez ♥ sur un mod pour le suivre et être prévenu de ses mises à jour.",
   "me_backpack_list_label": "Mods suivis",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Parcourir les mods",
   "me_downloads_title": "Mes téléchargements",
   "me_downloads_description": "Chaque mod téléchargé en étant connecté, avec les mises à jour qui vous manquent.",
-  "me_downloads_summary": "{count, plural, one {# mod téléchargé} other {# mods téléchargés}} · {updates, plural, =0 {tout est à jour} one {# mise à jour disponible} other {# mises à jour disponibles}}",
+  "me_downloads_summary": "{count, plural, one {# mod téléchargé} other {# mods téléchargés}}, {updates, plural, =0 {tout est à jour} one {# mise à jour disponible} other {# mises à jour disponibles}}",
   "me_downloads_keep_history": "Conserver un historique des téléchargements",
   "me_downloads_history_on": "Historique des téléchargements activé",
   "me_downloads_history_off": "Historique des téléchargements désactivé",

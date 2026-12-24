@@ -5,7 +5,7 @@ export type Ui_Domain_Comment_Bug_OnInputs = {
 /**
 * | output |
 * | --- |
-* | "Bug report · v{version}" |
+* | "Bug report, v{version}" |
 *
 * @param {Ui_Domain_Comment_Bug_OnInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

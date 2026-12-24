@@ -29,6 +29,8 @@ import { forgetEmailToken, takeEmailToken } from './token.ts';
 
 export interface VerifyEmailProps extends AuthIslandProps {
   locale: Locale;
+  /** Whether the URL carries a token: without one the page starts on «this link does not work». */
+  linked: boolean;
 }
 
 type State = 'checking' | 'verified' | 'invalid' | 'failed';
@@ -43,10 +45,10 @@ export default function VerifyEmail({ messages, lang, ...props }: VerifyEmailPro
   );
 }
 
-function VerifyEmailBody({ locale }: Omit<VerifyEmailProps, keyof AuthIslandProps>) {
+function VerifyEmailBody({ locale, linked }: Omit<VerifyEmailProps, keyof AuthIslandProps>) {
   const t = useT();
   const notify = useNotify();
-  const [state, setState] = useState<State>('checking');
+  const [state, setState] = useState<State>(linked ? 'checking' : 'invalid');
   const [failure, setFailure] = useState<FormFailure | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [resending, setResending] = useState(false);
@@ -115,7 +117,7 @@ function VerifyEmailBody({ locale }: Omit<VerifyEmailProps, keyof AuthIslandProp
 
   if (state === 'checking') {
     return (
-      <p className="flex items-center gap-3 text-fg-muted" role="status" data-auth-verify="checking">
+      <p className="flex min-h-44 items-start gap-3 text-fg-muted" role="status" data-auth-verify="checking">
         <RadarSpinner size={20} className="text-signal" />
         {t('auth_verify_checking')}
       </p>
@@ -124,15 +126,15 @@ function VerifyEmailBody({ locale }: Omit<VerifyEmailProps, keyof AuthIslandProp
 
   if (state === 'verified') {
     return (
-      <section className="grid gap-4" data-auth-verify="verified">
-        <h2
+      <section className="grid gap-4" data-auth-result data-auth-verify="verified">
+        <h1
           ref={headingRef}
           tabIndex={-1}
-          className="flex items-center gap-2 font-display-caps text-display-xs text-fg outline-none"
+          className="flex items-center gap-2 text-2xl font-bold text-fg md:text-3xl outline-none"
         >
           <Icon icon={CircleCheck} size={24} className="text-success" />
           {t('auth_verify_done_heading')}
-        </h2>
+        </h1>
         <p className="text-fg-muted">{t('auth_verify_done_text')}</p>
         <div>
           <ButtonLink
@@ -148,10 +150,10 @@ function VerifyEmailBody({ locale }: Omit<VerifyEmailProps, keyof AuthIslandProp
 
   if (state === 'failed') {
     return (
-      <section className="grid gap-4" data-auth-verify="failed">
-        <h2 ref={headingRef} tabIndex={-1} className="font-display-caps text-display-xs text-fg outline-none">
+      <section className="grid gap-4" data-auth-result data-auth-verify="failed">
+        <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-fg md:text-3xl outline-none">
           {t('auth_verify_heading')}
-        </h2>
+        </h1>
         <FormAlert failure={failure} retryIn={retryIn} />
         <div>
           <Button
@@ -169,10 +171,10 @@ function VerifyEmailBody({ locale }: Omit<VerifyEmailProps, keyof AuthIslandProp
   }
 
   return (
-    <section className="grid gap-4" data-auth-verify="invalid">
-      <h2 ref={headingRef} tabIndex={-1} className="font-display-caps text-display-xs text-fg outline-none">
+    <section className="grid gap-4" data-auth-result data-auth-verify="invalid">
+      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-fg md:text-3xl outline-none">
         {t('auth_verify_invalid_heading')}
-      </h2>
+      </h1>
       <p className="text-fg-muted">{t('auth_verify_invalid_text')}</p>
       <div className="flex flex-wrap gap-3">
         {signedIn ? (

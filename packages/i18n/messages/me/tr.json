@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Takip edilenler",
   "me_backpack_description": "Takip ettiğin modlar ve en son güncellemeleri.",
-  "me_backpack_summary": "{count, plural, one {# takip edilen mod} other {# takip edilen mod}} · {updates, plural, =0 {her şey güncel} one {# güncelleme var} other {# güncelleme var}}",
+  "me_backpack_summary": "{count, plural, one {# takip edilen mod} other {# takip edilen mod}}, {updates, plural, =0 {her şey güncel} one {# güncelleme var} other {# güncelleme var}}",
   "me_backpack_empty_title": "Hiçbir modu takip etmiyorsun",
   "me_backpack_empty_text": "Bir modu takip edip güncellemelerinden haberdar olmak için ♥ simgesine dokun.",
   "me_backpack_list_label": "Takip edilen modlar",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Modlara göz at",
   "me_downloads_title": "İndirdiklerim",
   "me_downloads_description": "Oturum açıkken indirdiğin her mod ve kaçırdığın güncellemeler.",
-  "me_downloads_summary": "{count, plural, one {# mod indirildi} other {# mod indirildi}} · {updates, plural, =0 {her şey güncel} one {# güncelleme var} other {# güncelleme var}}",
+  "me_downloads_summary": "{count, plural, one {# mod indirildi} other {# mod indirildi}}, {updates, plural, =0 {her şey güncel} one {# güncelleme var} other {# güncelleme var}}",
   "me_downloads_keep_history": "İndirme geçmişini tut",
   "me_downloads_history_on": "İndirme geçmişi açıldı",
   "me_downloads_history_off": "İndirme geçmişi kapatıldı",

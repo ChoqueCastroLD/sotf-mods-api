@@ -7,61 +7,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ count: NonNullable<unknown> }} Modpacks_Review_Tab_PendingInputs */
 
 const en_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("en", i?.count, {});return /** @type {LocalizedString} */ (`Pending (${count__number})`)
+	const count__number = registry.number("en", i?.count, {});return /** @type {LocalizedString} */ (`Taken down (${count__number})`)
 };
 
 const es_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("es", i?.count, {});return /** @type {LocalizedString} */ (`Pendientes (${count__number})`)
+	const count__number = registry.number("es", i?.count, {});return /** @type {LocalizedString} */ (`Retirados (${count__number})`)
 };
 
 const de_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("de", i?.count, {});return /** @type {LocalizedString} */ (`Ausstehend (${count__number})`)
+	const count__number = registry.number("de", i?.count, {});return /** @type {LocalizedString} */ (`Entfernt (${count__number})`)
 };
 
 const fr_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("fr", i?.count, {});return /** @type {LocalizedString} */ (`En attente (${count__number})`)
+	const count__number = registry.number("fr", i?.count, {});return /** @type {LocalizedString} */ (`Retirés (${count__number})`)
 };
 
 const it_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("it", i?.count, {});return /** @type {LocalizedString} */ (`In attesa (${count__number})`)
+	const count__number = registry.number("it", i?.count, {});return /** @type {LocalizedString} */ (`Rimossi (${count__number})`)
 };
 
 const nl_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("nl", i?.count, {});return /** @type {LocalizedString} */ (`In afwachting (${count__number})`)
+	const count__number = registry.number("nl", i?.count, {});return /** @type {LocalizedString} */ (`Offline gehaald (${count__number})`)
 };
 
 const pl_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("pl", i?.count, {});return /** @type {LocalizedString} */ (`Oczekujące (${count__number})`)
+	const count__number = registry.number("pl", i?.count, {});return /** @type {LocalizedString} */ (`Wycofane (${count__number})`)
 };
 
 const pt_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("pt", i?.count, {});return /** @type {LocalizedString} */ (`Pendentes (${count__number})`)
+	const count__number = registry.number("pt", i?.count, {});return /** @type {LocalizedString} */ (`Retirados (${count__number})`)
 };
 
 const ru_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("ru", i?.count, {});return /** @type {LocalizedString} */ (`Ожидают (${count__number})`)
+	const count__number = registry.number("ru", i?.count, {});return /** @type {LocalizedString} */ (`Снятые (${count__number})`)
 };
 
 const sv_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("sv", i?.count, {});return /** @type {LocalizedString} */ (`Väntande (${count__number})`)
+	const count__number = registry.number("sv", i?.count, {});return /** @type {LocalizedString} */ (`Borttagna (${count__number})`)
 };
 
 const tr_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("tr", i?.count, {});return /** @type {LocalizedString} */ (`Bekleyen (${count__number})`)
+	const count__number = registry.number("tr", i?.count, {});return /** @type {LocalizedString} */ (`Kaldırılan (${count__number})`)
 };
 
 const zh_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("zh", i?.count, {});return /** @type {LocalizedString} */ (`待审核（${count__number}）`)
+	const count__number = registry.number("zh", i?.count, {});return /** @type {LocalizedString} */ (`已下架（${count__number}）`)
 };
 
 const ja_modpacks_review_tab_pending = /** @type {(inputs: Modpacks_Review_Tab_PendingInputs) => LocalizedString} */ (i) => {
-	const count__number = registry.number("ja", i?.count, {});return /** @type {LocalizedString} */ (`承認待ち（${count__number}）`)
+	const count__number = registry.number("ja", i?.count, {});return /** @type {LocalizedString} */ (`公開停止（${count__number}）`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Pending ({count__number})" |
+* | "Taken down ({count__number})" |
 *
 * @param {Modpacks_Review_Tab_PendingInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

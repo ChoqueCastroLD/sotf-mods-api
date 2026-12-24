@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_Review_EmptyInputs */
 
 const en_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`No modpacks are waiting.`)
+	return /** @type {LocalizedString} */ (`No modpack is taken down.`)
 };
 
 const es_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`No hay modpacks esperando.`)
+	return /** @type {LocalizedString} */ (`No hay modpacks retirados.`)
 };
 
 const de_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Keine Modpacks warten.`)
+	return /** @type {LocalizedString} */ (`Kein Modpack ist entfernt.`)
 };
 
 const fr_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Aucun modpack en attente.`)
+	return /** @type {LocalizedString} */ (`Aucun modpack n’est retiré.`)
 };
 
 const it_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nessun modpack in attesa.`)
+	return /** @type {LocalizedString} */ (`Nessun modpack rimosso.`)
 };
 
 const nl_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Er wachten geen modpacks.`)
+	return /** @type {LocalizedString} */ (`Er zijn geen modpacks offline gehaald.`)
 };
 
 const pl_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Żaden modpack nie czeka.`)
+	return /** @type {LocalizedString} */ (`Żaden modpack nie jest wycofany.`)
 };
 
 const pt_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nenhum modpack aguardando.`)
+	return /** @type {LocalizedString} */ (`Nenhum modpack retirado.`)
 };
 
 const ru_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Нет модпаков на проверке.`)
+	return /** @type {LocalizedString} */ (`Снятых модпаков нет.`)
 };
 
 const sv_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Inga modpaket väntar.`)
+	return /** @type {LocalizedString} */ (`Inga modpaket är borttagna.`)
 };
 
 const tr_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Bekleyen mod paketi yok.`)
+	return /** @type {LocalizedString} */ (`Kaldırılan mod paketi yok.`)
 };
 
 const zh_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`没有等待审核的整合包。`)
+	return /** @type {LocalizedString} */ (`没有已下架的整合包。`)
 };
 
 const ja_modpacks_review_empty = /** @type {(inputs: Modpacks_Review_EmptyInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`承認待ちの Modパックはありません。`)
+	return /** @type {LocalizedString} */ (`公開停止中の Modパックはありません。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "No modpacks are waiting." |
+* | "No modpack is taken down." |
 *
 * @param {Modpacks_Review_EmptyInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

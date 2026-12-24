@@ -7,7 +7,7 @@
   "builds_blueprint_author": "Upphovsperson i byggfilen: {author}",
   "builds_original_author": "Ursprunglig upphovsperson: {author}",
   "builds_stats_label": "Statistik för bygget",
-  "builds_stat_rating": "{rating} av 5 · {count, plural, one {# recension} other {# recensioner}}",
+  "builds_stat_rating": "{rating} av 5, {count, plural, one {# recension} other {# recensioner}}",
   "builds_stat_pieces": "{count, plural, one {{display} del} other {{display} delar}}",
   "builds_size_badge": "Storlek {size}",
   "builds_size_name": "{size, select, S {Liten} M {Mellan} L {Stor} XL {Enorm} other {{size}}}",

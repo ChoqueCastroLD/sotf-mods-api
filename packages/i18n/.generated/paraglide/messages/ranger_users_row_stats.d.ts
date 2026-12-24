@@ -6,7 +6,7 @@ export type Ranger_Users_Row_StatsInputs = {
 /**
 * | output |
 * | --- |
-* | "Mods: {mods} · Reports against: {reports}" |
+* | "Mods: {mods}, Reports against: {reports}" |
 *
 * @param {Ranger_Users_Row_StatsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

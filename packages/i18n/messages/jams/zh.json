@@ -33,7 +33,7 @@
   "jams_guest_hint": "登录后即可投稿、关注本场 Jam 并投票。",
   "jams_sign_in": "登录",
   "jams_results_title": "结果",
-  "jams_results_summary": "{participants, plural, other {# 位参赛者}} · {voters, plural, other {# 位投票者}}",
+  "jams_results_summary": "{participants, plural, other {# 位参赛者}}、{voters, plural, other {# 位投票者}}",
   "jams_results_method": "评分采用贝叶斯平均。作品至少需要 {min} 票才会进入排名。",
   "jams_about_title": "关于本场 Jam",
   "jams_rules_title": "规则",

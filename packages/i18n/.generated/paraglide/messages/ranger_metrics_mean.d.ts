@@ -5,7 +5,7 @@ export type Ranger_Metrics_MeanInputs = {
 /**
 * | output |
 * | --- |
-* | "Mean review time · {days} d" |
+* | "Mean review time, {days} d" |
 *
 * @param {Ranger_Metrics_MeanInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

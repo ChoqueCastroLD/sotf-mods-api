@@ -49,7 +49,7 @@
   "settings_about_text": "Hoe je verschijnt op je profiel, bij je mods en in je reacties.",
   "settings_about_saved": "Profiel opgeslagen",
   "settings_display_name": "Weergavenaam",
-  "settings_display_name_hint": "In elke taal en met elk teken, 2–32 lang. Je kunt hem altijd wijzigen.",
+  "settings_display_name_hint": "In elke taal en met elk teken, 2 tot 32 lang. Je kunt hem altijd wijzigen.",
   "settings_display_name_length": "Gebruik tussen {min, number} en {max, number} tekens.",
   "settings_handle": "Handle",
   "settings_handle_hint": "Het adres van je profiel. Handles kunnen nog niet worden gewijzigd.",

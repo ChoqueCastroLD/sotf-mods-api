@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Sin sugerencias} one {# sugerencia, usa las flechas} other {# sugerencias, usa las flechas}}",
   "social_editor_preview_loading": "Generando la vista previa…",
   "social_editor_preview_empty": "Aún no hay nada que previsualizar.",
-  "social_editor_hint": "Markdown: **negrita**, *cursiva*, `código`, [enlace](url), ||spoiler||, @menciones · {modifier}+Intro para enviar",
+  "social_editor_hint": "Markdown: **negrita**, *cursiva*, `código`, [enlace](url), ||spoiler||, @menciones, {modifier}+Intro para enviar",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Tu comentario",
   "social_comment_placeholder": "Pregunta, comparte un truco o avisa de un problema…",

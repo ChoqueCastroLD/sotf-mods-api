@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Geen suggesties} one {# suggestie, gebruik de pijltjestoetsen} other {# suggesties, gebruik de pijltjestoetsen}}",
   "social_editor_preview_loading": "Voorbeeld wordt gemaakt…",
   "social_editor_preview_empty": "Nog niets om te tonen.",
-  "social_editor_hint": "Markdown: **vet**, *cursief*, `code`, [link](url), ||spoiler||, @vermeldingen · {modifier}+Enter om te versturen",
+  "social_editor_hint": "Markdown: **vet**, *cursief*, `code`, [link](url), ||spoiler||, @vermeldingen, {modifier}+Enter om te versturen",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Je reactie",
   "social_comment_placeholder": "Stel een vraag, deel een tip of meld een probleem…",

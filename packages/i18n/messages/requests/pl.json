@@ -68,7 +68,7 @@
   "requests_new_description": "Dodaj prośbę o moda do Sons of the Forest i pozwól twórcom ją podjąć.",
   "requests_new_guest_title": "Zaloguj się, aby poprosić o moda",
   "requests_field_title": "Tytuł",
-  "requests_field_title_hint": "{min, number}–{max, number} znaków. Napisz, co ma robić mod.",
+  "requests_field_title_hint": "Od {min, number} do {max, number} znaków. Napisz, co ma robić mod.",
   "requests_field_body": "Szczegóły (opcjonalnie)",
   "requests_body_placeholder": "Co ma robić? Dlaczego jest przydatny? Z jakimi modami ma działać?",
   "requests_submit_create": "Opublikuj prośbę",

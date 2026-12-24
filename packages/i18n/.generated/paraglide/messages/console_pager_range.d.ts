@@ -7,7 +7,7 @@ export type Console_Pager_RangeInputs = {
 /**
 * | output |
 * | --- |
-* | "{from}–{to} of {total}" |
+* | "{from} to {to} of {total}" |
 *
 * @param {Console_Pager_RangeInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

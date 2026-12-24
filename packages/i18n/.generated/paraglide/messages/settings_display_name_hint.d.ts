@@ -3,7 +3,7 @@ export type Settings_Display_Name_HintInputs = {};
 /**
 * | output |
 * | --- |
-* | "Any language and characters, 2–32 long. You can change it any time." |
+* | "Any language and characters, 2 to 32 long. You can change it any time." |
 *
 * @param {Settings_Display_Name_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

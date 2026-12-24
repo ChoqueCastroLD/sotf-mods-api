@@ -41,7 +41,7 @@ export function AccountScreen() {
           <div className="grid gap-0.5">
             <dt className="text-fg-muted">{m.settings_member_since()}</dt>
             <dd className="text-fg">
-              {localDate(me.user.createdAt)} · {m.settings_day_on_island({ day: days })}
+              {localDate(me.user.createdAt)}, {m.settings_day_on_island({ day: days })}
             </dd>
           </div>
         </dl>

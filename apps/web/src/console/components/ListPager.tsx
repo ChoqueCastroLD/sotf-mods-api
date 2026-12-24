@@ -47,6 +47,9 @@ export function ListPager({
   // A selector with a single size is noise: it only appears when there is something to choose.
   const sizes = pageSizes && onPageSize && total > Math.min(...pageSizes) ? pageSizes : null;
 
+  // Everything is on screen already: «1 to 3 of 3» says nothing.
+  if (single && !sizes) return null;
+
   return (
     <div
       className={cn(

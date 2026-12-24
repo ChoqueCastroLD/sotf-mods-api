@@ -22,6 +22,8 @@ import { checkNewPassword, issuesToFieldErrors } from './validation.ts';
 
 export interface ResetPasswordFormProps extends AuthIslandProps {
   locale: Locale;
+  /** Whether the URL carries a token: without one the page starts on «this link does not work». */
+  linked: boolean;
 }
 
 const PASSWORD_ID = 'reset-password';
@@ -37,10 +39,10 @@ export default function ResetPasswordForm({ messages, lang, ...props }: ResetPas
   );
 }
 
-function ResetPasswordBody({ locale }: Omit<ResetPasswordFormProps, keyof AuthIslandProps>) {
+function ResetPasswordBody({ locale, linked }: Omit<ResetPasswordFormProps, keyof AuthIslandProps>) {
   const t = useT();
   // undefined = not read yet (SSR and first client render), null = no usable token.
-  const [token, setToken] = useState<string | null | undefined>(undefined);
+  const [token, setToken] = useState<string | null | undefined>(linked ? undefined : null);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [failure, setFailure] = useState<FormFailure | null>(null);
@@ -95,10 +97,10 @@ function ResetPasswordBody({ locale }: Omit<ResetPasswordFormProps, keyof AuthIs
 
   if (token === null) {
     return (
-      <section className="grid gap-4" data-auth-dead-link>
-        <h2 ref={deadRef} tabIndex={-1} className="font-display-caps text-display-xs text-fg outline-none">
+      <section className="grid gap-4" data-auth-result data-auth-dead-link>
+        <h1 ref={deadRef} tabIndex={-1} className="text-2xl font-bold text-fg md:text-3xl outline-none">
           {t('auth_reset_invalid_heading')}
-        </h2>
+        </h1>
         <p className="text-fg-muted">{t('auth_reset_invalid_text')}</p>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={localizePath('/forgot-password', locale)} size="lg">

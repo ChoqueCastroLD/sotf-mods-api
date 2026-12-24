@@ -8,6 +8,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { type LauncherRange, launcherStatsQuery } from '../../../features/admin/api.ts';
 import { LauncherScreen } from '../../../features/admin/LauncherScreen.tsx';
 import { AdminRouteError } from '../../../features/admin/shared.tsx';
+import { loadBasecampMessages } from '../../../features/basecamp/i18n.ts';
 
 const RANGES: readonly LauncherRange[] = ['7d', '30d', '90d'];
 const VERSION = /^[\w.+-]{1,32}$/;
@@ -23,7 +24,14 @@ export const Route = createFileRoute('/moderation/admin/launcher')({
     ...(typeof search.launcher === 'string' && VERSION.test(search.launcher) ? { launcher: search.launcher } : {}),
   }),
   loaderDeps: ({ search }) => ({ range: search.range ?? '30d', launcher: search.launcher ?? '' }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(launcherStatsQuery(deps.range, deps.launcher)),
+  // The shared charts read their labels from the creator dashboard's messages.
+  loader: async ({ context, deps }) => {
+    const [stats] = await Promise.all([
+      context.queryClient.ensureQueryData(launcherStatsQuery(deps.range, deps.launcher)),
+      loadBasecampMessages(),
+    ]);
+    return stats;
+  },
   errorComponent: AdminRouteError,
   component: LauncherRoute,
 });

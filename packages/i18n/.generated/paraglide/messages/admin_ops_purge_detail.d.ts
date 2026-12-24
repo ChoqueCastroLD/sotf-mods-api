@@ -6,7 +6,7 @@ export type Admin_Ops_Purge_DetailInputs = {
 /**
 * | output |
 * | --- |
-* | "CDN purges waiting: {queued} · failed in the last 24 h: {failed}" |
+* | "CDN purges waiting: {queued}, failed in the last 24 h: {failed}" |
 *
 * @param {Admin_Ops_Purge_DetailInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

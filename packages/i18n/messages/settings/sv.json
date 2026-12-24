@@ -49,7 +49,7 @@
   "settings_about_text": "Hur du visas på din profil, dina moddar och i dina kommentarer.",
   "settings_about_saved": "Profilen sparad",
   "settings_display_name": "Visningsnamn",
-  "settings_display_name_hint": "På vilket språk och med vilka tecken som helst, 2–32 långt. Du kan ändra det när du vill.",
+  "settings_display_name_hint": "På vilket språk och med vilka tecken som helst, 2 till 32 långt. Du kan ändra det när du vill.",
   "settings_display_name_length": "Använd mellan {min, number} och {max, number} tecken.",
   "settings_handle": "Användarnamn",
   "settings_handle_hint": "Adressen till din profil. Den kan inte ändras än.",

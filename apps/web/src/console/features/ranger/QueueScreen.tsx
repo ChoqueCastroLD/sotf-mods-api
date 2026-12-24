@@ -172,7 +172,7 @@ export function QueueScreen({ basePath, lanes, lane, itemId, view }: QueueScreen
           title={title}
           description={single ? laneHint(lane) : m.ranger_queue_description()}
           actions={
-            stream === 'open' ? undefined : (
+            stream !== 'reconnecting' && stream !== 'polling' ? undefined : (
               <span className="inline-flex items-center gap-2 text-xs text-fg-muted">{m.ranger_live_off()}</span>
             )
           }
@@ -413,7 +413,10 @@ function LaneBar({
 /** SLA at a glance for the whole lane (waiting, over the SLA, oldest, average) and the review time. */
 function SlaSummary({ page, loading }: { page: QueuePage | undefined; loading: boolean }) {
   const metrics = useQuery(metricsQuery());
-  if (loading || !page) return null;
+  // Same height while the numbers load, so the list below does not jump.
+  if (loading || !page) {
+    return <div aria-hidden="true" className="h-[8.25rem] border-y border-border md:h-[8.25rem] 2xl:h-[4.75rem]" />;
+  }
   const waiting = page.counts[page.lane] ?? page.total;
   const { overSla, oldestHours, averageHours } = page.stats;
   const tiles: Array<{ label: string; value: string; tone: string }> = [
@@ -429,9 +432,12 @@ function SlaSummary({ page, loading }: { page: QueuePage | undefined; loading: b
   const review = metrics.data ? metricTiles(metrics.data) : [];
   return (
     <div className="grid gap-2">
-      <dl className="flex flex-wrap gap-x-8 gap-y-2 border-y border-border py-3">
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-2 border-y border-border py-3 md:min-h-[8.25rem] md:grid-cols-4 2xl:min-h-0 2xl:grid-cols-8">
         {[...tiles, ...review].map((tile, index) => (
-          <div key={tile.label} className={cn('grid min-w-24 gap-0.5', index >= tiles.length && 'max-md:hidden')}>
+          <div
+            key={tile.label}
+            className={cn('grid min-w-0 content-start gap-0.5', index >= tiles.length && 'max-md:hidden')}
+          >
             <dt className="text-xs text-fg-muted">{tile.label}</dt>
             <dd className={cn('text-lg font-semibold tabular-nums text-fg', tile.tone)}>{tile.value}</dd>
           </div>

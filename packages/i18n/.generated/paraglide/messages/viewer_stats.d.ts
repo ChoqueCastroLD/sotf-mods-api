@@ -8,7 +8,7 @@ export type Viewer_StatsInputs = {
 /**
 * | output |
 * | --- |
-* | "{width} × {depth} × {height} m · {pieces} pieces" |
+* | "{width} × {depth} × {height} m, {pieces} pieces" |
 *
 * @param {Viewer_StatsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

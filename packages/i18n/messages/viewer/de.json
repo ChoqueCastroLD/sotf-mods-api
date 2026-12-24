@@ -1,7 +1,7 @@
 {
   "viewer_heading": "Ansicht von oben",
   "viewer_alt": "Ansicht von oben auf {name}: {pieces} Teile, {width} mal {depth} mal {height} Meter.",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} Teile",
+  "viewer_stats": "{width} × {depth} × {height} m, {pieces} Teile",
   "viewer_explore": "In 3D ansehen",
   "viewer_back": "Zurück zur Vorschau",
   "viewer_loading": "3D-Ansicht wird geladen …",

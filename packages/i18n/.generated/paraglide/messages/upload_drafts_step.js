@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ current: NonNullable<unknown>, total: NonNullable<unknown>, label: NonNullable<unknown> }} Upload_Drafts_StepInputs */
 
 const en_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Step ${i?.current} of ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Step ${i?.current} of ${i?.total}, ${i?.label}`)
 };
 
 const es_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Paso ${i?.current} de ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Paso ${i?.current} de ${i?.total}, ${i?.label}`)
 };
 
 const de_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Schritt ${i?.current} von ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Schritt ${i?.current} von ${i?.total}, ${i?.label}`)
 };
 
 const fr_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Étape ${i?.current} sur ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Étape ${i?.current} sur ${i?.total}, ${i?.label}`)
 };
 
 const it_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Passaggio ${i?.current} di ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Passaggio ${i?.current} di ${i?.total}, ${i?.label}`)
 };
 
 const nl_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Stap ${i?.current} van ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Stap ${i?.current} van ${i?.total}, ${i?.label}`)
 };
 
 const pl_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Krok ${i?.current} z ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Krok ${i?.current} z ${i?.total}, ${i?.label}`)
 };
 
 const pt_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Etapa ${i?.current} de ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Etapa ${i?.current} de ${i?.total}, ${i?.label}`)
 };
 
 const ru_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Шаг ${i?.current} из ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Шаг ${i?.current} из ${i?.total}, ${i?.label}`)
 };
 
 const sv_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Steg ${i?.current} av ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Steg ${i?.current} av ${i?.total}, ${i?.label}`)
 };
 
 const tr_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Adım ${i?.current} / ${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`Adım ${i?.current} / ${i?.total}, ${i?.label}`)
 };
 
 const zh_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`第 ${i?.current}/${i?.total} 步 · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`第 ${i?.current}/${i?.total} 步、${i?.label}`)
 };
 
 const ja_upload_drafts_step = /** @type {(inputs: Upload_Drafts_StepInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`ステップ ${i?.current}/${i?.total} · ${i?.label}`)
+	return /** @type {LocalizedString} */ (`ステップ ${i?.current}/${i?.total}、${i?.label}`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Step {current} of {total} · {label}" |
+* | "Step {current} of {total}, {label}" |
 *
 * @param {Upload_Drafts_StepInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

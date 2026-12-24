@@ -1,12 +1,12 @@
 ---
 title: How to install Sons of the Forest mods
-seoTitle: "How to install Sons of the Forest mods (2026): RedLoader guide"
-description: Install RedLoader with RedManager, drop mods in the Mods folder and check them in game. Step-by-step guide with fixes for antivirus warnings and broken patches.
-tldr: Install RedLoader, the mod loader, with RedManager (or by hand), put each mod in the Mods folder inside your game directory and launch the game. RedManager can install any mod from SOTF Mods in one click. It takes about three minutes, and the guide below covers every step and the usual problems.
+seoTitle: "How to install Sons of the Forest mods (2026): step by step"
+description: Install SotF Mods Launcher and get mods from inside the game, or set up RedLoader by hand. Step by step, with fixes for antivirus warnings and broken patches.
+tldr: Download SotF Mods Launcher, run the installer and press Play in Steam. The launcher opens before the game and installs any mod or modpack from this site together with the mods it needs. RedLoader, the mod loader, is already included. You can also set everything up by hand; the guide covers both ways and the usual problems.
 anchors: [check, redloader, mods, verify, antivirus, bepinex, update, dedicated, troubleshooting, oneclick]
 nav:
   check: Check your game
-  redloader: Install RedLoader
+  redloader: Install the launcher
   mods: Add mods
   verify: Verify in game
   antivirus: Antivirus warnings
@@ -14,7 +14,7 @@ nav:
   update: Update and uninstall
   dedicated: Dedicated servers
   troubleshooting: Troubleshooting
-  oneclick: One-click installer
+  oneclick: Older installers
 faq:
   - q: Do I need to own the game on Steam?
     a: Yes. Mods for Sons of the Forest run on the PC version of the game. RedLoader patches the game files in your Steam installation, so you need the game installed from Steam on Windows (or on Linux and Steam Deck through Proton).
@@ -23,7 +23,7 @@ faq:
   - q: Will mods break my save?
     a: Most mods don't touch your save. Mods that add items, buildings or world changes may leave traces if you remove them mid-save; the mod page says whether a mod is safe to remove. Back up your save folder before trying big mods.
   - q: Why does nothing happen after I install a mod?
-    a: Usually RedLoader is not installed or not up to date, the mod was extracted into the wrong folder, a required library is missing, or the mod was made for BepInEx. Follow the checks in the troubleshooting section, starting with the RedLoader console.
+    a: Usually the launcher or RedLoader is not installed, the mod was extracted into the wrong folder, a required library is missing, or the mod was made for BepInEx. Follow the checks in the troubleshooting section, starting with the RedLoader console.
   - q: Where are my game files?
     a: In Steam, right-click Sons of the Forest, choose Manage and then Browse local files. The folder that opens contains SonsOfTheForest.exe; RedLoader and your mods go there.
   - q: Do mods work after a game update?
@@ -32,39 +32,37 @@ faq:
 
 # Check your game
 
-Mods work with the **PC version of Sons of the Forest on Steam** (Windows, or Linux and Steam Deck through Proton). Update the game in Steam before you start: RedLoader and most mods follow the latest patch.
+Mods work with the **PC version of Sons of the Forest on Steam** (Windows, or Linux and Steam Deck through Proton). Update the game in Steam before you start: the launcher and most mods follow the latest patch.
 
-Find your game folder: in Steam, right-click **Sons of the Forest** → **Manage** → **Browse local files**. The folder that opens contains `SonsOfTheForest.exe`. Usually it is:
+Find your game folder: in Steam, right-click **Sons of the Forest**, then choose **Manage** and **Browse local files**. The folder that opens contains `SonsOfTheForest.exe`. Usually it is:
 
 `C:\Program Files (x86)\Steam\steamapps\common\Sons Of The Forest`
 
 > [!TIP]
 > Just had a game update? Check the mod page, its comments and reviews to see whether the mod already works on the new version.
 
-# Install RedLoader
+# Install the launcher
 
-RedLoader is the mod loader made for Sons of the Forest. Every mod on SOTF Mods needs it. There are two ways to install it.
+Every mod on SOTF Mods needs RedLoader, the mod loader made for Sons of the Forest. SotF Mods Launcher already includes it, so the launcher is the only thing you install.
 
-## Option A: RedManager (recommended)
+## Option A: SotF Mods Launcher (recommended)
 
-RedManager is the free mod manager for RedLoader, made by the same developer. It installs RedLoader for you and can install any mod from SOTF Mods, with its dependencies, in one click.
+1. Download the installer from the [launcher page](/launcher).
+2. Run `SotF-Mods-Launcher-Setup.exe`. It finds the game in any Steam library, installs Visual C++ if it is missing and downloads the launcher.
+3. Press **Play** in Steam. The launcher opens before the game. The first start takes a few minutes while RedLoader prepares the game; after that the menu appears in about a second.
 
-1. Download the latest RedManager from its [official releases page](https://github.com/ToniMacaroni/RedManager/releases).
-2. Run it. It finds your game folder automatically (or lets you pick it).
-3. Click **Install RedLoader** and wait until it finishes.
-
-## Option B: manual installation
+## Option B: RedLoader by hand
 
 1. Download the latest `RedLoader.zip` from the [official RedLoader releases](https://github.com/ToniMacaroni/RedLoader/releases).
 2. Extract everything into your game folder, next to `SonsOfTheForest.exe`.
 3. Launch the game once. RedLoader opens a console window and creates its folders: `_RedLoader`, `Mods` and `Libs`.
 
 > [!WARNING]
-> Only download RedLoader and RedManager from their official GitHub pages. Copies on other sites may be outdated or tampered with.
+> Only download the launcher from this site or its GitHub page, and RedLoader from its official GitHub page. Copies on other sites may be outdated or tampered with.
 
 # Add mods
 
-**With RedManager:** search for the mod, click **Install**, and RedManager downloads it and its required libraries into the right folders.
+**With the launcher:** open **MODS**, find the mod and install it. The mods it needs are installed with it. On this site, the install button of a mod or modpack opens it straight in the launcher.
 
 **By hand:**
 
@@ -78,7 +76,7 @@ RedManager is the free mod manager for RedLoader, made by the same developer. It
 
 # Verify in game
 
-1. Launch the game from Steam as usual. The RedLoader console opens next to the game and lists every mod it loads; errors appear in red.
+1. Launch the game from Steam as usual. In the launcher, check that the mod is installed and turned on in your profile. With RedLoader by hand, its console opens next to the game and lists every mod it loads; errors appear in red.
 2. On the title screen, press **F1** to open the RedLoader panel and check that your mods are listed. Mods with settings show them there.
 3. Start or load a game and try the mod.
 
@@ -86,11 +84,11 @@ If a mod is missing from the list, go to [Troubleshooting](#troubleshooting).
 
 # Antivirus warnings (false positives)
 
-Some antivirus tools and Windows SmartScreen flag RedLoader, RedManager or a mod. Mod loaders inject code into the game, which is what heuristics look for, so warnings are common even for clean files.
+Some antivirus tools and Windows SmartScreen flag the launcher, RedLoader or a mod. Mod loaders inject code into the game, which is what heuristics look for, so warnings are common even for clean files.
 
 Before you trust a file:
 
-- **Download only from the official source**: the mod page on SOTF Mods, or the official GitHub releases of RedLoader and RedManager.
+- **Download only from the official source**: the mod page on SOTF Mods, or the official GitHub releases of the launcher and RedLoader.
 - **Compare the checksum.** Each version on SOTF Mods lists the file's SHA-256. On Windows, run `Get-FileHash .\file.zip` in PowerShell (or `certutil -hashfile file.zip SHA256`) and compare the result.
 - **Check the scan.** Every published version is scanned with VirusTotal; the report is linked on the version page. You can also upload the file to [VirusTotal](https://www.virustotal.com) yourself.
 
@@ -105,13 +103,13 @@ SOTF Mods lists mods for **RedLoader**. Mods made for BepInEx (common on other s
 
 # Update and uninstall
 
-**Update a mod:** RedManager shows available updates. By hand, download the new version and overwrite the old files. Read the changelog first: some updates need a new library or a fresh config.
+**Update a mod:** the launcher shows the updates of your mods and installs them. By hand, download the new version and overwrite the old files. Read the changelog first: some updates need a new library or a fresh config.
 
-**Update RedLoader:** use RedManager, or extract the new release over the old one. After a game patch, if the game no longer starts, wait for a new RedLoader release.
+**Update the launcher or RedLoader:** the launcher updates itself. By hand, extract the new release over the old one. After a game patch, if the game no longer starts, wait for a new RedLoader release.
 
-**Remove a mod:** delete its `.dll` and its folder from `Mods`. Check the mod page first: some mods are not safe to remove mid-save.
+**Remove a mod:** remove it in the launcher, or delete its `.dll` and its folder from `Mods`. Check the mod page first: some mods are not safe to remove mid-save.
 
-**Remove RedLoader completely:** delete `_RedLoader`, `Mods` and `Libs` and the other files the RedLoader zip added next to `SonsOfTheForest.exe`, then in Steam use **Properties → Installed files → Verify integrity of game files**.
+**Remove RedLoader completely:** delete `_RedLoader`, `Mods` and `Libs` and the other files the RedLoader zip added next to `SonsOfTheForest.exe`, then in Steam open **Properties**, then **Installed files**, and choose **Verify integrity of game files**.
 
 # Dedicated servers
 
@@ -127,7 +125,7 @@ Many game-server hosts offer RedLoader as a one-click option in their panel. If 
 
 ## Nothing happens: no console, no mods
 
-RedLoader is not running. Make sure its files are next to `SonsOfTheForest.exe` (not in a subfolder), that you launched the game from Steam, and that your antivirus didn't quarantine them. Reinstall RedLoader if in doubt.
+The launcher or RedLoader is not running. Make sure their files are next to `SonsOfTheForest.exe` (not in a subfolder), that you launched the game from Steam, and that your antivirus didn't quarantine them. Run the installer again if in doubt.
 
 ## The game crashes or closes on start
 
@@ -139,18 +137,18 @@ The mod is probably in the wrong folder, missing a required library, or made for
 
 ## Windows protected your PC
 
-SmartScreen warns about programs it hasn't seen often. If you downloaded RedManager from its official page, click **More info → Run anyway**. See [Antivirus warnings](#antivirus).
+SmartScreen warns about programs it hasn't seen often. If you downloaded the installer from the [launcher page](/launcher), click **More info** and then **Run anyway**. See [Antivirus warnings](#antivirus).
 
-## RedManager can't find the game
+## The installer can't find the game
 
-Set the game folder by hand in RedManager's settings: the folder that contains `SonsOfTheForest.exe`.
+Install by hand: the [launcher page](/launcher) has a zip that you extract into the folder with `SonsOfTheForest.exe`.
 
 ## Players can't join or things desync in multiplayer
 
-Everyone must run the same mods and versions, unless a mod says only the host needs it. Compare your mod lists and update to the same versions.
+Joining a server from the launcher installs the exact mod versions that server runs. Without it, everyone must run the same mods and versions, unless a mod says only the host needs it. Compare your mod lists and update to the same versions.
 
-# The one-click installer is retired
+# Older installers and managers
 
-The old **SOTF Mods One-Click** installer (`sotfmodsoneclick-setup`) no longer works with the site and is no longer offered. If you installed it, uninstall it from **Windows Settings → Apps**.
+The old **SOTF Mods One-Click** installer (`sotfmodsoneclick-setup`) no longer works with the site. If you installed it, uninstall it from **Windows Settings**, in **Apps**.
 
-Use [RedManager](https://github.com/ToniMacaroni/RedManager/releases) instead: it installs RedLoader and any mod from SOTF Mods, with its dependencies, in one click.
+[SotF Mods Launcher](/launcher) replaces it and SotF Mods Manager. The mods you already have become the launcher's Default profile. [RedManager](https://github.com/ToniMacaroni/RedManager/releases), the mod manager by the developer of RedLoader, still works if you prefer it.

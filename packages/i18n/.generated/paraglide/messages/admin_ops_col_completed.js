@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Admin_Ops_Col_CompletedInputs */
 
 const en_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Done · 1 h`)
+	return /** @type {LocalizedString} */ (`Done, 1 h`)
 };
 
 const es_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Hechas · 1 h`)
+	return /** @type {LocalizedString} */ (`Hechas, 1 h`)
 };
 
 const de_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Erledigt · 1 h`)
+	return /** @type {LocalizedString} */ (`Erledigt, 1 h`)
 };
 
 const fr_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Terminées · 1 h`)
+	return /** @type {LocalizedString} */ (`Terminées, 1 h`)
 };
 
 const it_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Completati · 1 h`)
+	return /** @type {LocalizedString} */ (`Completati, 1 h`)
 };
 
 const nl_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Klaar · 1 u`)
+	return /** @type {LocalizedString} */ (`Klaar, 1 u`)
 };
 
 const pl_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Zakończone · 1 h`)
+	return /** @type {LocalizedString} */ (`Zakończone, 1 h`)
 };
 
 const pt_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Concluídas · 1 h`)
+	return /** @type {LocalizedString} */ (`Concluídas, 1 h`)
 };
 
 const ru_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Готово · 1 ч`)
+	return /** @type {LocalizedString} */ (`Готово, 1 ч`)
 };
 
 const sv_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Klara · 1 h`)
+	return /** @type {LocalizedString} */ (`Klara, 1 h`)
 };
 
 const tr_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Biten · 1 sa`)
+	return /** @type {LocalizedString} */ (`Biten, 1 sa`)
 };
 
 const zh_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`完成 · 1 小时`)
+	return /** @type {LocalizedString} */ (`完成、1 小时`)
 };
 
 const ja_admin_ops_col_completed = /** @type {(inputs: Admin_Ops_Col_CompletedInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`完了 · 1 時間`)
+	return /** @type {LocalizedString} */ (`完了、1 時間`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Done · 1 h" |
+* | "Done, 1 h" |
 *
 * @param {Admin_Ops_Col_CompletedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

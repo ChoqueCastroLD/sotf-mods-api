@@ -34,7 +34,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   ghost: 'text-fg hover:bg-fg/8',
   outline: 'border border-border-strong text-fg hover:border-fg-subtle hover:bg-fg/6',
   danger:
-    'bg-danger text-danger-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.35)] hover:bg-[color-mix(in_oklab,var(--color-danger),var(--color-fg)_14%)]',
+    // Quieter than the red primary button on purpose: the two sit side by side in moderation.
+    'border border-danger/50 bg-danger-soft text-danger hover:border-danger hover:bg-[color-mix(in_oklab,var(--color-danger-soft),var(--color-danger)_14%)]',
   link: 'h-auto rounded-xs px-0 text-link underline decoration-1 underline-offset-3 hover:decoration-2 active:scale-100 active:brightness-100',
   icon: 'text-fg hover:bg-fg/8',
 };

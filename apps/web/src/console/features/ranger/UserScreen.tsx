@@ -60,7 +60,7 @@ export function UserScreen({ userId }: { userId: number }) {
     <div className="grid gap-6">
       <Link
         to="/moderation/users"
-        className="inline-flex items-center gap-1 justify-self-start text-sm text-fg-muted hover:text-link"
+        className="inline-flex items-center gap-1 justify-self-start text-sm text-fg-muted hover:text-link max-md:hidden"
       >
         <Icon icon={ArrowLeft} size={16} className="rtl:rotate-180" />
         {m.ranger_users_title()}
@@ -101,7 +101,7 @@ export function UserScreen({ userId }: { userId: number }) {
             {m.ranger_user_account()}
           </h2>
           <p className="text-sm text-fg">
-            @{user.user.handle} · {user.email}{' '}
+            @{user.user.handle}, {user.email}{' '}
             <Badge variant={user.emailVerified ? 'success' : 'warning'} size="sm">
               {user.emailVerified ? m.ranger_user_email_verified() : m.ranger_user_email_unverified()}
             </Badge>
@@ -144,7 +144,7 @@ export function UserScreen({ userId }: { userId: number }) {
       </section>
 
       <section aria-labelledby="ranger-user-actions" className="grid gap-4">
-        <h2 id="ranger-user-actions" className="font-display text-lg text-fg">
+        <h2 id="ranger-user-actions" className="text-base font-semibold text-fg">
           {m.ranger_user_actions()}
         </h2>
         {!canAct ? (
@@ -187,7 +187,7 @@ export function UserScreen({ userId }: { userId: number }) {
       </section>
 
       <section aria-labelledby="ranger-user-sanctions" className="grid gap-3">
-        <h2 id="ranger-user-sanctions" className="font-display text-lg text-fg">
+        <h2 id="ranger-user-sanctions" className="text-base font-semibold text-fg">
           {m.ranger_user_sanctions()}
         </h2>
         {user.sanctions.length === 0 ? (
@@ -223,7 +223,7 @@ export function UserScreen({ userId }: { userId: number }) {
           if (!open) setRevoking(null);
         }}
         title={m.ranger_sanction_revoke_title()}
-        description={revoking ? `${sanctionLabel(revoking.kind)} · ${revoking.reason}` : ''}
+        description={revoking ? `${sanctionLabel(revoking.kind)}, ${revoking.reason}` : ''}
         confirmLabel={m.ranger_sanction_revoke()}
         onConfirm={async () => {
           if (!revoking) return;
@@ -340,7 +340,7 @@ function SanctionRow({
           {m.ranger_sanction_since({ date: dateTime(sanction.startsAt) })}
           {sanction.createdBy ? (
             <>
-              {' · '}
+              {', '}
               <UserChip user={sanction.createdBy} size={20} />
             </>
           ) : null}

@@ -335,7 +335,7 @@ export const ForkKitBody = dto(
 export const KitApprovalBody = dto(
   'KitApprovalBody',
   z.strictObject({ approved: z.boolean().describe('true publishes the modpack, false sends it back to pending') }),
-  { description: 'Approve or unapprove a modpack (moderators).', examples: [{ approved: true }] },
+  { description: 'Take a modpack down or publish it again (moderators).', examples: [{ approved: true }] },
 );
 
 export const ResolveProfileBody = dto(
@@ -542,7 +542,7 @@ export const kitsEndpoints = {
     owner: 'WP-42',
     method: 'GET',
     path: `${base}/review`,
-    summary: 'Modpacks waiting for approval (moderators)',
+    summary: 'Modpacks taken down by a moderator (moderators)',
     auth: 'moderator',
     query: PageQuery,
     response: KitCardPageDTO,
@@ -554,7 +554,7 @@ export const kitsEndpoints = {
     owner: 'WP-42',
     method: 'GET',
     path: `${base}/review/:id`,
-    summary: 'A modpack as a moderator reviews it (pending ones included)',
+    summary: 'A modpack as a moderator reviews it (taken-down ones included)',
     auth: 'moderator',
     params: z.object({ id: IdParam }),
     response: KitDTO,
@@ -566,7 +566,7 @@ export const kitsEndpoints = {
     owner: 'WP-42',
     method: 'POST',
     path: `${base}/:id/approval`,
-    summary: 'Approve or unapprove a modpack (moderators)',
+    summary: 'Take a modpack down or publish it again (moderators)',
     auth: 'moderator',
     params: z.object({ id: IdParam }),
     body: KitApprovalBody,

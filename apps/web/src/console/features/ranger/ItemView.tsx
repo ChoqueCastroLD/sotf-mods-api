@@ -446,7 +446,7 @@ function ItemDetail({
             </Badge>
             <span className="min-w-0 flex-1 text-fg-muted">
               {item.escalation.by ? m.ranger_escalated_by({ name: item.escalation.by.displayName }) : null}
-              {item.escalation.by ? ' · ' : null}
+              {item.escalation.by ? ', ' : null}
               {dateTime(item.escalation.at)}
               {item.escalation.note ? (
                 <span className="mt-1 block whitespace-pre-wrap break-words text-fg">{item.escalation.note}</span>

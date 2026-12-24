@@ -150,13 +150,13 @@ export function modMarkdown(
   lines.push('## Install', '');
   if (isBuild) {
     lines.push(
-      `1. Install ${LOADER_NAME} and the BuildShare mod (RedManager can install both).`,
+      `1. Install ${LOADER_NAME} and the BuildShare mod (SotF Mods Launcher can install both).`,
       '2. Download the build from the link below.',
       '3. Import it from the BuildShare menu in game.',
     );
   } else {
     lines.push(
-      `1. Install ${LOADER_NAME}, the Sons of the Forest mod loader (RedManager can do it for you).`,
+      `1. Install ${LOADER_NAME}, the Sons of the Forest mod loader (SotF Mods Launcher includes it).`,
       ...(required.length > 0 ? ['2. Install the required dependencies listed below.'] : []),
       `${required.length > 0 ? 3 : 2}. Download the mod and put it in the \`_RedLoader/Mods\` folder inside the game directory.`,
       `${required.length > 0 ? 4 : 3}. Launch the game and press F1 to confirm it loaded.`,

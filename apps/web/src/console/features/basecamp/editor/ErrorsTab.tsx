@@ -3,11 +3,13 @@
  * (latest version, last 14 days), most players first, with the part of the log that names the mod.
  * Anonymous: no names, no ids, nothing else from the player's log.
  */
+
 import { EmptyState } from '@sotf/ui/empty-state';
 import { Icon } from '@sotf/ui/icons';
 import { Skeleton } from '@sotf/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
+import { CodeBlock } from '../../../components/CodeBlock.tsx';
 import { modErrorsQuery } from '../api.ts';
 import { number } from '../format.ts';
 import { bt } from '../i18n.ts';
@@ -46,16 +48,16 @@ export function ErrorsTab({ modId }: { modId: number }) {
               <p className="font-mono text-sm break-words text-fg">{error.message}</p>
               <p className="mt-1.5 text-xs text-fg-muted tabular-nums">
                 {bt('basecamp_errors_counts', { players: error.players, reports: error.reports })}
-                {error.crashes > 0 ? ` · ${bt('basecamp_errors_crashes', { count: error.crashes })}` : ''}
+                {error.crashes > 0 ? `, ${bt('basecamp_errors_crashes', { count: error.crashes })}` : ''}
               </p>
               {error.stack ? (
                 <details className="mt-3">
                   <summary className="cursor-pointer text-sm font-medium text-link">
                     {bt('basecamp_errors_stack')}
                   </summary>
-                  <pre className="mt-2 max-h-96 overflow-auto rounded-md bg-sunken p-3 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-fg">
+                  <CodeBlock className="mt-2 max-h-96 overflow-auto rounded-md bg-sunken p-3 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-fg">
                     {error.stack}
-                  </pre>
+                  </CodeBlock>
                 </details>
               ) : null}
             </li>

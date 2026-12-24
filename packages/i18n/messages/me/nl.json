@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Volgend",
   "me_backpack_description": "De mods die je volgt, met hun laatste updates.",
-  "me_backpack_summary": "{count, plural, one {# gevolgde mod} other {# gevolgde mods}} · {updates, plural, =0 {alles is bijgewerkt} one {# update beschikbaar} other {# updates beschikbaar}}",
+  "me_backpack_summary": "{count, plural, one {# gevolgde mod} other {# gevolgde mods}}, {updates, plural, =0 {alles is bijgewerkt} one {# update beschikbaar} other {# updates beschikbaar}}",
   "me_backpack_empty_title": "Je volgt geen mods",
   "me_backpack_empty_text": "Tik op ♥ bij een mod om hem te volgen en meldingen over updates te krijgen.",
   "me_backpack_list_label": "Gevolgde mods",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Mods bekijken",
   "me_downloads_title": "Mijn downloads",
   "me_downloads_description": "Elke mod die je ingelogd hebt gedownload, met de updates die je mist.",
-  "me_downloads_summary": "{count, plural, one {# mod gedownload} other {# mods gedownload}} · {updates, plural, =0 {alles is bijgewerkt} one {# update beschikbaar} other {# updates beschikbaar}}",
+  "me_downloads_summary": "{count, plural, one {# mod gedownload} other {# mods gedownload}}, {updates, plural, =0 {alles is bijgewerkt} one {# update beschikbaar} other {# updates beschikbaar}}",
   "me_downloads_keep_history": "Downloadgeschiedenis bijhouden",
   "me_downloads_history_on": "Downloadgeschiedenis ingeschakeld",
   "me_downloads_history_off": "Downloadgeschiedenis uitgeschakeld",

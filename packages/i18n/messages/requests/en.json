@@ -68,7 +68,7 @@
   "requests_new_description": "Post a request for a Sons of the Forest mod and let creators pick it up.",
   "requests_new_guest_title": "Log in to ask for a mod",
   "requests_field_title": "Title",
-  "requests_field_title_hint": "{min, number}–{max, number} characters. Say what the mod should do.",
+  "requests_field_title_hint": "{min, number} to {max, number} characters. Say what the mod should do.",
   "requests_field_body": "Details (optional)",
   "requests_body_placeholder": "What should it do? Why is it useful? Any mods it should work with?",
   "requests_submit_create": "Post request",

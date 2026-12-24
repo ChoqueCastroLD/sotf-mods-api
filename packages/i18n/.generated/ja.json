@@ -324,8 +324,8 @@
   ],
   "admin_no_matches": "このフィルターに一致するものはありません",
   "admin_ops_col_active": "実行中",
-  "admin_ops_col_completed": "完了 · 1 時間",
-  "admin_ops_col_failed": "失敗 · 24 時間",
+  "admin_ops_col_completed": "完了、1 時間",
+  "admin_ops_col_failed": "失敗、24 時間",
   "admin_ops_col_oldest": "最長待機",
   "admin_ops_col_queue": "キュー",
   "admin_ops_col_queued": "待機",
@@ -361,14 +361,14 @@
   "admin_ops_dl_title": "失敗したジョブ",
   "admin_ops_dl_unknown": "不明なキュー",
   "admin_ops_dl_unknown_hint": "これらのジョブのキューが見つからないため、破棄のみ可能です。",
-  "admin_ops_downloads_day": "ダウンロード · 直近 24 時間",
-  "admin_ops_downloads_hour": "ダウンロード · 直近 1 時間",
+  "admin_ops_downloads_day": "ダウンロード、直近 24 時間",
+  "admin_ops_downloads_hour": "ダウンロード、直近 1 時間",
   "admin_ops_filter_queues": "キューを絞り込む",
   "admin_ops_logs_note": "404・410・5xx の応答率は保存されません。API のログで確認してください(docs/operations/monitoring.md)。",
   "admin_ops_purge": "最後の CDN パージ",
-  "admin_ops_purge_detail": "待機中のパージ: {queued} · 直近 24 時間の失敗: {failed}",
+  "admin_ops_purge_detail": "待機中のパージ: {queued}、直近 24 時間の失敗: {failed}",
   "admin_ops_purge_never": "なし",
-  "admin_ops_queues_description": "直近 24 時間にジョブがあったキュー(多い順)。待機: {queued} · 実行中: {active} · 24 時間の失敗: {failed}",
+  "admin_ops_queues_description": "直近 24 時間にジョブがあったキュー(多い順)。待機: {queued}、実行中: {active}、24 時間の失敗: {failed}",
   "admin_ops_queues_empty": "直近 24 時間に実行されたジョブはありません。",
   "admin_ops_queues_title": "ジョブキュー",
   "admin_ops_refresh": "更新",
@@ -381,7 +381,7 @@
   "admin_ops_title": "運用",
   "admin_ops_updated": "更新: {time}",
   "admin_panel_error_title": "このパネルを読み込めませんでした",
-  "admin_period": "{start} – {end}",
+  "admin_period": "{start} から {end}",
   "admin_range_days": [
     {
       "declarations": [
@@ -513,7 +513,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{total} 行中 {visible__number} 行を表示 · {selected} 行選択中"
+        "": "{total} 行中 {visible__number} 行を表示、{selected} 行選択中"
       }
     }
   ],
@@ -622,7 +622,7 @@
   "admin_rum_description": "実際の訪問者の Core Web Vitals：ページテンプレートごとの 75 パーセンタイル。",
   "admin_rum_empty_text": "訪問者のブラウザーが閲覧中に計測値を送ります。明日また確認してください。",
   "admin_rum_empty_title": "まだフィールドデータがありません",
-  "admin_rum_legend": "緑：良好 · 琥珀色：要改善 · 赤：不良（Core Web Vitals のしきい値）。「少数」：サンプルが {samples} 未満のため、慎重に判断してください。",
+  "admin_rum_legend": "緑：良好、琥珀色：要改善、赤：不良（Core Web Vitals のしきい値）。「少数」：サンプルが {samples} 未満のため、慎重に判断してください。",
   "admin_rum_low_samples": "少数",
   "admin_rum_no_rows": "この国・地域のデータはありません。",
   "admin_rum_poor_summary": "p75 が不良：{list}",
@@ -638,7 +638,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{templates__number} テンプレート · {samples} サンプル"
+        "": "{templates__number} テンプレート、{samples} サンプル"
       }
     }
   ],
@@ -883,7 +883,7 @@
       }
     }
   ],
-  "admin_traffic_summary": "メンバーがビューの {members} · 訪問者あたり {perVisitor} ページ · マネージャーの「ダウンロード」クリック {clicks} 回",
+  "admin_traffic_summary": "メンバーがビューの {members}、訪問者あたり {perVisitor} ページ、マネージャーの「ダウンロード」クリック {clicks} 回",
   "admin_traffic_title": "トラフィック",
   "admin_traffic_top_mods": "人気 Mod",
   "admin_traffic_top_pages": "人気ページ",
@@ -1249,7 +1249,6 @@
   "basecamp_editor_pending_title": "モデレーションで審査中",
   "basecamp_editor_quality": "ページの品質",
   "basecamp_editor_quality_ok": "不足はありません：ギャラリー、詳しい説明、ソースコード、プラットフォーム、タグ、ライセンス。",
-  "basecamp_editor_readout": "ページを編集",
   "basecamp_editor_rejected_reason": "理由：{reason}",
   "basecamp_editor_rejected_text": "モデレーターから修正の依頼がありました。ページを直して「状態」タブから再提出してください。",
   "basecamp_editor_rejected_title": "修正依頼",
@@ -1267,7 +1266,7 @@
   "basecamp_empty_text": "最初の MOD や建築を公開すると、ダウンロード、レビュー、コメントをここで確認できます。",
   "basecamp_empty_title": "まだ何もありません",
   "basecamp_errors_clean": "この MOD のエラーはありません。お見事です。",
-  "basecamp_errors_counts": "プレイヤー：{players} · レポート：{reports}",
+  "basecamp_errors_counts": "プレイヤー：{players}、レポート：{reports}",
   "basecamp_errors_crashes": "ゲーム終了：{count}",
   "basecamp_errors_failed": "エラーを読み込めませんでした。少し後でもう一度お試しください。",
   "basecamp_errors_intro": "最新版、過去 {days} 日間、SotF Mods Launcher のデータです。データは匿名です。あなたの MOD に干渉する別の MOD が原因の場合もあります。",
@@ -1334,10 +1333,10 @@
   "basecamp_kpi_delta_down": "前の期間より {percent} 減少",
   "basecamp_kpi_delta_flat": "前の期間から変化なし",
   "basecamp_kpi_delta_up": "前の期間より {percent} 増加",
-  "basecamp_kpi_downloads_30d": "ダウンロード · 30 日間",
-  "basecamp_kpi_downloads_7d": "ダウンロード · 7 日間",
+  "basecamp_kpi_downloads_30d": "ダウンロード、30 日間",
+  "basecamp_kpi_downloads_7d": "ダウンロード、7 日間",
   "basecamp_kpi_downloads_today": "本日のダウンロード",
-  "basecamp_kpi_field_reports": "フィールドレポート · 動作",
+  "basecamp_kpi_field_reports": "フィールドレポート、動作",
   "basecamp_kpi_followers": "フォロワー",
   "basecamp_kpi_pending": "審査待ち",
   "basecamp_kpi_pending_detail": [
@@ -1370,7 +1369,7 @@
       }
     }
   ],
-  "basecamp_kpi_views_7d": "閲覧 · 7 日間",
+  "basecamp_kpi_views_7d": "閲覧、7 日間",
   "basecamp_kpi_yesterday": "昨日：{count}",
   "basecamp_kpis_label": "主な数値",
   "basecamp_latest_only_hint": "プレイヤーは最新バージョンのみダウンロードできます。古いバージョンは変更履歴とともに表示されたままですが、ダウンロードリンクは使えなくなります。古いバージョンに戻ってほしくない不具合がある場合に使ってください。",
@@ -1426,7 +1425,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{display} 件のダウンロード · {name}"
+        "": "{display} 件のダウンロード、{name}"
       }
     }
   ],
@@ -1476,7 +1475,7 @@
   "basecamp_mods_category_label": "カテゴリ",
   "basecamp_mods_clear_filters": "フィルターをクリア",
   "basecamp_mods_col_actions": "操作",
-  "basecamp_mods_col_downloads": "ダウンロード · 7 日",
+  "basecamp_mods_col_downloads": "ダウンロード、7 日",
   "basecamp_mods_col_mod": "MOD",
   "basecamp_mods_col_rating": "評価",
   "basecamp_mods_col_reports": "返信待ち",
@@ -1649,7 +1648,7 @@
   "basecamp_versions_filter_all": "すべての状態",
   "basecamp_versions_intro": "これまでにリリースしたすべてのバージョン（審査中を含む）。バージョンを取り下げるとプレイヤーに警告が表示されます。リンクは警告付きで引き続き使えます。",
   "basecamp_versions_latest": "最新",
-  "basecamp_versions_meta": "{date} · {downloads} ダウンロード · {size}",
+  "basecamp_versions_meta": "{date}、{downloads} ダウンロード、{size}",
   "basecamp_versions_no_match": "このフィルターに一致するバージョンはありません。",
   "basecamp_versions_rejected_reason": "不承認：{reason}",
   "basecamp_versions_scan_detections": "{total} エンジン中 {positives} 件",
@@ -1867,7 +1866,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "5 点中 {rating} · レビュー {count__number} 件"
+        "": "5 点中 {rating}、レビュー {count__number} 件"
       }
     }
   ],
@@ -2257,7 +2256,7 @@
   "console_pager_of": "{page} / {pages} ページ",
   "console_pager_page_size": "1 ページあたりの件数",
   "console_pager_per_page": "{count} 件/ページ",
-  "console_pager_range": "{total} 件中 {from}–{to} 件",
+  "console_pager_range": "{total} 件中 {from} から {to} 件",
   "console_pull_refreshing": "更新中…",
   "console_redirecting": "ログインページに移動しています…",
   "console_session_expired": "セッションが終了しました。続けるにはもう一度ログインしてください。",
@@ -2297,7 +2296,6 @@
   "console_update_reload": "再読み込み",
   "console_update_title": "新しいバージョンがあります",
   "content_about_disclaimer_title": "非公式のファンコミュニティ",
-  "content_about_eyebrow": "概要",
   "content_about_links_title": "リンク",
   "content_binding_note": "この翻訳は参考用です。英語版と異なる場合は英語版が優先されます。",
   "content_create_ai_copied": "プロンプトをコピーしました",
@@ -2305,7 +2303,6 @@
   "content_create_ai_copy_failed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
   "content_create_ai_text": "このプロンプトをChatGPT、Claude、Cursorなどのコーディングアシスタントに貼り付けてください。AIがこのガイドのMarkdown版と詳細なリファレンスを読み、同じルールに従って作業します。",
   "content_create_ai_title": "AIアシスタントと一緒に作る",
-  "content_create_eyebrow": "Mod制作ガイド",
   "content_create_link_md": "Markdown版ガイド",
   "content_create_link_skill": "GitHubのエージェント用スキル",
   "content_create_nav": "作成",
@@ -2339,7 +2336,6 @@
   "content_dev_endpoints_title": "公開読み取りエンドポイント",
   "content_dev_errors_text": "エラーの code フィールドは次のいずれかです。各問題の type URI はここの該当行を指します。",
   "content_dev_errors_title": "エラーコード",
-  "content_dev_eyebrow": "開発者向け",
   "content_dev_legacy_deprecated": "凍結・非推奨",
   "content_dev_legacy_deprecated_text": "これらのルートは {date} まで応答し、その後廃止されます。レスポンスには次のヘッダーが付きます：",
   "content_dev_legacy_deviations": "旧動作との意図的な違い",
@@ -2379,7 +2375,6 @@
   "content_fallback_binding": "法的文書は英語版が優先されます。",
   "content_fallback_link": "{original}のページを開く",
   "content_fallback_text": "このページはまだ{language}に対応していないため、{original}の原文を表示しています。",
-  "content_install_eyebrow": "導入ガイド",
   "content_install_faq_nav": "よくある質問",
   "content_install_faq_title": "よくある質問",
   "content_install_get_redmanager": "SotF Mods Launcher を入手",
@@ -2403,8 +2398,7 @@
     }
   ],
   "content_install_tldr": "要点",
-  "content_install_verified": "ゲーム {game} · RedLoader {loader} で確認済み",
-  "content_legal_eyebrow": "法的情報",
+  "content_install_verified": "ゲーム {game}、RedLoader {loader} で確認済み",
   "content_legal_other": "その他の法的ページ",
   "content_md_alert_caution": "注意",
   "content_md_alert_important": "重要",
@@ -3351,7 +3345,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{total__number} 件中 {from__number}–{to__number} 件"
+        "": "{total__number} 件中 {from__number} から {to__number} 件"
       }
     }
   ],
@@ -3760,7 +3754,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "参加者 {participants__number} 人 · 投票者 {voters__number} 人"
+        "": "参加者 {participants__number} 人、投票者 {voters__number} 人"
       }
     }
   ],
@@ -4114,8 +4108,8 @@
         "updates__exact"
       ],
       "match": {
-        "updates__exact=0": "フォロー中のMOD {count__number} 個 · すべて最新",
-        "updates__exact=*": "フォロー中のMOD {count__number} 個 · アップデート {updates__number} 件"
+        "updates__exact=0": "フォロー中のMOD {count__number} 個、すべて最新",
+        "updates__exact=*": "フォロー中のMOD {count__number} 個、アップデート {updates__number} 件"
       }
     }
   ],
@@ -4155,8 +4149,8 @@
         "updates__exact"
       ],
       "match": {
-        "updates__exact=0": "{count__number} 個のMODをダウンロード · すべて最新",
-        "updates__exact=*": "{count__number} 個のMODをダウンロード · アップデート {updates__number} 件"
+        "updates__exact=0": "{count__number} 個のMODをダウンロード、すべて最新",
+        "updates__exact=*": "{count__number} 個のMODをダウンロード、アップデート {updates__number} 件"
       }
     }
   ],
@@ -4345,7 +4339,7 @@
   "mod_install_launcher_needs": "SotF Mods Launcher が必要です",
   "mod_install_manager_tip": "SotF Mods Launcher が Mod とその依存関係のインストールと更新を行います。",
   "mod_install_multiplayer": "マルチプレイ：{role}。",
-  "mod_install_other_loader": "このMODは {loader} 用です。説明の手順に従ってインストールしてください。RedManager ではインストールできません。",
+  "mod_install_other_loader": "このMODは {loader} 用です。説明の手順に従ってインストールしてください。SotF Mods Launcher ではインストールできません。",
   "mod_install_redloader_not_bepinex": "この MOD には BepInEx ではなく RedLoader が必要です。BepInEx 向けの MOD や解説は Sons of the Forest には使えません。",
   "mod_install_step_dependencies_title": "先に前提 MOD を導入する",
   "mod_install_step_download": "{name} をダウンロード",
@@ -4954,7 +4948,7 @@
   "modpacks_note_placeholder": "プレイヤー向けメモ（任意）：この Mod の使い方や設定方法",
   "modpacks_open_in_manager": "SotF Mods Launcher で開く",
   "modpacks_optional": "任意",
-  "modpacks_pending_hint": "この Modパックはモデレーターの確認後にサイトに表示されます。",
+  "modpacks_pending_hint": "モデレーターがこの Modパックをサイトから取り下げました。表示できるのはあなただけです。",
   "modpacks_range": [
     {
       "declarations": [
@@ -4967,23 +4961,21 @@
       ],
       "selectors": [],
       "match": {
-        "": "{total__number} 件中 {from__number}–{to__number} 件"
+        "": "{total__number} 件中 {from__number} から {to__number} 件"
       }
     }
   ],
   "modpacks_remove_mod": "{name} を削除",
   "modpacks_retry": "再試行",
-  "modpacks_review_approve": "承認",
-  "modpacks_review_approved": "{name} を承認しました",
-  "modpacks_review_description": "認証クリエイターではないメンバーの Modパックは、モデレーターが承認するまでここで待機します。",
-  "modpacks_review_empty": "承認待ちの Modパックはありません。",
-  "modpacks_review_failed": "承認状態を変更できませんでした",
+  "modpacks_review_approve": "再公開",
+  "modpacks_review_approved": "{name} を再公開しました",
+  "modpacks_review_description": "Modパックは作成されるとすぐに公開されます。ルールに違反するものは取り下げてください。",
+  "modpacks_review_empty": "公開停止中の Modパックはありません。",
+  "modpacks_review_failed": "Modパックを更新できませんでした",
   "modpacks_review_hide": "Mod を隠す",
   "modpacks_review_load_failed": "Modパックを読み込めませんでした。",
   "modpacks_review_loading": "読み込み中…",
-  "modpacks_review_pending_title": "承認待ち",
   "modpacks_review_published_empty": "公開中の Modパックはありません。",
-  "modpacks_review_published_title": "公開中の Modパック",
   "modpacks_review_show": "Mod を表示",
   "modpacks_review_tab_pending": [
     {
@@ -4993,14 +4985,14 @@
       ],
       "selectors": [],
       "match": {
-        "": "承認待ち（{count__number}）"
+        "": "公開停止（{count__number}）"
       }
     }
   ],
   "modpacks_review_tab_published": "公開中",
   "modpacks_review_title": "Modパック",
-  "modpacks_review_unapprove": "承認を取り消す",
-  "modpacks_review_unapproved": "{name} を承認待ちに戻しました",
+  "modpacks_review_unapprove": "取り下げる",
+  "modpacks_review_unapproved": "{name} を取り下げました",
   "modpacks_save": "保存",
   "modpacks_save_failed": "Modパックを保存できませんでした",
   "modpacks_saved": "Modパックを保存しました",
@@ -5016,7 +5008,6 @@
       }
     }
   ],
-  "modpacks_saved_pending": "Modパックを保存しました。公開前にモデレーターが確認します。",
   "modpacks_search_empty": "一致する承認済み Mod はありません。",
   "modpacks_search_label": "Modパックを検索",
   "modpacks_search_placeholder": "Modパックを検索",
@@ -5025,7 +5016,7 @@
   "modpacks_sort_updated": "最近更新",
   "modpacks_stat_downloads": "ダウンロード",
   "modpacks_stat_updated": "更新日",
-  "modpacks_status_pending": "承認待ち",
+  "modpacks_status_pending": "公開停止",
   "modpacks_status_published": "公開中",
   "modpacks_title": "Modパック",
   "modpacks_unavailable": "利用不可",
@@ -5434,8 +5425,8 @@
   "ranger_manifest_identical": "マニフェストに変更はありません。",
   "ranger_media_alt": "画像 {index}",
   "ranger_media_none": "画像はありません。",
-  "ranger_metrics_mean": "平均審査時間 · {days} 日",
-  "ranger_metrics_median": "審査時間の中央値 · {days} 日",
+  "ranger_metrics_mean": "平均審査時間、{days} 日",
+  "ranger_metrics_median": "審査時間の中央値、{days} 日",
   "ranger_metrics_open_over_sla": "{hours} 時間超のキュー",
   "ranger_metrics_within_sla": "{hours} 時間以内に判断",
   "ranger_more_actions": "その他の操作",
@@ -5447,7 +5438,7 @@
   "ranger_open_reports": "すべての報告",
   "ranger_page_n": "{page} ページ目",
   "ranger_page_of": "{total} ページ中 {page} ページ目",
-  "ranger_page_range": "{total} 件中 {from}–{to} 件",
+  "ranger_page_range": "{total} 件中 {from} から {to} 件",
   "ranger_page_size": "表示件数",
   "ranger_page_size_option": "{count} 件ずつ",
   "ranger_pagination": "ページ",
@@ -5584,10 +5575,10 @@
   "ranger_shortcut_previous": "前の項目",
   "ranger_shortcut_select": "開いている項目を選択または選択解除",
   "ranger_sla_average": "平均待ち時間",
-  "ranger_sla_due": "{time} · 期限間近",
+  "ranger_sla_due": "{time}、期限間近",
   "ranger_sla_oldest": "最長",
   "ranger_sla_over": "{hours} 時間超過",
-  "ranger_sla_overdue": "{time} · 期限超過",
+  "ranger_sla_overdue": "{time}、期限超過",
   "ranger_sla_waiting": "このキューで待機中",
   "ranger_sort": "並べ替え",
   "ranger_sort_newest": "新しい順",
@@ -5718,7 +5709,7 @@
   "ranger_users_filter_status_all": "すべての状態",
   "ranger_users_filter_verified": "認証済みクリエイター",
   "ranger_users_filter_verified_all": "認証の有無を問わない",
-  "ranger_users_row_stats": "MOD：{mods} · 被報告：{reports}",
+  "ranger_users_row_stats": "MOD：{mods}、被報告：{reports}",
   "ranger_users_search_label": "ユーザーを検索",
   "ranger_users_search_placeholder": "ハンドル、名前、メールアドレス",
   "ranger_users_search_submit": "検索",
@@ -6654,7 +6645,6 @@
   "shell_footer_github_backend": "プロジェクトのバックエンドに貢献する",
   "shell_footer_github_frontend": "プロジェクトのフロントエンドに貢献する",
   "shell_footer_legal": "法的情報",
-  "shell_footer_partners": "パートナー",
   "shell_footer_redloader": "RedLoader の使い方に関する公式Wiki",
   "shell_footer_related": "関連サイト",
   "shell_footer_since": "2023年3月から高品質なMODを提供",
@@ -6667,6 +6657,7 @@
   "shell_more_install_guide": "インストールガイド",
   "shell_nav_account": "アカウント",
   "shell_nav_dashboard": "ダッシュボード",
+  "shell_nav_explore": "探す",
   "shell_nav_login": "ログイン",
   "shell_nav_logout": "ログアウト",
   "shell_nav_menu": "メニュー",
@@ -6962,7 +6953,7 @@
   "social_editor_bold": "太字",
   "social_editor_code": "コード",
   "social_editor_counter": "{count} / {max}",
-  "social_editor_hint": "Markdown：**太字**、*斜体*、`コード`、[リンク](url)、||ネタバレ||、@メンション · {modifier}+Enter で送信",
+  "social_editor_hint": "Markdown：**太字**、*斜体*、`コード`、[リンク](url)、||ネタバレ||、@メンション、{modifier}+Enter で送信",
   "social_editor_italic": "斜体",
   "social_editor_link": "リンク",
   "social_editor_link_text": "リンクテキスト",
@@ -7238,7 +7229,7 @@
   "ui_domain_comment_badge_ranger": "モデレーター",
   "ui_domain_comment_bug": "不具合報告",
   "ui_domain_comment_bug_fixed_in": "v{version} で修正済み",
-  "ui_domain_comment_bug_on": "不具合報告 · v{version}",
+  "ui_domain_comment_bug_on": "不具合報告、v{version}",
   "ui_domain_comment_deleted": "このコメントは削除されました。",
   "ui_domain_comment_image": "コメントに添付された画像",
   "ui_domain_comment_pending": "モデレーターの確認待ちです。",
@@ -7264,7 +7255,7 @@
   "ui_domain_download_done_label": "ダウンロード済み",
   "ui_domain_download_other_versions": "ほかのバージョン",
   "ui_domain_download_version": "v{version} をダウンロード",
-  "ui_domain_download_version_size": "v{version} をダウンロード · {size}",
+  "ui_domain_download_version_size": "v{version} をダウンロード、{size}",
   "ui_domain_downloads_count": [
     {
       "declarations": [
@@ -7515,7 +7506,7 @@
   "upload_cover_description": "カードやページ上部に16:9で切り抜いて表示されます。",
   "upload_cover_drop": "ここにカバー画像をドロップ",
   "upload_cover_failed": "カバーをアップロードできませんでした。",
-  "upload_cover_hint": "PNG、JPEG、WebP、AVIF、GIF · 最大 10 MB · 1280 × 720 以上がおすすめ",
+  "upload_cover_hint": "PNG、JPEG、WebP、AVIF、GIF、最大 10 MB、1280 × 720 以上がおすすめ",
   "upload_cover_label": "カバー",
   "upload_cover_preview_alt": "カバーのプレビュー",
   "upload_cover_remove": "カバーを削除",
@@ -7524,7 +7515,7 @@
   "upload_crop_confirm": "この範囲を使う",
   "upload_crop_description": "枠をドラッグするか、選択して矢印キーで動かします。＋と－でサイズを変えられます。",
   "upload_crop_frame": "切り抜き枠",
-  "upload_crop_keyboard": "矢印で移動 · Shiftで速く · ＋と－でサイズ変更",
+  "upload_crop_keyboard": "矢印で移動、Shiftで速く、＋と－でサイズ変更",
   "upload_crop_output": "出力 {width} × {height}",
   "upload_crop_position": "左 {x} px、上 {y} px",
   "upload_crop_size": "枠のサイズ",
@@ -7599,13 +7590,13 @@
   "upload_drafts_ready": "送信できます",
   "upload_drafts_resume": "再開",
   "upload_drafts_start": "公開を始める",
-  "upload_drafts_step": "ステップ {current}/{total} · {label}",
+  "upload_drafts_step": "ステップ {current}/{total}、{label}",
   "upload_drafts_title": "下書き",
   "upload_drafts_untitled": "無題の下書き",
   "upload_drafts_untitled_version": "新しいバージョン",
   "upload_drafts_updated": "{when}に編集",
   "upload_drop_button": "ファイルを選択",
-  "upload_drop_hint": "{type} · 最大 {max}",
+  "upload_drop_hint": "{type}、最大 {max}",
   "upload_drop_replace": "差し替えるには別のファイルをドロップ",
   "upload_drop_title_build": "ここに建築の .json をドロップ",
   "upload_drop_title_free": "MODファイルをここにドロップ",
@@ -7707,7 +7698,7 @@
   "upload_gallery_description": "スクリーンショットは最大10枚。ドラッグで並べ替え、スクリーンリーダー向けに説明を付けましょう。",
   "upload_gallery_drop": "ここにスクリーンショットをドロップ",
   "upload_gallery_full": "ギャラリーがいっぱいです（{max} 枚）。",
-  "upload_gallery_hint": "複数同時に可 · PNG、JPEG、WebP、AVIF、GIF · 1枚 10 MB まで · 最大 {max} 枚",
+  "upload_gallery_hint": "複数同時に可、PNG、JPEG、WebP、AVIF、GIF、1枚 10 MB まで、最大 {max} 枚",
   "upload_gallery_image": "スクリーンショット {n}",
   "upload_gallery_label": "ギャラリー",
   "upload_gallery_move_after": "画像 {n} を後ろへ",
@@ -7761,7 +7752,7 @@
   "upload_game_hint": "このMODはどのゲーム用ですか？",
   "upload_game_label": "ゲーム",
   "upload_hint_not_redloader": "このファイルには RedLoader のマニフェストがありません。別のローダー用や The Forest 用なら上で選び直してください。同じファイルをもう一度チェックします。",
-  "upload_hint_redloader_text": "zip に RedLoader の manifest.json があります。Sons of the Forest + RedLoader のMODは RedManager でインストールでき、名前とバージョンはマニフェストから取得されます。",
+  "upload_hint_redloader_text": "zip に RedLoader の manifest.json があります。Sons of the Forest + RedLoader のMODは SotF Mods Launcher でインストールでき、名前とバージョンはマニフェストから取得されます。",
   "upload_hint_redloader_title": "RedLoader 用のMODのようです",
   "upload_image_no_preview": "アップロード済み（処理後にページでプレビューできます）",
   "upload_image_reading": "画像を読み込み中…",
@@ -7969,7 +7960,7 @@
   "upload_progress_direct": "ストレージに直接送信しています。接続が切れても再開できます。",
   "upload_progress_finishing": "仕上げ中…",
   "upload_progress_label": "アップロードの進行状況",
-  "upload_progress_value": "{percent} · {loaded} / {total}",
+  "upload_progress_value": "{percent}、{loaded} / {total}",
   "upload_quality_description": "300文字以上の説明",
   "upload_quality_gallery": "ギャラリー画像3枚以上",
   "upload_quality_hint": "充実したページはMOD一覧で上位に表示され、ダウンロードも増えます。",
@@ -8099,6 +8090,6 @@
   "viewer_no_webgl": "お使いのブラウザでは 3D ビューを表示できないため、上からの表示のままです。",
   "viewer_pending": "プレビューを生成中です。1 分ほどしてからもう一度ご覧ください。",
   "viewer_sampled": "{total} 個中 {shown} 個のパーツを表示しています。",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} 個のパーツ",
+  "viewer_stats": "{width} × {depth} × {height} m、{pieces} 個のパーツ",
   "viewer_unavailable": "この建築のプレビューはありません。"
 }

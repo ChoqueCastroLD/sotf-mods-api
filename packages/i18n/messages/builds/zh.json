@@ -7,7 +7,7 @@
   "builds_blueprint_author": "文件中的作者：{author}",
   "builds_original_author": "原作者：{author}",
   "builds_stats_label": "建筑数据",
-  "builds_stat_rating": "{rating} / 5 · {count, plural, other {# 条评价}}",
+  "builds_stat_rating": "{rating} / 5、{count, plural, other {# 条评价}}",
   "builds_stat_pieces": "{count, plural, other {{display} 个部件}}",
   "builds_size_badge": "尺寸 {size}",
   "builds_size_name": "{size, select, S {小型} M {中型} L {大型} XL {超大型} other {{size}}}",

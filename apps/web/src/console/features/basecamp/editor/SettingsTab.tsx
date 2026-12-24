@@ -235,7 +235,7 @@ export function SettingsTab({ studio }: { studio: StudioMod }) {
   return (
     <div className="flex flex-col gap-5">
       <section className="grid gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="bc-status-title">
-        <h2 id="bc-status-title" className="readout text-fg">
+        <h2 id="bc-status-title" className="text-base font-semibold text-fg">
           {bt('basecamp_settings_status')}
         </h2>
         <p className="flex flex-wrap items-center gap-2">
@@ -251,7 +251,7 @@ export function SettingsTab({ studio }: { studio: StudioMod }) {
       </section>
 
       <section className="grid gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="bc-actions-title">
-        <h2 id="bc-actions-title" className="readout text-fg">
+        <h2 id="bc-actions-title" className="text-base font-semibold text-fg">
           {bt('basecamp_settings_actions')}
         </h2>
         {studio.allowedTransitions.length === 0 ? (

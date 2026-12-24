@@ -7,8 +7,8 @@ export type Basecamp_Live_DownloadsInputs = {
 /**
 * | count__plural | output |
 * | --- | --- |
-* | "one" | "{display} download · {name}" |
-* | * | "{display} downloads · {name}" |
+* | "one" | "{display} download, {name}" |
+* | * | "{display} downloads, {name}" |
 *
 * @param {Basecamp_Live_DownloadsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

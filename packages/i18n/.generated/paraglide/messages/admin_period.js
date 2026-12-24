@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ start: NonNullable<unknown>, end: NonNullable<unknown> }} Admin_PeriodInputs */
 
 const en_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} to ${i?.end}`)
 };
 
 const es_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} a ${i?.end}`)
 };
 
 const de_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} bis ${i?.end}`)
 };
 
 const fr_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} à ${i?.end}`)
 };
 
 const it_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} a ${i?.end}`)
 };
 
 const nl_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} tot ${i?.end}`)
 };
 
 const pl_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} do ${i?.end}`)
 };
 
 const pt_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} a ${i?.end}`)
 };
 
 const ru_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`с ${i?.start} по ${i?.end}`)
 };
 
 const sv_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} till ${i?.end}`)
 };
 
 const tr_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} ile ${i?.end}`)
 };
 
 const zh_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} 至 ${i?.end}`)
 };
 
 const ja_admin_period = /** @type {(inputs: Admin_PeriodInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.start} – ${i?.end}`)
+	return /** @type {LocalizedString} */ (`${i?.start} から ${i?.end}`)
 };
 
 /**
 * | output |
 * | --- |
-* | "{start} – {end}" |
+* | "{start} to {end}" |
 *
 * @param {Admin_PeriodInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -3,7 +3,7 @@ export type Basecamp_Mods_Col_DownloadsInputs = {};
 /**
 * | output |
 * | --- |
-* | "Downloads · 7 d" |
+* | "Downloads, 7 d" |
 *
 * @param {Basecamp_Mods_Col_DownloadsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -236,7 +236,7 @@ const searchPlaceholder = searchLabel;
             <div data-explore-intercept="">
               <NoResults
                 title={state.q ? m.explore_noresults_query_title({ query: state.q }) : filtered ? m.explore_empty_title() : (emptyTitle ?? m.explore_empty_title())}
-                text={filtered ? m.explore_empty_text() : (emptyText ?? m.explore_empty_unfiltered_text())}
+                text={state.unapproved ? m.explore_catalog_empty_unapproved() : filtered ? m.explore_empty_text() : (emptyText ?? m.explore_empty_unfiltered_text())}
                 tip={filtered ? m.explore_search_empty_hint() : undefined}
                 clear={filtered ? { label: m.explore_clear_all(), href: model.clearHref } : null}
                 browse={categoryLinks.length > 0 ? { heading: m.explore_search_browse(), links: categoryLinks } : null}

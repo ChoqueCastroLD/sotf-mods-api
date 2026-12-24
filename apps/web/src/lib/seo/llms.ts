@@ -58,7 +58,11 @@ export function llmsTxt(input: {
     '',
     '## Guides',
     '',
-    link('How to install Sons of the Forest mods', url('/install'), 'RedLoader and RedManager, step by step'),
+    link(
+      'How to install Sons of the Forest mods',
+      url('/install'),
+      'SotF Mods Launcher or RedLoader by hand, step by step',
+    ),
     link(
       'Making Sons of the Forest mods',
       url('/create'),

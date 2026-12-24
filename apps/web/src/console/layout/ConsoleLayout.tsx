@@ -8,9 +8,9 @@
 import { Banner } from '@sotf/ui/banner';
 import { Motif } from '@sotf/ui/motif';
 import { SkipLink } from '@sotf/ui/skip-link';
-import { Outlet, useMatches, useRouterState } from '@tanstack/react-router';
+import { Outlet, useMatches, useRouter, useRouterState } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
-import { type CSSProperties, lazy, Suspense, useEffect, useState } from 'react';
+import { type CSSProperties, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Fab } from '../components/Fab.tsx';
 import { PullToRefresh } from '../components/PullToRefresh.tsx';
 import { applyDisplayPreferences } from '../features/settings/display.ts';
@@ -53,6 +53,14 @@ function useStaticTitle(pathname: string): (() => string) | undefined {
   // The title can be read before the route's loader has fetched its messages (it would show the
   // message key): read it again once the navigation settles.
   const status = useRouterState({ select: (state) => state.status });
+  // The saved language can arrive after the first load: the loaders fetch their messages again.
+  const router = useRouter();
+  const loadedLocale = useRef(locale);
+  useEffect(() => {
+    if (loadedLocale.current === locale) return;
+    loadedLocale.current = locale;
+    void router.invalidate();
+  }, [locale, router]);
   useEffect(() => {
     applyStaticTitle(title?.());
   }, [title, pathname, locale, status]);

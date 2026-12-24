@@ -3,7 +3,7 @@ export type Admin_Tpl_Key_HintInputs = {};
 /**
 * | output |
 * | --- |
-* | "2–60 lowercase letters, digits or underscores." |
+* | "2 to 60 lowercase letters, digits or underscores." |
 *
 * @param {Admin_Tpl_Key_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

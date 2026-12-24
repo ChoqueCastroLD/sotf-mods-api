@@ -33,7 +33,7 @@
   "jams_guest_hint": "Log in om in te zenden, deze jam te volgen en te stemmen.",
   "jams_sign_in": "Inloggen",
   "jams_results_title": "Resultaten",
-  "jams_results_summary": "{participants, plural, one {# deelnemer} other {# deelnemers}} · {voters, plural, one {# stemmer} other {# stemmers}}",
+  "jams_results_summary": "{participants, plural, one {# deelnemer} other {# deelnemers}}, {voters, plural, one {# stemmer} other {# stemmers}}",
   "jams_results_method": "Scores zijn bayesiaanse gemiddelden. Een inzending heeft minstens {min} stemmen nodig om te worden gerangschikt.",
   "jams_about_title": "Over deze jam",
   "jams_rules_title": "Regels",

@@ -7,7 +7,7 @@ export type Upload_Drafts_StepInputs = {
 /**
 * | output |
 * | --- |
-* | "Step {current} of {total} · {label}" |
+* | "Step {current} of {total}, {label}" |
 *
 * @param {Upload_Drafts_StepInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

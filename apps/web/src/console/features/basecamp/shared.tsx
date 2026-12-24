@@ -160,7 +160,7 @@ export function RangeSwitch({
             data-range={range}
             tabIndex={checked ? 0 : -1}
             className={cn(
-              'inline-flex h-10 min-w-11 flex-1 items-center justify-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium tabular-nums transition-colors md:h-8 md:flex-none md:rounded-sm md:text-xs',
+              'inline-flex h-11 min-w-11 flex-auto items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs font-medium tabular-nums transition-colors md:h-8 md:flex-none md:rounded-sm md:px-2.5',
               'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus',
               checked ? 'bg-surface text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
             )}

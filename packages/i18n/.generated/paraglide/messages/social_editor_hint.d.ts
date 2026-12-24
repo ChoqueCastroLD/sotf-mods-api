@@ -5,7 +5,7 @@ export type Social_Editor_HintInputs = {
 /**
 * | output |
 * | --- |
-* | "Markdown: **bold**, *italic*, `code`, [link](url), \|\|spoiler\|\|, @mentions · {modifier}+Enter to send" |
+* | "Markdown: **bold**, *italic*, `code`, [link](url), \|\|spoiler\|\|, @mentions, {modifier}+Enter to send" |
 *
 * @param {Social_Editor_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

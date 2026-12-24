@@ -29,7 +29,6 @@
   "shell_nav_menu": "菜单",
   "shell_nav_search": "搜索",
   "shell_search_placeholder": "搜索模组、建筑、用户",
-  "shell_footer_partners": "合作伙伴",
   "shell_footer_related": "相关网站",
   "shell_footer_github_backend": "贡献至项目的后端",
   "shell_footer_github_frontend": "贡献至项目的前端",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "上传模组",
   "shell_cmdk_go_upload_build": "上传建筑",
   "shell_cmdk_go_login": "登录",
-  "shell_nav_more": "更多"
+  "shell_nav_more": "更多",
+  "shell_nav_explore": "浏览"
 }

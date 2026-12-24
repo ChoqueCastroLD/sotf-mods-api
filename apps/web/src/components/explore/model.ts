@@ -272,23 +272,26 @@ export function buildExploreModel(input: {
       if (tag.count > 0 && !tagSlugs.includes(tag.slug)) tagSlugs.push(tag.slug);
     }
   }
-  const tagChipList: FilterChipOption[] = tagSlugs.map((slug) => {
-    const included = state.tag.includes(slug);
-    const excluded = state.excludeTag.includes(slug);
-    const without = state.tag.filter((value) => value !== slug);
-    const withoutExcluded = state.excludeTag.filter((value) => value !== slug);
-    const count = facets ? (bucketCount(tagBuckets, slug) ?? 0) : null;
-    return {
-      value: slug,
-      label: taxonomy.tagName(slug),
-      ...(count !== null ? { count } : {}),
-      state: included ? 'include' : excluded ? 'exclude' : 'off',
-      href: included ? hrefOf({ tag: without }) : hrefOf({ tag: [...without, slug], excludeTag: withoutExcluded }),
-      excludeHref: excluded
-        ? hrefOf({ excludeTag: withoutExcluded })
-        : hrefOf({ tag: without, excludeTag: [...withoutExcluded, slug] }),
-    } satisfies FilterChipOption;
-  });
+  const tagChipList: FilterChipOption[] = tagSlugs
+    .map((slug) => {
+      const included = state.tag.includes(slug);
+      const excluded = state.excludeTag.includes(slug);
+      const without = state.tag.filter((value) => value !== slug);
+      const withoutExcluded = state.excludeTag.filter((value) => value !== slug);
+      const count = facets ? (bucketCount(tagBuckets, slug) ?? 0) : null;
+      return {
+        value: slug,
+        label: taxonomy.tagName(slug),
+        ...(count !== null ? { count } : {}),
+        state: included ? 'include' : excluded ? 'exclude' : 'off',
+        href: included ? hrefOf({ tag: without }) : hrefOf({ tag: [...without, slug], excludeTag: withoutExcluded }),
+        excludeHref: excluded
+          ? hrefOf({ excludeTag: withoutExcluded })
+          : hrefOf({ tag: without, excludeTag: [...withoutExcluded, slug] }),
+      } satisfies FilterChipOption;
+    })
+    // A tag with no results is noise, unless it is selected right now.
+    .filter((chip) => chip.state !== 'off' || chip.count !== 0);
   const pinned = state.tag.length + state.excludeTag.length;
   const visible = Math.max(VISIBLE_TAGS, pinned);
 

@@ -3,7 +3,7 @@ export type Modpacks_Status_PendingInputs = {};
 /**
 * | output |
 * | --- |
-* | "Pending approval" |
+* | "Taken down" |
 *
 * @param {Modpacks_Status_PendingInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

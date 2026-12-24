@@ -68,7 +68,7 @@
   "requests_new_description": "Publique um pedido de mod para Sons of the Forest e deixe os criadores assumirem.",
   "requests_new_guest_title": "Entre para pedir um mod",
   "requests_field_title": "Título",
-  "requests_field_title_hint": "{min, number}–{max, number} caracteres. Diga o que o mod deve fazer.",
+  "requests_field_title_hint": "De {min, number} a {max, number} caracteres. Diga o que o mod deve fazer.",
   "requests_field_body": "Detalhes (opcional)",
   "requests_body_placeholder": "O que deve fazer? Por que é útil? Com quais mods deve funcionar?",
   "requests_submit_create": "Publicar pedido",

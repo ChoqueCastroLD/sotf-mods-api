@@ -33,7 +33,7 @@
   "jams_guest_hint": "Entre para participar, seguir este jam e votar.",
   "jams_sign_in": "Entrar",
   "jams_results_title": "Resultados",
-  "jams_results_summary": "{participants, plural, one {# participante} other {# participantes}} · {voters, plural, one {# votante} other {# votantes}}",
+  "jams_results_summary": "{participants, plural, one {# participante} other {# participantes}}, {voters, plural, one {# votante} other {# votantes}}",
   "jams_results_method": "As notas são médias bayesianas. Uma inscrição precisa de pelo menos {min} votos para entrar na classificação.",
   "jams_about_title": "Sobre este jam",
   "jams_rules_title": "Regras",

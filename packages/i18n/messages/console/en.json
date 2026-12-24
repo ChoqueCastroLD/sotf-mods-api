@@ -70,7 +70,7 @@
   "console_pull_refreshing": "Refreshing…",
   "console_tab_basecamp": "Dashboard",
   "console_language_failed": "Could not change the language",
-  "console_pager_range": "{from}–{to} of {total}",
+  "console_pager_range": "{from} to {to} of {total}",
   "console_pager_page_size": "Items per page",
   "console_pager_per_page": "{count} per page",
   "console_pager_of": "Page {page} of {pages}",

@@ -3,7 +3,7 @@ export type Modpacks_Review_UnapproveInputs = {};
 /**
 * | output |
 * | --- |
-* | "Unapprove" |
+* | "Take down" |
 *
 * @param {Modpacks_Review_UnapproveInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

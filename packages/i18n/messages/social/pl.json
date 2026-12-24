@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Brak podpowiedzi} one {# podpowiedź, użyj strzałek} few {# podpowiedzi, użyj strzałek} many {# podpowiedzi, użyj strzałek} other {# podpowiedzi, użyj strzałek}}",
   "social_editor_preview_loading": "Tworzenie podglądu…",
   "social_editor_preview_empty": "Na razie nie ma czego podglądać.",
-  "social_editor_hint": "Markdown: **pogrubienie**, *kursywa*, `kod`, [link](url), ||spoiler||, @wzmianki · {modifier}+Enter, aby wysłać",
+  "social_editor_hint": "Markdown: **pogrubienie**, *kursywa*, `kod`, [link](url), ||spoiler||, @wzmianki, {modifier}+Enter, aby wysłać",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Twój komentarz",
   "social_comment_placeholder": "Zadaj pytanie, podziel się wskazówką lub zgłoś problem…",

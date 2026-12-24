@@ -29,7 +29,6 @@
   "shell_nav_menu": "メニュー",
   "shell_nav_search": "検索",
   "shell_search_placeholder": "MOD、建築、ユーザーを検索",
-  "shell_footer_partners": "パートナー",
   "shell_footer_related": "関連サイト",
   "shell_footer_github_backend": "プロジェクトのバックエンドに貢献する",
   "shell_footer_github_frontend": "プロジェクトのフロントエンドに貢献する",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "MODをアップロード",
   "shell_cmdk_go_upload_build": "建築をアップロード",
   "shell_cmdk_go_login": "ログイン",
-  "shell_nav_more": "その他"
+  "shell_nav_more": "その他",
+  "shell_nav_explore": "探す"
 }

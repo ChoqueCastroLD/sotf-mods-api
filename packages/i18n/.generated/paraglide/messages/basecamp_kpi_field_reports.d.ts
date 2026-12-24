@@ -3,7 +3,7 @@ export type Basecamp_Kpi_Field_ReportsInputs = {};
 /**
 * | output |
 * | --- |
-* | "Field reports · works" |
+* | "Field reports, works" |
 *
 * @param {Basecamp_Kpi_Field_ReportsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

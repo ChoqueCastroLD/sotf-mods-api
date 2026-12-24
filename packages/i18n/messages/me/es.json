@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Siguiendo",
   "me_backpack_description": "Los mods que sigues, con sus últimas actualizaciones.",
-  "me_backpack_summary": "{count, plural, one {# mod seguido} other {# mods seguidos}} · {updates, plural, =0 {todo al día} one {# actualización disponible} other {# actualizaciones disponibles}}",
+  "me_backpack_summary": "{count, plural, one {# mod seguido} other {# mods seguidos}}, {updates, plural, =0 {todo al día} one {# actualización disponible} other {# actualizaciones disponibles}}",
   "me_backpack_empty_title": "No sigues ningún mod",
   "me_backpack_empty_text": "Pulsa ♥ en un mod para seguirlo y recibir notificaciones de sus actualizaciones.",
   "me_backpack_list_label": "Mods seguidos",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Explorar mods",
   "me_downloads_title": "Mis descargas",
   "me_downloads_description": "Todos los mods que has descargado con la sesión iniciada, con las actualizaciones que te faltan.",
-  "me_downloads_summary": "{count, plural, one {# mod descargado} other {# mods descargados}} · {updates, plural, =0 {todo al día} one {# actualización disponible} other {# actualizaciones disponibles}}",
+  "me_downloads_summary": "{count, plural, one {# mod descargado} other {# mods descargados}}, {updates, plural, =0 {todo al día} one {# actualización disponible} other {# actualizaciones disponibles}}",
   "me_downloads_keep_history": "Guardar el historial de descargas",
   "me_downloads_history_on": "Historial de descargas activado",
   "me_downloads_history_off": "Historial de descargas desactivado",

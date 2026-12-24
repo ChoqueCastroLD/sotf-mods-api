@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ version: NonNullable<unknown> }} Ui_Domain_Comment_Bug_OnInputs */
 
 const en_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Bug report · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Bug report, v${i?.version}`)
 };
 
 const es_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Reporte de bug · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Reporte de bug, v${i?.version}`)
 };
 
 const de_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Fehlerbericht · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Fehlerbericht, v${i?.version}`)
 };
 
 const fr_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Rapport de bug · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Rapport de bug, v${i?.version}`)
 };
 
 const it_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Segnalazione di bug · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Segnalazione di bug, v${i?.version}`)
 };
 
 const nl_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Bugmelding · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Bugmelding, v${i?.version}`)
 };
 
 const pl_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Zgłoszenie błędu · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Zgłoszenie błędu, v${i?.version}`)
 };
 
 const pt_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Relato de bug · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Relato de bug, v${i?.version}`)
 };
 
 const ru_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Сообщение об ошибке · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Сообщение об ошибке, v${i?.version}`)
 };
 
 const sv_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Buggrapport · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Buggrapport, v${i?.version}`)
 };
 
 const tr_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Hata bildirimi · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`Hata bildirimi, v${i?.version}`)
 };
 
 const zh_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`错误报告 · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`错误报告、v${i?.version}`)
 };
 
 const ja_ui_domain_comment_bug_on = /** @type {(inputs: Ui_Domain_Comment_Bug_OnInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`不具合報告 · v${i?.version}`)
+	return /** @type {LocalizedString} */ (`不具合報告、v${i?.version}`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Bug report · v{version}" |
+* | "Bug report, v{version}" |
 *
 * @param {Ui_Domain_Comment_Bug_OnInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

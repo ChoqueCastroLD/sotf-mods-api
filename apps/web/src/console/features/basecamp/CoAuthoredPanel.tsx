@@ -41,7 +41,7 @@ export function CoAuthoredPanel() {
                   <span className="truncate font-semibold text-fg">{item.mod.name}</span>
                   <span className="truncate text-sm text-fg-muted">
                     {kt('mod_knowledge_shared_by', { handle: item.mod.userHandle })}
-                    {item.latestVersion ? ` · v${item.latestVersion}` : ''}
+                    {item.latestVersion ? `, v${item.latestVersion}` : ''}
                   </span>
                 </span>
               </Link>

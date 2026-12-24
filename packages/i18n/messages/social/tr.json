@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {Öneri yok} one {# öneri, ok tuşlarını kullan} other {# öneri, ok tuşlarını kullan}}",
   "social_editor_preview_loading": "Önizleme hazırlanıyor…",
   "social_editor_preview_empty": "Henüz önizlenecek bir şey yok.",
-  "social_editor_hint": "Markdown: **kalın**, *italik*, `kod`, [bağlantı](url), ||spoiler||, @bahsetmeler · göndermek için {modifier}+Enter",
+  "social_editor_hint": "Markdown: **kalın**, *italik*, `kod`, [bağlantı](url), ||spoiler||, @bahsetmeler, göndermek için {modifier}+Enter",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "Yorumun",
   "social_comment_placeholder": "Soru sor, ipucu paylaş ya da bir sorun bildir…",

@@ -7,7 +7,7 @@
   "builds_blueprint_author": "Yapı dosyasındaki yazar: {author}",
   "builds_original_author": "Asıl yazar: {author}",
   "builds_stats_label": "Yapı istatistikleri",
-  "builds_stat_rating": "5 üzerinden {rating} · {count, plural, one {# inceleme} other {# inceleme}}",
+  "builds_stat_rating": "5 üzerinden {rating}, {count, plural, one {# inceleme} other {# inceleme}}",
   "builds_stat_pieces": "{count, plural, one {{display} parça} other {{display} parça}}",
   "builds_size_badge": "Boyut {size}",
   "builds_size_name": "{size, select, S {Küçük} M {Orta} L {Büyük} XL {Devasa} other {{size}}}",

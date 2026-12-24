@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Basecamp_Kpi_Downloads_30dInputs */
 
 const en_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 30 days`)
+	return /** @type {LocalizedString} */ (`Downloads, 30 days`)
 };
 
 const es_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Descargas · 30 días`)
+	return /** @type {LocalizedString} */ (`Descargas, 30 días`)
 };
 
 const de_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 30 Tage`)
+	return /** @type {LocalizedString} */ (`Downloads, 30 Tage`)
 };
 
 const fr_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Téléchargements · 30 jours`)
+	return /** @type {LocalizedString} */ (`Téléchargements, 30 jours`)
 };
 
 const it_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Download · 30 giorni`)
+	return /** @type {LocalizedString} */ (`Download, 30 giorni`)
 };
 
 const nl_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 30 dagen`)
+	return /** @type {LocalizedString} */ (`Downloads, 30 dagen`)
 };
 
 const pl_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pobrania · 30 dni`)
+	return /** @type {LocalizedString} */ (`Pobrania, 30 dni`)
 };
 
 const pt_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · 30 dias`)
+	return /** @type {LocalizedString} */ (`Downloads, 30 dias`)
 };
 
 const ru_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Загрузки · 30 дней`)
+	return /** @type {LocalizedString} */ (`Загрузки, 30 дней`)
 };
 
 const sv_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nedladdningar · 30 dagar`)
+	return /** @type {LocalizedString} */ (`Nedladdningar, 30 dagar`)
 };
 
 const tr_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`İndirme · 30 gün`)
+	return /** @type {LocalizedString} */ (`İndirme, 30 gün`)
 };
 
 const zh_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`下载 · 30 天`)
+	return /** @type {LocalizedString} */ (`下载、30 天`)
 };
 
 const ja_basecamp_kpi_downloads_30d = /** @type {(inputs: Basecamp_Kpi_Downloads_30dInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ダウンロード · 30 日間`)
+	return /** @type {LocalizedString} */ (`ダウンロード、30 日間`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Downloads · 30 days" |
+* | "Downloads, 30 days" |
 *
 * @param {Basecamp_Kpi_Downloads_30dInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

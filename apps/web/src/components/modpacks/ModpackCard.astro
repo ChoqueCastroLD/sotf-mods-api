@@ -59,7 +59,7 @@ const loading = priority ? 'eager' : 'lazy';
     }
   </div>
   <div class="flex flex-1 flex-col gap-1 p-3">
-    <h3 class="line-clamp-2 text-base font-semibold text-fg group-hover:text-link">{pack.name}</h3>
+    <h2 class="line-clamp-2 text-base font-semibold text-fg group-hover:text-link">{pack.name}</h2>
     <p class="truncate text-sm text-fg-muted">{m.modpacks_by({ author: pack.owner.displayName || pack.owner.handle })}</p>
     <p class="mt-auto flex items-center gap-4 pt-2 text-sm text-fg-muted tabular-nums">
       <span class="inline-flex items-center gap-1.5">

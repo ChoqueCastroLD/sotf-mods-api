@@ -479,7 +479,7 @@ export function PublishWizard({ mode, initial, target = null, onDraftCreated, on
         <dt className="text-xs text-fg-muted">{ut('upload_summary_version')}</dt>
         <dd className="readout truncate text-fg">
           {isBuild ? ut('upload_summary_version_build') : fileVersion ? `v${fileVersion.replace(/^v/, '')}` : '-'}
-          {data.version?.channel === 'beta' ? ` · ${ut('upload_channel_beta')}` : ''}
+          {data.version?.channel === 'beta' ? `, ${ut('upload_channel_beta')}` : ''}
         </dd>
       </div>
     </dl>

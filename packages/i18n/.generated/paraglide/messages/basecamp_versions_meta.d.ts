@@ -7,7 +7,7 @@ export type Basecamp_Versions_MetaInputs = {
 /**
 * | output |
 * | --- |
-* | "{date} · {downloads} downloads · {size}" |
+* | "{date}, {downloads} downloads, {size}" |
 *
 * @param {Basecamp_Versions_MetaInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

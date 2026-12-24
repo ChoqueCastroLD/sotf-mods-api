@@ -155,7 +155,7 @@ export function JamEditorScreen() {
       <header className="grid gap-3">
         <a
           href="/moderation/jams"
-          className="inline-flex items-center gap-1 justify-self-start text-sm text-fg-muted hover:text-link"
+          className="inline-flex items-center gap-1 justify-self-start text-sm text-fg-muted hover:text-link max-md:hidden"
         >
           <Icon icon={ArrowLeft} size={16} className="rtl:rotate-180" />
           {m.jams_editor_back()}

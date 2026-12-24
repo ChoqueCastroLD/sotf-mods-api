@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ type: NonNullable<unknown>, max: NonNullable<unknown> }} Upload_Drop_HintInputs */
 
 const en_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · up to ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, up to ${i?.max}`)
 };
 
 const es_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · hasta ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, hasta ${i?.max}`)
 };
 
 const de_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · bis ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, bis ${i?.max}`)
 };
 
 const fr_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · jusqu’à ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, jusqu’à ${i?.max}`)
 };
 
 const it_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · fino a ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, fino a ${i?.max}`)
 };
 
 const nl_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · tot ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, tot ${i?.max}`)
 };
 
 const pl_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · do ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, do ${i?.max}`)
 };
 
 const pt_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · até ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, até ${i?.max}`)
 };
 
 const ru_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · до ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, до ${i?.max}`)
 };
 
 const sv_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · upp till ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, upp till ${i?.max}`)
 };
 
 const tr_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · en fazla ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}, en fazla ${i?.max}`)
 };
 
 const zh_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · 最大 ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}、最大 ${i?.max}`)
 };
 
 const ja_upload_drop_hint = /** @type {(inputs: Upload_Drop_HintInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`${i?.type} · 最大 ${i?.max}`)
+	return /** @type {LocalizedString} */ (`${i?.type}、最大 ${i?.max}`)
 };
 
 /**
 * | output |
 * | --- |
-* | "{type} · up to {max}" |
+* | "{type}, up to {max}" |
 *
 * @param {Upload_Drop_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -29,7 +29,6 @@
   "shell_nav_menu": "Menu",
   "shell_nav_search": "Szukaj",
   "shell_search_placeholder": "Szukaj modów, buildów, użytkowników",
-  "shell_footer_partners": "Partnerzy",
   "shell_footer_related": "Powiązane strony",
   "shell_footer_github_backend": "Wspomóż backend projektu",
   "shell_footer_github_frontend": "Wspomóż frontend projektu",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "Prześlij mod",
   "shell_cmdk_go_upload_build": "Prześlij build",
   "shell_cmdk_go_login": "Zaloguj się",
-  "shell_nav_more": "Więcej"
+  "shell_nav_more": "Więcej",
+  "shell_nav_explore": "Odkrywaj"
 }

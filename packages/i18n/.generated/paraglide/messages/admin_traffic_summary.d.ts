@@ -7,7 +7,7 @@ export type Admin_Traffic_SummaryInputs = {
 /**
 * | output |
 * | --- |
-* | "Members make {members} of the views · {perVisitor} pages per visitor · {clicks} clicks on «Download» of the manager" |
+* | "Members make {members} of the views, {perVisitor} pages per visitor, {clicks} clicks on «Download» of the manager" |
 *
 * @param {Admin_Traffic_SummaryInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

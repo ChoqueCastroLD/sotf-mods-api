@@ -7,7 +7,7 @@
   "builds_blueprint_author": "Auteur in het buildbestand: {author}",
   "builds_original_author": "Oorspronkelijke auteur: {author}",
   "builds_stats_label": "Buildstatistieken",
-  "builds_stat_rating": "{rating} van 5 · {count, plural, one {# review} other {# reviews}}",
+  "builds_stat_rating": "{rating} van 5, {count, plural, one {# review} other {# reviews}}",
   "builds_stat_pieces": "{count, plural, one {{display} onderdeel} other {{display} onderdelen}}",
   "builds_size_badge": "Grootte {size}",
   "builds_size_name": "{size, select, S {Klein} M {Middel} L {Groot} XL {Enorm} other {{size}}}",

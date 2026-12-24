@@ -7,7 +7,7 @@ export type Explore_Results_RangeInputs = {
 /**
 * | output |
 * | --- |
-* | "Showing {from__number}–{to__number} of {total__number}" |
+* | "{from__number} to {to__number} of {total__number}" |
 *
 * @param {Explore_Results_RangeInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -16,7 +16,7 @@
   "social_editor_mentions_count": "{count, plural, =0 {候補はありません} other {候補 # 件、矢印キーで選択}}",
   "social_editor_preview_loading": "プレビューを作成中…",
   "social_editor_preview_empty": "プレビューする内容がまだありません。",
-  "social_editor_hint": "Markdown：**太字**、*斜体*、`コード`、[リンク](url)、||ネタバレ||、@メンション · {modifier}+Enter で送信",
+  "social_editor_hint": "Markdown：**太字**、*斜体*、`コード`、[リンク](url)、||ネタバレ||、@メンション、{modifier}+Enter で送信",
   "social_editor_counter": "{count} / {max}",
   "social_comment_label": "あなたのコメント",
   "social_comment_placeholder": "質問、ヒントの共有、問題の報告など…",

@@ -7,7 +7,7 @@ export type Upload_Progress_ValueInputs = {
 /**
 * | output |
 * | --- |
-* | "{percent} · {loaded} of {total}" |
+* | "{percent}, {loaded} of {total}" |
 *
 * @param {Upload_Progress_ValueInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

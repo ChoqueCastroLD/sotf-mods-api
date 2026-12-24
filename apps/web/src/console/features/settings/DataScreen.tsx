@@ -93,7 +93,7 @@ function ExportCard() {
           <p className="text-xs text-fg-muted">
             {m.settings_export_requested_at({ date: localDateTime(current.createdAt) })}
             {current.expiresAt && current.status === 'ready'
-              ? ` · ${m.settings_export_expires({ date: localDateTime(current.expiresAt) })}`
+              ? `, ${m.settings_export_expires({ date: localDateTime(current.expiresAt) })}`
               : ''}
           </p>
           {inProgress ? (

@@ -211,7 +211,7 @@ function Incompatibilities({ studio }: { studio: StudioMod }) {
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-sm font-medium text-fg">{mod.name}</span>
                       <span className="readout truncate text-fg-subtle">
-                        {mod.manifestId} · @{mod.userHandle}
+                        {mod.manifestId}, @{mod.userHandle}
                       </span>
                     </span>
                     <Button

@@ -123,7 +123,7 @@ export function SecurityScreen() {
                         : m.settings_sessions_last_seen({ when: relativeTime(session.lastSeenAt) }),
                     ]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(', ')}
                   </p>
                 </div>
                 <Button
@@ -133,7 +133,7 @@ export function SecurityScreen() {
                   onClick={() => setConfirm(session)}
                 >
                   {session.current ? m.settings_sessions_sign_out_here() : m.settings_sessions_sign_out()}
-                  <span className="sr-only"> · {device}</span>
+                  <span className="sr-only">, {device}</span>
                 </Button>
               </li>
             );

@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{ game: NonNullable<unknown>, loader: NonNullable<unknown> }} Content_Install_VerifiedInputs */
 
 const en_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Verified with game ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Verified with game ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const es_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Verificado con el juego ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Verificado con el juego ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const de_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Geprüft mit Spiel ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Geprüft mit Spiel ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const fr_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Vérifié avec le jeu ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Vérifié avec le jeu ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const it_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Verificato con il gioco ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Verificato con il gioco ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const nl_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Gecontroleerd met game ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Gecontroleerd met game ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const pl_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Sprawdzone z grą ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Sprawdzone z grą ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const pt_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Verificado com o jogo ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Verificado com o jogo ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const ru_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Проверено на игре ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Проверено на игре ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const sv_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Kontrollerad med spelet ${i?.game} · RedLoader ${i?.loader}`)
+	return /** @type {LocalizedString} */ (`Kontrollerad med spelet ${i?.game}, RedLoader ${i?.loader}`)
 };
 
 const tr_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`Oyun ${i?.game} · RedLoader ${i?.loader} ile doğrulandı`)
+	return /** @type {LocalizedString} */ (`Oyun ${i?.game}, RedLoader ${i?.loader} ile doğrulandı`)
 };
 
 const zh_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`已在游戏 ${i?.game} · RedLoader ${i?.loader} 上验证`)
+	return /** @type {LocalizedString} */ (`已在游戏 ${i?.game}、RedLoader ${i?.loader} 上验证`)
 };
 
 const ja_content_install_verified = /** @type {(inputs: Content_Install_VerifiedInputs) => LocalizedString} */ (i) => {
-	return /** @type {LocalizedString} */ (`ゲーム ${i?.game} · RedLoader ${i?.loader} で確認済み`)
+	return /** @type {LocalizedString} */ (`ゲーム ${i?.game}、RedLoader ${i?.loader} で確認済み`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Verified with game {game} · RedLoader {loader}" |
+* | "Verified with game {game}, RedLoader {loader}" |
 *
 * @param {Content_Install_VerifiedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

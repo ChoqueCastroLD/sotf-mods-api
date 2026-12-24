@@ -6,8 +6,8 @@ export type Admin_Rum_SummaryInputs = {
 /**
 * | templates__plural | output |
 * | --- | --- |
-* | "one" | "{templates__number} template · {samples} samples" |
-* | * | "{templates__number} templates · {samples} samples" |
+* | "one" | "{templates__number} template, {samples} samples" |
+* | * | "{templates__number} templates, {samples} samples" |
 *
 * @param {Admin_Rum_SummaryInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

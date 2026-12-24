@@ -1,7 +1,7 @@
 ---
 /**
  * `/search?q=` (PLAN §4.2, §7.9; T0-07 «Ver todos»): full-text + fuzzy results across mods,
- * builds and users, grouped by type, with a type filter (`type=`), highlighted matches and a link
+ * modpacks, builds and users, grouped by type, with a type filter (`type=`), highlighted matches and a link
  * to the catalogue with the same text filter. The legacy `/mods?search=` lands here.
  *
  * `noindex` (and out of the hreflang cluster), E(60) with no entity tags; the API failing →
@@ -22,7 +22,7 @@ import { pageCache } from '../lib/cache/policy.ts';
 import { href } from '../lib/i18n.ts';
 
 const SEARCH_LIMIT = 50;
-const TYPES = ['mod', 'build', 'user'] as const;
+const TYPES = ['mod', 'kit', 'build', 'user'] as const;
 type SearchType = (typeof TYPES)[number];
 
 const locale = Astro.locals.locale;
@@ -52,6 +52,7 @@ if (q) {
 
 const typeLabels: Record<SearchType, string> = {
   mod: m.common_term_mods(),
+  kit: m.modpacks_title(),
   build: m.common_term_builds(),
   user: m.profile_search_type_users(),
 };

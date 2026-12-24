@@ -1,13 +1,13 @@
 /**
  * Data of the modpack screens (2026-11): `/dashboard/modpacks` (the member's modpacks, the editor
- * and the `.sotfprofile` import) and `/moderation/modpacks` (moderators: pending modpacks).
+ * and the `.sotfprofile` import) and `/moderation/modpacks` (moderators: take down or publish again).
  * Modpacks are kits on the API (`/api/v2/kits`, `/api/v2/me/kits`).
  *
  * Query keys:
  *
  *   ['modpacks', 'mine']        the member's modpacks (any status)
  *   ['modpacks', 'own', id]     one of them, as its owner edits it
- *   ['modpacks', 'review', page] pending modpacks (moderators)
+ *   ['modpacks', 'review', page] modpacks taken down (moderators)
  */
 import { queryOptions } from '@tanstack/react-query';
 import { api } from '../../lib/api.ts';

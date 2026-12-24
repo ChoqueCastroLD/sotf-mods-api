@@ -49,7 +49,7 @@
   "settings_about_text": "Profilinde, modlarında ve yorumlarında nasıl göründüğün.",
   "settings_about_saved": "Profil kaydedildi",
   "settings_display_name": "Görünen ad",
-  "settings_display_name_hint": "Her dilde ve her karakterle, 2–32 uzunlukta. İstediğin zaman değiştirebilirsin.",
+  "settings_display_name_hint": "Her dilde ve her karakterle, 2 ile 32 arası uzunlukta. İstediğin zaman değiştirebilirsin.",
   "settings_display_name_length": "{min, number} ile {max, number} karakter arasında kullan.",
   "settings_handle": "Kullanıcı adı",
   "settings_handle_hint": "Profilinin adresi. Kullanıcı adları henüz değiştirilemiyor.",

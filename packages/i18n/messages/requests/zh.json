@@ -68,7 +68,7 @@
   "requests_new_description": "发布 Sons of the Forest 的模组请求，让创作者来接手。",
   "requests_new_guest_title": "登录后提出请求",
   "requests_field_title": "标题",
-  "requests_field_title_hint": "{min, number}–{max, number} 个字符，说明模组应该做什么。",
+  "requests_field_title_hint": "{min, number} 至 {max, number} 个字符，说明模组应该做什么。",
   "requests_field_body": "详情（可选）",
   "requests_body_placeholder": "它应该做什么？为什么有用？需要兼容哪些模组？",
   "requests_submit_create": "发布请求",

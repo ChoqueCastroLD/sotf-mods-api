@@ -154,7 +154,7 @@ export function CreatorScreen() {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold break-all text-link"
                 >
                   <Icon icon={ExternalLink} size={14} />
-                  {link.label ?? (link.kind === 'kofi' ? 'Ko-fi' : 'Patreon')} · {link.url}
+                  {link.label ?? (link.kind === 'kofi' ? 'Ko-fi' : 'Patreon')}, {link.url}
                 </a>
               </li>
             ))}
@@ -313,7 +313,7 @@ function DefaultsCard() {
                   onClick={() => void copy(template)}
                 >
                   {m.settings_template_copy()}
-                  <span className="sr-only"> · {template.name}</span>
+                  <span className="sr-only">, {template.name}</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -322,7 +322,7 @@ function DefaultsCard() {
                   onClick={() => setTemplates((list) => list.filter((entry) => entry.id !== template.id))}
                 >
                   {m.settings_template_delete()}
-                  <span className="sr-only"> · {template.name}</span>
+                  <span className="sr-only">, {template.name}</span>
                 </Button>
               </div>
             </li>

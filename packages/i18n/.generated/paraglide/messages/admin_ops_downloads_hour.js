@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Admin_Ops_Downloads_HourInputs */
 
 const en_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · last hour`)
+	return /** @type {LocalizedString} */ (`Downloads, last hour`)
 };
 
 const es_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Descargas · última hora`)
+	return /** @type {LocalizedString} */ (`Descargas, última hora`)
 };
 
 const de_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · letzte Stunde`)
+	return /** @type {LocalizedString} */ (`Downloads, letzte Stunde`)
 };
 
 const fr_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Téléchargements · dernière heure`)
+	return /** @type {LocalizedString} */ (`Téléchargements, dernière heure`)
 };
 
 const it_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Download · ultima ora`)
+	return /** @type {LocalizedString} */ (`Download, ultima ora`)
 };
 
 const nl_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · afgelopen uur`)
+	return /** @type {LocalizedString} */ (`Downloads, afgelopen uur`)
 };
 
 const pl_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pobrania · ostatnia godzina`)
+	return /** @type {LocalizedString} */ (`Pobrania, ostatnia godzina`)
 };
 
 const pt_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Downloads · última hora`)
+	return /** @type {LocalizedString} */ (`Downloads, última hora`)
 };
 
 const ru_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Скачивания · последний час`)
+	return /** @type {LocalizedString} */ (`Скачивания, последний час`)
 };
 
 const sv_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Nedladdningar · senaste timmen`)
+	return /** @type {LocalizedString} */ (`Nedladdningar, senaste timmen`)
 };
 
 const tr_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`İndirmeler · son saat`)
+	return /** @type {LocalizedString} */ (`İndirmeler, son saat`)
 };
 
 const zh_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`下载 · 最近 1 小时`)
+	return /** @type {LocalizedString} */ (`下载、最近 1 小时`)
 };
 
 const ja_admin_ops_downloads_hour = /** @type {(inputs: Admin_Ops_Downloads_HourInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`ダウンロード · 直近 1 時間`)
+	return /** @type {LocalizedString} */ (`ダウンロード、直近 1 時間`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Downloads · last hour" |
+* | "Downloads, last hour" |
 *
 * @param {Admin_Ops_Downloads_HourInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

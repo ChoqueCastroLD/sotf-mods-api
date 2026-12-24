@@ -100,7 +100,7 @@ function LanguageCard({ settings }: { settings: Settings }) {
             label: (
               <span lang={LOCALE_INFO[code].tag}>
                 {LOCALE_INFO[code].endonym}
-                <span className="text-fg-muted"> · {LOCALE_INFO[code].englishName}</span>
+                <span className="text-fg-muted">, {LOCALE_INFO[code].englishName}</span>
               </span>
             ),
             textValue: LOCALE_INFO[code].endonym,

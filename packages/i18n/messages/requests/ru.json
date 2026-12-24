@@ -68,7 +68,7 @@
   "requests_new_description": "Опубликуйте запрос на мод для Sons of the Forest, и авторы смогут взяться за него.",
   "requests_new_guest_title": "Войдите, чтобы запросить мод",
   "requests_field_title": "Заголовок",
-  "requests_field_title_hint": "{min, number}–{max, number} символов. Скажите, что должен делать мод.",
+  "requests_field_title_hint": "От {min, number} до {max, number} символов. Скажите, что должен делать мод.",
   "requests_field_body": "Подробности (необязательно)",
   "requests_body_placeholder": "Что он должен делать? Чем полезен? С какими модами должен работать?",
   "requests_submit_create": "Опубликовать запрос",

@@ -5,7 +5,7 @@ export type Modpacks_Review_UnapprovedInputs = {
 /**
 * | output |
 * | --- |
-* | "{name} moved back to pending" |
+* | "{name} was taken down" |
 *
 * @param {Modpacks_Review_UnapprovedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

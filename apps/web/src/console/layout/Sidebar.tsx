@@ -8,6 +8,7 @@
 import { cn } from '@sotf/ui/cn';
 import { Icon } from '@sotf/ui/icons';
 import { ArrowLeft, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { t } from '../lib/messages.ts';
 import { type AreaId, findArea, type Viewer } from '../lib/navigation.ts';
 import { BrandLogo } from './BrandLogo.tsx';
@@ -26,6 +27,19 @@ export const SIDEBAR_ID = 'console-sidebar';
 
 export function Sidebar({ viewer, area, pathname, unread, collapsed, onToggle }: SidebarProps) {
   const current = area ? findArea(area) : null;
+  // Short screens: the current page can sit below the fold of the list.
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = list.current;
+    const links = box?.querySelectorAll<HTMLElement>(`a[aria-current="page"]`);
+    const link = links?.[links.length - 1];
+    if (!box || !link || !pathname) return;
+    const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (top < 0 || top + link.offsetHeight > box.clientHeight) {
+      box.scrollTop += top - (box.clientHeight - link.offsetHeight) / 2;
+    }
+  }, [pathname]);
+
   return (
     <aside
       id={SIDEBAR_ID}
@@ -42,11 +56,12 @@ export function Sidebar({ viewer, area, pathname, unread, collapsed, onToggle }:
           'flex h-16 shrink-0 items-center border-b border-border text-fg transition-colors hover:bg-fg/4',
           collapsed ? 'justify-center' : 'px-5',
         )}
-        aria-label={`${t('common_site_name')} · ${t('common_nav_home')}`}
+        aria-label={`${t('common_site_name')}, ${t('common_nav_home')}`}
       >
         <BrandLogo variant={collapsed ? 'mark' : 'lockup'} />
       </a>
       <div
+        ref={list}
         className={cn(
           'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-visible py-4',
           collapsed ? 'px-2' : 'px-3',

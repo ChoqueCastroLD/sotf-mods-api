@@ -29,7 +29,6 @@
   "shell_nav_menu": "Menú",
   "shell_nav_search": "Buscar",
   "shell_search_placeholder": "Buscar mods, builds, usuarios",
-  "shell_footer_partners": "Socios",
   "shell_footer_related": "Sitios relacionados",
   "shell_footer_github_backend": "Contribuir al backend del proyecto",
   "shell_footer_github_frontend": "Contribuir al frontend del proyecto",
@@ -65,5 +64,6 @@
   "shell_cmdk_go_upload": "Subir un mod",
   "shell_cmdk_go_upload_build": "Subir un build",
   "shell_cmdk_go_login": "Iniciar sesión",
-  "shell_nav_more": "Más"
+  "shell_nav_more": "Más",
+  "shell_nav_explore": "Explorar"
 }

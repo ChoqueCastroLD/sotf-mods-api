@@ -85,8 +85,10 @@ const deltaText = (value: number): string => `${value > 0 ? '+' : value < 0 ? '�
       <label class="grid gap-1 text-sm font-semibold">
         {m.mod_knowledge_compare_from()}
         <select name="from" class={fieldClasses} required>
-          {versions.map((version) => (
-            <option value={version.id} selected={version.id === fromId}>v{version.version}</option>
+          {versions.map((version, index) => (
+            <option value={version.id} selected={fromId === null ? index === Math.min(1, versions.length - 1) : version.id === fromId}>
+              v{version.version}
+            </option>
           ))}
         </select>
       </label>
@@ -119,17 +121,15 @@ const deltaText = (value: number): string => `${value > 0 ? '+' : value < 0 ? '�
             {m.mod_knowledge_diff_heading({ from: diff.from.version, to: diff.to.version })}
           </h2>
           <ul class="flex flex-wrap gap-x-6 gap-y-1 text-fg-muted">
-            <li>
+            <li class="flex flex-wrap gap-x-3">
               <a href={href(diff.from.path, locale)} class="text-link">v{diff.from.version}</a>
-              {' · '}
               <time datetime={diff.from.publishedAt} data-local="date">{formatDate(locale, diff.from.publishedAt)}</time>
-              {typeof diff.from.fileSize === 'number' && ` · ${formatBytes(locale, diff.from.fileSize)}`}
+              {typeof diff.from.fileSize === 'number' && <span>{formatBytes(locale, diff.from.fileSize)}</span>}
             </li>
-            <li>
+            <li class="flex flex-wrap gap-x-3">
               <a href={href(diff.to.path, locale)} class="text-link">v{diff.to.version}</a>
-              {' · '}
               <time datetime={diff.to.publishedAt} data-local="date">{formatDate(locale, diff.to.publishedAt)}</time>
-              {typeof diff.to.fileSize === 'number' && ` · ${formatBytes(locale, diff.to.fileSize)}`}
+              {typeof diff.to.fileSize === 'number' && <span>{formatBytes(locale, diff.to.fileSize)}</span>}
             </li>
           </ul>
           {diff.sizeDelta !== null && <p class="font-semibold">{m.mod_knowledge_diff_size_delta({ delta: deltaText(diff.sizeDelta) })}</p>}

@@ -121,7 +121,7 @@ export function OperationsScreen() {
           </Banner>
         ) : null}
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <StatTile label={m.admin_ops_downloads_hour()} value={data.downloads.lastHour} format="count" />
           <StatTile label={m.admin_ops_downloads_day()} value={data.downloads.last24h} format="count" />
           <StatTile label={m.admin_ops_dead_letters()} value={data.deadLetter} format="count" />
@@ -153,7 +153,7 @@ export function OperationsScreen() {
           ) : (
             <>
               <div className="mb-3 flex flex-wrap items-end gap-2">
-                <Field label={m.admin_ops_filter_queues()} className="w-full max-w-xs">
+                <Field label={m.admin_ops_filter_queues()} className="w-full sm:max-w-xs">
                   <Input
                     type="search"
                     value={filter}

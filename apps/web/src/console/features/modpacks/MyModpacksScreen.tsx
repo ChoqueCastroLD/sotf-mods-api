@@ -1,6 +1,6 @@
 /**
  * `/dashboard/modpacks` — the member's modpacks (any status), with «New modpack» and «Import
- * .sotfprofile» (both open the editor). Pending modpacks say they wait for a moderator.
+ * .sotfprofile» (both open the editor). Modpacks a moderator took down say so.
  */
 import { m } from '@sotf/i18n/messages';
 import { Badge } from '@sotf/ui/badge';
@@ -53,7 +53,7 @@ export function MyModpacksScreen() {
                 key={pack.id}
                 className="flex flex-wrap items-center gap-4 rounded-lg border border-border bg-surface p-3"
               >
-                <div className="grid min-w-0 flex-1 gap-1">
+                <div className="grid min-w-0 flex-1 basis-56 gap-1">
                   <Link
                     to="/dashboard/modpacks/$kitId"
                     params={{ kitId: String(pack.id) }}
@@ -61,10 +61,10 @@ export function MyModpacksScreen() {
                   >
                     {pack.name}
                   </Link>
-                  <span className="text-xs text-fg-muted">
-                    {m.modpacks_mods_count({ count: pack.itemsCount })} ·{' '}
-                    {m.modpacks_downloads_count({ count: pack.downloads })} ·{' '}
-                    {m.modpacks_updated({ date: formatInstant(pack.updatedAt) })}
+                  <span className="flex flex-wrap gap-x-3 text-xs text-fg-muted">
+                    <span>{m.modpacks_mods_count({ count: pack.itemsCount })}</span>
+                    <span>{m.modpacks_downloads_count({ count: pack.downloads })}</span>
+                    <span>{m.modpacks_updated({ date: formatInstant(pack.updatedAt) })}</span>
                   </span>
                 </div>
                 <span className="flex flex-wrap items-center gap-2">

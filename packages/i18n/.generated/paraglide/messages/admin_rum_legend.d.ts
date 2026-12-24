@@ -5,7 +5,7 @@ export type Admin_Rum_LegendInputs = {
 /**
 * | output |
 * | --- |
-* | "Green: good · amber: needs improvement · red: poor (Core Web Vitals thresholds). “few”: under {samples} samples, read with care." |
+* | "Green: good, amber: needs improvement, red: poor (Core Web Vitals thresholds). “few”: under {samples} samples, read with care." |
 *
 * @param {Admin_Rum_LegendInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

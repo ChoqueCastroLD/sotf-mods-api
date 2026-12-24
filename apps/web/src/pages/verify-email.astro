@@ -25,6 +25,7 @@ const locale = Astro.locals.locale;
   <VerifyEmail
     client:load
     locale={locale}
+    linked={Astro.url.searchParams.has('token')}
     lang={toHtmlLang(locale)}
     messages={islandMessages('VerifyEmail', locale)} />
 </AuthShell>

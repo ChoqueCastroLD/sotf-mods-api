@@ -118,7 +118,7 @@ const row = 'grid gap-1 border-b border-border py-2.5 last:border-b-0 sm:grid-co
         version.fileName && (
           <div class={row}>
             <dt class="text-fg-muted">{m.mod_file_name()}</dt>
-            <dd class="break-all font-mono text-xs">{version.fileName}</dd>
+            <dd class="break-all font-mono text-xs">{version.fileName.replace(/^\d{10,}_/, '')}</dd>
           </div>
         )
       }
@@ -150,14 +150,22 @@ const row = 'grid gap-1 border-b border-border py-2.5 last:border-b-0 sm:grid-co
           </div>
         )
       }
-      <div class={row}>
-        <dt class="text-fg-muted">{m.mod_fact_game_version()}</dt>
-        <dd>{version.gameVersionDeclared ?? m.mod_value_not_declared()}</dd>
-      </div>
-      <div class={row}>
-        <dt class="text-fg-muted">{m.mod_fact_loader_version()}</dt>
-        <dd>{version.loaderVersionDeclared ? m.mod_capsule_loader_short({ version: version.loaderVersionDeclared }) : m.mod_value_not_declared()}</dd>
-      </div>
+      {
+        version.gameVersionDeclared && (
+          <div class={row}>
+            <dt class="text-fg-muted">{m.mod_fact_game_version()}</dt>
+            <dd>{version.gameVersionDeclared}</dd>
+          </div>
+        )
+      }
+      {
+        version.loaderVersionDeclared && (
+          <div class={row}>
+            <dt class="text-fg-muted">{m.mod_fact_loader_version()}</dt>
+            <dd>{m.mod_capsule_loader_short({ version: version.loaderVersionDeclared })}</dd>
+          </div>
+        )
+      }
       {
         version.platform && (
           <div class={row}>

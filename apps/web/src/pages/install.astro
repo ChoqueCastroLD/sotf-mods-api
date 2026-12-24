@@ -95,7 +95,7 @@ const jsonLd = [
   breadcrumbs={[{ label: m.common_nav_home(), path: '/' }, { label: m.common_nav_install() }]}
 >
   <article id="install-guide" class="flex flex-col gap-8" aria-labelledby="install-title">
-    <ContentHeader eyebrow={m.content_install_eyebrow()} title={frontmatter.title} id="install-title">
+    <ContentHeader title={frontmatter.title} id="install-title">
       <span class="inline-flex items-center gap-1.5">
         <Icon icon={ShieldCheck} size={16} className="text-success" />
         {m.content_install_verified({ game: INSTALL_VERIFIED.game, loader: INSTALL_VERIFIED.redLoader })}

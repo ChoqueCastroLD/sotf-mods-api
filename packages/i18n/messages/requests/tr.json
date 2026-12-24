@@ -68,7 +68,7 @@
   "requests_new_description": "Sons of the Forest için bir mod isteği yayımlayın, geliştiriciler üstlensin.",
   "requests_new_guest_title": "Mod istemek için giriş yapın",
   "requests_field_title": "Başlık",
-  "requests_field_title_hint": "{min, number}–{max, number} karakter. Modun ne yapması gerektiğini yazın.",
+  "requests_field_title_hint": "{min, number} ile {max, number} karakter arası. Modun ne yapması gerektiğini yazın.",
   "requests_field_body": "Ayrıntılar (isteğe bağlı)",
   "requests_body_placeholder": "Ne yapmalı? Neden faydalı? Hangi modlarla çalışmalı?",
   "requests_submit_create": "İsteği yayımla",

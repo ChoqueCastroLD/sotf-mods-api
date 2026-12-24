@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Folge ich",
   "me_backpack_description": "Die Mods, denen du folgst, mit ihren neuesten Updates.",
-  "me_backpack_summary": "{count, plural, one {# Mod, dem du folgst} other {# Mods, denen du folgst}} · {updates, plural, =0 {alles aktuell} one {# Update verfügbar} other {# Updates verfügbar}}",
+  "me_backpack_summary": "{count, plural, one {# Mod, dem du folgst} other {# Mods, denen du folgst}}, {updates, plural, =0 {alles aktuell} one {# Update verfügbar} other {# Updates verfügbar}}",
   "me_backpack_empty_title": "Du folgst noch keinem Mod",
   "me_backpack_empty_text": "Tippe bei einem Mod auf ♥, um ihm zu folgen und über seine Updates benachrichtigt zu werden.",
   "me_backpack_list_label": "Gefolgte Mods",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Mods durchsuchen",
   "me_downloads_title": "Meine Downloads",
   "me_downloads_description": "Jeder Mod, den du angemeldet heruntergeladen hast, mit den Updates, die dir fehlen.",
-  "me_downloads_summary": "{count, plural, one {# Mod heruntergeladen} other {# Mods heruntergeladen}} · {updates, plural, =0 {alles aktuell} one {# Update verfügbar} other {# Updates verfügbar}}",
+  "me_downloads_summary": "{count, plural, one {# Mod heruntergeladen} other {# Mods heruntergeladen}}, {updates, plural, =0 {alles aktuell} one {# Update verfügbar} other {# Updates verfügbar}}",
   "me_downloads_keep_history": "Download-Verlauf speichern",
   "me_downloads_history_on": "Download-Verlauf eingeschaltet",
   "me_downloads_history_off": "Download-Verlauf ausgeschaltet",

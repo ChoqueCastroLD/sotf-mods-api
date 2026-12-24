@@ -1,10 +1,9 @@
 ---
 /**
- * Header of a content page: a small label, the page's single `<h1>`, an optional lead and a
+ * Header of a content page: the page's single `<h1>`, an optional lead and a
  * metadata line (dates, «verified with…») passed in the default slot.
  */
 interface Props {
-  eyebrow: string;
   title: string;
   /** Id of the `<h1>` (the article is labelled by it). */
   id: string;
@@ -13,11 +12,10 @@ interface Props {
   textLang?: string | undefined;
 }
 
-const { eyebrow, title, id, lead, textLang } = Astro.props;
+const { title, id, lead, textLang } = Astro.props;
 ---
 
 <header class="flex flex-col gap-3">
-  <p class="text-sm font-semibold text-fg-muted">{eyebrow}</p>
   <h1 id={id} lang={textLang} class="text-3xl font-bold text-balance text-fg md:text-4xl">{title}</h1>
   {lead && <p lang={textLang} class="max-w-(--container-prose) text-lg text-pretty text-fg-muted">{lead}</p>}
   {

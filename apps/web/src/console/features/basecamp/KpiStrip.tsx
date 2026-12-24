@@ -91,7 +91,7 @@ export function KpiStrip({ overview }: { overview: Overview }) {
   return (
     <ul
       // Phones: a swipeable strip; wider: a grid whose 1 px gaps draw the dividers.
-      className="relative -mx-4 flex snap-x snap-mandatory gap-px overflow-x-auto border-y border-border bg-border [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-hidden md:rounded-lg md:border xl:grid-cols-6 [&::-webkit-scrollbar]:hidden"
+      className="relative -mx-4 flex snap-x snap-mandatory gap-px overflow-x-auto border-y border-border bg-border [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-hidden md:rounded-lg md:border 2xl:grid-cols-6 [&::-webkit-scrollbar]:hidden"
     >
       <Tile
         label={bt('basecamp_kpi_downloads_today')}

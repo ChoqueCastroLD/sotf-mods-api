@@ -188,7 +188,7 @@
   "admin_error_url": "Vul een volledig http(s)-adres in.",
   "admin_flags_description": "Zet functies aan of uit zonder deploy.",
   "admin_flags_empty": "Geen flags ingesteld",
-  "admin_flags_error_key": "Gebruik 1–60 letters, cijfers, punten, koppeltekens of underscores.",
+  "admin_flags_error_key": "Gebruik 1 tot 60 letters, cijfers, punten, koppeltekens of underscores.",
   "admin_flags_new": "Nieuwe flag",
   "admin_flags_new_hint": "Letters, cijfers, punten, koppeltekens en underscores.",
   "admin_flags_saved": "Feature flags opgeslagen",
@@ -327,8 +327,8 @@
   ],
   "admin_no_matches": "Niets komt overeen met deze filters",
   "admin_ops_col_active": "Bezig",
-  "admin_ops_col_completed": "Klaar · 1 u",
-  "admin_ops_col_failed": "Mislukt · 24 u",
+  "admin_ops_col_completed": "Klaar, 1 u",
+  "admin_ops_col_failed": "Mislukt, 24 u",
   "admin_ops_col_oldest": "Langst wachtend",
   "admin_ops_col_queue": "Wachtrij",
   "admin_ops_col_queued": "Wachtend",
@@ -364,14 +364,14 @@
   "admin_ops_dl_title": "Mislukte taken",
   "admin_ops_dl_unknown": "Onbekende wachtrij",
   "admin_ops_dl_unknown_hint": "De wachtrij van deze taken is niet gevonden, dus ze kunnen alleen worden verwijderd.",
-  "admin_ops_downloads_day": "Downloads · afgelopen 24 u",
-  "admin_ops_downloads_hour": "Downloads · afgelopen uur",
+  "admin_ops_downloads_day": "Downloads, afgelopen 24 u",
+  "admin_ops_downloads_hour": "Downloads, afgelopen uur",
   "admin_ops_filter_queues": "Wachtrijen filteren",
   "admin_ops_logs_note": "Percentages 404-, 410- en 5xx-antwoorden worden niet opgeslagen: lees ze in de API-logs (docs/operations/monitoring.md).",
   "admin_ops_purge": "Laatste CDN-purge",
-  "admin_ops_purge_detail": "Wachtende purges: {queued} · mislukt in de afgelopen 24 u: {failed}",
+  "admin_ops_purge_detail": "Wachtende purges: {queued}, mislukt in de afgelopen 24 u: {failed}",
   "admin_ops_purge_never": "Nooit",
-  "admin_ops_queues_description": "Wachtrijen met taken in de afgelopen 24 u, drukste eerst. Wachtend: {queued} · bezig: {active} · mislukt in 24 u: {failed}",
+  "admin_ops_queues_description": "Wachtrijen met taken in de afgelopen 24 u, drukste eerst. Wachtend: {queued}, bezig: {active}, mislukt in 24 u: {failed}",
   "admin_ops_queues_empty": "Geen taken in de afgelopen 24 uur.",
   "admin_ops_queues_title": "Takenwachtrijen",
   "admin_ops_refresh": "Vernieuwen",
@@ -384,7 +384,7 @@
   "admin_ops_title": "Beheer",
   "admin_ops_updated": "Bijgewerkt: {time}",
   "admin_panel_error_title": "Dit paneel is niet geladen",
-  "admin_period": "{start} – {end}",
+  "admin_period": "{start} tot {end}",
   "admin_range_days": [
     {
       "declarations": [
@@ -550,8 +550,8 @@
         "visible__plural"
       ],
       "match": {
-        "visible__plural=one": "{visible__number} rij getoond van {total} · {selected} geselecteerd",
-        "visible__plural=*": "{visible__number} rijen getoond van {total} · {selected} geselecteerd"
+        "visible__plural=one": "{visible__number} rij getoond van {total}, {selected} geselecteerd",
+        "visible__plural=*": "{visible__number} rijen getoond van {total}, {selected} geselecteerd"
       }
     }
   ],
@@ -675,7 +675,7 @@
   "admin_rum_description": "Core Web Vitals van echte bezoekers: het 75e percentiel per paginasjabloon.",
   "admin_rum_empty_text": "De browsers van bezoekers sturen hun metingen tijdens het surfen; kom morgen terug.",
   "admin_rum_empty_title": "Nog geen veldgegevens",
-  "admin_rum_legend": "Groen: goed · oranje: kan beter · rood: slecht (drempels van Core Web Vitals). ‘weinig’: minder dan {samples} metingen, voorzichtig lezen.",
+  "admin_rum_legend": "Groen: goed, oranje: kan beter, rood: slecht (drempels van Core Web Vitals). ‘weinig’: minder dan {samples} metingen, voorzichtig lezen.",
   "admin_rum_low_samples": "weinig",
   "admin_rum_no_rows": "Geen gegevens voor dit land.",
   "admin_rum_poor_summary": "Slechte p75: {list}",
@@ -694,8 +694,8 @@
         "templates__plural"
       ],
       "match": {
-        "templates__plural=one": "{templates__number} sjabloon · {samples} metingen",
-        "templates__plural=*": "{templates__number} sjablonen · {samples} metingen"
+        "templates__plural=one": "{templates__number} sjabloon, {samples} metingen",
+        "templates__plural=*": "{templates__number} sjablonen, {samples} metingen"
       }
     }
   ],
@@ -903,7 +903,7 @@
   "admin_tpl_invalid_text": "Corrigeer de gemarkeerde sjablonen voor je opslaat.",
   "admin_tpl_invalid_title": "Sommige sjablonen vragen aandacht",
   "admin_tpl_key": "Sleutel",
-  "admin_tpl_key_hint": "2–60 kleine letters, cijfers of underscores.",
+  "admin_tpl_key_hint": "2 tot 60 kleine letters, cijfers of underscores.",
   "admin_tpl_message": "Bericht ({language})",
   "admin_tpl_remove": "Sjabloon verwijderen",
   "admin_tpl_saved": "Moderatiesjablonen opgeslagen",
@@ -950,7 +950,7 @@
       }
     }
   ],
-  "admin_traffic_summary": "Leden zijn goed voor {members} van de weergaven · {perVisitor} pagina’s per bezoeker · {clicks} klikken op ‘Downloaden’ van de manager",
+  "admin_traffic_summary": "Leden zijn goed voor {members} van de weergaven, {perVisitor} pagina’s per bezoeker, {clicks} klikken op ‘Downloaden’ van de manager",
   "admin_traffic_title": "Verkeer",
   "admin_traffic_top_mods": "Topmods",
   "admin_traffic_top_pages": "Meest bekeken pagina’s",
@@ -1336,7 +1336,6 @@
   "basecamp_editor_pending_title": "In beoordeling bij moderatie",
   "basecamp_editor_quality": "Kwaliteit van de pagina",
   "basecamp_editor_quality_ok": "Er ontbreekt niets: galerij, volledige beschrijving, broncode, platform, tags en licentie.",
-  "basecamp_editor_readout": "Pagina bewerken",
   "basecamp_editor_rejected_reason": "Reden: {reason}",
   "basecamp_editor_rejected_text": "De moderators vroegen om wijzigingen. Pas de pagina aan en stuur hem opnieuw in via het tabblad Status.",
   "basecamp_editor_rejected_title": "Wijzigingen gevraagd",
@@ -1354,7 +1353,7 @@
   "basecamp_empty_text": "Publiceer je eerste mod of build en volg hier de downloads, reviews en reacties.",
   "basecamp_empty_title": "Nog niets hier",
   "basecamp_errors_clean": "Geen fouten door deze mod. Goed gedaan.",
-  "basecamp_errors_counts": "Spelers: {players} · Meldingen: {reports}",
+  "basecamp_errors_counts": "Spelers: {players}, Meldingen: {reports}",
   "basecamp_errors_crashes": "Spel afgesloten: {count}",
   "basecamp_errors_failed": "De fouten konden niet worden geladen. Probeer het zo opnieuw.",
   "basecamp_errors_intro": "Laatste versie, afgelopen {days} dagen, uit SotF Mods Launcher. De gegevens zijn anoniem. Een fout kan ook van een andere mod komen die de jouwe raakt.",
@@ -1421,10 +1420,10 @@
   "basecamp_kpi_delta_down": "{percent} minder dan de vorige periode",
   "basecamp_kpi_delta_flat": "Ongewijzigd ten opzichte van de vorige periode",
   "basecamp_kpi_delta_up": "{percent} meer dan de vorige periode",
-  "basecamp_kpi_downloads_30d": "Downloads · 30 dagen",
-  "basecamp_kpi_downloads_7d": "Downloads · 7 dagen",
+  "basecamp_kpi_downloads_30d": "Downloads, 30 dagen",
+  "basecamp_kpi_downloads_7d": "Downloads, 7 dagen",
   "basecamp_kpi_downloads_today": "Downloads vandaag",
-  "basecamp_kpi_field_reports": "Veldrapporten · werkt",
+  "basecamp_kpi_field_reports": "Veldrapporten, werkt",
   "basecamp_kpi_followers": "Volgers",
   "basecamp_kpi_pending": "Wacht op beoordeling",
   "basecamp_kpi_pending_detail": [
@@ -1473,7 +1472,7 @@
       }
     }
   ],
-  "basecamp_kpi_views_7d": "Weergaven · 7 dagen",
+  "basecamp_kpi_views_7d": "Weergaven, 7 dagen",
   "basecamp_kpi_yesterday": "Gisteren: {count}",
   "basecamp_kpis_label": "Kerncijfers",
   "basecamp_latest_only_hint": "Spelers kunnen alleen de nieuwste versie downloaden. Oudere versies blijven zichtbaar met hun wijzigingslog, maar hun downloadlinks werken niet meer. Gebruik dit als oudere versies bugs hebben waar je niet wilt dat mensen naar teruggaan.",
@@ -1532,8 +1531,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{display} download · {name}",
-        "count__plural=*": "{display} downloads · {name}"
+        "count__plural=one": "{display} download, {name}",
+        "count__plural=*": "{display} downloads, {name}"
       }
     }
   ],
@@ -1583,7 +1582,7 @@
   "basecamp_mods_category_label": "Categorie",
   "basecamp_mods_clear_filters": "Filters wissen",
   "basecamp_mods_col_actions": "Acties",
-  "basecamp_mods_col_downloads": "Downloads · 7 d",
+  "basecamp_mods_col_downloads": "Downloads, 7 d",
   "basecamp_mods_col_mod": "Mod",
   "basecamp_mods_col_rating": "Beoordeling",
   "basecamp_mods_col_reports": "Te beantwoorden",
@@ -1767,7 +1766,7 @@
   "basecamp_versions_filter_all": "Alle statussen",
   "basecamp_versions_intro": "Elke versie die je uitbracht, ook die in beoordeling. Trek een versie in om spelers te waarschuwen: de link blijft werken, met een waarschuwing.",
   "basecamp_versions_latest": "Nieuwste",
-  "basecamp_versions_meta": "{date} · {downloads} downloads · {size}",
+  "basecamp_versions_meta": "{date}, {downloads} downloads, {size}",
   "basecamp_versions_no_match": "Geen versie past bij dit filter.",
   "basecamp_versions_rejected_reason": "Niet goedgekeurd: {reason}",
   "basecamp_versions_scan_detections": "{positives} van {total} scanners",
@@ -2016,8 +2015,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{rating} van 5 · {count__number} review",
-        "count__plural=*": "{rating} van 5 · {count__number} reviews"
+        "count__plural=one": "{rating} van 5, {count__number} review",
+        "count__plural=*": "{rating} van 5, {count__number} reviews"
       }
     }
   ],
@@ -2450,7 +2449,7 @@
   "console_pager_of": "Pagina {page} van {pages}",
   "console_pager_page_size": "Items per pagina",
   "console_pager_per_page": "{count} per pagina",
-  "console_pager_range": "{from}–{to} van {total}",
+  "console_pager_range": "{from} tot {to} van {total}",
   "console_pull_refreshing": "Vernieuwen…",
   "console_redirecting": "Doorsturen naar de inlogpagina…",
   "console_session_expired": "Je sessie is verlopen. Log opnieuw in om verder te gaan.",
@@ -2493,7 +2492,6 @@
   "console_update_reload": "Herladen",
   "console_update_title": "Er is een nieuwe versie",
   "content_about_disclaimer_title": "Onofficiële fancommunity",
-  "content_about_eyebrow": "Over ons",
   "content_about_links_title": "Links",
   "content_binding_note": "Deze vertaling is alleen ter informatie. Als ze afwijkt van de Engelse versie, geldt de Engelse versie.",
   "content_create_ai_copied": "Prompt gekopieerd",
@@ -2501,7 +2499,6 @@
   "content_create_ai_copy_failed": "Kopiëren mislukt. Selecteer de tekst en kopieer hem zelf.",
   "content_create_ai_text": "Plak deze prompt in ChatGPT, Claude, Cursor of een andere codeerassistent. De AI leest dan deze gids als Markdown en de volledige referentie, en volgt dezelfde regels als jij.",
   "content_create_ai_title": "Werken met een AI-assistent",
-  "content_create_eyebrow": "Gids voor modmakers",
   "content_create_link_md": "Gids als Markdown",
   "content_create_link_skill": "Agent-skill op GitHub",
   "content_create_nav": "Maken",
@@ -2535,7 +2532,6 @@
   "content_dev_endpoints_title": "Openbare lees-endpoints",
   "content_dev_errors_text": "Het veld code van een fout is een van deze waarden. De type-URI van elk probleem verwijst naar de bijbehorende rij hier.",
   "content_dev_errors_title": "Foutcodes",
-  "content_dev_eyebrow": "Ontwikkelaars",
   "content_dev_legacy_deprecated": "Bevroren en uitgefaseerd",
   "content_dev_legacy_deprecated_text": "Deze routes blijven antwoorden tot {date}; daarna worden ze uitgeschakeld. Hun antwoorden bevatten deze headers:",
   "content_dev_legacy_deviations": "Bewuste verschillen met het oude gedrag",
@@ -2575,7 +2571,6 @@
   "content_fallback_binding": "Voor juridische teksten geldt de Engelse versie.",
   "content_fallback_link": "Pagina openen in het {original}",
   "content_fallback_text": "Deze pagina is nog niet beschikbaar in het {language}, dus je leest het origineel in het {original}.",
-  "content_install_eyebrow": "Installatiegids",
   "content_install_faq_nav": "FAQ",
   "content_install_faq_title": "Veelgestelde vragen",
   "content_install_get_redmanager": "Download SotF Mods Launcher",
@@ -2599,8 +2594,7 @@
     }
   ],
   "content_install_tldr": "In het kort",
-  "content_install_verified": "Gecontroleerd met game {game} · RedLoader {loader}",
-  "content_legal_eyebrow": "Juridisch",
+  "content_install_verified": "Gecontroleerd met game {game}, RedLoader {loader}",
   "content_legal_other": "Andere juridische pagina’s",
   "content_md_alert_caution": "Voorzichtig",
   "content_md_alert_important": "Belangrijk",
@@ -3686,7 +3680,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} van {total__number}"
+        "": "{from__number} tot {to__number} van {total__number}"
       }
     }
   ],
@@ -4115,10 +4109,10 @@
         "voters__plural"
       ],
       "match": {
-        "participants__plural=one, voters__plural=one": "{participants__number} deelnemer · {voters__number} stemmer",
-        "participants__plural=one, voters__plural=*": "{participants__number} deelnemer · {voters__number} stemmers",
-        "participants__plural=*, voters__plural=one": "{participants__number} deelnemers · {voters__number} stemmer",
-        "participants__plural=*, voters__plural=*": "{participants__number} deelnemers · {voters__number} stemmers"
+        "participants__plural=one, voters__plural=one": "{participants__number} deelnemer, {voters__number} stemmer",
+        "participants__plural=one, voters__plural=*": "{participants__number} deelnemer, {voters__number} stemmers",
+        "participants__plural=*, voters__plural=one": "{participants__number} deelnemers, {voters__number} stemmer",
+        "participants__plural=*, voters__plural=*": "{participants__number} deelnemers, {voters__number} stemmers"
       }
     }
   ],
@@ -4492,12 +4486,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} gevolgde mod · alles is bijgewerkt",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} gevolgde mod · {updates__number} update beschikbaar",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} gevolgde mod · {updates__number} updates beschikbaar",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} gevolgde mods · alles is bijgewerkt",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} gevolgde mods · {updates__number} update beschikbaar",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} gevolgde mods · {updates__number} updates beschikbaar"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} gevolgde mod, alles is bijgewerkt",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} gevolgde mod, {updates__number} update beschikbaar",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} gevolgde mod, {updates__number} updates beschikbaar",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} gevolgde mods, alles is bijgewerkt",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} gevolgde mods, {updates__number} update beschikbaar",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} gevolgde mods, {updates__number} updates beschikbaar"
       }
     }
   ],
@@ -4541,12 +4535,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} mod gedownload · alles is bijgewerkt",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} mod gedownload · {updates__number} update beschikbaar",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} mod gedownload · {updates__number} updates beschikbaar",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} mods gedownload · alles is bijgewerkt",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} mods gedownload · {updates__number} update beschikbaar",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} mods gedownload · {updates__number} updates beschikbaar"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} mod gedownload, alles is bijgewerkt",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} mod gedownload, {updates__number} update beschikbaar",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} mod gedownload, {updates__number} updates beschikbaar",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} mods gedownload, alles is bijgewerkt",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} mods gedownload, {updates__number} update beschikbaar",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} mods gedownload, {updates__number} updates beschikbaar"
       }
     }
   ],
@@ -4746,7 +4740,7 @@
   "mod_install_launcher_needs": "Vereist SotF Mods Launcher",
   "mod_install_manager_tip": "SotF Mods Launcher installeert en werkt mods en hun afhankelijkheden voor je bij.",
   "mod_install_multiplayer": "Multiplayer: {role}.",
-  "mod_install_other_loader": "Deze mod is gemaakt voor {loader}. Installeer hem met de instructies in de beschrijving; RedManager installeert hem niet.",
+  "mod_install_other_loader": "Deze mod is gemaakt voor {loader}. Installeer hem met de instructies in de beschrijving; SotF Mods Launcher installeert hem niet.",
   "mod_install_redloader_not_bepinex": "Deze mod heeft RedLoader nodig, niet BepInEx. BepInEx-mods en -gidsen gelden niet voor Sons of the Forest.",
   "mod_install_step_dependencies_title": "Installeer eerst de afhankelijkheden",
   "mod_install_step_download": "Download {name}",
@@ -5418,7 +5412,7 @@
   "modpacks_note_placeholder": "Opmerking voor spelers (optioneel): hoe je deze mod gebruikt of instelt",
   "modpacks_open_in_manager": "Openen in SotF Mods Launcher",
   "modpacks_optional": "optioneel",
-  "modpacks_pending_hint": "Een moderator bekijkt deze modpack voordat hij op de site verschijnt.",
+  "modpacks_pending_hint": "Een moderator heeft dit modpack van de site gehaald. Alleen jij kunt het zien.",
   "modpacks_range": [
     {
       "declarations": [
@@ -5431,23 +5425,21 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} van {total__number}"
+        "": "{from__number} tot {to__number} van {total__number}"
       }
     }
   ],
   "modpacks_remove_mod": "{name} verwijderen",
   "modpacks_retry": "Opnieuw proberen",
-  "modpacks_review_approve": "Goedkeuren",
-  "modpacks_review_approved": "{name} goedgekeurd",
-  "modpacks_review_description": "Modpacks van leden die geen geverifieerde makers zijn, wachten hier tot een moderator ze goedkeurt.",
-  "modpacks_review_empty": "Er wachten geen modpacks.",
-  "modpacks_review_failed": "Kan de goedkeuring niet wijzigen",
+  "modpacks_review_approve": "Opnieuw publiceren",
+  "modpacks_review_approved": "{name} is weer gepubliceerd",
+  "modpacks_review_description": "Modpacks worden gepubliceerd zodra leden ze maken. Haal een modpack offline als het de regels overtreedt.",
+  "modpacks_review_empty": "Er zijn geen modpacks offline gehaald.",
+  "modpacks_review_failed": "Het modpack kon niet worden bijgewerkt",
   "modpacks_review_hide": "Mods verbergen",
   "modpacks_review_load_failed": "Kan de modpacks niet laden.",
   "modpacks_review_loading": "Laden…",
-  "modpacks_review_pending_title": "Wachten op goedkeuring",
   "modpacks_review_published_empty": "Geen gepubliceerde modpacks.",
-  "modpacks_review_published_title": "Gepubliceerde modpacks",
   "modpacks_review_show": "Mods tonen",
   "modpacks_review_tab_pending": [
     {
@@ -5457,14 +5449,14 @@
       ],
       "selectors": [],
       "match": {
-        "": "In afwachting ({count__number})"
+        "": "Offline gehaald ({count__number})"
       }
     }
   ],
   "modpacks_review_tab_published": "Gepubliceerd",
   "modpacks_review_title": "Modpacks",
-  "modpacks_review_unapprove": "Goedkeuring intrekken",
-  "modpacks_review_unapproved": "{name} terug naar in afwachting",
+  "modpacks_review_unapprove": "Offline halen",
+  "modpacks_review_unapproved": "{name} is offline gehaald",
   "modpacks_save": "Opslaan",
   "modpacks_save_failed": "Kan de modpack niet opslaan",
   "modpacks_saved": "Modpack opgeslagen",
@@ -5484,7 +5476,6 @@
       }
     }
   ],
-  "modpacks_saved_pending": "Modpack opgeslagen. Een moderator bekijkt hem voordat hij wordt gepubliceerd.",
   "modpacks_search_empty": "Geen goedgekeurde mods gevonden.",
   "modpacks_search_label": "Modpacks zoeken",
   "modpacks_search_placeholder": "Modpacks zoeken",
@@ -5493,7 +5484,7 @@
   "modpacks_sort_updated": "Recent bijgewerkt",
   "modpacks_stat_downloads": "Downloads",
   "modpacks_stat_updated": "Bijgewerkt",
-  "modpacks_status_pending": "Wacht op goedkeuring",
+  "modpacks_status_pending": "Offline gehaald",
   "modpacks_status_published": "Gepubliceerd",
   "modpacks_title": "Modpacks",
   "modpacks_unavailable": "Niet beschikbaar",
@@ -5952,8 +5943,8 @@
   "ranger_manifest_identical": "Het manifest is niet veranderd.",
   "ranger_media_alt": "Afbeelding {index}",
   "ranger_media_none": "Geen afbeeldingen.",
-  "ranger_metrics_mean": "Gemiddelde beoordelingstijd · {days} d",
-  "ranger_metrics_median": "Mediane beoordelingstijd · {days} d",
+  "ranger_metrics_mean": "Gemiddelde beoordelingstijd, {days} d",
+  "ranger_metrics_median": "Mediane beoordelingstijd, {days} d",
   "ranger_metrics_open_over_sla": "Wachtrijen boven {hours} u",
   "ranger_metrics_within_sla": "Binnen {hours} u beslist",
   "ranger_more_actions": "Meer acties",
@@ -5965,7 +5956,7 @@
   "ranger_open_reports": "Alle meldingen",
   "ranger_page_n": "Pagina {page}",
   "ranger_page_of": "Pagina {page} van {total}",
-  "ranger_page_range": "{from}–{to} van {total}",
+  "ranger_page_range": "{from} tot {to} van {total}",
   "ranger_page_size": "Per pagina",
   "ranger_page_size_option": "{count} per pagina",
   "ranger_pagination": "Pagina’s",
@@ -6106,10 +6097,10 @@
   "ranger_shortcut_previous": "Vorig item",
   "ranger_shortcut_select": "Geopend item selecteren of deselecteren",
   "ranger_sla_average": "Gemiddelde wachttijd",
-  "ranger_sla_due": "{time} · verloopt bijna",
+  "ranger_sla_due": "{time}, verloopt bijna",
   "ranger_sla_oldest": "Oudste",
   "ranger_sla_over": "Meer dan {hours} u",
-  "ranger_sla_overdue": "{time} · verlopen",
+  "ranger_sla_overdue": "{time}, verlopen",
   "ranger_sla_waiting": "Wachtend in deze wachtrij",
   "ranger_sort": "Sorteren op",
   "ranger_sort_newest": "Nieuwste eerst",
@@ -6247,7 +6238,7 @@
   "ranger_users_filter_status_all": "Elke status",
   "ranger_users_filter_verified": "Geverifieerde maker",
   "ranger_users_filter_verified_all": "Geverifieerd of niet",
-  "ranger_users_row_stats": "Mods: {mods} · Meldingen tegen: {reports}",
+  "ranger_users_row_stats": "Mods: {mods}, Meldingen tegen: {reports}",
   "ranger_users_search_label": "Gebruikers zoeken",
   "ranger_users_search_placeholder": "Handle, naam of e-mail",
   "ranger_users_search_submit": "Zoeken",
@@ -6378,7 +6369,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{min__number}–{max__number} tekens. Zeg wat de mod moet doen."
+        "": "{min__number} tot {max__number} tekens. Zeg wat de mod moet doen."
       }
     }
   ],
@@ -6779,7 +6770,7 @@
   "settings_density_compact_hint": "Meer tegelijk op het scherm.",
   "settings_discard": "Wijzigingen negeren",
   "settings_display_name": "Weergavenaam",
-  "settings_display_name_hint": "In elke taal en met elk teken, 2–32 lang. Je kunt hem altijd wijzigen.",
+  "settings_display_name_hint": "In elke taal en met elk teken, 2 tot 32 lang. Je kunt hem altijd wijzigen.",
   "settings_display_name_length": [
     {
       "declarations": [
@@ -7234,7 +7225,6 @@
   "shell_footer_github_backend": "Bijdragen aan de backend van het project",
   "shell_footer_github_frontend": "Bijdragen aan de frontend van het project",
   "shell_footer_legal": "Juridisch",
-  "shell_footer_partners": "Partners",
   "shell_footer_redloader": "Officiële wiki over hoe RedLoader te gebruiken",
   "shell_footer_related": "Gerelateerde sites",
   "shell_footer_since": "Kwaliteitsmods sinds maart 2023",
@@ -7247,6 +7237,7 @@
   "shell_more_install_guide": "Installatiegids",
   "shell_nav_account": "Account",
   "shell_nav_dashboard": "Dashboard",
+  "shell_nav_explore": "Ontdekken",
   "shell_nav_login": "Inloggen",
   "shell_nav_logout": "Uitloggen",
   "shell_nav_menu": "Menu",
@@ -7573,7 +7564,7 @@
   "social_editor_bold": "Vet",
   "social_editor_code": "Code",
   "social_editor_counter": "{count} / {max}",
-  "social_editor_hint": "Markdown: **vet**, *cursief*, `code`, [link](url), ||spoiler||, @vermeldingen · {modifier}+Enter om te versturen",
+  "social_editor_hint": "Markdown: **vet**, *cursief*, `code`, [link](url), ||spoiler||, @vermeldingen, {modifier}+Enter om te versturen",
   "social_editor_italic": "Cursief",
   "social_editor_link": "Link",
   "social_editor_link_text": "linktekst",
@@ -7872,7 +7863,7 @@
   "ui_domain_comment_badge_ranger": "Moderator",
   "ui_domain_comment_bug": "Bugmelding",
   "ui_domain_comment_bug_fixed_in": "Verholpen in v{version}",
-  "ui_domain_comment_bug_on": "Bugmelding · v{version}",
+  "ui_domain_comment_bug_on": "Bugmelding, v{version}",
   "ui_domain_comment_deleted": "Deze reactie is verwijderd.",
   "ui_domain_comment_image": "Afbeelding bij de reactie",
   "ui_domain_comment_pending": "Wacht tot een moderator het controleert.",
@@ -7898,7 +7889,7 @@
   "ui_domain_download_done_label": "Gedownload",
   "ui_domain_download_other_versions": "Andere versies",
   "ui_domain_download_version": "v{version} downloaden",
-  "ui_domain_download_version_size": "v{version} downloaden · {size}",
+  "ui_domain_download_version_size": "v{version} downloaden, {size}",
   "ui_domain_downloads_count": [
     {
       "declarations": [
@@ -8181,7 +8172,7 @@
   "upload_cover_description": "Getoond op kaarten en bovenaan de pagina, bijgesneden tot 16:9.",
   "upload_cover_drop": "Sleep een omslagafbeelding hierheen",
   "upload_cover_failed": "De omslag kon niet worden geüpload.",
-  "upload_cover_hint": "PNG, JPEG, WebP, AVIF of GIF · tot 10 MB · vanaf 1280 × 720 ziet het er het best uit",
+  "upload_cover_hint": "PNG, JPEG, WebP, AVIF of GIF, tot 10 MB, vanaf 1280 × 720 ziet het er het best uit",
   "upload_cover_label": "Omslag",
   "upload_cover_preview_alt": "Voorbeeld van de omslag",
   "upload_cover_remove": "Omslag verwijderen",
@@ -8190,7 +8181,7 @@
   "upload_crop_confirm": "Deze uitsnede gebruiken",
   "upload_crop_description": "Sleep het kader, of focus het en gebruik de pijltjestoetsen. + en − veranderen de grootte.",
   "upload_crop_frame": "Bijsnijkader",
-  "upload_crop_keyboard": "Pijlen verplaatsen · Shift gaat sneller · + en − veranderen de grootte",
+  "upload_crop_keyboard": "Pijlen verplaatsen, Shift gaat sneller, + en − veranderen de grootte",
   "upload_crop_output": "Resultaat {width} × {height}",
   "upload_crop_position": "Links {x} px, boven {y} px",
   "upload_crop_size": "Grootte van het kader",
@@ -8269,13 +8260,13 @@
   "upload_drafts_ready": "Klaar om in te dienen",
   "upload_drafts_resume": "Verdergaan",
   "upload_drafts_start": "Beginnen met publiceren",
-  "upload_drafts_step": "Stap {current} van {total} · {label}",
+  "upload_drafts_step": "Stap {current} van {total}, {label}",
   "upload_drafts_title": "Concepten",
   "upload_drafts_untitled": "Concept zonder titel",
   "upload_drafts_untitled_version": "Nieuwe versie",
   "upload_drafts_updated": "Bewerkt {when}",
   "upload_drop_button": "Bestand kiezen",
-  "upload_drop_hint": "{type} · tot {max}",
+  "upload_drop_hint": "{type}, tot {max}",
   "upload_drop_replace": "Sleep een ander bestand hierheen om het te vervangen",
   "upload_drop_title_build": "Sleep je build-.json hierheen",
   "upload_drop_title_free": "Sleep je modbestand hierheen",
@@ -8389,7 +8380,7 @@
   "upload_gallery_description": "Tot 10 screenshots. Sleep ze in volgorde en beschrijf elke afbeelding voor schermlezers.",
   "upload_gallery_drop": "Sleep screenshots hierheen",
   "upload_gallery_full": "De galerij is vol ({max} afbeeldingen).",
-  "upload_gallery_hint": "Meerdere tegelijk · PNG, JPEG, WebP, AVIF of GIF · tot 10 MB per stuk · maximaal {max}",
+  "upload_gallery_hint": "Meerdere tegelijk, PNG, JPEG, WebP, AVIF of GIF, tot 10 MB per stuk, maximaal {max}",
   "upload_gallery_image": "Screenshot {n}",
   "upload_gallery_label": "Galerij",
   "upload_gallery_move_after": "Afbeelding {n} naar achteren",
@@ -8450,7 +8441,7 @@
   "upload_game_hint": "Voor welk spel is deze mod?",
   "upload_game_label": "Spel",
   "upload_hint_not_redloader": "Dit bestand heeft geen RedLoader-manifest. Is de mod voor een andere loader of voor The Forest, kies dat hierboven; hetzelfde bestand wordt opnieuw gecontroleerd.",
-  "upload_hint_redloader_text": "De zip bevat een RedLoader-manifest.json. Mods voor Sons of the Forest + RedLoader worden door RedManager geïnstalleerd en halen naam en versie uit het manifest.",
+  "upload_hint_redloader_text": "De zip bevat een RedLoader-manifest.json. Mods voor Sons of the Forest + RedLoader worden door SotF Mods Launcher geïnstalleerd en halen naam en versie uit het manifest.",
   "upload_hint_redloader_title": "Dit lijkt een RedLoader-mod",
   "upload_image_no_preview": "Geüpload (voorbeeld op de pagina na verwerking)",
   "upload_image_reading": "Afbeelding lezen…",
@@ -8666,7 +8657,7 @@
   "upload_progress_direct": "Gaat rechtstreeks naar de opslag. Valt de verbinding weg, dan kun je hervatten.",
   "upload_progress_finishing": "Afronden…",
   "upload_progress_label": "Uploadvoortgang",
-  "upload_progress_value": "{percent} · {loaded} van {total}",
+  "upload_progress_value": "{percent}, {loaded} van {total}",
   "upload_quality_description": "Beschrijving van 300 tekens of meer",
   "upload_quality_gallery": "3 of meer afbeeldingen in de galerij",
   "upload_quality_hint": "Complete vermeldingen staan hoger in de modlijst en worden vaker gedownload.",
@@ -8800,6 +8791,6 @@
   "viewer_no_webgl": "Je browser kan de 3D-weergave niet tonen, dus het bovenaanzicht blijft staan.",
   "viewer_pending": "Het voorbeeld wordt gemaakt. Kom over een minuut terug.",
   "viewer_sampled": "{shown} van {total} stukken getoond.",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} stukken",
+  "viewer_stats": "{width} × {depth} × {height} m, {pieces} stukken",
   "viewer_unavailable": "Er is geen voorbeeld voor deze bouwwerk."
 }

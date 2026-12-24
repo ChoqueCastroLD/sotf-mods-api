@@ -244,7 +244,7 @@ const ACTION =
               <li data-kit-followers={pack.followersCount}>{m.common_followers_count({ count: pack.followersCount })}</li>
               <li><LocalDate iso={pack.updatedAt} message={(date) => m.modpacks_updated({ date })} /></li>
             </ul>
-            <div class="grid grid-cols-1 overflow-hidden rounded-lg border border-border-strong sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div class="grid grid-cols-1 overflow-hidden rounded-lg border border-border-strong sm:max-lg:grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_auto]">
               <a
                 href={launcherModpackLink(pack.owner.handle, pack.slug)}
                 data-manager-placement="modpack"
@@ -260,7 +260,7 @@ const ACTION =
                 href={downloadHref}
                 download={`${pack.slug}.sotfprofile`}
                 rel="nofollow"
-                class="flex h-12 items-center justify-center gap-2 border-border-strong bg-surface px-5 text-sm font-semibold text-fg transition-colors hover:bg-raised max-sm:border-t sm:border-s focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+                class="flex h-12 items-center justify-center gap-2 border-border-strong bg-surface px-5 text-sm font-semibold text-fg transition-colors hover:bg-raised max-sm:border-t sm:max-lg:border-s lg:max-xl:border-t xl:border-s focus-visible:relative focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
               >
                 <Icon icon={Download} size={16} />
                 {m.modpacks_download()}

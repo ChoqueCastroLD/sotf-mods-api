@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Obserwowane",
   "me_backpack_description": "Mody, które obserwujesz, z ich najnowszymi aktualizacjami.",
-  "me_backpack_summary": "{count, plural, one {# obserwowany mod} few {# obserwowane mody} many {# obserwowanych modów} other {# obserwowanego moda}} · {updates, plural, =0 {wszystko aktualne} one {# aktualizacja dostępna} few {# aktualizacje dostępne} many {# aktualizacji dostępnych} other {# aktualizacji dostępnej}}",
+  "me_backpack_summary": "{count, plural, one {# obserwowany mod} few {# obserwowane mody} many {# obserwowanych modów} other {# obserwowanego moda}}, {updates, plural, =0 {wszystko aktualne} one {# aktualizacja dostępna} few {# aktualizacje dostępne} many {# aktualizacji dostępnych} other {# aktualizacji dostępnej}}",
   "me_backpack_empty_title": "Nie obserwujesz żadnych modów",
   "me_backpack_empty_text": "Stuknij ♥ przy modzie, aby go obserwować i dostawać powiadomienia o jego aktualizacjach.",
   "me_backpack_list_label": "Obserwowane mody",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Przeglądaj mody",
   "me_downloads_title": "Moje pobrania",
   "me_downloads_description": "Każdy mod pobrany po zalogowaniu, z aktualizacjami, których ci brakuje.",
-  "me_downloads_summary": "{count, plural, one {# pobrany mod} few {# pobrane mody} many {# pobranych modów} other {# pobranego moda}} · {updates, plural, =0 {wszystko aktualne} one {# aktualizacja dostępna} few {# aktualizacje dostępne} many {# aktualizacji dostępnych} other {# aktualizacji dostępnej}}",
+  "me_downloads_summary": "{count, plural, one {# pobrany mod} few {# pobrane mody} many {# pobranych modów} other {# pobranego moda}}, {updates, plural, =0 {wszystko aktualne} one {# aktualizacja dostępna} few {# aktualizacje dostępne} many {# aktualizacji dostępnych} other {# aktualizacji dostępnej}}",
   "me_downloads_keep_history": "Zapisuj historię pobrań",
   "me_downloads_history_on": "Historia pobrań włączona",
   "me_downloads_history_off": "Historia pobrań wyłączona",

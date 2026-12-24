@@ -156,7 +156,7 @@ function UserRow({ user }: { user: RangerUser }) {
       <div className="grid min-w-0 flex-1 gap-0.5 max-sm:basis-full">
         <UserChip user={user.user} size={32} className="font-medium" />
         <span className="truncate text-xs text-fg-muted">
-          @{user.user.handle} · {user.email}
+          @{user.user.handle}, {user.email}
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">

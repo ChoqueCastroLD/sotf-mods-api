@@ -23,8 +23,9 @@ type Totals = Traffic['totals'];
 
 const RANGES: readonly TrafficRange[] = ['7d', '30d', '90d', '365d'];
 
-function delta(now: number, before: number): { text: string; tone: 'up' | 'down' | 'flat' } {
-  if (before === 0) return { text: now > 0 ? '+∞' : '0%', tone: now > 0 ? 'up' : 'flat' };
+/** Change against the previous period; null when there was nothing to compare with. */
+function delta(now: number, before: number): { text: string; tone: 'up' | 'down' | 'flat' } | null {
+  if (before === 0) return null;
   const change = ((now - before) / before) * 100;
   const rounded = Math.round(change * 10) / 10;
   return { text: `${rounded > 0 ? '+' : ''}${rounded}%`, tone: rounded > 0 ? 'up' : rounded < 0 ? 'down' : 'flat' };
@@ -37,14 +38,16 @@ function Kpi({ label, value, before, hint }: { label: string; value: number; bef
       <span className="text-xs text-fg-muted">{label}</span>
       <span className="text-2xl font-bold text-fg tabular-nums">{formatCount(value)}</span>
       <span className="flex flex-wrap items-baseline gap-x-2 text-xs">
-        <span
-          className={cn(
-            'font-semibold tabular-nums',
-            change.tone === 'up' ? 'text-success' : change.tone === 'down' ? 'text-danger' : 'text-fg-muted',
-          )}
-        >
-          {change.text}
-        </span>
+        {change ? (
+          <span
+            className={cn(
+              'font-semibold tabular-nums',
+              change.tone === 'up' ? 'text-success' : change.tone === 'down' ? 'text-danger' : 'text-fg-muted',
+            )}
+          >
+            {change.text}
+          </span>
+        ) : null}
         <span className="text-fg-subtle">{hint ?? m.admin_traffic_vs_previous({ value: formatCount(before) })}</span>
       </span>
     </div>

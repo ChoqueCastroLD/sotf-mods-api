@@ -121,38 +121,39 @@ afterAll(async () => {
   await db?.stop();
 });
 
-describe('approval like mods', () => {
-  it('publishes the modpacks of verified creators at once', async () => {
+describe('publishing and take-downs', () => {
+  it('publishes the modpacks of creators at once', async () => {
     const pack = await makePack(creator, 'Creator pack', [AXEL_MOD_MENU]);
     expect(pack.approvalStatus).toBe('published');
     expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(200);
   });
 
-  it('keeps a newcomer modpack pending (404 for others) until a moderator approves it', async () => {
+  it('publishes a newcomer modpack at once; only moderators take it down and publish it again', async () => {
     const pack = await makePack(newcomer, 'Newcomer pack', [STACKMOD]);
-    expect(pack.approvalStatus).toBe('pending');
-    expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(404);
-    expect((await call('GET', '/api/modpacks?limit=100', null)).body.data.map((p: any) => p.id)).not.toContain(pack.id);
-    // The owner still sees it in their own list.
-    const mine = await call('GET', '/api/v2/me/kits', newcomer);
-    expect(mine.body.items.map((k: any) => k.id)).toContain(pack.id);
-
-    // Moderators only.
-    expect((await call('GET', '/api/v2/kits/review', newcomer)).status).toBe(403);
-    const queue = await call('GET', '/api/v2/kits/review', moderator);
-    expect(queue.status).toBe(200);
-    expect(queue.body.items.map((k: any) => k.id)).toContain(pack.id);
-    expect((await call('GET', `/api/v2/kits/review/${pack.id}`, moderator)).body.name).toBe('Newcomer pack');
-    expect((await call('POST', `/api/v2/kits/${pack.id}/approval`, newcomer, { approved: true })).status).toBe(403);
-
-    const approved = await call('POST', `/api/v2/kits/${pack.id}/approval`, moderator, { approved: true });
-    expect(approved.status).toBe(200);
-    expect(approved.body.approvalStatus).toBe('published');
+    expect(pack.approvalStatus).toBe('published');
     expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(200);
 
-    const unapproved = await call('POST', `/api/v2/kits/${pack.id}/approval`, moderator, { approved: false });
-    expect(unapproved.body.approvalStatus).toBe('pending');
+    expect((await call('GET', '/api/v2/kits/review', newcomer)).status).toBe(403);
+    expect((await call('POST', `/api/v2/kits/${pack.id}/approval`, newcomer, { approved: false })).status).toBe(403);
+
+    const down = await call('POST', `/api/v2/kits/${pack.id}/approval`, moderator, { approved: false });
+    expect(down.body.approvalStatus).toBe('pending');
     expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(404);
+    expect((await call('GET', '/api/modpacks?limit=100', null)).body.data.map((p: any) => p.id)).not.toContain(pack.id);
+    // The owner still sees it in their own list, and moderators in theirs.
+    const mine = await call('GET', '/api/v2/me/kits', newcomer);
+    expect(mine.body.items.map((k: any) => k.id)).toContain(pack.id);
+    const list = await call('GET', '/api/v2/kits/review', moderator);
+    expect(list.body.items.map((k: any) => k.id)).toContain(pack.id);
+    expect((await call('GET', `/api/v2/kits/review/${pack.id}`, moderator)).body.name).toBe('Newcomer pack');
+
+    // Editing does not bring it back.
+    await call('PATCH', `/api/v2/kits/${pack.id}`, newcomer, { name: 'Newcomer pack 2' });
+    expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(404);
+
+    const back = await call('POST', `/api/v2/kits/${pack.id}/approval`, moderator, { approved: true });
+    expect(back.body.approvalStatus).toBe('published');
+    expect((await call('GET', `/api/v2/kits/${pack.id}`, null)).status).toBe(200);
   });
 });
 

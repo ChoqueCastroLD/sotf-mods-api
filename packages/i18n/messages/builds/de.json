@@ -7,7 +7,7 @@
   "builds_blueprint_author": "Autor in der Build-Datei: {author}",
   "builds_original_author": "Ursprünglicher Autor: {author}",
   "builds_stats_label": "Build-Statistiken",
-  "builds_stat_rating": "{rating} von 5 · {count, plural, one {# Bewertung} other {# Bewertungen}}",
+  "builds_stat_rating": "{rating} von 5, {count, plural, one {# Bewertung} other {# Bewertungen}}",
   "builds_stat_pieces": "{count, plural, one {{display} Teil} other {{display} Teile}}",
   "builds_size_badge": "Größe {size}",
   "builds_size_name": "{size, select, S {Klein} M {Mittel} L {Groß} XL {Riesig} other {{size}}}",

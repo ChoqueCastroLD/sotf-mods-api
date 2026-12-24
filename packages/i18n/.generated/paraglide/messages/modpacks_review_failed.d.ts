@@ -3,7 +3,7 @@ export type Modpacks_Review_FailedInputs = {};
 /**
 * | output |
 * | --- |
-* | "Couldn't change the approval" |
+* | "Couldn't update the modpack" |
 *
 * @param {Modpacks_Review_FailedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -6,7 +6,7 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Settings_Display_Name_HintInputs */
 
 const en_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Any language and characters, 2–32 long. You can change it any time.`)
+	return /** @type {LocalizedString} */ (`Any language and characters, 2 to 32 long. You can change it any time.`)
 };
 
 const es_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
@@ -14,7 +14,7 @@ const es_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_
 };
 
 const de_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`In jeder Sprache und mit allen Zeichen, 2–32 lang. Du kannst ihn jederzeit ändern.`)
+	return /** @type {LocalizedString} */ (`In jeder Sprache und mit allen Zeichen, 2 bis 32 lang. Du kannst ihn jederzeit ändern.`)
 };
 
 const fr_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
@@ -26,7 +26,7 @@ const it_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_
 };
 
 const nl_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`In elke taal en met elk teken, 2–32 lang. Je kunt hem altijd wijzigen.`)
+	return /** @type {LocalizedString} */ (`In elke taal en met elk teken, 2 tot 32 lang. Je kunt hem altijd wijzigen.`)
 };
 
 const pl_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
@@ -42,15 +42,15 @@ const ru_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_
 };
 
 const sv_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`På vilket språk och med vilka tecken som helst, 2–32 långt. Du kan ändra det när du vill.`)
+	return /** @type {LocalizedString} */ (`På vilket språk och med vilka tecken som helst, 2 till 32 långt. Du kan ändra det när du vill.`)
 };
 
 const tr_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Her dilde ve her karakterle, 2–32 uzunlukta. İstediğin zaman değiştirebilirsin.`)
+	return /** @type {LocalizedString} */ (`Her dilde ve her karakterle, 2 ile 32 arası uzunlukta. İstediğin zaman değiştirebilirsin.`)
 };
 
 const zh_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`任意语言、任意字符，2–32 个字符。可随时更改。`)
+	return /** @type {LocalizedString} */ (`任意语言、任意字符，2 至 32 个字符。可随时更改。`)
 };
 
 const ja_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_HintInputs) => LocalizedString} */ () => {
@@ -60,7 +60,7 @@ const ja_settings_display_name_hint = /** @type {(inputs: Settings_Display_Name_
 /**
 * | output |
 * | --- |
-* | "Any language and characters, 2–32 long. You can change it any time." |
+* | "Any language and characters, 2 to 32 long. You can change it any time." |
 *
 * @param {Settings_Display_Name_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

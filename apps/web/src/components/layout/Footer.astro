@@ -1,6 +1,6 @@
 ---
 /**
- * Site footer. The content of the old one (SOTF-MODS, Partners and Related sites links, site pages,
+ * Site footer. The content of the old one (the site's own links, related sites, site pages,
  * legal links, language, «Providing quality mods since March 2023», the fan-community disclaimer)
  * in a clear structure: a brand block (logo, one line, Discord), four link columns, and a bottom bar
  * (copyright, legal links, language) with the disclaimer under it.
@@ -30,7 +30,7 @@ interface FooterLink {
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
-    title: 'SOTF-MODS',
+    title: 'SOTF Mods',
     links: [
       { label: 'YouTube Shoko', url: 'https://www.youtube.com/@ShokoCC' },
       {
@@ -46,14 +46,9 @@ const columns: { title: string; links: FooterLink[] }[] = [
     ],
   },
   {
-    title: m.shell_footer_partners(),
-    links: [
-      { label: 'YouTube Toni Macaroni', url: 'https://www.youtube.com/@tonimacaroni8746' },
-    ],
-  },
-  {
     title: m.shell_footer_related(),
     links: [
+      { label: 'YouTube Toni Macaroni', url: 'https://www.youtube.com/@tonimacaroni8746' },
       { label: 'Tonihub', url: 'https://tonihub.com/', description: m.shell_footer_tonihub() },
       {
         label: 'RedLoader Wiki',
@@ -70,14 +65,25 @@ const columns: { title: string; links: FooterLink[] }[] = [
 ];
 
 const resources: FooterLink[] = [
-  { label: m.common_footer_about(), url: href(PATHS.about, locale) },
   { label: m.shell_more_install_guide(), url: href(PATHS.install, locale) },
+  { label: m.content_create_nav(), url: href(PATHS.create, locale) },
   { label: m.logs_nav_link(), url: href(PATHS.logs, locale) },
   { label: m.shell_footer_developers(), url: href(PATHS.developers, locale) },
+  { label: m.common_footer_about(), url: href(PATHS.about, locale) },
+];
+const explore: FooterLink[] = [
+  { label: m.common_term_mods(), url: href(PATHS.mods, locale) },
+  { label: m.modpacks_nav(), url: href(PATHS.modpacks, locale) },
+  { label: m.common_term_builds(), url: href(PATHS.builds, locale) },
+  { label: m.servers_nav(), url: href(PATHS.servers, locale) },
+  { label: m.launcher_nav(), url: href(PATHS.launcher, locale) },
 ];
 // The site pages are internal links (same tab); the community links open in a new tab.
-const internal = new Set(resources.map((link) => link.url));
-columns.unshift({ title: m.common_footer_resources(), links: resources });
+const internal = new Set([...explore, ...resources].map((link) => link.url));
+columns.unshift(
+  { title: m.shell_nav_explore(), links: explore },
+  { title: m.common_footer_resources(), links: resources },
+);
 
 const legal = [
   { path: PATHS.terms, label: m.common_footer_terms() },

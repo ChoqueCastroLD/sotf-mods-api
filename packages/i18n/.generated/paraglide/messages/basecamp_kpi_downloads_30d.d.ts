@@ -3,7 +3,7 @@ export type Basecamp_Kpi_Downloads_30dInputs = {};
 /**
 * | output |
 * | --- |
-* | "Downloads · 30 days" |
+* | "Downloads, 30 days" |
 *
 * @param {Basecamp_Kpi_Downloads_30dInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

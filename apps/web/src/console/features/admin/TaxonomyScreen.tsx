@@ -149,7 +149,7 @@ function CategoriesPanel() {
       </div>
       {categories.length > 0 ? (
         <div className="flex flex-wrap items-end gap-2">
-          <Field label={m.admin_tax_filter_categories()} className="w-full max-w-xs">
+          <Field label={m.admin_tax_filter_categories()} className="w-full sm:max-w-xs">
             <Input
               type="search"
               value={filter}
@@ -615,7 +615,7 @@ function TagsPanel() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-end gap-2">
-          <Field label={m.admin_tax_filter_tags()} className="w-full max-w-xs">
+          <Field label={m.admin_tax_filter_tags()} className="w-full sm:max-w-xs">
             <Input
               type="search"
               value={filter}

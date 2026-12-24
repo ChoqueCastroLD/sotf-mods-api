@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "Följer",
   "me_backpack_description": "Moddarna du följer, med deras senaste uppdateringar.",
-  "me_backpack_summary": "{count, plural, one {# följd modd} other {# följda moddar}} · {updates, plural, =0 {allt är uppdaterat} one {# uppdatering tillgänglig} other {# uppdateringar tillgängliga}}",
+  "me_backpack_summary": "{count, plural, one {# följd modd} other {# följda moddar}}, {updates, plural, =0 {allt är uppdaterat} one {# uppdatering tillgänglig} other {# uppdateringar tillgängliga}}",
   "me_backpack_empty_title": "Du följer inga moddar",
   "me_backpack_empty_text": "Tryck på ♥ på en modd för att följa den och få aviseringar om uppdateringar.",
   "me_backpack_list_label": "Följda moddar",
@@ -33,7 +33,7 @@
   "me_browse_mods": "Bläddra bland moddar",
   "me_downloads_title": "Mina nedladdningar",
   "me_downloads_description": "Varje modd du laddat ned när du var inloggad, med uppdateringarna du saknar.",
-  "me_downloads_summary": "{count, plural, one {# modd nedladdad} other {# moddar nedladdade}} · {updates, plural, =0 {allt är uppdaterat} one {# uppdatering tillgänglig} other {# uppdateringar tillgängliga}}",
+  "me_downloads_summary": "{count, plural, one {# modd nedladdad} other {# moddar nedladdade}}, {updates, plural, =0 {allt är uppdaterat} one {# uppdatering tillgänglig} other {# uppdateringar tillgängliga}}",
   "me_downloads_keep_history": "Spara nedladdningshistorik",
   "me_downloads_history_on": "Nedladdningshistoriken är på",
   "me_downloads_history_off": "Nedladdningshistoriken är av",

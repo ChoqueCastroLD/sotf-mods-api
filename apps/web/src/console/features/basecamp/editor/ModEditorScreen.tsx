@@ -36,7 +36,7 @@ function Quality({ studio }: { studio: StudioMod }) {
   const issues = studio.preflight.filter((row) => row.severity !== 'ok');
   return (
     <section aria-labelledby="bc-quality-title" className="grid gap-3 rounded-lg border border-border bg-surface p-4">
-      <h2 id="bc-quality-title" className="readout text-fg">
+      <h2 id="bc-quality-title" className="text-base font-semibold text-fg">
         {bt('basecamp_editor_quality')}
       </h2>
       <Meter
@@ -163,7 +163,6 @@ export function ModEditorScreen({
           <div className="flex min-w-0 items-start gap-4">
             <ModThumb url={mod.thumbnail?.url} className="hidden w-32 sm:inline-flex" />
             <div className="grid min-w-0 gap-1">
-              <p className="readout text-signal">{bt('basecamp_editor_readout')}</p>
               <h1 className="font-display-caps text-display-xs text-fg break-words">{mod.name}</h1>
               <p className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
                 <StatusBadge status={mod.status} />

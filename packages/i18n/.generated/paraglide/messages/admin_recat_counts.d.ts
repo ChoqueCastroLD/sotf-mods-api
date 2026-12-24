@@ -7,8 +7,8 @@ export type Admin_Recat_CountsInputs = {
 /**
 * | visible__plural | output |
 * | --- | --- |
-* | "one" | "{visible__number} row shown of {total} · {selected} selected" |
-* | * | "{visible__number} rows shown of {total} · {selected} selected" |
+* | "one" | "{visible__number} row shown of {total}, {selected} selected" |
+* | * | "{visible__number} rows shown of {total}, {selected} selected" |
 *
 * @param {Admin_Recat_CountsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

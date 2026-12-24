@@ -6,7 +6,7 @@ export type Ui_Domain_Download_Version_SizeInputs = {
 /**
 * | output |
 * | --- |
-* | "Download v{version} · {size}" |
+* | "Download v{version}, {size}" |
 *
 * @param {Ui_Domain_Download_Version_SizeInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

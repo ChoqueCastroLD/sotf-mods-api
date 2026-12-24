@@ -3,7 +3,7 @@ export type Modpacks_Review_ApproveInputs = {};
 /**
 * | output |
 * | --- |
-* | "Approve" |
+* | "Publish again" |
 *
 * @param {Modpacks_Review_ApproveInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

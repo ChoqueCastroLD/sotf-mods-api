@@ -44,6 +44,7 @@ import type { Ctx } from '../kernel/context.ts';
 import { buildCardFacts } from './build-facts.ts';
 import { type CatalogConfig, imageDto, type MediaRow, mediaUrlForWidth, safeHttpUrl, variantUrlOnly } from './media.ts';
 import { cached, num, numOrNull, rows } from './sql.ts';
+import { plainSummary } from './summary.ts';
 
 // -----------------------------------------------------------------------------------------------
 // Types
@@ -569,7 +570,7 @@ export async function loadSnapshot(ctx: Ctx, config: CatalogConfig): Promise<Cat
     const ratingCount = num(m.ratingCount);
     const ratingAvg = ratingOf(numOrNull(m.ratingAvg), ratingCount);
     const canonicalPath = modPath(kind, author.ref.handle, m.slug);
-    const shortDescription = m.shortDescription ?? '';
+    const shortDescription = plainSummary(m.shortDescription ?? '');
     const compatStatus = compatOf(m.compatStatus);
     const game: ModGame = (MOD_GAMES as readonly string[]).includes(m.game ?? '') ? (m.game as ModGame) : 'sotf';
     const modLoader: ModLoader = (MOD_LOADERS as readonly string[]).includes(m.modLoader ?? '')

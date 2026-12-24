@@ -1,7 +1,7 @@
 {
   "me_backpack_title": "关注",
   "me_backpack_description": "你关注的模组及其最新更新。",
-  "me_backpack_summary": "已关注 {count, plural, other {# 个模组}} · {updates, plural, =0 {全部已是最新} other {# 个可用更新}}",
+  "me_backpack_summary": "已关注 {count, plural, other {# 个模组}}、{updates, plural, =0 {全部已是最新} other {# 个可用更新}}",
   "me_backpack_empty_title": "你还没有关注任何模组",
   "me_backpack_empty_text": "在模组上点 ♥ 即可关注，并收到它的更新通知。",
   "me_backpack_list_label": "已关注的模组",
@@ -33,7 +33,7 @@
   "me_browse_mods": "浏览模组",
   "me_downloads_title": "我的下载",
   "me_downloads_description": "你登录后下载过的所有模组，以及你还没获取的更新。",
-  "me_downloads_summary": "已下载 {count, plural, other {# 个模组}} · {updates, plural, =0 {全部已是最新} other {# 个可用更新}}",
+  "me_downloads_summary": "已下载 {count, plural, other {# 个模组}}、{updates, plural, =0 {全部已是最新} other {# 个可用更新}}",
   "me_downloads_keep_history": "保留下载记录",
   "me_downloads_history_on": "下载记录已开启",
   "me_downloads_history_off": "下载记录已关闭",

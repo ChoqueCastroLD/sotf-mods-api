@@ -46,7 +46,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'How do I install {name}?',
     aInstallMod:
-      'Install RedLoader (RedManager can do it for you), download {release} from this page and put it in the _RedLoader/Mods folder inside your game directory. Launch the game and press F1 to confirm it loaded.',
+      'Install RedLoader (SotF Mods Launcher includes it), download {release} from this page and put it in the _RedLoader/Mods folder inside your game directory. Launch the game and press F1 to confirm it loaded.',
     aInstallBuild:
       'Install RedLoader and the BuildShare mod, download the {release} build from this page and import it from the BuildShare menu in game.',
     qRequirements: 'What does {name} need?',
@@ -73,7 +73,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: '¿Cómo se instala {name}?',
     aInstallMod:
-      'Instala RedLoader (RedManager puede hacerlo por ti), descarga {release} desde esta página y ponlo en la carpeta _RedLoader/Mods dentro del directorio del juego. Abre el juego y pulsa F1 para comprobar que cargó.',
+      'Instala RedLoader (SotF Mods Launcher ya lo incluye), descarga {release} desde esta página y ponlo en la carpeta _RedLoader/Mods dentro del directorio del juego. Abre el juego y pulsa F1 para comprobar que cargó.',
     aInstallBuild:
       'Instala RedLoader y el mod BuildShare, descarga la build {release} desde esta página e impórtalo desde el menú de BuildShare en la partida.',
     qRequirements: '¿Qué necesita {name}?',
@@ -99,7 +99,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Wie installiere ich {name}?',
     aInstallMod:
-      'Installiere RedLoader (RedManager erledigt das für dich), lade {release} von dieser Seite herunter und lege es in den Ordner _RedLoader/Mods im Spielverzeichnis. Starte das Spiel und drücke F1, um zu prüfen, ob es geladen ist.',
+      'Installiere RedLoader (SotF Mods Launcher bringt ihn mit), lade {release} von dieser Seite herunter und lege es in den Ordner _RedLoader/Mods im Spielverzeichnis. Starte das Spiel und drücke F1, um zu prüfen, ob es geladen ist.',
     aInstallBuild:
       'Installiere RedLoader und den Mod BuildShare, lade den Build {release} von dieser Seite herunter und importiere ihn im Spiel über das BuildShare-Menü.',
     qRequirements: 'Was braucht {name}?',
@@ -126,7 +126,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Comment installer {name} ?',
     aInstallMod:
-      'Installez RedLoader (RedManager peut le faire pour vous), téléchargez {release} depuis cette page et placez-le dans le dossier _RedLoader/Mods du répertoire du jeu. Lancez le jeu et appuyez sur F1 pour vérifier qu’il est chargé.',
+      'Installez RedLoader (SotF Mods Launcher l’inclut), téléchargez {release} depuis cette page et placez-le dans le dossier _RedLoader/Mods du répertoire du jeu. Lancez le jeu et appuyez sur F1 pour vérifier qu’il est chargé.',
     aInstallBuild:
       'Installez RedLoader et le mod BuildShare, téléchargez le build {release} depuis cette page et importez-le depuis le menu BuildShare en jeu.',
     qRequirements: 'De quoi {name} a-t-il besoin ?',
@@ -152,7 +152,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Come si installa {name}?',
     aInstallMod:
-      'Installa RedLoader (RedManager può farlo per te), scarica {release} da questa pagina e mettilo nella cartella _RedLoader/Mods della directory del gioco. Avvia il gioco e premi F1 per verificare che sia caricato.',
+      'Installa RedLoader (SotF Mods Launcher lo include), scarica {release} da questa pagina e mettilo nella cartella _RedLoader/Mods della directory del gioco. Avvia il gioco e premi F1 per verificare che sia caricato.',
     aInstallBuild:
       'Installa RedLoader e la mod BuildShare, scarica la build {release} da questa pagina e importalo dal menu di BuildShare in gioco.',
     qRequirements: 'Di cosa ha bisogno {name}?',
@@ -180,7 +180,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Hoe installeer ik {name}?',
     aInstallMod:
-      'Installeer RedLoader (RedManager kan dat voor je doen), download {release} via deze pagina en zet het in de map _RedLoader/Mods in je gamemap. Start de game en druk op F1 om te controleren of het geladen is.',
+      'Installeer RedLoader (die zit bij SotF Mods Launcher), download {release} via deze pagina en zet het in de map _RedLoader/Mods in je gamemap. Start de game en druk op F1 om te controleren of het geladen is.',
     aInstallBuild:
       'Installeer RedLoader en de mod BuildShare, download de build {release} via deze pagina en importeer hem in de game via het BuildShare-menu.',
     qRequirements: 'Wat heeft {name} nodig?',
@@ -207,7 +207,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Jak zainstalować {name}?',
     aInstallMod:
-      'Zainstaluj RedLoader (RedManager może zrobić to za ciebie), pobierz {release} z tej strony i umieść go w folderze _RedLoader/Mods w katalogu gry. Uruchom grę i naciśnij F1, aby sprawdzić, czy się wczytał.',
+      'Zainstaluj RedLoader (jest w zestawie z SotF Mods Launcher), pobierz {release} z tej strony i umieść go w folderze _RedLoader/Mods w katalogu gry. Uruchom grę i naciśnij F1, aby sprawdzić, czy się wczytał.',
     aInstallBuild:
       'Zainstaluj RedLoader i mod BuildShare, pobierz build {release} z tej strony i zaimportuj go w grze z menu BuildShare.',
     qRequirements: 'Czego potrzebuje {name}?',
@@ -233,7 +233,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Como instalar {name}?',
     aInstallMod:
-      'Instale o RedLoader (o RedManager pode fazer isso por você), baixe {release} nesta página e coloque na pasta _RedLoader/Mods dentro do diretório do jogo. Abra o jogo e aperte F1 para confirmar que carregou.',
+      'Instale o RedLoader (o SotF Mods Launcher já vem com ele), baixe {release} nesta página e coloque na pasta _RedLoader/Mods dentro do diretório do jogo. Abra o jogo e aperte F1 para confirmar que carregou.',
     aInstallBuild:
       'Instale o RedLoader e o mod BuildShare, baixe a build {release} nesta página e importe pelo menu do BuildShare no jogo.',
     qRequirements: 'Do que {name} precisa?',
@@ -261,7 +261,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Как установить {name}?',
     aInstallMod:
-      'Установите RedLoader (RedManager может сделать это за вас), скачайте {release} на этой странице и положите в папку _RedLoader/Mods в каталоге игры. Запустите игру и нажмите F1, чтобы убедиться, что мод загрузился.',
+      'Установите RedLoader (он входит в SotF Mods Launcher), скачайте {release} на этой странице и положите в папку _RedLoader/Mods в каталоге игры. Запустите игру и нажмите F1, чтобы убедиться, что мод загрузился.',
     aInstallBuild:
       'Установите RedLoader и мод BuildShare, скачайте сборку {release} на этой странице и импортируйте её через меню BuildShare в игре.',
     qRequirements: 'Что нужно для {name}?',
@@ -288,7 +288,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: 'Hur installerar jag {name}?',
     aInstallMod:
-      'Installera RedLoader (RedManager kan göra det åt dig), ladda ner {release} från den här sidan och lägg den i mappen _RedLoader/Mods i spelets katalog. Starta spelet och tryck på F1 för att se att den laddats.',
+      'Installera RedLoader (den ingår i SotF Mods Launcher), ladda ner {release} från den här sidan och lägg den i mappen _RedLoader/Mods i spelets katalog. Starta spelet och tryck på F1 för att se att den laddats.',
     aInstallBuild:
       'Installera RedLoader och modden BuildShare, ladda ner bygget {release} från den här sidan och importera det från BuildShare-menyn i spelet.',
     qRequirements: 'Vad behöver {name}?',
@@ -314,7 +314,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: '{name} nasıl kurulur?',
     aInstallMod:
-      'RedLoader’ı kur (RedManager bunu senin yerine yapabilir), {release} dosyasını bu sayfadan indir ve oyun dizinindeki _RedLoader/Mods klasörüne koy. Oyunu başlat ve yüklendiğini görmek için F1’e bas.',
+      'RedLoader’ı kur (SotF Mods Launcher bunu içerir), {release} dosyasını bu sayfadan indir ve oyun dizinindeki _RedLoader/Mods klasörüne koy. Oyunu başlat ve yüklendiğini görmek için F1’e bas.',
     aInstallBuild:
       'RedLoader’ı ve BuildShare modunu kur, {release} build’ini bu sayfadan indir ve oyunda BuildShare menüsünden içe aktar.',
     qRequirements: '{name} için neler gerekir?',
@@ -340,7 +340,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: '如何安装 {name}？',
     aInstallMod:
-      '先安装 RedLoader（RedManager 可以帮你完成），在本页下载 {release}，放进游戏目录中的 _RedLoader/Mods 文件夹。启动游戏后按 F1，确认它已经加载。',
+      '先安装 RedLoader（SotF Mods Launcher 已内置），在本页下载 {release}，放进游戏目录中的 _RedLoader/Mods 文件夹。启动游戏后按 F1，确认它已经加载。',
     aInstallBuild:
       '安装 RedLoader 和 BuildShare 模组，在本页下载 {release} 构建，然后在游戏内的 BuildShare 菜单中导入。',
     qRequirements: '{name} 需要什么？',
@@ -366,7 +366,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     },
     qInstall: '{name} はどうやってインストールしますか？',
     aInstallMod:
-      'RedLoader をインストールし（RedManager なら自動で行えます）、このページから {release} をダウンロードして、ゲームフォルダ内の _RedLoader/Mods フォルダに入れます。ゲームを起動して F1 を押すと、読み込まれたか確認できます。',
+      'RedLoader をインストールし（SotF Mods Launcher に含まれています）、このページから {release} をダウンロードして、ゲームフォルダ内の _RedLoader/Mods フォルダに入れます。ゲームを起動して F1 を押すと、読み込まれたか確認できます。',
     aInstallBuild:
       'RedLoader と BuildShare MODをインストールし、このページから {release} のビルドをダウンロードして、ゲーム内の BuildShare メニューからインポートします。',
     qRequirements: '{name} に必要なものは何ですか？',

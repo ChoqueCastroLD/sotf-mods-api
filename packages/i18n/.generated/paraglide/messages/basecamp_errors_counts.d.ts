@@ -6,7 +6,7 @@ export type Basecamp_Errors_CountsInputs = {
 /**
 * | output |
 * | --- |
-* | "Players: {players} · Reports: {reports}" |
+* | "Players: {players}, Reports: {reports}" |
 *
 * @param {Basecamp_Errors_CountsInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

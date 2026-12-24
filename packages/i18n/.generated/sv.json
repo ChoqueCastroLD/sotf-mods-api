@@ -188,7 +188,7 @@
   "admin_error_url": "Ange en fullständig http(s)-adress.",
   "admin_flags_description": "Slå på eller av funktioner utan driftsättning.",
   "admin_flags_empty": "Inga flaggor satta",
-  "admin_flags_error_key": "Använd 1–60 bokstäver, siffror, punkter, bindestreck eller understreck.",
+  "admin_flags_error_key": "Använd 1 till 60 bokstäver, siffror, punkter, bindestreck eller understreck.",
   "admin_flags_new": "Ny flagga",
   "admin_flags_new_hint": "Bokstäver, siffror, punkter, bindestreck och understreck.",
   "admin_flags_saved": "Funktionsflaggor sparade",
@@ -327,8 +327,8 @@
   ],
   "admin_no_matches": "Inget matchar de här filtren",
   "admin_ops_col_active": "Körs",
-  "admin_ops_col_completed": "Klara · 1 h",
-  "admin_ops_col_failed": "Misslyckade · 24 h",
+  "admin_ops_col_completed": "Klara, 1 h",
+  "admin_ops_col_failed": "Misslyckade, 24 h",
   "admin_ops_col_oldest": "Längst väntan",
   "admin_ops_col_queue": "Kö",
   "admin_ops_col_queued": "Väntar",
@@ -364,14 +364,14 @@
   "admin_ops_dl_title": "Misslyckade jobb",
   "admin_ops_dl_unknown": "Okänd kö",
   "admin_ops_dl_unknown_hint": "Kön för de här jobben hittades inte, så de kan bara slängas.",
-  "admin_ops_downloads_day": "Nedladdningar · senaste 24 h",
-  "admin_ops_downloads_hour": "Nedladdningar · senaste timmen",
+  "admin_ops_downloads_day": "Nedladdningar, senaste 24 h",
+  "admin_ops_downloads_hour": "Nedladdningar, senaste timmen",
   "admin_ops_filter_queues": "Filtrera köer",
   "admin_ops_logs_note": "Andelen 404-, 410- och 5xx-svar sparas inte: läs dem i API-loggarna (docs/operations/monitoring.md).",
   "admin_ops_purge": "Senaste CDN-rensning",
-  "admin_ops_purge_detail": "Rensningar i kö: {queued} · misslyckade senaste 24 h: {failed}",
+  "admin_ops_purge_detail": "Rensningar i kö: {queued}, misslyckade senaste 24 h: {failed}",
   "admin_ops_purge_never": "Aldrig",
-  "admin_ops_queues_description": "Köer med jobb de senaste 24 h, mest aktiva först. Väntar: {queued} · körs: {active} · misslyckade på 24 h: {failed}",
+  "admin_ops_queues_description": "Köer med jobb de senaste 24 h, mest aktiva först. Väntar: {queued}, körs: {active}, misslyckade på 24 h: {failed}",
   "admin_ops_queues_empty": "Inga jobb kördes de senaste 24 timmarna.",
   "admin_ops_queues_title": "Jobbköer",
   "admin_ops_refresh": "Uppdatera",
@@ -384,7 +384,7 @@
   "admin_ops_title": "Drift",
   "admin_ops_updated": "Uppdaterad: {time}",
   "admin_panel_error_title": "Den här panelen laddades inte",
-  "admin_period": "{start} – {end}",
+  "admin_period": "{start} till {end}",
   "admin_range_days": [
     {
       "declarations": [
@@ -550,8 +550,8 @@
         "visible__plural"
       ],
       "match": {
-        "visible__plural=one": "{visible__number} rad visas av {total} · {selected} markerade",
-        "visible__plural=*": "{visible__number} rader visas av {total} · {selected} markerade"
+        "visible__plural=one": "{visible__number} rad visas av {total}, {selected} markerade",
+        "visible__plural=*": "{visible__number} rader visas av {total}, {selected} markerade"
       }
     }
   ],
@@ -675,7 +675,7 @@
   "admin_rum_description": "Core Web Vitals från riktiga besökare: 75:e percentilen per sidmall.",
   "admin_rum_empty_text": "Besökarnas webbläsare skickar sina mätningar medan de surfar; titta in i morgon.",
   "admin_rum_empty_title": "Ingen fältdata än",
-  "admin_rum_legend": "Grönt: bra · bärnsten: behöver förbättras · rött: dåligt (gränsvärden för Core Web Vitals). ”få”: under {samples} mätningar, läs med försiktighet.",
+  "admin_rum_legend": "Grönt: bra, bärnsten: behöver förbättras, rött: dåligt (gränsvärden för Core Web Vitals). ”få”: under {samples} mätningar, läs med försiktighet.",
   "admin_rum_low_samples": "få",
   "admin_rum_no_rows": "Ingen data för det här landet.",
   "admin_rum_poor_summary": "Dålig p75: {list}",
@@ -694,8 +694,8 @@
         "templates__plural"
       ],
       "match": {
-        "templates__plural=one": "{templates__number} mall · {samples} mätningar",
-        "templates__plural=*": "{templates__number} mallar · {samples} mätningar"
+        "templates__plural=one": "{templates__number} mall, {samples} mätningar",
+        "templates__plural=*": "{templates__number} mallar, {samples} mätningar"
       }
     }
   ],
@@ -903,7 +903,7 @@
   "admin_tpl_invalid_text": "Rätta de markerade mallarna innan du sparar.",
   "admin_tpl_invalid_title": "Några mallar behöver åtgärdas",
   "admin_tpl_key": "Nyckel",
-  "admin_tpl_key_hint": "2–60 gemener, siffror eller understreck.",
+  "admin_tpl_key_hint": "2 till 60 gemener, siffror eller understreck.",
   "admin_tpl_message": "Meddelande ({language})",
   "admin_tpl_remove": "Ta bort mall",
   "admin_tpl_saved": "Modereringsmallar sparade",
@@ -950,7 +950,7 @@
       }
     }
   ],
-  "admin_traffic_summary": "Medlemmar står för {members} av visningarna · {perVisitor} sidor per besökare · {clicks} klick på ”Ladda ner” för managern",
+  "admin_traffic_summary": "Medlemmar står för {members} av visningarna, {perVisitor} sidor per besökare, {clicks} klick på ”Ladda ner” för managern",
   "admin_traffic_title": "Trafik",
   "admin_traffic_top_mods": "Toppmoddar",
   "admin_traffic_top_pages": "Mest visade sidor",
@@ -1336,7 +1336,6 @@
   "basecamp_editor_pending_title": "Under granskning av modereringen",
   "basecamp_editor_quality": "Sidans kvalitet",
   "basecamp_editor_quality_ok": "Inget saknas: galleri, fullständig beskrivning, källkod, plattform, taggar och licens.",
-  "basecamp_editor_readout": "Redigera sida",
   "basecamp_editor_rejected_reason": "Orsak: {reason}",
   "basecamp_editor_rejected_text": "Moderatorerna har begärt ändringar. Rätta sidan och skicka in den igen under fliken Status.",
   "basecamp_editor_rejected_title": "Ändringar begärda",
@@ -1354,7 +1353,7 @@
   "basecamp_empty_text": "Publicera din första modd eller ditt första bygge och följ här nedladdningar, recensioner och kommentarer.",
   "basecamp_empty_title": "Inget här ännu",
   "basecamp_errors_clean": "Inga fel från modden. Bra jobbat.",
-  "basecamp_errors_counts": "Spelare: {players} · Rapporter: {reports}",
+  "basecamp_errors_counts": "Spelare: {players}, Rapporter: {reports}",
   "basecamp_errors_crashes": "Spelet stängdes: {count}",
   "basecamp_errors_failed": "Det gick inte att läsa in felen. Försök igen om en stund.",
   "basecamp_errors_intro": "Senaste versionen, de senaste {days} dagarna, från SotF Mods Launcher. Uppgifterna är anonyma. Ett fel kan också komma från en annan mod som påverkar din.",
@@ -1421,10 +1420,10 @@
   "basecamp_kpi_delta_down": "{percent} lägre än föregående period",
   "basecamp_kpi_delta_flat": "Oförändrat sedan föregående period",
   "basecamp_kpi_delta_up": "{percent} högre än föregående period",
-  "basecamp_kpi_downloads_30d": "Nedladdningar · 30 dagar",
-  "basecamp_kpi_downloads_7d": "Nedladdningar · 7 dagar",
+  "basecamp_kpi_downloads_30d": "Nedladdningar, 30 dagar",
+  "basecamp_kpi_downloads_7d": "Nedladdningar, 7 dagar",
   "basecamp_kpi_downloads_today": "Nedladdningar idag",
-  "basecamp_kpi_field_reports": "Fältrapporter · fungerar",
+  "basecamp_kpi_field_reports": "Fältrapporter, fungerar",
   "basecamp_kpi_followers": "Följare",
   "basecamp_kpi_pending": "Väntar på granskning",
   "basecamp_kpi_pending_detail": [
@@ -1473,7 +1472,7 @@
       }
     }
   ],
-  "basecamp_kpi_views_7d": "Visningar · 7 dagar",
+  "basecamp_kpi_views_7d": "Visningar, 7 dagar",
   "basecamp_kpi_yesterday": "Igår: {count}",
   "basecamp_kpis_label": "Nyckeltal",
   "basecamp_latest_only_hint": "Spelare kan bara ladda ner den senaste versionen. Äldre versioner finns kvar i listan med sina ändringsloggar, men deras nedladdningslänkar slutar fungera. Använd det här om äldre versioner har buggar som du inte vill att folk går tillbaka till.",
@@ -1532,8 +1531,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{display} nedladdning · {name}",
-        "count__plural=*": "{display} nedladdningar · {name}"
+        "count__plural=one": "{display} nedladdning, {name}",
+        "count__plural=*": "{display} nedladdningar, {name}"
       }
     }
   ],
@@ -1583,7 +1582,7 @@
   "basecamp_mods_category_label": "Kategori",
   "basecamp_mods_clear_filters": "Rensa filter",
   "basecamp_mods_col_actions": "Åtgärder",
-  "basecamp_mods_col_downloads": "Nedladdningar · 7 d",
+  "basecamp_mods_col_downloads": "Nedladdningar, 7 d",
   "basecamp_mods_col_mod": "Mod",
   "basecamp_mods_col_rating": "Betyg",
   "basecamp_mods_col_reports": "Att besvara",
@@ -1767,7 +1766,7 @@
   "basecamp_versions_filter_all": "Alla statusar",
   "basecamp_versions_intro": "Varje version du har släppt, även de under granskning. Dra tillbaka en version för att varna spelare: länken fungerar fortfarande, med en varning.",
   "basecamp_versions_latest": "Senaste",
-  "basecamp_versions_meta": "{date} · {downloads} nedladdningar · {size}",
+  "basecamp_versions_meta": "{date}, {downloads} nedladdningar, {size}",
   "basecamp_versions_no_match": "Ingen version matchar filtret.",
   "basecamp_versions_rejected_reason": "Inte godkänd: {reason}",
   "basecamp_versions_scan_detections": "{positives} av {total} motorer",
@@ -2016,8 +2015,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{rating} av 5 · {count__number} recension",
-        "count__plural=*": "{rating} av 5 · {count__number} recensioner"
+        "count__plural=one": "{rating} av 5, {count__number} recension",
+        "count__plural=*": "{rating} av 5, {count__number} recensioner"
       }
     }
   ],
@@ -2450,7 +2449,7 @@
   "console_pager_of": "Sida {page} av {pages}",
   "console_pager_page_size": "Poster per sida",
   "console_pager_per_page": "{count} per sida",
-  "console_pager_range": "{from}–{to} av {total}",
+  "console_pager_range": "{from} till {to} av {total}",
   "console_pull_refreshing": "Uppdaterar …",
   "console_redirecting": "Skickar dig till inloggningen…",
   "console_session_expired": "Din session har gått ut. Logga in igen för att fortsätta.",
@@ -2493,7 +2492,6 @@
   "console_update_reload": "Ladda om",
   "console_update_title": "En ny version finns",
   "content_about_disclaimer_title": "Inofficiell fangemenskap",
-  "content_about_eyebrow": "Om oss",
   "content_about_links_title": "Länkar",
   "content_binding_note": "Översättningen är bara vägledande. Om den skiljer sig från den engelska versionen gäller den engelska.",
   "content_create_ai_copied": "Prompten kopierades",
@@ -2501,7 +2499,6 @@
   "content_create_ai_copy_failed": "Kunde inte kopiera. Markera texten och kopiera den själv.",
   "content_create_ai_text": "Klistra in den här prompten i ChatGPT, Claude, Cursor eller en annan kodassistent. Den skickar AI:n till den här guiden som Markdown och till hela referensen, så att den följer samma regler.",
   "content_create_ai_title": "Arbeta med en AI-assistent",
-  "content_create_eyebrow": "Guide för moddare",
   "content_create_link_md": "Guiden som Markdown",
   "content_create_link_skill": "Agent-skill på GitHub",
   "content_create_nav": "Skapa",
@@ -2535,7 +2532,6 @@
   "content_dev_endpoints_title": "Publika lässlutpunkter",
   "content_dev_errors_text": "Fältet code i ett fel är ett av dessa. Varje problems type-URI pekar på dess rad här.",
   "content_dev_errors_title": "Felkoder",
-  "content_dev_eyebrow": "Utvecklare",
   "content_dev_legacy_deprecated": "Frysta och utfasade",
   "content_dev_legacy_deprecated_text": "De här rutterna svarar till {date}, sedan stängs de. Deras svar har de här huvudena:",
   "content_dev_legacy_deviations": "Avsiktliga skillnader mot det gamla beteendet",
@@ -2575,7 +2571,6 @@
   "content_fallback_binding": "För juridiska texter gäller den engelska versionen.",
   "content_fallback_link": "Öppna sidan på {original}",
   "content_fallback_text": "Den här sidan finns inte på {language} än, så du läser originalet på {original}.",
-  "content_install_eyebrow": "Installationsguide",
   "content_install_faq_nav": "Vanliga frågor",
   "content_install_faq_title": "Vanliga frågor",
   "content_install_get_redmanager": "Hämta SotF Mods Launcher",
@@ -2599,8 +2594,7 @@
     }
   ],
   "content_install_tldr": "I korthet",
-  "content_install_verified": "Kontrollerad med spelet {game} · RedLoader {loader}",
-  "content_legal_eyebrow": "Juridik",
+  "content_install_verified": "Kontrollerad med spelet {game}, RedLoader {loader}",
   "content_legal_other": "Andra juridiska sidor",
   "content_md_alert_caution": "Försiktigt",
   "content_md_alert_important": "Viktigt",
@@ -3686,7 +3680,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "Visar {from__number}–{to__number} av {total__number}"
+        "": "{from__number} till {to__number} av {total__number}"
       }
     }
   ],
@@ -4115,10 +4109,10 @@
         "voters__plural"
       ],
       "match": {
-        "participants__plural=one, voters__plural=one": "{participants__number} deltagare · {voters__number} väljare",
-        "participants__plural=one, voters__plural=*": "{participants__number} deltagare · {voters__number} väljare",
-        "participants__plural=*, voters__plural=one": "{participants__number} deltagare · {voters__number} väljare",
-        "participants__plural=*, voters__plural=*": "{participants__number} deltagare · {voters__number} väljare"
+        "participants__plural=one, voters__plural=one": "{participants__number} deltagare, {voters__number} väljare",
+        "participants__plural=one, voters__plural=*": "{participants__number} deltagare, {voters__number} väljare",
+        "participants__plural=*, voters__plural=one": "{participants__number} deltagare, {voters__number} väljare",
+        "participants__plural=*, voters__plural=*": "{participants__number} deltagare, {voters__number} väljare"
       }
     }
   ],
@@ -4492,12 +4486,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} följd modd · allt är uppdaterat",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} följd modd · {updates__number} uppdatering tillgänglig",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} följd modd · {updates__number} uppdateringar tillgängliga",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} följda moddar · allt är uppdaterat",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} följda moddar · {updates__number} uppdatering tillgänglig",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} följda moddar · {updates__number} uppdateringar tillgängliga"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} följd modd, allt är uppdaterat",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} följd modd, {updates__number} uppdatering tillgänglig",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} följd modd, {updates__number} uppdateringar tillgängliga",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} följda moddar, allt är uppdaterat",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} följda moddar, {updates__number} uppdatering tillgänglig",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} följda moddar, {updates__number} uppdateringar tillgängliga"
       }
     }
   ],
@@ -4541,12 +4535,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} modd nedladdad · allt är uppdaterat",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} modd nedladdad · {updates__number} uppdatering tillgänglig",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} modd nedladdad · {updates__number} uppdateringar tillgängliga",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} moddar nedladdade · allt är uppdaterat",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} moddar nedladdade · {updates__number} uppdatering tillgänglig",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} moddar nedladdade · {updates__number} uppdateringar tillgängliga"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} modd nedladdad, allt är uppdaterat",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} modd nedladdad, {updates__number} uppdatering tillgänglig",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} modd nedladdad, {updates__number} uppdateringar tillgängliga",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} moddar nedladdade, allt är uppdaterat",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} moddar nedladdade, {updates__number} uppdatering tillgänglig",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} moddar nedladdade, {updates__number} uppdateringar tillgängliga"
       }
     }
   ],
@@ -4746,7 +4740,7 @@
   "mod_install_launcher_needs": "Kräver SotF Mods Launcher",
   "mod_install_manager_tip": "SotF Mods Launcher installerar och uppdaterar moddar och deras beroenden åt dig.",
   "mod_install_multiplayer": "Flerspelare: {role}.",
-  "mod_install_other_loader": "Modden är gjord för {loader}. Installera den med instruktionerna i beskrivningen; RedManager installerar den inte.",
+  "mod_install_other_loader": "Modden är gjord för {loader}. Installera den med instruktionerna i beskrivningen; SotF Mods Launcher installerar den inte.",
   "mod_install_redloader_not_bepinex": "Den här moden kräver RedLoader, inte BepInEx. BepInEx-moddar och guider gäller inte Sons of the Forest.",
   "mod_install_step_dependencies_title": "Installera beroendena först",
   "mod_install_step_download": "Ladda ner {name}",
@@ -5418,7 +5412,7 @@
   "modpacks_note_placeholder": "Anteckning till spelarna (valfritt): hur modden används eller ställs in",
   "modpacks_open_in_manager": "Öppna i SotF Mods Launcher",
   "modpacks_optional": "valfritt",
-  "modpacks_pending_hint": "En moderator granskar modpaketet innan det visas på sidan.",
+  "modpacks_pending_hint": "En moderator har tagit bort modpaketet från webbplatsen. Bara du kan se det.",
   "modpacks_range": [
     {
       "declarations": [
@@ -5431,23 +5425,21 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} av {total__number}"
+        "": "{from__number} till {to__number} av {total__number}"
       }
     }
   ],
   "modpacks_remove_mod": "Ta bort {name}",
   "modpacks_retry": "Försök igen",
-  "modpacks_review_approve": "Godkänn",
-  "modpacks_review_approved": "{name} godkändes",
-  "modpacks_review_description": "Modpaket från medlemmar som inte är verifierade skapare väntar här tills en moderator godkänner dem.",
-  "modpacks_review_empty": "Inga modpaket väntar.",
-  "modpacks_review_failed": "Det gick inte att ändra godkännandet",
+  "modpacks_review_approve": "Publicera igen",
+  "modpacks_review_approved": "{name} är publicerat igen",
+  "modpacks_review_description": "Modpaket publiceras så fort medlemmar skapar dem. Ta ner de som bryter mot reglerna.",
+  "modpacks_review_empty": "Inga modpaket är borttagna.",
+  "modpacks_review_failed": "Modpaketet kunde inte uppdateras",
   "modpacks_review_hide": "Dölj moddar",
   "modpacks_review_load_failed": "Det gick inte att läsa in modpaketen.",
   "modpacks_review_loading": "Läser in…",
-  "modpacks_review_pending_title": "Väntar på godkännande",
   "modpacks_review_published_empty": "Inga publicerade modpaket.",
-  "modpacks_review_published_title": "Publicerade modpaket",
   "modpacks_review_show": "Visa moddar",
   "modpacks_review_tab_pending": [
     {
@@ -5457,14 +5449,14 @@
       ],
       "selectors": [],
       "match": {
-        "": "Väntande ({count__number})"
+        "": "Borttagna ({count__number})"
       }
     }
   ],
   "modpacks_review_tab_published": "Publicerade",
   "modpacks_review_title": "Modpaket",
-  "modpacks_review_unapprove": "Dra tillbaka godkännande",
-  "modpacks_review_unapproved": "{name} flyttades tillbaka till väntande",
+  "modpacks_review_unapprove": "Ta ner",
+  "modpacks_review_unapproved": "{name} har tagits ner",
   "modpacks_save": "Spara",
   "modpacks_save_failed": "Det gick inte att spara modpaketet",
   "modpacks_saved": "Modpaketet sparades",
@@ -5484,7 +5476,6 @@
       }
     }
   ],
-  "modpacks_saved_pending": "Modpaketet sparades. En moderator granskar det innan det publiceras.",
   "modpacks_search_empty": "Inga godkända moddar matchar.",
   "modpacks_search_label": "Sök modpaket",
   "modpacks_search_placeholder": "Sök modpaket",
@@ -5493,7 +5484,7 @@
   "modpacks_sort_updated": "Nyligen uppdaterade",
   "modpacks_stat_downloads": "Nedladdningar",
   "modpacks_stat_updated": "Uppdaterad",
-  "modpacks_status_pending": "Väntar på godkännande",
+  "modpacks_status_pending": "Borttaget",
   "modpacks_status_published": "Publicerad",
   "modpacks_title": "Modpaket",
   "modpacks_unavailable": "Ej tillgänglig",
@@ -5952,8 +5943,8 @@
   "ranger_manifest_identical": "Manifestet har inte ändrats.",
   "ranger_media_alt": "Bild {index}",
   "ranger_media_none": "Inga bilder.",
-  "ranger_metrics_mean": "Snittid för granskning · {days} d",
-  "ranger_metrics_median": "Mediantid för granskning · {days} d",
+  "ranger_metrics_mean": "Snittid för granskning, {days} d",
+  "ranger_metrics_median": "Mediantid för granskning, {days} d",
   "ranger_metrics_open_over_sla": "Köer över {hours} h",
   "ranger_metrics_within_sla": "Beslutade inom {hours} h",
   "ranger_more_actions": "Fler åtgärder",
@@ -5965,7 +5956,7 @@
   "ranger_open_reports": "Alla anmälningar",
   "ranger_page_n": "Sida {page}",
   "ranger_page_of": "Sida {page} av {total}",
-  "ranger_page_range": "{from}–{to} av {total}",
+  "ranger_page_range": "{from} till {to} av {total}",
   "ranger_page_size": "Per sida",
   "ranger_page_size_option": "{count} per sida",
   "ranger_pagination": "Sidor",
@@ -6106,10 +6097,10 @@
   "ranger_shortcut_previous": "Föregående objekt",
   "ranger_shortcut_select": "Markera eller avmarkera det öppna objektet",
   "ranger_sla_average": "Genomsnittlig väntetid",
-  "ranger_sla_due": "{time} · förfaller snart",
+  "ranger_sla_due": "{time}, förfaller snart",
   "ranger_sla_oldest": "Äldst",
   "ranger_sla_over": "Över {hours} h",
-  "ranger_sla_overdue": "{time} · försenat",
+  "ranger_sla_overdue": "{time}, försenat",
   "ranger_sla_waiting": "Väntar i den här kön",
   "ranger_sort": "Sortera efter",
   "ranger_sort_newest": "Nyast först",
@@ -6247,7 +6238,7 @@
   "ranger_users_filter_status_all": "Alla statusar",
   "ranger_users_filter_verified": "Verifierad skapare",
   "ranger_users_filter_verified_all": "Verifierad eller inte",
-  "ranger_users_row_stats": "Moddar: {mods} · Anmälningar mot: {reports}",
+  "ranger_users_row_stats": "Moddar: {mods}, Anmälningar mot: {reports}",
   "ranger_users_search_label": "Sök användare",
   "ranger_users_search_placeholder": "Användarnamn, namn eller e-post",
   "ranger_users_search_submit": "Sök",
@@ -6378,7 +6369,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{min__number}–{max__number} tecken. Säg vad modden ska göra."
+        "": "{min__number} till {max__number} tecken. Säg vad modden ska göra."
       }
     }
   ],
@@ -6779,7 +6770,7 @@
   "settings_density_compact_hint": "Mer på skärmen samtidigt.",
   "settings_discard": "Förkasta ändringar",
   "settings_display_name": "Visningsnamn",
-  "settings_display_name_hint": "På vilket språk och med vilka tecken som helst, 2–32 långt. Du kan ändra det när du vill.",
+  "settings_display_name_hint": "På vilket språk och med vilka tecken som helst, 2 till 32 långt. Du kan ändra det när du vill.",
   "settings_display_name_length": [
     {
       "declarations": [
@@ -7234,7 +7225,6 @@
   "shell_footer_github_backend": "Bidra till projektets backend",
   "shell_footer_github_frontend": "Bidra till projektets frontend",
   "shell_footer_legal": "Juridiskt",
-  "shell_footer_partners": "Partners",
   "shell_footer_redloader": "Officiell wiki om hur man använder RedLoader",
   "shell_footer_related": "Relaterade webbplatser",
   "shell_footer_since": "Mods av hög kvalitet sedan mars 2023",
@@ -7247,6 +7237,7 @@
   "shell_more_install_guide": "Installationsguide",
   "shell_nav_account": "Konto",
   "shell_nav_dashboard": "Översikt",
+  "shell_nav_explore": "Utforska",
   "shell_nav_login": "Logga in",
   "shell_nav_logout": "Logga ut",
   "shell_nav_menu": "Meny",
@@ -7573,7 +7564,7 @@
   "social_editor_bold": "Fetstil",
   "social_editor_code": "Kod",
   "social_editor_counter": "{count} / {max}",
-  "social_editor_hint": "Markdown: **fet**, *kursiv*, `kod`, [länk](url), ||spoiler||, @omnämnanden · {modifier}+Enter för att skicka",
+  "social_editor_hint": "Markdown: **fet**, *kursiv*, `kod`, [länk](url), ||spoiler||, @omnämnanden, {modifier}+Enter för att skicka",
   "social_editor_italic": "Kursiv",
   "social_editor_link": "Länk",
   "social_editor_link_text": "länktext",
@@ -7872,7 +7863,7 @@
   "ui_domain_comment_badge_ranger": "Moderator",
   "ui_domain_comment_bug": "Felrapport",
   "ui_domain_comment_bug_fixed_in": "Åtgärdat i v{version}",
-  "ui_domain_comment_bug_on": "Buggrapport · v{version}",
+  "ui_domain_comment_bug_on": "Buggrapport, v{version}",
   "ui_domain_comment_deleted": "Den här kommentaren har tagits bort.",
   "ui_domain_comment_image": "Bild bifogad till kommentaren",
   "ui_domain_comment_pending": "Väntar på att en moderator ska kolla det.",
@@ -7898,7 +7889,7 @@
   "ui_domain_download_done_label": "Nedladdad",
   "ui_domain_download_other_versions": "Andra versioner",
   "ui_domain_download_version": "Ladda ner v{version}",
-  "ui_domain_download_version_size": "Ladda ner v{version} · {size}",
+  "ui_domain_download_version_size": "Ladda ner v{version}, {size}",
   "ui_domain_downloads_count": [
     {
       "declarations": [
@@ -8181,7 +8172,7 @@
   "upload_cover_description": "Visas på kort och högst upp på sidan, beskuren till 16:9.",
   "upload_cover_drop": "Släpp en omslagsbild här",
   "upload_cover_failed": "Omslaget kunde inte laddas upp.",
-  "upload_cover_hint": "PNG, JPEG, WebP, AVIF eller GIF · upp till 10 MB · ser bäst ut från 1280 × 720",
+  "upload_cover_hint": "PNG, JPEG, WebP, AVIF eller GIF, upp till 10 MB, ser bäst ut från 1280 × 720",
   "upload_cover_label": "Omslag",
   "upload_cover_preview_alt": "Förhandsvisning av omslaget",
   "upload_cover_remove": "Ta bort omslag",
@@ -8190,7 +8181,7 @@
   "upload_crop_confirm": "Använd den här beskärningen",
   "upload_crop_description": "Dra ramen, eller fokusera den och använd piltangenterna. + och − ändrar storleken.",
   "upload_crop_frame": "Beskärningsram",
-  "upload_crop_keyboard": "Pilar flyttar · Skift går snabbare · + och − ändrar storlek",
+  "upload_crop_keyboard": "Pilar flyttar, Skift går snabbare, + och − ändrar storlek",
   "upload_crop_output": "Resultat {width} × {height}",
   "upload_crop_position": "Vänster {x} px, överkant {y} px",
   "upload_crop_size": "Ramens storlek",
@@ -8269,13 +8260,13 @@
   "upload_drafts_ready": "Klart att skicka in",
   "upload_drafts_resume": "Fortsätt",
   "upload_drafts_start": "Börja publicera",
-  "upload_drafts_step": "Steg {current} av {total} · {label}",
+  "upload_drafts_step": "Steg {current} av {total}, {label}",
   "upload_drafts_title": "Utkast",
   "upload_drafts_untitled": "Namnlöst utkast",
   "upload_drafts_untitled_version": "Ny version",
   "upload_drafts_updated": "Redigerat {when}",
   "upload_drop_button": "Välj fil",
-  "upload_drop_hint": "{type} · upp till {max}",
+  "upload_drop_hint": "{type}, upp till {max}",
   "upload_drop_replace": "Släpp en annan fil för att ersätta den",
   "upload_drop_title_build": "Släpp din bygg-.json här",
   "upload_drop_title_free": "Släpp moddfilen här",
@@ -8389,7 +8380,7 @@
   "upload_gallery_description": "Upp till 10 skärmbilder. Dra för att ordna dem och beskriv varje bild för skärmläsare.",
   "upload_gallery_drop": "Släpp skärmbilder här",
   "upload_gallery_full": "Galleriet är fullt ({max} bilder).",
-  "upload_gallery_hint": "Flera åt gången · PNG, JPEG, WebP, AVIF eller GIF · upp till 10 MB var · högst {max}",
+  "upload_gallery_hint": "Flera åt gången, PNG, JPEG, WebP, AVIF eller GIF, upp till 10 MB var, högst {max}",
   "upload_gallery_image": "Skärmbild {n}",
   "upload_gallery_label": "Galleri",
   "upload_gallery_move_after": "Flytta bild {n} senare",
@@ -8450,7 +8441,7 @@
   "upload_game_hint": "Vilket spel är modden för?",
   "upload_game_label": "Spel",
   "upload_hint_not_redloader": "Filen har inget RedLoader-manifest. Är modden för en annan laddare eller för The Forest, välj det ovan så kontrolleras samma fil igen.",
-  "upload_hint_redloader_text": "Zip-filen har en RedLoader-manifest.json. Moddar för Sons of the Forest + RedLoader installeras av RedManager och får namn och version från manifestet.",
+  "upload_hint_redloader_text": "Zip-filen har en RedLoader-manifest.json. Moddar för Sons of the Forest + RedLoader installeras av SotF Mods Launcher och får namn och version från manifestet.",
   "upload_hint_redloader_title": "Det här ser ut som en RedLoader-modd",
   "upload_image_no_preview": "Uppladdad (förhandsvisning på sidan efter bearbetning)",
   "upload_image_reading": "Läser bilden…",
@@ -8666,7 +8657,7 @@
   "upload_progress_direct": "Skickas direkt till lagringen. Bryts anslutningen kan du återuppta.",
   "upload_progress_finishing": "Slutför…",
   "upload_progress_label": "Uppladdningsförlopp",
-  "upload_progress_value": "{percent} · {loaded} av {total}",
+  "upload_progress_value": "{percent}, {loaded} av {total}",
   "upload_quality_description": "Beskrivning på 300 tecken eller mer",
   "upload_quality_gallery": "3 eller fler bilder i galleriet",
   "upload_quality_hint": "Kompletta sidor hamnar högre i modlistan och laddas ner oftare.",
@@ -8800,6 +8791,6 @@
   "viewer_no_webgl": "Din webbläsare kan inte visa 3D-vyn, så vyn uppifrån ligger kvar.",
   "viewer_pending": "Förhandsvisningen skapas. Kom tillbaka om en minut.",
   "viewer_sampled": "Visar {shown} av {total} delar.",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} delar",
+  "viewer_stats": "{width} × {depth} × {height} m, {pieces} delar",
   "viewer_unavailable": "Ingen förhandsvisning finns för bygget."
 }

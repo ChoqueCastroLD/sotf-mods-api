@@ -7,7 +7,7 @@
   "builds_blueprint_author": "ファイル内の作者：{author}",
   "builds_original_author": "オリジナル作者：{author}",
   "builds_stats_label": "建築の統計",
-  "builds_stat_rating": "5 点中 {rating} · {count, plural, other {レビュー # 件}}",
+  "builds_stat_rating": "5 点中 {rating}、{count, plural, other {レビュー # 件}}",
   "builds_stat_pieces": "{count, plural, other {{display} パーツ}}",
   "builds_size_badge": "サイズ {size}",
   "builds_size_name": "{size, select, S {小} M {中} L {大} XL {特大} other {{size}}}",

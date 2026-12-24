@@ -33,7 +33,7 @@
   "jams_guest_hint": "Войдите, чтобы отправить работу, следить за джемом и голосовать.",
   "jams_sign_in": "Войти",
   "jams_results_title": "Результаты",
-  "jams_results_summary": "{participants, plural, one {# участник} few {# участника} many {# участников} other {# участника}} · {voters, plural, one {# голосующий} few {# голосующих} many {# голосующих} other {# голосующего}}",
+  "jams_results_summary": "{participants, plural, one {# участник} few {# участника} many {# участников} other {# участника}}, {voters, plural, one {# голосующий} few {# голосующих} many {# голосующих} other {# голосующего}}",
   "jams_results_method": "Оценки считаются как байесовские средние. Чтобы попасть в рейтинг, работа должна набрать не менее {min} голосов.",
   "jams_about_title": "О джеме",
   "jams_rules_title": "Правила",

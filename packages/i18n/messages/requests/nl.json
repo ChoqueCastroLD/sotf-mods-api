@@ -68,7 +68,7 @@
   "requests_new_description": "Plaats een verzoek voor een Sons of the Forest-mod en laat makers het oppakken.",
   "requests_new_guest_title": "Log in om een mod aan te vragen",
   "requests_field_title": "Titel",
-  "requests_field_title_hint": "{min, number}–{max, number} tekens. Zeg wat de mod moet doen.",
+  "requests_field_title_hint": "{min, number} tot {max, number} tekens. Zeg wat de mod moet doen.",
   "requests_field_body": "Details (optioneel)",
   "requests_body_placeholder": "Wat moet hij doen? Waarom is hij nuttig? Met welke mods moet hij werken?",
   "requests_submit_create": "Verzoek plaatsen",

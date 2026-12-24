@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_Pending_HintInputs */
 
 const en_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`A moderator will review this modpack before it appears on the site.`)
+	return /** @type {LocalizedString} */ (`A moderator took this modpack off the site. Only you can see it.`)
 };
 
 const es_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Un moderador revisará este modpack antes de que aparezca en el sitio.`)
+	return /** @type {LocalizedString} */ (`Un moderador retiró este modpack del sitio. Solo tú puedes verlo.`)
 };
 
 const de_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Ein Moderator prüft dieses Modpack, bevor es auf der Seite erscheint.`)
+	return /** @type {LocalizedString} */ (`Ein Moderator hat dieses Modpack von der Website genommen. Nur du kannst es sehen.`)
 };
 
 const fr_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Un modérateur examinera ce modpack avant qu’il n’apparaisse sur le site.`)
+	return /** @type {LocalizedString} */ (`Un modérateur a retiré ce modpack du site. Vous seul pouvez le voir.`)
 };
 
 const it_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Un moderatore esaminerà questo modpack prima che appaia sul sito.`)
+	return /** @type {LocalizedString} */ (`Un moderatore ha rimosso questo modpack dal sito. Solo tu puoi vederlo.`)
 };
 
 const nl_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Een moderator bekijkt deze modpack voordat hij op de site verschijnt.`)
+	return /** @type {LocalizedString} */ (`Een moderator heeft dit modpack van de site gehaald. Alleen jij kunt het zien.`)
 };
 
 const pl_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Moderator sprawdzi ten modpack, zanim pojawi się na stronie.`)
+	return /** @type {LocalizedString} */ (`Moderator usunął ten modpack ze strony. Tylko ty go widzisz.`)
 };
 
 const pt_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Um moderador vai revisar este modpack antes que ele apareça no site.`)
+	return /** @type {LocalizedString} */ (`Um moderador retirou este modpack do site. Só você pode vê-lo.`)
 };
 
 const ru_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Модератор проверит этот модпак, прежде чем он появится на сайте.`)
+	return /** @type {LocalizedString} */ (`Модератор убрал этот модпак с сайта. Его видите только вы.`)
 };
 
 const sv_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`En moderator granskar modpaketet innan det visas på sidan.`)
+	return /** @type {LocalizedString} */ (`En moderator har tagit bort modpaketet från webbplatsen. Bara du kan se det.`)
 };
 
 const tr_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Bu mod paketi sitede görünmeden önce bir moderatör tarafından incelenecek.`)
+	return /** @type {LocalizedString} */ (`Bir moderatör bu mod paketini siteden kaldırdı. Yalnızca sen görebilirsin.`)
 };
 
 const zh_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`此整合包需经版主审核后才会在网站上显示。`)
+	return /** @type {LocalizedString} */ (`版主已将此整合包从网站下架，只有你能看到它。`)
 };
 
 const ja_modpacks_pending_hint = /** @type {(inputs: Modpacks_Pending_HintInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`この Modパックはモデレーターの確認後にサイトに表示されます。`)
+	return /** @type {LocalizedString} */ (`モデレーターがこの Modパックをサイトから取り下げました。表示できるのはあなただけです。`)
 };
 
 /**
 * | output |
 * | --- |
-* | "A moderator will review this modpack before it appears on the site." |
+* | "A moderator took this modpack off the site. Only you can see it." |
 *
 * @param {Modpacks_Pending_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

@@ -286,7 +286,7 @@ export function NotificationsScreen() {
                             label={
                               <>
                                 <span className="md:sr-only">{m.settings_notif_col_app()}</span>
-                                <span className="sr-only"> · {title}</span>
+                                <span className="sr-only">, {title}</span>
                               </>
                             }
                             checked={row.inApp}
@@ -298,7 +298,7 @@ export function NotificationsScreen() {
                       </td>
                       <td className="md:py-3">
                         <Select<EmailFrequency>
-                          label={`${m.settings_notif_col_email()} · ${title}`}
+                          label={`${m.settings_notif_col_email()}, ${title}`}
                           hideLabel
                           size="sm"
                           value={row.email}

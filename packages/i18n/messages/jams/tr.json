@@ -33,7 +33,7 @@
   "jams_guest_hint": "Başvuru yapmak, bu jam'i takip etmek ve oy vermek için giriş yapın.",
   "jams_sign_in": "Giriş yap",
   "jams_results_title": "Sonuçlar",
-  "jams_results_summary": "{participants, plural, one {# katılımcı} other {# katılımcı}} · {voters, plural, one {# oy veren} other {# oy veren}}",
+  "jams_results_summary": "{participants, plural, one {# katılımcı} other {# katılımcı}}, {voters, plural, one {# oy veren} other {# oy veren}}",
   "jams_results_method": "Puanlar Bayesçi ortalamalardır. Bir başvurunun sıralanması için en az {min} oy gerekir.",
   "jams_about_title": "Bu jam hakkında",
   "jams_rules_title": "Kurallar",

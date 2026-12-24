@@ -8,7 +8,7 @@ anchors: [what, who, trust, money, contact]
 
 SOTF Mods es el hogar de la comunidad de modding de **Sons of the Forest**. Desde 2023 aloja mods, librerías y builds de BuildShare para **RedLoader**, el cargador de mods del juego, y es el mayor catálogo de mods de RedLoader que existe.
 
-Todo se descarga gratis, directamente desde nuestro almacenamiento: sin cuenta, sin esperas y sin gestores de descarga. RedManager, el gestor de mods de la comunidad, lee el mismo catálogo, así que puedes instalar cualquier mod de aquí con un clic.
+Todo se descarga gratis, directamente desde nuestro almacenamiento: sin cuenta, sin esperas y sin gestores de descarga. [SotF Mods Launcher](/launcher) lee el mismo catálogo, así que puedes instalar cualquier mod de aquí con un clic, dentro del juego.
 
 # Quién lo lleva
 

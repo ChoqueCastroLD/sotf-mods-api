@@ -1,7 +1,7 @@
 {
   "viewer_heading": "俯视图",
   "viewer_alt": "{name} 的俯视预览：{pieces} 个构件，{width} × {depth} × {height} 米。",
-  "viewer_stats": "{width} × {depth} × {height} 米 · {pieces} 个构件",
+  "viewer_stats": "{width} × {depth} × {height} 米、{pieces} 个构件",
   "viewer_explore": "以 3D 查看",
   "viewer_back": "返回预览",
   "viewer_loading": "正在加载 3D 视图…",

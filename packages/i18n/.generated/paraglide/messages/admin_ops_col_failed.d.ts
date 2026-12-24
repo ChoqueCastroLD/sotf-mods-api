@@ -3,7 +3,7 @@ export type Admin_Ops_Col_FailedInputs = {};
 /**
 * | output |
 * | --- |
-* | "Failed · 24 h" |
+* | "Failed, 24 h" |
 *
 * @param {Admin_Ops_Col_FailedInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

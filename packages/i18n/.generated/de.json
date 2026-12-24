@@ -188,7 +188,7 @@
   "admin_error_url": "Gib eine vollständige http(s)-Adresse ein.",
   "admin_flags_description": "Funktionen ohne Deployment ein- oder ausschalten.",
   "admin_flags_empty": "Keine Flags gesetzt",
-  "admin_flags_error_key": "Nutze 1–60 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche.",
+  "admin_flags_error_key": "Nutze 1 bis 60 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche.",
   "admin_flags_new": "Neues Flag",
   "admin_flags_new_hint": "Buchstaben, Ziffern, Punkte, Binde- und Unterstriche.",
   "admin_flags_saved": "Feature-Flags gespeichert",
@@ -327,8 +327,8 @@
   ],
   "admin_no_matches": "Nichts passt zu diesen Filtern",
   "admin_ops_col_active": "Laufend",
-  "admin_ops_col_completed": "Erledigt · 1 h",
-  "admin_ops_col_failed": "Fehlgeschlagen · 24 h",
+  "admin_ops_col_completed": "Erledigt, 1 h",
+  "admin_ops_col_failed": "Fehlgeschlagen, 24 h",
   "admin_ops_col_oldest": "Älteste Wartezeit",
   "admin_ops_col_queue": "Warteschlange",
   "admin_ops_col_queued": "Wartend",
@@ -364,14 +364,14 @@
   "admin_ops_dl_title": "Fehlgeschlagene Jobs",
   "admin_ops_dl_unknown": "Unbekannte Warteschlange",
   "admin_ops_dl_unknown_hint": "Die Warteschlange dieser Jobs wurde nicht gefunden, sie können nur verworfen werden.",
-  "admin_ops_downloads_day": "Downloads · letzte 24 h",
-  "admin_ops_downloads_hour": "Downloads · letzte Stunde",
+  "admin_ops_downloads_day": "Downloads, letzte 24 h",
+  "admin_ops_downloads_hour": "Downloads, letzte Stunde",
   "admin_ops_filter_queues": "Warteschlangen filtern",
   "admin_ops_logs_note": "Raten von 404-, 410- und 5xx-Antworten werden nicht gespeichert: Du findest sie in den API-Logs (docs/operations/monitoring.md).",
   "admin_ops_purge": "Letzter CDN-Purge",
-  "admin_ops_purge_detail": "Wartende CDN-Purges: {queued} · fehlgeschlagen in den letzten 24 h: {failed}",
+  "admin_ops_purge_detail": "Wartende CDN-Purges: {queued}, fehlgeschlagen in den letzten 24 h: {failed}",
   "admin_ops_purge_never": "Nie",
-  "admin_ops_queues_description": "Warteschlangen mit Jobs in den letzten 24 h, die aktivsten zuerst. Wartend: {queued} · laufend: {active} · fehlgeschlagen in 24 h: {failed}",
+  "admin_ops_queues_description": "Warteschlangen mit Jobs in den letzten 24 h, die aktivsten zuerst. Wartend: {queued}, laufend: {active}, fehlgeschlagen in 24 h: {failed}",
   "admin_ops_queues_empty": "In den letzten 24 Stunden lief kein Job.",
   "admin_ops_queues_title": "Job-Warteschlangen",
   "admin_ops_refresh": "Aktualisieren",
@@ -384,7 +384,7 @@
   "admin_ops_title": "Betrieb",
   "admin_ops_updated": "Aktualisiert: {time}",
   "admin_panel_error_title": "Dieser Bereich wurde nicht geladen",
-  "admin_period": "{start} – {end}",
+  "admin_period": "{start} bis {end}",
   "admin_range_days": [
     {
       "declarations": [
@@ -550,8 +550,8 @@
         "visible__plural"
       ],
       "match": {
-        "visible__plural=one": "{visible__number} Zeile angezeigt von {total} · {selected} ausgewählt",
-        "visible__plural=*": "{visible__number} Zeilen angezeigt von {total} · {selected} ausgewählt"
+        "visible__plural=one": "{visible__number} Zeile angezeigt von {total}, {selected} ausgewählt",
+        "visible__plural=*": "{visible__number} Zeilen angezeigt von {total}, {selected} ausgewählt"
       }
     }
   ],
@@ -675,7 +675,7 @@
   "admin_rum_description": "Core Web Vitals echter Besucher: das 75. Perzentil pro Seitenvorlage.",
   "admin_rum_empty_text": "Die Browser der Besucher melden ihre Messungen beim Surfen; schau morgen wieder rein.",
   "admin_rum_empty_title": "Noch keine Felddaten",
-  "admin_rum_legend": "Grün: gut · Gelb: verbesserungswürdig · Rot: schlecht (Grenzwerte der Core Web Vitals). „wenige“: unter {samples} Messungen, mit Vorsicht lesen.",
+  "admin_rum_legend": "Grün: gut, Gelb: verbesserungswürdig, Rot: schlecht (Grenzwerte der Core Web Vitals). „wenige“: unter {samples} Messungen, mit Vorsicht lesen.",
   "admin_rum_low_samples": "wenige",
   "admin_rum_no_rows": "Keine Daten für dieses Land.",
   "admin_rum_poor_summary": "Schlechtes p75: {list}",
@@ -694,8 +694,8 @@
         "templates__plural"
       ],
       "match": {
-        "templates__plural=one": "{templates__number} Vorlage · {samples} Messungen",
-        "templates__plural=*": "{templates__number} Vorlagen · {samples} Messungen"
+        "templates__plural=one": "{templates__number} Vorlage, {samples} Messungen",
+        "templates__plural=*": "{templates__number} Vorlagen, {samples} Messungen"
       }
     }
   ],
@@ -903,7 +903,7 @@
   "admin_tpl_invalid_text": "Korrigiere die markierten Vorlagen vor dem Speichern.",
   "admin_tpl_invalid_title": "Einige Vorlagen brauchen Aufmerksamkeit",
   "admin_tpl_key": "Schlüssel",
-  "admin_tpl_key_hint": "2–60 Kleinbuchstaben, Ziffern oder Unterstriche.",
+  "admin_tpl_key_hint": "2 bis 60 Kleinbuchstaben, Ziffern oder Unterstriche.",
   "admin_tpl_message": "Nachricht ({language})",
   "admin_tpl_remove": "Vorlage entfernen",
   "admin_tpl_saved": "Moderationsvorlagen gespeichert",
@@ -950,7 +950,7 @@
       }
     }
   ],
-  "admin_traffic_summary": "Mitglieder machen {members} der Aufrufe aus · {perVisitor} Seiten pro Besucher · {clicks} Klicks auf „Herunterladen“ des Managers",
+  "admin_traffic_summary": "Mitglieder machen {members} der Aufrufe aus, {perVisitor} Seiten pro Besucher, {clicks} Klicks auf „Herunterladen“ des Managers",
   "admin_traffic_title": "Traffic",
   "admin_traffic_top_mods": "Top-Mods",
   "admin_traffic_top_pages": "Meistbesuchte Seiten",
@@ -1336,7 +1336,6 @@
   "basecamp_editor_pending_title": "Wird von der Moderation geprüft",
   "basecamp_editor_quality": "Qualität der Seite",
   "basecamp_editor_quality_ok": "Nichts fehlt: Galerie, vollständige Beschreibung, Quellcode, Plattform, Tags und Lizenz.",
-  "basecamp_editor_readout": "Seite bearbeiten",
   "basecamp_editor_rejected_reason": "Grund: {reason}",
   "basecamp_editor_rejected_text": "Die Moderatoren haben Änderungen erbeten. Korrigiere die Seite und reiche sie im Tab Status erneut ein.",
   "basecamp_editor_rejected_title": "Änderungen erbeten",
@@ -1354,7 +1353,7 @@
   "basecamp_empty_text": "Veröffentliche deinen ersten Mod oder Build und verfolge hier Downloads, Bewertungen und Kommentare.",
   "basecamp_empty_title": "Noch nichts da",
   "basecamp_errors_clean": "Keine Fehler durch diesen Mod. Gute Arbeit.",
-  "basecamp_errors_counts": "Spieler: {players} · Berichte: {reports}",
+  "basecamp_errors_counts": "Spieler: {players}, Berichte: {reports}",
   "basecamp_errors_crashes": "Spiel abgestürzt: {count}",
   "basecamp_errors_failed": "Die Fehler konnten nicht geladen werden. Versuche es gleich noch einmal.",
   "basecamp_errors_intro": "Neueste Version, letzte {days} Tage, aus SotF Mods Launcher. Die Daten sind anonym. Ein Fehler kann auch von einem anderen Mod kommen, der deinen berührt.",
@@ -1421,10 +1420,10 @@
   "basecamp_kpi_delta_down": "{percent} weniger als im Vorzeitraum",
   "basecamp_kpi_delta_flat": "Unverändert zum Vorzeitraum",
   "basecamp_kpi_delta_up": "{percent} mehr als im Vorzeitraum",
-  "basecamp_kpi_downloads_30d": "Downloads · 30 Tage",
-  "basecamp_kpi_downloads_7d": "Downloads · 7 Tage",
+  "basecamp_kpi_downloads_30d": "Downloads, 30 Tage",
+  "basecamp_kpi_downloads_7d": "Downloads, 7 Tage",
   "basecamp_kpi_downloads_today": "Downloads heute",
-  "basecamp_kpi_field_reports": "Feldberichte · funktioniert",
+  "basecamp_kpi_field_reports": "Feldberichte, funktioniert",
   "basecamp_kpi_followers": "Follower",
   "basecamp_kpi_pending": "In Prüfung",
   "basecamp_kpi_pending_detail": [
@@ -1473,7 +1472,7 @@
       }
     }
   ],
-  "basecamp_kpi_views_7d": "Aufrufe · 7 Tage",
+  "basecamp_kpi_views_7d": "Aufrufe, 7 Tage",
   "basecamp_kpi_yesterday": "Gestern: {count}",
   "basecamp_kpis_label": "Kennzahlen",
   "basecamp_latest_only_hint": "Spieler können nur die neueste Version herunterladen. Ältere Versionen bleiben mit ihren Änderungsprotokollen sichtbar, ihre Download-Links funktionieren aber nicht mehr. Nutze das, wenn ältere Versionen Fehler haben, zu denen niemand zurückkehren soll.",
@@ -1532,8 +1531,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{display} Download · {name}",
-        "count__plural=*": "{display} Downloads · {name}"
+        "count__plural=one": "{display} Download, {name}",
+        "count__plural=*": "{display} Downloads, {name}"
       }
     }
   ],
@@ -1583,7 +1582,7 @@
   "basecamp_mods_category_label": "Kategorie",
   "basecamp_mods_clear_filters": "Filter zurücksetzen",
   "basecamp_mods_col_actions": "Aktionen",
-  "basecamp_mods_col_downloads": "Downloads · 7 T.",
+  "basecamp_mods_col_downloads": "Downloads, 7 T.",
   "basecamp_mods_col_mod": "Mod",
   "basecamp_mods_col_rating": "Bewertung",
   "basecamp_mods_col_reports": "Zu beantworten",
@@ -1767,7 +1766,7 @@
   "basecamp_versions_filter_all": "Alle Status",
   "basecamp_versions_intro": "Jede Version, die du veröffentlicht hast, auch die in Prüfung. Ziehe eine Version zurück, um Spieler zu warnen: ihr Link funktioniert weiter, mit einem Hinweis.",
   "basecamp_versions_latest": "Neueste",
-  "basecamp_versions_meta": "{date} · {downloads} Downloads · {size}",
+  "basecamp_versions_meta": "{date}, {downloads} Downloads, {size}",
   "basecamp_versions_no_match": "Keine Version passt zu diesem Filter.",
   "basecamp_versions_rejected_reason": "Nicht freigegeben: {reason}",
   "basecamp_versions_scan_detections": "{positives} von {total} Scannern",
@@ -2016,8 +2015,8 @@
         "count__plural"
       ],
       "match": {
-        "count__plural=one": "{rating} von 5 · {count__number} Bewertung",
-        "count__plural=*": "{rating} von 5 · {count__number} Bewertungen"
+        "count__plural=one": "{rating} von 5, {count__number} Bewertung",
+        "count__plural=*": "{rating} von 5, {count__number} Bewertungen"
       }
     }
   ],
@@ -2450,7 +2449,7 @@
   "console_pager_of": "Seite {page} von {pages}",
   "console_pager_page_size": "Einträge pro Seite",
   "console_pager_per_page": "{count} pro Seite",
-  "console_pager_range": "{from}–{to} von {total}",
+  "console_pager_range": "{from} bis {to} von {total}",
   "console_pull_refreshing": "Wird aktualisiert …",
   "console_redirecting": "Weiterleitung zur Anmeldung…",
   "console_session_expired": "Deine Sitzung ist abgelaufen. Melde dich erneut an, um weiterzumachen.",
@@ -2493,7 +2492,6 @@
   "console_update_reload": "Neu laden",
   "console_update_title": "Eine neue Version ist da",
   "content_about_disclaimer_title": "Inoffizielle Fan-Community",
-  "content_about_eyebrow": "Über uns",
   "content_about_links_title": "Links",
   "content_binding_note": "Diese Übersetzung dient nur der Orientierung. Weicht sie von der englischen Fassung ab, gilt die englische Fassung.",
   "content_create_ai_copied": "Prompt kopiert",
@@ -2501,7 +2499,6 @@
   "content_create_ai_copy_failed": "Kopieren fehlgeschlagen. Markiere den Text und kopiere ihn von Hand.",
   "content_create_ai_text": "Füge diesen Prompt in ChatGPT, Claude, Cursor oder einen anderen Coding-Assistenten ein. Er verweist die KI auf diese Anleitung als Markdown und auf die vollständige Referenz, damit sie dieselben Regeln befolgt.",
   "content_create_ai_title": "Mit einem KI-Assistenten arbeiten",
-  "content_create_eyebrow": "Leitfaden für Modder",
   "content_create_link_md": "Anleitung als Markdown",
   "content_create_link_skill": "Agent-Skill auf GitHub",
   "content_create_nav": "Erstellen",
@@ -2535,7 +2532,6 @@
   "content_dev_endpoints_title": "Öffentliche Lese-Endpunkte",
   "content_dev_errors_text": "Das Feld code eines Fehlers ist einer dieser Werte. Die type-URI jedes Problems verweist auf seine Zeile hier.",
   "content_dev_errors_title": "Fehlercodes",
-  "content_dev_eyebrow": "Entwickler",
   "content_dev_legacy_deprecated": "Eingefroren und abgekündigt",
   "content_dev_legacy_deprecated_text": "Diese Routen antworten bis zum {date}, danach werden sie abgeschaltet. Ihre Antworten tragen diese Header:",
   "content_dev_legacy_deviations": "Bewusste Abweichungen vom alten Verhalten",
@@ -2575,7 +2571,6 @@
   "content_fallback_binding": "Bei rechtlichen Texten gilt die englische Fassung.",
   "content_fallback_link": "Seite auf {original} öffnen",
   "content_fallback_text": "Diese Seite ist noch nicht auf {language} verfügbar, daher liest du das Original auf {original}.",
-  "content_install_eyebrow": "Einrichtungsanleitung",
   "content_install_faq_nav": "FAQ",
   "content_install_faq_title": "Häufige Fragen",
   "content_install_get_redmanager": "SotF Mods Launcher holen",
@@ -2599,8 +2594,7 @@
     }
   ],
   "content_install_tldr": "Kurz gesagt",
-  "content_install_verified": "Geprüft mit Spiel {game} · RedLoader {loader}",
-  "content_legal_eyebrow": "Rechtliches",
+  "content_install_verified": "Geprüft mit Spiel {game}, RedLoader {loader}",
   "content_legal_other": "Weitere rechtliche Seiten",
   "content_md_alert_caution": "Vorsicht",
   "content_md_alert_important": "Wichtig",
@@ -3686,7 +3680,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} von {total__number}"
+        "": "{from__number} bis {to__number} von {total__number}"
       }
     }
   ],
@@ -4115,10 +4109,10 @@
         "voters__plural"
       ],
       "match": {
-        "participants__plural=one, voters__plural=one": "{participants__number} Teilnehmer · {voters__number} Abstimmender",
-        "participants__plural=one, voters__plural=*": "{participants__number} Teilnehmer · {voters__number} Abstimmende",
-        "participants__plural=*, voters__plural=one": "{participants__number} Teilnehmer · {voters__number} Abstimmender",
-        "participants__plural=*, voters__plural=*": "{participants__number} Teilnehmer · {voters__number} Abstimmende"
+        "participants__plural=one, voters__plural=one": "{participants__number} Teilnehmer, {voters__number} Abstimmender",
+        "participants__plural=one, voters__plural=*": "{participants__number} Teilnehmer, {voters__number} Abstimmende",
+        "participants__plural=*, voters__plural=one": "{participants__number} Teilnehmer, {voters__number} Abstimmender",
+        "participants__plural=*, voters__plural=*": "{participants__number} Teilnehmer, {voters__number} Abstimmende"
       }
     }
   ],
@@ -4492,12 +4486,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} Mod, dem du folgst · alles aktuell",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} Mod, dem du folgst · {updates__number} Update verfügbar",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} Mod, dem du folgst · {updates__number} Updates verfügbar",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} Mods, denen du folgst · alles aktuell",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} Mods, denen du folgst · {updates__number} Update verfügbar",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} Mods, denen du folgst · {updates__number} Updates verfügbar"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} Mod, dem du folgst, alles aktuell",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} Mod, dem du folgst, {updates__number} Update verfügbar",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} Mod, dem du folgst, {updates__number} Updates verfügbar",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} Mods, denen du folgst, alles aktuell",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} Mods, denen du folgst, {updates__number} Update verfügbar",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} Mods, denen du folgst, {updates__number} Updates verfügbar"
       }
     }
   ],
@@ -4541,12 +4535,12 @@
         "updates__plural"
       ],
       "match": {
-        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} Mod heruntergeladen · alles aktuell",
-        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} Mod heruntergeladen · {updates__number} Update verfügbar",
-        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} Mod heruntergeladen · {updates__number} Updates verfügbar",
-        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} Mods heruntergeladen · alles aktuell",
-        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} Mods heruntergeladen · {updates__number} Update verfügbar",
-        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} Mods heruntergeladen · {updates__number} Updates verfügbar"
+        "count__plural=one, updates__exact=0, updates__plural=*": "{count__number} Mod heruntergeladen, alles aktuell",
+        "count__plural=one, updates__exact=*, updates__plural=one": "{count__number} Mod heruntergeladen, {updates__number} Update verfügbar",
+        "count__plural=one, updates__exact=*, updates__plural=*": "{count__number} Mod heruntergeladen, {updates__number} Updates verfügbar",
+        "count__plural=*, updates__exact=0, updates__plural=*": "{count__number} Mods heruntergeladen, alles aktuell",
+        "count__plural=*, updates__exact=*, updates__plural=one": "{count__number} Mods heruntergeladen, {updates__number} Update verfügbar",
+        "count__plural=*, updates__exact=*, updates__plural=*": "{count__number} Mods heruntergeladen, {updates__number} Updates verfügbar"
       }
     }
   ],
@@ -4746,7 +4740,7 @@
   "mod_install_launcher_needs": "Benötigt SotF Mods Launcher",
   "mod_install_manager_tip": "SotF Mods Launcher installiert und aktualisiert Mods und ihre Abhängigkeiten für dich.",
   "mod_install_multiplayer": "Mehrspieler: {role}.",
-  "mod_install_other_loader": "Diese Mod ist für {loader} gemacht. Installiere sie nach der Anleitung in der Beschreibung; RedManager installiert sie nicht.",
+  "mod_install_other_loader": "Diese Mod ist für {loader} gemacht. Installiere sie nach der Anleitung in der Beschreibung; SotF Mods Launcher installiert sie nicht.",
   "mod_install_redloader_not_bepinex": "Dieser Mod braucht RedLoader, nicht BepInEx. BepInEx-Mods und -Anleitungen gelten nicht für Sons of the Forest.",
   "mod_install_step_dependencies_title": "Zuerst die Abhängigkeiten installieren",
   "mod_install_step_download": "{name} herunterladen",
@@ -5418,7 +5412,7 @@
   "modpacks_note_placeholder": "Hinweis für Spieler (optional): wie man diesen Mod nutzt oder einrichtet",
   "modpacks_open_in_manager": "In SotF Mods Launcher öffnen",
   "modpacks_optional": "optional",
-  "modpacks_pending_hint": "Ein Moderator prüft dieses Modpack, bevor es auf der Seite erscheint.",
+  "modpacks_pending_hint": "Ein Moderator hat dieses Modpack von der Website genommen. Nur du kannst es sehen.",
   "modpacks_range": [
     {
       "declarations": [
@@ -5431,23 +5425,21 @@
       ],
       "selectors": [],
       "match": {
-        "": "{from__number}–{to__number} von {total__number}"
+        "": "{from__number} bis {to__number} von {total__number}"
       }
     }
   ],
   "modpacks_remove_mod": "{name} entfernen",
   "modpacks_retry": "Erneut versuchen",
-  "modpacks_review_approve": "Freigeben",
-  "modpacks_review_approved": "{name} freigegeben",
-  "modpacks_review_description": "Modpacks von Mitgliedern, die keine verifizierten Creator sind, warten hier, bis ein Moderator sie freigibt.",
-  "modpacks_review_empty": "Keine Modpacks warten.",
-  "modpacks_review_failed": "Freigabe konnte nicht geändert werden",
+  "modpacks_review_approve": "Wieder veröffentlichen",
+  "modpacks_review_approved": "{name} ist wieder veröffentlicht",
+  "modpacks_review_description": "Modpacks werden veröffentlicht, sobald Mitglieder sie erstellen. Nimm eines herunter, wenn es gegen die Regeln verstößt.",
+  "modpacks_review_empty": "Kein Modpack ist entfernt.",
+  "modpacks_review_failed": "Das Modpack konnte nicht aktualisiert werden",
   "modpacks_review_hide": "Mods ausblenden",
   "modpacks_review_load_failed": "Modpacks konnten nicht geladen werden.",
   "modpacks_review_loading": "Wird geladen…",
-  "modpacks_review_pending_title": "Warten auf Freigabe",
   "modpacks_review_published_empty": "Keine veröffentlichten Modpacks.",
-  "modpacks_review_published_title": "Veröffentlichte Modpacks",
   "modpacks_review_show": "Mods anzeigen",
   "modpacks_review_tab_pending": [
     {
@@ -5457,14 +5449,14 @@
       ],
       "selectors": [],
       "match": {
-        "": "Ausstehend ({count__number})"
+        "": "Entfernt ({count__number})"
       }
     }
   ],
   "modpacks_review_tab_published": "Veröffentlicht",
   "modpacks_review_title": "Modpacks",
-  "modpacks_review_unapprove": "Freigabe zurückziehen",
-  "modpacks_review_unapproved": "{name} wieder auf ausstehend gesetzt",
+  "modpacks_review_unapprove": "Herunternehmen",
+  "modpacks_review_unapproved": "{name} wurde heruntergenommen",
   "modpacks_save": "Speichern",
   "modpacks_save_failed": "Modpack konnte nicht gespeichert werden",
   "modpacks_saved": "Modpack gespeichert",
@@ -5484,7 +5476,6 @@
       }
     }
   ],
-  "modpacks_saved_pending": "Modpack gespeichert. Ein Moderator prüft es vor der Veröffentlichung.",
   "modpacks_search_empty": "Kein freigegebener Mod passt.",
   "modpacks_search_label": "Modpacks durchsuchen",
   "modpacks_search_placeholder": "Modpacks durchsuchen",
@@ -5493,7 +5484,7 @@
   "modpacks_sort_updated": "Kürzlich aktualisiert",
   "modpacks_stat_downloads": "Downloads",
   "modpacks_stat_updated": "Aktualisiert",
-  "modpacks_status_pending": "Wartet auf Freigabe",
+  "modpacks_status_pending": "Entfernt",
   "modpacks_status_published": "Veröffentlicht",
   "modpacks_title": "Modpacks",
   "modpacks_unavailable": "Nicht verfügbar",
@@ -5952,8 +5943,8 @@
   "ranger_manifest_identical": "Das Manifest hat sich nicht geändert.",
   "ranger_media_alt": "Bild {index}",
   "ranger_media_none": "Keine Bilder.",
-  "ranger_metrics_mean": "Mittlere Prüfzeit · {days} T",
-  "ranger_metrics_median": "Median der Prüfzeit · {days} T",
+  "ranger_metrics_mean": "Mittlere Prüfzeit, {days} T",
+  "ranger_metrics_median": "Median der Prüfzeit, {days} T",
   "ranger_metrics_open_over_sla": "Warteschlangen über {hours} h",
   "ranger_metrics_within_sla": "Innerhalb von {hours} h entschieden",
   "ranger_more_actions": "Weitere Aktionen",
@@ -5965,7 +5956,7 @@
   "ranger_open_reports": "Alle Meldungen",
   "ranger_page_n": "Seite {page}",
   "ranger_page_of": "Seite {page} von {total}",
-  "ranger_page_range": "{from}–{to} von {total}",
+  "ranger_page_range": "{from} bis {to} von {total}",
   "ranger_page_size": "Pro Seite",
   "ranger_page_size_option": "{count} pro Seite",
   "ranger_pagination": "Seiten",
@@ -6106,10 +6097,10 @@
   "ranger_shortcut_previous": "Vorheriger Eintrag",
   "ranger_shortcut_select": "Geöffneten Eintrag auswählen oder abwählen",
   "ranger_sla_average": "Mittlere Wartezeit",
-  "ranger_sla_due": "{time} · Frist läuft bald ab",
+  "ranger_sla_due": "{time}, Frist läuft bald ab",
   "ranger_sla_oldest": "Ältester",
   "ranger_sla_over": "Über {hours} h",
-  "ranger_sla_overdue": "{time} · überfällig",
+  "ranger_sla_overdue": "{time}, überfällig",
   "ranger_sla_waiting": "Wartend in dieser Warteschlange",
   "ranger_sort": "Sortieren nach",
   "ranger_sort_newest": "Neueste zuerst",
@@ -6247,7 +6238,7 @@
   "ranger_users_filter_status_all": "Jeder Status",
   "ranger_users_filter_verified": "Verifizierter Ersteller",
   "ranger_users_filter_verified_all": "Mit oder ohne Verifizierung",
-  "ranger_users_row_stats": "Mods: {mods} · Meldungen gegen: {reports}",
+  "ranger_users_row_stats": "Mods: {mods}, Meldungen gegen: {reports}",
   "ranger_users_search_label": "Benutzer suchen",
   "ranger_users_search_placeholder": "Handle, Name oder E-Mail",
   "ranger_users_search_submit": "Suchen",
@@ -6378,7 +6369,7 @@
       ],
       "selectors": [],
       "match": {
-        "": "{min__number}–{max__number} Zeichen. Sag, was der Mod tun soll."
+        "": "{min__number} bis {max__number} Zeichen. Sag, was der Mod tun soll."
       }
     }
   ],
@@ -6779,7 +6770,7 @@
   "settings_density_compact_hint": "Mehr auf einmal auf dem Bildschirm.",
   "settings_discard": "Änderungen verwerfen",
   "settings_display_name": "Anzeigename",
-  "settings_display_name_hint": "In jeder Sprache und mit allen Zeichen, 2–32 lang. Du kannst ihn jederzeit ändern.",
+  "settings_display_name_hint": "In jeder Sprache und mit allen Zeichen, 2 bis 32 lang. Du kannst ihn jederzeit ändern.",
   "settings_display_name_length": [
     {
       "declarations": [
@@ -7234,7 +7225,6 @@
   "shell_footer_github_backend": "Zum Backend des Projekts beitragen",
   "shell_footer_github_frontend": "Zum Frontend des Projekts beitragen",
   "shell_footer_legal": "Rechtliches",
-  "shell_footer_partners": "Partner",
   "shell_footer_redloader": "Offizielles Wiki zur Verwendung von RedLoader",
   "shell_footer_related": "Verwandte Websites",
   "shell_footer_since": "Hochwertige Mods seit März 2023",
@@ -7247,6 +7237,7 @@
   "shell_more_install_guide": "Installationsanleitung",
   "shell_nav_account": "Konto",
   "shell_nav_dashboard": "Dashboard",
+  "shell_nav_explore": "Entdecken",
   "shell_nav_login": "Anmelden",
   "shell_nav_logout": "Abmelden",
   "shell_nav_menu": "Menü",
@@ -7573,7 +7564,7 @@
   "social_editor_bold": "Fett",
   "social_editor_code": "Code",
   "social_editor_counter": "{count} / {max}",
-  "social_editor_hint": "Markdown: **fett**, *kursiv*, `Code`, [Link](URL), ||Spoiler||, @Erwähnungen · {modifier}+Enter zum Senden",
+  "social_editor_hint": "Markdown: **fett**, *kursiv*, `Code`, [Link](URL), ||Spoiler||, @Erwähnungen, {modifier}+Enter zum Senden",
   "social_editor_italic": "Kursiv",
   "social_editor_link": "Link",
   "social_editor_link_text": "Linktext",
@@ -7872,7 +7863,7 @@
   "ui_domain_comment_badge_ranger": "Moderator",
   "ui_domain_comment_bug": "Fehlerbericht",
   "ui_domain_comment_bug_fixed_in": "Behoben in v{version}",
-  "ui_domain_comment_bug_on": "Fehlerbericht · v{version}",
+  "ui_domain_comment_bug_on": "Fehlerbericht, v{version}",
   "ui_domain_comment_deleted": "Dieser Kommentar wurde gelöscht.",
   "ui_domain_comment_image": "Bild zum Kommentar",
   "ui_domain_comment_pending": "Wartet darauf, dass ein Moderator es prüft.",
@@ -7898,7 +7889,7 @@
   "ui_domain_download_done_label": "Heruntergeladen",
   "ui_domain_download_other_versions": "Andere Versionen",
   "ui_domain_download_version": "v{version} herunterladen",
-  "ui_domain_download_version_size": "v{version} herunterladen · {size}",
+  "ui_domain_download_version_size": "v{version} herunterladen, {size}",
   "ui_domain_downloads_count": [
     {
       "declarations": [
@@ -8181,7 +8172,7 @@
   "upload_cover_description": "Erscheint auf Karten und oben auf der Seite, zugeschnitten auf 16:9.",
   "upload_cover_drop": "Zieh ein Titelbild hierher",
   "upload_cover_failed": "Das Titelbild konnte nicht hochgeladen werden.",
-  "upload_cover_hint": "PNG, JPEG, WebP, AVIF oder GIF · bis 10 MB · ab 1280 × 720 sieht es am besten aus",
+  "upload_cover_hint": "PNG, JPEG, WebP, AVIF oder GIF, bis 10 MB, ab 1280 × 720 sieht es am besten aus",
   "upload_cover_label": "Titelbild",
   "upload_cover_preview_alt": "Vorschau des Titelbilds",
   "upload_cover_remove": "Titelbild entfernen",
@@ -8190,7 +8181,7 @@
   "upload_crop_confirm": "Diesen Zuschnitt verwenden",
   "upload_crop_description": "Zieh den Rahmen oder fokussiere ihn und nutze die Pfeiltasten. + und − ändern die Größe.",
   "upload_crop_frame": "Zuschnittrahmen",
-  "upload_crop_keyboard": "Pfeile bewegen · Umschalt bewegt schneller · + und − ändern die Größe",
+  "upload_crop_keyboard": "Pfeile bewegen, Umschalt bewegt schneller, + und − ändern die Größe",
   "upload_crop_output": "Ausgabe {width} × {height}",
   "upload_crop_position": "Links {x} px, oben {y} px",
   "upload_crop_size": "Rahmengröße",
@@ -8269,13 +8260,13 @@
   "upload_drafts_ready": "Bereit zum Einreichen",
   "upload_drafts_resume": "Fortsetzen",
   "upload_drafts_start": "Veröffentlichen beginnen",
-  "upload_drafts_step": "Schritt {current} von {total} · {label}",
+  "upload_drafts_step": "Schritt {current} von {total}, {label}",
   "upload_drafts_title": "Entwürfe",
   "upload_drafts_untitled": "Entwurf ohne Titel",
   "upload_drafts_untitled_version": "Neue Version",
   "upload_drafts_updated": "Bearbeitet {when}",
   "upload_drop_button": "Datei wählen",
-  "upload_drop_hint": "{type} · bis {max}",
+  "upload_drop_hint": "{type}, bis {max}",
   "upload_drop_replace": "Zieh eine andere Datei hierher, um sie zu ersetzen",
   "upload_drop_title_build": "Zieh deine Build-.json hierher",
   "upload_drop_title_free": "Mod-Datei hier ablegen",
@@ -8389,7 +8380,7 @@
   "upload_gallery_description": "Bis zu 10 Screenshots. Zieh sie in die richtige Reihenfolge und beschreibe jeden für Screenreader.",
   "upload_gallery_drop": "Zieh Screenshots hierher",
   "upload_gallery_full": "Die Galerie ist voll ({max} Bilder).",
-  "upload_gallery_hint": "Mehrere auf einmal · PNG, JPEG, WebP, AVIF oder GIF · je bis 10 MB · höchstens {max}",
+  "upload_gallery_hint": "Mehrere auf einmal, PNG, JPEG, WebP, AVIF oder GIF, je bis 10 MB, höchstens {max}",
   "upload_gallery_image": "Screenshot {n}",
   "upload_gallery_label": "Galerie",
   "upload_gallery_move_after": "Bild {n} nach hinten",
@@ -8450,7 +8441,7 @@
   "upload_game_hint": "Für welches Spiel ist diese Mod?",
   "upload_game_label": "Spiel",
   "upload_hint_not_redloader": "Diese Datei hat kein RedLoader-Manifest. Ist die Mod für einen anderen Loader oder für The Forest, wähle das oben aus; dieselbe Datei wird erneut geprüft.",
-  "upload_hint_redloader_text": "Die Zip enthält eine RedLoader-manifest.json. Mods für Sons of the Forest + RedLoader installiert RedManager, Name und Version kommen aus dem Manifest.",
+  "upload_hint_redloader_text": "Die Zip enthält eine RedLoader-manifest.json. Mods für Sons of the Forest + RedLoader installiert SotF Mods Launcher, Name und Version kommen aus dem Manifest.",
   "upload_hint_redloader_title": "Das sieht nach einer RedLoader-Mod aus",
   "upload_image_no_preview": "Hochgeladen (Vorschau auf der Seite nach der Verarbeitung)",
   "upload_image_reading": "Bild wird gelesen…",
@@ -8666,7 +8657,7 @@
   "upload_progress_direct": "Geht direkt in den Speicher. Bricht die Verbindung ab, kannst du fortsetzen.",
   "upload_progress_finishing": "Wird abgeschlossen…",
   "upload_progress_label": "Upload-Fortschritt",
-  "upload_progress_value": "{percent} · {loaded} von {total}",
+  "upload_progress_value": "{percent}, {loaded} von {total}",
   "upload_quality_description": "Beschreibung mit 300 Zeichen oder mehr",
   "upload_quality_gallery": "3 oder mehr Galeriebilder",
   "upload_quality_hint": "Vollständige Einträge stehen in der Mod-Liste weiter oben und werden öfter heruntergeladen.",
@@ -8800,6 +8791,6 @@
   "viewer_no_webgl": "Dein Browser kann die 3D-Ansicht nicht darstellen, deshalb bleibt die Ansicht von oben.",
   "viewer_pending": "Die Vorschau wird erstellt. Komm in einer Minute wieder.",
   "viewer_sampled": "{shown} von {total} Teilen werden angezeigt.",
-  "viewer_stats": "{width} × {depth} × {height} m · {pieces} Teile",
+  "viewer_stats": "{width} × {depth} × {height} m, {pieces} Teile",
   "viewer_unavailable": "Für dieses Bauwerk gibt es keine Vorschau."
 }

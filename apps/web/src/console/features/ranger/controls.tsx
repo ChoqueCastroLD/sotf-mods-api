@@ -295,6 +295,9 @@ export function PageNav({
   const current = Math.min(Math.max(1, page), Math.max(1, totalPages));
   const from = (current - 1) * pageSize + 1;
   const to = Math.min(total, current * pageSize);
+  // One page and nothing to choose: the counter would say nothing.
+  const choices = sizes && onPageSize && total > Math.min(...sizes) ? sizes : null;
+  if (totalPages <= 1 && !choices) return null;
   const tokens = compact ? [] : paginationRange(current, totalPages);
   return (
     <nav
@@ -305,14 +308,17 @@ export function PageNav({
         {m.ranger_page_range({ from: number(from), to: number(to), total: number(total) })}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        {sizes && onPageSize ? (
+        {choices && onPageSize ? (
           <Select<string>
             label={m.ranger_page_size()}
             hideLabel
             size="sm"
             value={String(pageSize)}
             onValueChange={(next) => next && onPageSize(Number(next))}
-            options={sizes.map((size) => ({ value: String(size), label: m.ranger_page_size_option({ count: size }) }))}
+            options={choices.map((size) => ({
+              value: String(size),
+              label: m.ranger_page_size_option({ count: size }),
+            }))}
             className="w-36"
           />
         ) : null}

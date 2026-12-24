@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Modpacks_Status_PendingInputs */
 
 const en_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pending approval`)
+	return /** @type {LocalizedString} */ (`Taken down`)
 };
 
 const es_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Pendiente de aprobación`)
+	return /** @type {LocalizedString} */ (`Retirado`)
 };
 
 const de_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Wartet auf Freigabe`)
+	return /** @type {LocalizedString} */ (`Entfernt`)
 };
 
 const fr_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`En attente d’approbation`)
+	return /** @type {LocalizedString} */ (`Retiré`)
 };
 
 const it_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`In attesa di approvazione`)
+	return /** @type {LocalizedString} */ (`Rimosso`)
 };
 
 const nl_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Wacht op goedkeuring`)
+	return /** @type {LocalizedString} */ (`Offline gehaald`)
 };
 
 const pl_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Czeka na zatwierdzenie`)
+	return /** @type {LocalizedString} */ (`Wycofany`)
 };
 
 const pt_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Aguardando aprovação`)
+	return /** @type {LocalizedString} */ (`Retirado`)
 };
 
 const ru_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Ожидает одобрения`)
+	return /** @type {LocalizedString} */ (`Снят с публикации`)
 };
 
 const sv_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Väntar på godkännande`)
+	return /** @type {LocalizedString} */ (`Borttaget`)
 };
 
 const tr_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Onay bekliyor`)
+	return /** @type {LocalizedString} */ (`Kaldırıldı`)
 };
 
 const zh_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`等待审核`)
+	return /** @type {LocalizedString} */ (`已下架`)
 };
 
 const ja_modpacks_status_pending = /** @type {(inputs: Modpacks_Status_PendingInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`承認待ち`)
+	return /** @type {LocalizedString} */ (`公開停止`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Pending approval" |
+* | "Taken down" |
 *
 * @param {Modpacks_Status_PendingInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

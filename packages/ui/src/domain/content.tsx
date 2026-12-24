@@ -29,7 +29,7 @@ export const PROSE_LOCATOR_CLASSES = [
   // Links: 1 px underline, 3 px offset.
   '[&_a]:decoration-1 [&_a]:underline-offset-3 [&_a:hover]:decoration-2',
   // Code.
-  '[&_code]:font-mono [&_code]:text-[0.8125em] [&_:not(pre)>code]:rounded-xs [&_:not(pre)>code]:bg-sunken',
+  '[&_code]:font-mono [&_code]:text-[0.8125em] [&_:not(pre)>code]:[overflow-wrap:anywhere] [&_:not(pre)>code]:rounded-xs [&_:not(pre)>code]:bg-sunken',
   '[&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:before:content-none [&_:not(pre)>code]:after:content-none',
   '[&_pre]:rounded-md [&_pre]:border [&_pre]:border-border [&_pre]:text-[13px] [&_pre]:leading-relaxed',
   // Tables scroll horizontally instead of overflowing the page.
@@ -45,7 +45,7 @@ export const PROSE_LOCATOR_CLASSES = [
   "[&_.md-alert-note_.md-alert-title]:before:content-['ⓘ']",
   '[&_.md-alert-tip]:border-success [&_.md-alert-tip]:bg-success-soft [&_.md-alert-tip_.md-alert-title]:text-success',
   "[&_.md-alert-tip_.md-alert-title]:before:content-['✓']",
-  '[&_.md-alert-important]:border-primary [&_.md-alert-important]:bg-primary-soft [&_.md-alert-important_.md-alert-title]:text-primary',
+  '[&_.md-alert-important]:border-primary [&_.md-alert-important]:bg-primary-soft [&_.md-alert-important_.md-alert-title]:text-link',
   "[&_.md-alert-important_.md-alert-title]:before:content-['!']",
   '[&_.md-alert-warning]:border-warning [&_.md-alert-warning]:bg-warning-soft [&_.md-alert-warning_.md-alert-title]:text-warning',
   "[&_.md-alert-warning_.md-alert-title]:before:content-['▲']",

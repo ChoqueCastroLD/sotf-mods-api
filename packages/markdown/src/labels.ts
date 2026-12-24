@@ -42,12 +42,17 @@ function isLabelKey(key: string): key is MarkdownLabelKey {
 }
 
 /**
- * Replaces the label placeholders of rendered HTML with localised text. Labels are HTML-escaped;
+ * Replaces the label placeholders of rendered HTML with localised text and makes code blocks and
+ * task lists accessible (stored HTML predates that). Labels are HTML-escaped;
  * keys missing from `labels` keep their English default.
  */
 export function localizeHtml(html: string, labels: Partial<MarkdownLabels>): string {
-  if (!html.includes('data-md-label')) return html;
-  return html
+  const accessible = html
+    // Code blocks scroll sideways: the keyboard has to reach them. Task boxes are only decoration.
+    .replace(/<pre(?=[ >])(?![^>]*tabindex)/g, '<pre tabindex="0"')
+    .replace(/<input type="checkbox"/g, '<input aria-hidden="true" type="checkbox"');
+  if (!html.includes('data-md-label')) return accessible;
+  return accessible
     .replace(LABEL_SPAN, (match, key: string) => {
       if (!isLabelKey(key)) return match;
       const label = labels[key] ?? DEFAULT_LABELS[key];
