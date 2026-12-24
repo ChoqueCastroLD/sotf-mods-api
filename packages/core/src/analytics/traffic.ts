@@ -100,6 +100,8 @@ export async function rollupTrafficDay(exec: Database, day: string): Promise<voi
   const from = `${day}T00:00:00.000Z`;
   const to = `${nextDay(day)}T00:00:00.000Z`;
   await exec.transaction(async (tx) => {
+    // A day with a bot flood takes longer than the 5 s the application role allows (made for requests).
+    await tx.execute(sql`SET LOCAL statement_timeout = '120s'`);
     await tx.execute(sql`DELETE FROM "SiteTrafficDaily" WHERE "day" = ${day}::date`);
     await tx.execute(sql`
       INSERT INTO "SiteTrafficDaily" ("day", "dimension", "key", "views", "visitors")
@@ -110,7 +112,7 @@ export async function rollupTrafficDay(exec: Database, day: string): Promise<voi
                coalesce("referrerDomain", 'direct') AS referrer,
                coalesce("locale", 'en') AS locale,
                CASE WHEN "props"->>'auth' = '1' THEN 'member' ELSE 'guest' END AS auth,
-               regexp_replace("path", ${LOCALE_PREFIX}, '/') AS p
+               regexp_replace(coalesce("path", '/'), ${LOCALE_PREFIX}, '/') AS p
           FROM "AnalyticsEvent"
          WHERE "kind" = 'page_view' AND "ts" >= ${from}::timestamptz AND "ts" < ${to}::timestamptz
       ), typed AS (

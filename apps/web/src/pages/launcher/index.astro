@@ -6,7 +6,7 @@
  * here) and the answers people need first. `/manager` redirects here.
  *
  * - Facts come from the source of truth: the version and the zip size from the latest GitHub
- *   release (each hidden if the call fails).
+ *   release, and so does the SHA-256 of the installer (each hidden if the call fails).
  * - Download buttons go to `/launcher/download` (302 to the installer of the latest release) and
  *   carry `data-manager-cta` (the beacon records `manager_download_click` for the owner dashboard).
  *   «Manual install» (`#manual`) keeps the zip: Visual C++ x64 first, then the files by hand.
@@ -16,7 +16,7 @@
 import { formatNumber } from '@sotf/i18n';
 import { m } from '@sotf/i18n/messages';
 import { Icon } from '@sotf/ui/icons';
-import { CodeXml, Download } from 'lucide-react';
+import { CodeXml, Copy, Download } from 'lucide-react';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { setPageCache } from '../../lib/cache/page.ts';
 import { pageCache } from '../../lib/cache/policy.ts';
@@ -27,6 +27,9 @@ const locale = Astro.locals.locale;
 setPageCache(Astro, pageCache.custom(3600));
 
 const release = await latestLauncherRelease();
+const sha256 = release?.setupSha256 ?? null;
+// With a hash on the page, the button downloads exactly the file it belongs to.
+const downloadHref = release && sha256 ? `${LAUNCHER.downloadPath}?v=${encodeURIComponent(release.version)}` : LAUNCHER.downloadPath;
 const facts = [
   release ? m.launcher_fact_version({ version: release.version }) : null,
   m.launcher_fact_platform(),
@@ -87,7 +90,7 @@ const SECONDARY =
       </div>
       <div class="flex flex-col gap-5 lg:col-span-5 lg:items-end">
         <div class={GROUP}>
-          <a href={LAUNCHER.downloadPath} data-manager-cta="launcher-hero" rel="nofollow" class={PRIMARY}>
+          <a href={downloadHref} data-manager-cta="launcher-hero" rel="nofollow" class={PRIMARY}>
             <Icon icon={Download} size={20} />
             {m.launcher_download()}
           </a>
@@ -103,6 +106,28 @@ const SECONDARY =
             ))
           }
         </ul>
+        {
+          sha256 && (
+            <div class="flex w-full items-center gap-2 lg:justify-end">
+              <p class="min-w-0 text-xs text-fg-muted">
+                <span class="font-semibold">SHA-256</span>{' '}
+                <code class="break-all font-mono">{sha256}</code>
+              </p>
+              <button
+                type="button"
+                hidden
+                data-copy-sha={sha256}
+                data-copied={m.common_action_copied()}
+                data-copy-failed={m.mod_toast_copy_failed()}
+                title={m.mod_copy_hash()}
+                class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border-strong text-fg hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:size-8"
+              >
+                <Icon icon={Copy} size={14} />
+                <span class="sr-only">{m.mod_copy_hash()}</span>
+              </button>
+            </div>
+          )
+        }
       </div>
     </header>
 
@@ -195,7 +220,7 @@ const SECONDARY =
     >
       <h2 id="launcher-get" class="launcher-h2 text-fg">{m.launcher_final_title()}</h2>
       <div class={GROUP}>
-        <a href={LAUNCHER.downloadPath} data-manager-cta="launcher-bottom" rel="nofollow" class={PRIMARY}>
+        <a href={downloadHref} data-manager-cta="launcher-bottom" rel="nofollow" class={PRIMARY}>
           <Icon icon={Download} size={20} />
           {m.launcher_download()}
         </a>
@@ -213,6 +238,22 @@ const SECONDARY =
     </footer>
   </article>
 </PageLayout>
+
+<script>
+  import { toast } from '../../lib/client/toast.ts';
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-sha]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copySha ?? '');
+        toast.success(button.dataset.copied ?? '');
+      } catch {
+        toast.error(button.dataset.copyFailed ?? '');
+      }
+    });
+  }
+</script>
 
 <style>
   /* Type scale of this page (Onest, the site's typeface): display 2.5/3.5/4.25rem, h2

@@ -324,6 +324,8 @@ export async function runStatsRollup(ctx: Ctx, hour?: Date): Promise<RollupResul
     siteStats: 0,
   };
   await ctx.db.transaction(async (tx) => {
+    // Background work over whole tables: the 5 s limit of the application role is for requests.
+    await tx.execute(sql`SET LOCAL statement_timeout = '120s'`);
     for (const day of rollupDays(target, now)) {
       const events = day >= oldestWithEvents;
       result.days.push({ day, rows: await rollupModStatsDay(tx, day, events), events });

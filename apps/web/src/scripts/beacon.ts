@@ -7,6 +7,8 @@
  *   `POST /api/v2/e` (the only CSRF exception) when the page is hidden or left (`pagehide`,
  *   `visibilitychange`), or as soon as a batch is full: no timers, no requests during load.
  * - `page_view` once per real view (after prerender activation, again on bfcache restore).
+ * - A page that was reloaded counts only once someone touches it: headless crawlers that get through
+ *   the «Loading filters…» page (which reloads itself) filled the table with a million rows a day.
  * - RUM: `web-vitals` (attribution build) is imported when the browser is idle and reports
  *   LCP, INP, CLS, FCP and TTFB to `/api/v2/e/vitals` with the page template.
  *
@@ -164,6 +166,24 @@ async function startVitals(): Promise<void> {
   onTTFB(record);
 }
 
+/** Things only a person does on a page (moving the mouse over it is not enough). */
+const HUMAN_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+
+/** Whether the browser got here by reloading the page. */
+export function wasReloaded(perf: Performance = performance): boolean {
+  const [entry] = perf.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return entry?.type === 'reload';
+}
+
+/** Runs `run` at the first sign of a person, once. */
+export function whenHuman(run: () => void): void {
+  const once = () => {
+    for (const type of HUMAN_EVENTS) removeEventListener(type, once, { capture: true });
+    run();
+  };
+  for (const type of HUMAN_EVENTS) addEventListener(type, once, { capture: true, passive: true });
+}
+
 function whenActivated(run: () => void): void {
   const doc = document as Document & { prerendering?: boolean };
   if (doc.prerendering) doc.addEventListener('prerenderingchange', run, { once: true });
@@ -197,15 +217,19 @@ function trackManagerClicks(): void {
 export function initBeacon(): void {
   if (!trackingAllowed()) return;
   trackManagerClicks();
-  whenActivated(() => {
-    pageView();
-    addEventListener('pageshow', (event) => {
-      if (event.persisted) pageView();
+  const start = () => {
+    whenActivated(() => {
+      pageView();
+      addEventListener('pageshow', (event) => {
+        if (event.persisted) pageView();
+      });
     });
-  });
-  const idle = (fn: () => void) =>
-    'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 5000 }) : setTimeout(fn, 3000);
-  idle(() => {
-    void startVitals().catch(() => {});
-  });
+    const idle = (fn: () => void) =>
+      'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 5000 }) : setTimeout(fn, 3000);
+    idle(() => {
+      void startVitals().catch(() => {});
+    });
+  };
+  if (wasReloaded()) whenHuman(start);
+  else start();
 }
