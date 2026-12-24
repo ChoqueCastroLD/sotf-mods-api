@@ -1,8 +1,7 @@
 ---
 /**
  * One legal page (`/privacy`, `/terms`, `/content-policy`, `/dmca`, `/cookies`; T0-14): the
- * Markdown draft in the page language (English otherwise), «pending legal review» until
- * `LEGAL_META[doc].reviewed`, and links to the other legal pages. The page sets its cache policy
+ * Markdown text in the page language (English otherwise) and links to the other legal pages. The page sets its cache policy
  * (`pageCache.static()`: a day at the edge, purged on deploy, PLAN §2.7).
  */
 import { m } from '@sotf/i18n/messages';
@@ -42,7 +41,6 @@ const others = LEGAL_DOCS.filter((other) => other !== key);
   doc={doc}
   translatedLocales={legalDocs.locales(key)}
   updated={meta.updated}
-  draft={!meta.reviewed}
   binding
   breadcrumbs={[{ label: m.common_nav_home(), path: '/' }, { label: LABELS[key]() }]}
   jsonLd={[

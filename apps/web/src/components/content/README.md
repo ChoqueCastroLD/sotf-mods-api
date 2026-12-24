@@ -27,7 +27,7 @@ are gone (CLASSIC.md) and redirect from `middleware/redirects.ts`.
 - A document missing in a locale falls back to English with a notice, `lang="en"`, canonical to
   English and no hreflang cluster. Install and about exist in all 13 locales;
   legal texts and the developers guide in English and Spanish (see `docs/backlog/WP-73.md`).
-- Legal texts are drafts until `LEGAL_META[doc].reviewed = true` (removes the notice); bump
+- Legal texts: accepted by the owner on 2026-12-24; bump
   `updated` on every substantive change.
 - After walking through the guide on a fresh install, update `INSTALL_VERIFIED`.
 

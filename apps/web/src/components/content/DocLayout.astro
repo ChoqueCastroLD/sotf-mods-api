@@ -13,7 +13,6 @@ import { m } from '@sotf/i18n/messages';
 import PageLayout, { type Crumb } from '../../layouts/PageLayout.astro';
 import type { JsonLd } from '../../lib/seo/jsonld.ts';
 import ContentHeader from './ContentHeader.astro';
-import DraftNotice from './DraftNotice.astro';
 import type { LocalizedDoc } from './docs.ts';
 import FallbackNotice from './FallbackNotice.astro';
 import type { DocHeading } from './markdown.ts';
@@ -31,8 +30,6 @@ interface Props {
   updated: string;
   breadcrumbs: readonly Crumb[];
   jsonLd?: readonly JsonLd[];
-  /** Legal draft notice. */
-  draft?: boolean;
   /** Legal text: the English original is binding. */
   binding?: boolean;
   /** `<title>` override (defaults to the document title). */
@@ -49,7 +46,6 @@ const {
   updated,
   breadcrumbs,
   jsonLd = [],
-  draft = false,
   binding = false,
   seoTitle,
   extraSections = [],
@@ -85,7 +81,6 @@ const [updatedBefore = '', updatedAfter = ''] = m.content_updated_on({ date: DAT
         {updatedBefore}<time datetime={updated}>{formatDate(locale, updated, 'long')}</time>{updatedAfter}
       </span>
     </ContentHeader>
-    {draft && <DraftNotice />}
     {!doc.translated && <FallbackNotice path={path} textLocale={doc.locale} binding={binding} />}
     {binding && doc.translated && doc.locale !== 'en' && <p class="text-sm text-fg-muted">{m.content_binding_note()}</p>}
     <slot name="before" />

@@ -1,9 +1,9 @@
 /**
  * Legal pages (T0-14): `/privacy`, `/terms`, `/content-policy`, `/dmca` and `/cookies`.
  *
- * DRAFTS written from the actual behaviour of v2 (PLAN §9.3: data inventory, retention,
- * processors, cookies). They are published with a visible «pending legal review» notice until the
- * site owner has them reviewed; flip `reviewed` below when that happens. English is authoritative;
+ * Written from the actual behaviour of v2 (PLAN §9.3: data inventory, retention, processors,
+ * cookies). The site owner accepted them as final on 2026-12-24 (no lawyer has reviewed them), which
+ * removed the draft notice. English is authoritative;
  * translations are courtesy copies (the pages say so).
  */
 import type { MarkdownInstance } from 'astro';
@@ -16,16 +16,14 @@ export type LegalDoc = (typeof LEGAL_DOCS)[number];
 export interface LegalMeta {
   /** Last substantive change (ISO date), shown as «Last updated» and used as `dateModified`. */
   updated: string;
-  /** `true` once a lawyer has reviewed the text (removes the draft notice). */
-  reviewed: boolean;
 }
 
 export const LEGAL_META: Readonly<Record<LegalDoc, LegalMeta>> = {
-  privacy: { updated: '2026-09-30', reviewed: false },
-  terms: { updated: '2026-09-30', reviewed: false },
-  'content-policy': { updated: '2026-09-30', reviewed: false },
-  dmca: { updated: '2026-09-30', reviewed: false },
-  cookies: { updated: '2026-09-30', reviewed: false },
+  privacy: { updated: '2026-09-30' },
+  terms: { updated: '2026-09-30' },
+  'content-policy': { updated: '2026-09-30' },
+  dmca: { updated: '2026-09-30' },
+  cookies: { updated: '2026-09-30' },
 };
 
 /**

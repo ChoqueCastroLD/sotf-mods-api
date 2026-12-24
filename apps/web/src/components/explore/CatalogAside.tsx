@@ -16,19 +16,19 @@ import { Icon } from '@sotf/ui/icons';
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import type { SiteStats } from './aside.ts';
 
-/** Which game a mod is for (the lists mix Sons of the Forest and The Forest). */
+/** Marks the mods for The Forest; the rest are for Sons of the Forest, which needs no label. */
 function GameMark({ mod, overlay = false }: { mod: Pick<ModCardDTO, 'game'>; overlay?: boolean }) {
-  const forest = mod.game === 'the-forest';
+  if (mod.game !== 'the-forest') return null;
   return (
     <span
-      data-game={mod.game ?? 'sotf'}
+      data-game={mod.game}
       className={cn(
         'inline-flex h-4.5 shrink-0 items-center gap-1 rounded-sm px-1.5 text-[0.625rem] leading-none font-semibold',
         overlay ? 'bg-black/70 text-white' : 'border border-border bg-raised text-fg',
       )}
     >
-      <span aria-hidden="true" className={cn('size-1.5 rounded-full', forest ? 'bg-[#4ade80]' : 'bg-primary')} />
-      {forest ? 'The Forest' : 'SOTF'}
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4ade80]" />
+      The Forest
     </span>
   );
 }

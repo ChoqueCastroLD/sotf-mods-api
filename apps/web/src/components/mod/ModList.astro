@@ -31,10 +31,12 @@ const locale = Astro.locals.locale;
           <span class="grid min-w-0 gap-0.5">
             <span class="truncate text-sm font-medium text-fg group-hover:underline underline-offset-3">{displayName(card)}</span>
             <span class="flex min-w-0 items-center gap-1.5 text-xs text-fg-muted tabular-nums">
-              <span class="inline-flex shrink-0 items-center gap-1" data-game={card.game}>
-                <span aria-hidden="true" class:list={['size-1.5 rounded-full', card.game === 'the-forest' ? 'bg-[#4ade80]' : 'bg-primary']} />
-                {card.game === 'the-forest' ? 'The Forest' : 'SOTF'}
-              </span>
+              {card.game === 'the-forest' && (
+                <span class="inline-flex shrink-0 items-center gap-1" data-game={card.game}>
+                  <span aria-hidden="true" class="size-1.5 rounded-full bg-[#4ade80]" />
+                  The Forest
+                </span>
+              )}
               {card.beta && (
                 <span class="shrink-0 rounded-xs bg-[var(--color-solafite-300)] px-1 font-semibold text-[var(--color-solafite-950)]">
                   {m.ui_domain_badge_beta()}

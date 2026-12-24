@@ -542,6 +542,9 @@ export function GameTag({
       : loader === 'other'
         ? t('ui_domain_loader_other')
         : ({ bepinex: 'BepInEx', melonloader: 'MelonLoader', modapi: 'ModAPI' } as const)[loader];
+  // Almost every mod is for Sons of the Forest with RedLoader: only the exceptions are worth a tag.
+  const forest = game === 'the-forest';
+  if (!forest && !loaderName) return null;
   return (
     <span
       data-game={game}
@@ -553,12 +556,15 @@ export function GameTag({
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn('size-1.5 rounded-full', game === 'the-forest' ? 'bg-[#4ade80]' : 'bg-primary')}
-      />
-      {game === 'the-forest' ? 'The Forest' : 'SOTF'}
-      {loaderName ? <span className={cn('font-normal opacity-80', loaderClassName)}>· {loaderName}</span> : null}
+      {forest ? (
+        <>
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#4ade80]" />
+          The Forest
+        </>
+      ) : null}
+      {loaderName ? (
+        <span className={cn(forest && 'font-normal opacity-80', forest && loaderClassName)}>{loaderName}</span>
+      ) : null}
     </span>
   );
 }
