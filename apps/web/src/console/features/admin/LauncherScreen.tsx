@@ -47,7 +47,7 @@ const ALL = 'all';
 /** Rows of each table: the ones worth acting on (the developer API has them all). */
 const ROWS = 15;
 /** Two panels side by side: both keep their hairline, so their titles line up. */
-const PAIRED = 'first:border-t first:pt-5';
+const PAIRED = 'first:border-t! first:pt-5!';
 const LOGS = ['errors', 'game', 'unityCrash'] as const;
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
