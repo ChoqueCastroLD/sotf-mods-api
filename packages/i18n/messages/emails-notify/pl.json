@@ -52,5 +52,7 @@
   "emails_notify_item_request_comment_many": "{count, plural, one {# nowy komentarz do prośby „{request}”} few {# nowe komentarze do prośby „{request}”} many {# nowych komentarzy do prośby „{request}”} other {# nowego komentarza do prośby „{request}”}}",
   "emails_notify_item_request_adopted": "{actor} pracuje nad Twoją prośbą „{request}”",
   "emails_notify_item_request_fulfilled": "Mod, o który prosiłeś(-aś) lub na który głosowałeś(-aś), został opublikowany: {mod}",
-  "emails_notify_item_jam_phase": "{phase, select, announced {Ogłoszono Mod Jam: {jam}} submissions {Zgłoszenia do {jam} są otwarte} voting {Głosowanie w {jam} trwa} results {Są wyniki {jam}} other {Nowości w {jam}}}"
+  "emails_notify_item_jam_phase": "{phase, select, announced {Ogłoszono Mod Jam: {jam}} submissions {Zgłoszenia do {jam} są otwarte} voting {Głosowanie w {jam} trwa} results {Są wyniki {jam}} other {Nowości w {jam}}}",
+  "emails_notify_item_player_errors": "{mod} nie działa poprawnie u kilku graczy. Zobacz błędy.",
+  "emails_notify_item_kit_approved": "Twój modpack {modpack} jest już dostępny"
 }

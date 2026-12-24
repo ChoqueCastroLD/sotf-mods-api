@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "所有版本",
   "admin_launcher_reports_hint": "另有 {count} 份错误报告",
   "admin_launcher_error_reports": "错误报告",
-  "admin_launcher_errors_hint": "启动器发送的错误事件"
+  "admin_launcher_errors_hint": "启动器发送的错误事件",
+  "admin_launcher_failing_title": "出错最多的模组",
+  "admin_launcher_failing_description": "最新版本，最近 14 天：使用者中报告提及该模组的玩家。如果几乎所有人都出错，请标记为已过时。",
+  "admin_launcher_failing_affected": "出错玩家",
+  "admin_launcher_failing_share": "占比",
+  "admin_launcher_failing_of": "{affected} / {installs}"
 }

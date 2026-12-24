@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Назад ко входу",
   "auth_twofactor_expired": "Этот шаг истёк. Войдите снова, чтобы получить новый.",
   "auth_twofactor_wrong": "Неверный код. Попробуйте ещё раз.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Возможно, вы имели в виду"
 }

@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "A jam you follow or entered opens submissions, opens voting or publishes its results.",
   "settings_group_account": "Your account",
   "settings_group_app": "App",
-  "settings_group_creator": "Creator and data"
+  "settings_group_creator": "Creator and data",
+  "settings_notif_player_errors": "Errors in my mods",
+  "settings_notif_player_errors_hint": "One of your mods fails for several players. Once a week at most.",
+  "settings_notif_kit_approved": "Modpack approved",
+  "settings_notif_kit_approved_hint": "A moderator published your modpack."
 }

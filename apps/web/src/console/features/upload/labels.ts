@@ -50,6 +50,9 @@ export const FLAG_LABELS: Readonly<Record<string, Label>> = {
   file_too_large: () => ut('upload_flag_file_too_large'),
   blueprint_invalid: () => ut('upload_flag_blueprint_invalid'),
   scan_detections: () => ut('upload_flag_scan_detections'),
+  folder_layout: () => ut('upload_flag_folder_layout'),
+  api_removed: () => ut('upload_flag_api_removed'),
+  dependency_undeclared: () => ut('upload_flag_dependency_undeclared'),
 };
 
 export function flagLabel(code: string): string {
@@ -195,6 +198,10 @@ export const MULTIPLAYER_LABELS: Readonly<Record<MultiplayerRole, { title: Label
   host_only: {
     title: () => ut('upload_multiplayer_host_only'),
     description: () => ut('upload_multiplayer_host_only_hint'),
+  },
+  dedicated_only: {
+    title: () => ut('upload_multiplayer_dedicated_only'),
+    description: () => ut('upload_multiplayer_dedicated_only_hint'),
   },
   all_players: {
     title: () => ut('upload_multiplayer_all_players'),

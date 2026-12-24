@@ -69,5 +69,6 @@
   "common_footer_dmca": "DMCA",
   "common_footer_cookies": "Файлы cookie",
   "common_new_tab": "(откроется в новой вкладке)",
-  "common_term_requests": "Запросы"
+  "common_term_requests": "Запросы",
+  "common_multiplayer_dedicated_only": "Только выделенный сервер"
 }

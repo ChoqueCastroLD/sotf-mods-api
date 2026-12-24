@@ -26,8 +26,9 @@ export const SECTION_TITLE_CLASSES = 'text-xl font-bold text-fg';
 /** Heading of a sidebar block. */
 export const SIDE_TITLE_CLASSES = 'text-sm font-semibold text-fg';
 
-/** Sidebar block: a hairline and spacing, never a card. */
-export const SIDE_BLOCK_CLASSES = 'grid gap-3 border-t border-border pt-5 first:border-t-0 first:pt-0';
+/** Sidebar block: a hairline and spacing, never a card. The column may shrink: a long link never widens the page. */
+export const SIDE_BLOCK_CLASSES =
+  'grid grid-cols-[minmax(0,1fr)] gap-3 border-t border-border pt-5 first:border-t-0 first:pt-0';
 
 /** Hairline-separated block of a sub-page (version facts, scan result). */
 export const PANEL_CLASSES = 'border-y border-border py-2';

@@ -44,5 +44,7 @@
   "servers_clear": "Очистить поиск",
   "servers_about": "Об этом сервере",
   "servers_website": "Сайт",
-  "servers_playing": "Сейчас играют: {names}"
+  "servers_playing": "Сейчас играют: {names}",
+  "servers_with_mod": "Серверы с модом",
+  "servers_list_yours": "Добавить свой сервер"
 }

@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "на этой неделе",
   "landing_weekly_downloads": "{count, plural, one {{display} скачивание на этой неделе} few {{display} скачивания на этой неделе} many {{display} скачиваний на этой неделе} other {{display} скачивания на этой неделе}}",
   "landing_weekly_rank": "Место {rank, number}",
-  "landing_weekly_empty": "На этой неделе скачиваний пока нет."
+  "landing_weekly_empty": "На этой неделе скачиваний пока нет.",
+  "landing_more_builds": "Постройки недели",
+  "landing_more_modpacks": "Сборки модов",
+  "landing_more_servers": "Серверы онлайн",
+  "landing_more_all": "Все"
 }

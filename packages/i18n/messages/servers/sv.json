@@ -44,5 +44,7 @@
   "servers_clear": "Rensa sökningen",
   "servers_about": "Om servern",
   "servers_website": "Webbplats",
-  "servers_playing": "Spelar nu: {names}"
+  "servers_playing": "Spelar nu: {names}",
+  "servers_with_mod": "Servrar med",
+  "servers_list_yours": "Lägg till din server"
 }

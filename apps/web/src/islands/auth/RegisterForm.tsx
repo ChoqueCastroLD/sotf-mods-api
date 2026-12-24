@@ -17,6 +17,7 @@ import { Input } from '@sotf/ui/input';
 import { PasswordField } from '@sotf/ui/password-field';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { authApi } from './api.ts';
+import { suggestEmail } from './email-typo.ts';
 import { useLang, useT } from './i18n.tsx';
 import { NEXT_PARAM, withNext } from './next.ts';
 import {
@@ -74,6 +75,8 @@ function RegisterFormBody({ locale, turnstileSiteKey }: Omit<RegisterFormProps, 
   const [displayName, setDisplayName] = useState('');
   const [handle, setHandle] = useState('');
   const [email, setEmail] = useState('');
+  // «Did you mean name@gmail.com?»: a mistyped address never gets its verification email.
+  const [suggestion, setSuggestion] = useState<string | null>(null);
   const [password, setPassword] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [errors, setErrors] = useState<FieldErrors<RegisterField>>({});
@@ -244,7 +247,10 @@ function RegisterFormBody({ locale, turnstileSiteKey }: Omit<RegisterFormProps, 
           inputMode="email"
           value={email}
           onValueChange={setEmail}
-          onBlur={() => onBlurField('email', email)}
+          onBlur={() => {
+            onBlurField('email', email);
+            setSuggestion(suggestEmail(email));
+          }}
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
@@ -252,6 +258,22 @@ function RegisterFormBody({ locale, turnstileSiteKey }: Omit<RegisterFormProps, 
           required
         />
       </Field>
+      {suggestion ? (
+        <p className="-mt-2 text-sm text-fg-muted" role="status">
+          {t('auth_email_did_you_mean')}{' '}
+          <button
+            type="button"
+            className="font-semibold text-link underline underline-offset-3"
+            onClick={() => {
+              setEmail(suggestion);
+              setSuggestion(null);
+              setErrors((current) => withFieldError(current, 'email', null));
+            }}
+          >
+            {suggestion}
+          </button>
+        </p>
+      ) : null}
       <PasswordField
         id={IDS.password}
         label={labels.password}

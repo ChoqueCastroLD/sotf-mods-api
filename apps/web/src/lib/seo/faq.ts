@@ -14,7 +14,7 @@
 import type { ModDetailDTO } from '@sotf/contracts/catalog';
 import { LOCALE_INFO, type Locale } from '@sotf/i18n';
 
-type MultiplayerKey = 'client_side' | 'host_only' | 'all_players' | 'singleplayer_only' | 'unknown';
+type MultiplayerKey = 'client_side' | 'host_only' | 'dedicated_only' | 'all_players' | 'singleplayer_only' | 'unknown';
 type DedicatedKey = 'yes' | 'partial' | 'no';
 
 interface FaqTemplates {
@@ -38,6 +38,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Yes. {name} is client-side: only the players who want it need to install it.',
       host_only: 'Yes, but only the host needs to install it; the other players can join without it.',
+      dedicated_only:
+        'It is for dedicated servers only. Install it on the server; the players who join do not need it.',
       all_players: 'Yes, but every player in the session must install it, ideally the same version.',
       singleplayer_only: 'No. {name} only works in singleplayer.',
       unknown: 'The author has not stated multiplayer support yet. Check the comments.',
@@ -63,6 +65,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Sí. {name} funciona del lado del cliente: solo lo instalan los jugadores que quieran usarlo.',
       host_only: 'Sí, pero solo el anfitrión tiene que instalarlo; los demás jugadores pueden unirse sin él.',
+      dedicated_only:
+        'Es solo para servidores dedicados. Se instala en el servidor; los jugadores que entran no lo necesitan.',
       all_players: 'Sí, pero todos los jugadores de la partida deben instalarlo, idealmente la misma versión.',
       singleplayer_only: 'No. {name} solo funciona en un jugador.',
       unknown: 'El autor aún no ha indicado si funciona en multijugador. Revisa los comentarios.',
@@ -88,6 +92,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Ja. {name} läuft clientseitig: Nur die Spieler, die es nutzen wollen, müssen es installieren.',
       host_only: 'Ja, aber nur der Host muss es installieren; die anderen Spieler können ohne beitreten.',
+      dedicated_only: 'Er ist nur für dedizierte Server. Er kommt auf den Server; wer beitritt, braucht ihn nicht.',
       all_players: 'Ja, aber alle Spieler der Sitzung müssen es installieren, am besten in derselben Version.',
       singleplayer_only: 'Nein. {name} funktioniert nur im Einzelspielermodus.',
       unknown: 'Der Autor hat die Mehrspieler-Unterstützung noch nicht angegeben. Sieh dir die Kommentare an.',
@@ -113,6 +118,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Oui. {name} est côté client : seuls les joueurs qui veulent l’utiliser doivent l’installer.',
       host_only: 'Oui, mais seul l’hôte doit l’installer ; les autres joueurs peuvent rejoindre sans.',
+      dedicated_only:
+        'Il est réservé aux serveurs dédiés. Il s’installe sur le serveur ; les joueurs qui rejoignent n’en ont pas besoin.',
       all_players: 'Oui, mais tous les joueurs de la partie doivent l’installer, idéalement dans la même version.',
       singleplayer_only: 'Non. {name} ne fonctionne qu’en solo.',
       unknown: 'L’auteur n’a pas encore précisé la compatibilité multijoueur. Consultez les commentaires.',
@@ -138,6 +145,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Sì. {name} è lato client: lo installano solo i giocatori che vogliono usarlo.',
       host_only: 'Sì, ma solo l’host deve installarlo; gli altri giocatori possono unirsi senza.',
+      dedicated_only: 'È solo per server dedicati. Si installa sul server; chi entra non ne ha bisogno.',
       all_players: 'Sì, ma tutti i giocatori della sessione devono installarlo, possibilmente nella stessa versione.',
       singleplayer_only: 'No. {name} funziona solo in giocatore singolo.',
       unknown: 'L’autore non ha ancora indicato il supporto al multigiocatore. Controlla i commenti.',
@@ -164,6 +172,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
       client_side:
         'Ja. {name} draait aan de clientkant: alleen spelers die het willen gebruiken, hoeven het te installeren.',
       host_only: 'Ja, maar alleen de host hoeft het te installeren; de andere spelers kunnen zonder meedoen.',
+      dedicated_only:
+        'Het is alleen voor dedicated servers. Installeer het op de server; spelers die meedoen hebben het niet nodig.',
       all_players: 'Ja, maar alle spelers in de sessie moeten het installeren, het liefst dezelfde versie.',
       singleplayer_only: 'Nee. {name} werkt alleen in singleplayer.',
       unknown: 'De maker heeft nog niet aangegeven of het in multiplayer werkt. Bekijk de reacties.',
@@ -189,6 +199,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Tak. {name} działa po stronie klienta: instalują go tylko gracze, którzy chcą z niego korzystać.',
       host_only: 'Tak, ale instaluje go tylko host; pozostali gracze mogą dołączyć bez niego.',
+      dedicated_only:
+        'Działa tylko na serwerach dedykowanych. Instaluje się go na serwerze; dołączający gracze go nie potrzebują.',
       all_players: 'Tak, ale wszyscy gracze w sesji muszą go zainstalować, najlepiej w tej samej wersji.',
       singleplayer_only: 'Nie. {name} działa tylko w trybie jednoosobowym.',
       unknown: 'Autor nie podał jeszcze, czy działa w trybie wieloosobowym. Sprawdź komentarze.',
@@ -214,6 +226,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Sim. {name} funciona do lado do cliente: só instala quem quiser usar.',
       host_only: 'Sim, mas só o anfitrião precisa instalar; os outros jogadores podem entrar sem ele.',
+      dedicated_only: 'É só para servidores dedicados. Instale no servidor; quem entra não precisa dele.',
       all_players: 'Sim, mas todos os jogadores da partida precisam instalar, de preferência a mesma versão.',
       singleplayer_only: 'Não. {name} só funciona no modo solo.',
       unknown: 'O autor ainda não informou se funciona no multijogador. Veja os comentários.',
@@ -240,6 +253,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
       client_side:
         'Да. {name} работает на стороне клиента: устанавливать его нужно только тем, кто хочет им пользоваться.',
       host_only: 'Да, но устанавливать его нужно только хосту; остальные игроки могут подключаться без него.',
+      dedicated_only:
+        'Он только для выделенных серверов. Устанавливается на сервер; подключающимся игрокам он не нужен.',
       all_players: 'Да, но его должны установить все игроки в сессии, желательно одной версии.',
       singleplayer_only: 'Нет. {name} работает только в одиночной игре.',
       unknown: 'Автор пока не указал, поддерживается ли мультиплеер. Посмотрите комментарии.',
@@ -265,6 +280,8 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Ja. {name} körs på klientsidan: bara de spelare som vill använda den behöver installera den.',
       host_only: 'Ja, men bara värden behöver installera den; de andra spelarna kan ansluta utan den.',
+      dedicated_only:
+        'Den är bara för dedikerade servrar. Installera den på servern; spelare som ansluter behöver den inte.',
       all_players: 'Ja, men alla spelare i sessionen måste installera den, helst samma version.',
       singleplayer_only: 'Nej. {name} fungerar bara i enspelarläge.',
       unknown: 'Skaparen har ännu inte angett om den fungerar i flerspelarläge. Kolla kommentarerna.',
@@ -290,6 +307,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: 'Evet. {name} istemci tarafında çalışır: yalnızca kullanmak isteyen oyuncuların kurması gerekir.',
       host_only: 'Evet, ancak yalnızca sunucuyu açan oyuncunun kurması gerekir; diğer oyuncular onsuz katılabilir.',
+      dedicated_only: 'Yalnızca adanmış sunucular içindir. Sunucuya kurulur; katılan oyuncuların kurması gerekmez.',
       all_players: 'Evet, ancak oturumdaki tüm oyuncuların kurması gerekir; tercihen aynı sürümü.',
       singleplayer_only: 'Hayır. {name} yalnızca tek oyunculu modda çalışır.',
       unknown: 'Yapımcı çok oyunculu desteği henüz belirtmedi. Yorumlara göz at.',
@@ -315,6 +333,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: '支持。{name} 是客户端模组：只有想用它的玩家需要安装。',
       host_only: '支持，但只需要房主安装；其他玩家不安装也能加入。',
+      dedicated_only: '仅用于专用服务器。安装在服务器上即可，加入的玩家无需安装。',
       all_players: '支持，但本局所有玩家都必须安装，最好是同一版本。',
       singleplayer_only: '不支持。{name} 只能在单人模式中使用。',
       unknown: '作者尚未说明是否支持多人游戏。可以看看评论。',
@@ -340,6 +359,7 @@ export const FAQ_TEMPLATES: Readonly<Record<Locale, FaqTemplates>> = {
     aMultiplayer: {
       client_side: '使えます。{name} はクライアント側のMODで、使いたいプレイヤーだけがインストールすれば大丈夫です。',
       host_only: '使えます。ただしインストールが必要なのはホストだけで、ほかのプレイヤーはそのまま参加できます。',
+      dedicated_only: '専用サーバー専用です。サーバーにインストールすれば、参加するプレイヤーは不要です。',
       all_players: '使えます。ただしセッションの全員がインストールする必要があり、同じバージョンが推奨です。',
       singleplayer_only: '使えません。{name} はシングルプレイ専用です。',
       unknown: '作者はまだマルチプレイ対応を明記していません。コメントを確認してください。',

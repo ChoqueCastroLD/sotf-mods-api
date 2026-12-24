@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "此模组或其依赖项",
   "basecamp_compat_incompatible_save": "保存不兼容的模组",
   "basecamp_compat_incompatible_saved": "已保存不兼容的模组。",
-  "basecamp_compat_incompatible_failed": "无法保存不兼容的模组。"
+  "basecamp_compat_incompatible_failed": "无法保存不兼容的模组。",
+  "basecamp_editor_tab_errors": "错误",
+  "basecamp_errors_failed": "无法加载错误，请稍后重试。",
+  "basecamp_errors_none_title": "暂无启动器玩家",
+  "basecamp_errors_none_text": "最近 {days} 天没有人通过 SotF Mods Launcher 使用最新版本。有人使用后，错误会显示在这里。",
+  "basecamp_errors_summary": "{players} 名玩家中有 {affected} 名遇到该模组的错误。",
+  "basecamp_errors_intro": "最新版本，最近 {days} 天，来自 SotF Mods Launcher。数据为匿名。错误也可能由影响你模组的其他模组引起。",
+  "basecamp_errors_clean": "该模组没有错误，做得好。",
+  "basecamp_errors_counts": "玩家：{players} · 报告：{reports}",
+  "basecamp_errors_crashes": "游戏崩溃：{count}",
+  "basecamp_errors_stack": "查看日志"
 }

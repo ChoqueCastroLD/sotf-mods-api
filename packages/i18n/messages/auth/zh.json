@@ -100,5 +100,6 @@
   "auth_twofactor_back": "返回登录",
   "auth_twofactor_expired": "此步骤已过期，请重新登录以获取新的验证步骤。",
   "auth_twofactor_wrong": "验证码不正确，请重试。",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "你是不是想输入"
 }

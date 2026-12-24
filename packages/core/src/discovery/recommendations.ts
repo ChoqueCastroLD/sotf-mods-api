@@ -179,7 +179,9 @@ export async function getRecommendations(ctx: Ctx, config: CatalogConfig, id: nu
     stored
       .filter((r) => r.kind === kind)
       .map((r) => snapshot.byId.get(r.recommendedModId))
-      .filter((e): e is CatalogEntry => e !== undefined && e.id !== entry.id && isListable(snapshot, e))
+      .filter(
+        (e): e is CatalogEntry => e !== undefined && e.id !== entry.id && isListable(snapshot, e) && !e.card.outdated,
+      )
       .slice(0, RECOMMENDATIONS_PER_KIND);
 
   const alsoDownloaded = pick('also_downloaded');

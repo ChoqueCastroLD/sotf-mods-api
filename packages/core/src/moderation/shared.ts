@@ -69,7 +69,7 @@ export interface RiskFacts {
 /**
  * Risk of a mod or version in the queue (PLAN §7.4 "ordenados por antigüedad y riesgo"):
  * - high: ≥ 3 detections, a malicious verdict, a failed check or a flagged executable;
- * - medium: 1–2 detections, a suspicious verdict, any other flag, or an author who is not a
+ * - medium: 1–2 detections, a suspicious verdict, any other flag (notices do not count), or an author who is not a
  *   verified creator and whose file was not scanned yet (no VirusTotal key, or pending);
  * - low: otherwise.
  */
@@ -77,7 +77,9 @@ export function riskOf(facts: RiskFacts): Risk {
   const positives = facts.scanPositives ?? 0;
   if (facts.scanVerdict === 'malicious' || positives >= 3 || facts.checksStatus === 'failed') return 'high';
   if (facts.flags.some((f) => f.code === 'extension_flagged' || f.severity === 'error')) return 'high';
-  if (facts.scanVerdict === 'suspicious' || positives > 0 || facts.flags.length > 0) return 'medium';
+  if (facts.scanVerdict === 'suspicious' || positives > 0 || facts.flags.some((f) => f.severity !== 'notice')) {
+    return 'medium';
+  }
   const unscanned = facts.scanVerdict === null || facts.scanVerdict === 'pending' || facts.scanVerdict === 'unknown';
   if (unscanned && !facts.verifiedAuthor) return 'medium';
   return 'low';

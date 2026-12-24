@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "フォローまたは参加中のジャムがエントリー受付・投票を開始したとき、または結果を発表したとき。",
   "settings_group_account": "アカウント",
   "settings_group_app": "アプリ",
-  "settings_group_creator": "クリエイターとデータ"
+  "settings_group_creator": "クリエイターとデータ",
+  "settings_notif_player_errors": "自分の MOD のエラー",
+  "settings_notif_player_errors_hint": "あなたの MOD が複数のプレイヤーで失敗したとき。週に 1 回まで。",
+  "settings_notif_kit_approved": "MOD パックの承認",
+  "settings_notif_kit_approved_hint": "モデレーターがあなたの MOD パックを公開しました。"
 }

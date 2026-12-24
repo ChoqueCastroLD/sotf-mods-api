@@ -379,6 +379,17 @@ export const TABLE_POLICIES = {
     retention: '90 days',
     note: 'Launcher crash and error reports with their logs, found by the SML code the player shares.',
   },
+  mod_launcher_stats: {
+    exposure: 'public_filtered',
+    writers: ['system'],
+    privateColumns: ['affected'],
+    note: 'Launcher PCs per mod (14 days, counts only): public only when the mod runs fine; staff and the author see the rest.',
+  },
+  mod_assemblies: {
+    exposure: 'internal',
+    writers: ['system'],
+    note: 'DLL name to mod, from the published files: finds dependencies a manifest does not declare.',
+  },
   SiteStat: { exposure: 'public', writers: ['system', 'legacy'], note: 'Public site counters.' },
   UserActivityDaily: {
     exposure: 'public_filtered',

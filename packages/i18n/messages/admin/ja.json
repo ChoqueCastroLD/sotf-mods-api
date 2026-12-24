@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "すべてのバージョン",
   "admin_launcher_reports_hint": "ほかにエラーレポート {count} 件",
   "admin_launcher_error_reports": "エラーレポート",
-  "admin_launcher_errors_hint": "ランチャーが送信したエラーイベント"
+  "admin_launcher_errors_hint": "ランチャーが送信したエラーイベント",
+  "admin_launcher_failing_title": "最も失敗している MOD",
+  "admin_launcher_failing_description": "最新版、過去 14 日間：使用者のうちレポートに MOD 名が出たプレイヤー。ほぼ全員で失敗する場合は非対応にしてください。",
+  "admin_launcher_failing_affected": "エラーのあるプレイヤー",
+  "admin_launcher_failing_share": "割合",
+  "admin_launcher_failing_of": "{affected} / {installs}"
 }

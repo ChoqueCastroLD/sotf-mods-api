@@ -533,6 +533,9 @@ export const INSPECTION_FLAG_CODES = [
   'file_too_large',
   'blueprint_invalid',
   'scan_detections',
+  'folder_layout',
+  'api_removed',
+  'dependency_undeclared',
 ] as const;
 export const InspectionFlagCode = z.enum(INSPECTION_FLAG_CODES);
 export type InspectionFlagCode = z.infer<typeof InspectionFlagCode>;
@@ -541,7 +544,9 @@ export const InspectionFlagDTO = dto(
   'InspectionFlagDTO',
   z.object({
     code: InspectionFlagCode,
-    severity: z.enum(['error', 'warning']).describe('`error` blocks publication; `warning` sends it to human review'),
+    severity: z
+      .enum(['error', 'warning', 'notice'])
+      .describe('`error` blocks publication; `warning` sends it to human review; `notice` is advice for the author'),
     path: z.string().nullable().describe('Zip entry concerned, if any'),
     detail: z.string().nullable(),
   }),

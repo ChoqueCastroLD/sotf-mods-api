@@ -41,7 +41,7 @@
   "explore_multiplayer_all_players": "全員の導入が必要",
   "explore_multiplayer_singleplayer_only": "シングルプレイ専用",
   "explore_platform_client": "クライアント",
-  "explore_platform_server": "専用サーバー",
+  "explore_platform_server": "ホストまたはサーバー",
   "explore_platform_universal": "クライアントとサーバー",
   "explore_updated_any": "期間指定なし",
   "explore_updated_30d": "過去 30 日",

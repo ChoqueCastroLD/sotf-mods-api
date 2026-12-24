@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "İstemci tarafı",
   "upload_multiplayer_client_side_hint": "Yalnızca kuran oyuncunun ihtiyacı var.",
   "upload_multiplayer_host_only": "Yalnızca sunucu sahibi",
-  "upload_multiplayer_host_only_hint": "Yalnızca sunucu sahibinin ihtiyacı var; misafirler onsuz katılır.",
+  "upload_multiplayer_host_only_hint": "Yalnızca oyunu kuran kişinin (veya adanmış sunucunun) kurması gerekir; misafirler onsuz katılır.",
   "upload_multiplayer_all_players": "Herkesin ihtiyacı var",
   "upload_multiplayer_all_players_hint": "Oturumdaki her oyuncu kurmalı.",
   "upload_multiplayer_unknown": "Emin değilim",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "Sons of the Forest + RedLoader kullan",
   "upload_preflight_incompatibility_unknown": "Uyumsuz bir mod SOTF Mods’ta yok. Modları aramadan seç.",
   "upload_preflight_incompatibility_self": "Bir mod kendisiyle uyumsuz olarak işaretlenemez.",
-  "upload_preflight_incompatibility_dependency": "Bu modun bir bağımlılığı aynı zamanda uyumsuz olamaz."
+  "upload_preflight_incompatibility_dependency": "Bu modun bir bağımlılığı aynı zamanda uyumsuz olamaz.",
+  "upload_multiplayer_dedicated_only": "Yalnızca adanmış sunucu",
+  "upload_multiplayer_dedicated_only_hint": "Yalnızca adanmış sunucuya kurulur. Oyuncular da oyunu kuran kişi de kullanmaz.",
+  "upload_severity_notice": "İpucu",
+  "upload_flag_folder_layout": "Mod, oyuncuların çıkardığı yerde yüklenmez. DLL ve klasörü zip’in en üstünde ya da Mods içinde olmalı:",
+  "upload_flag_api_removed": "DLL, oyunda veya RedLoader’da artık olmayan bir şey kullanıyor ve oyuncularda hata veriyor. RedLoader 0.8.6 ile yeniden derleyin:",
+  "upload_flag_dependency_undeclared": "Modun, manifestinde olmayan başka bir modu kullanıyor. Bağımlılık olarak ekledik; oyuncuların ihtiyacı yoksa değiştir:"
 }

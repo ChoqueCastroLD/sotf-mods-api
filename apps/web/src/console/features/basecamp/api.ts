@@ -176,6 +176,15 @@ export function studioModQuery(modId: number) {
   });
 }
 
+/** Errors of a mod reported by launcher players (updated hourly). */
+export function modErrorsQuery(modId: number) {
+  return queryOptions({
+    queryKey: [...basecampKeys.mod(modId), 'errors'] as const,
+    queryFn: ({ signal }) => api.launcher.modErrors({ params: { id: modId } }, { signal }),
+    staleTime: 5 * 60_000,
+  });
+}
+
 /** A custom analytics range (UTC days, inclusive). */
 export interface CustomRange {
   from: string;

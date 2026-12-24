@@ -129,6 +129,8 @@ export function multiplayerLabel(value: string): string {
       return m.explore_multiplayer_client_side();
     case 'host_only':
       return m.explore_multiplayer_host_only();
+    case 'dedicated_only':
+      return m.common_multiplayer_dedicated_only();
     case 'all_players':
       return m.explore_multiplayer_all_players();
     case 'singleplayer_only':

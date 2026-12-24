@@ -29,6 +29,7 @@ import type { VersionDTO } from '@sotf/contracts/versions';
 import type { SupportLink } from '@sotf/db';
 import type { Ctx } from '../kernel/context.ts';
 import { errors } from '../kernel/errors.ts';
+import { healthyShare } from '../launcher/healthy.ts';
 import { buildMetaOf, ogImageOf } from './build-facts.ts';
 import { type CatalogConfig, imageDto, type MediaRow, safeHttpUrl } from './media.ts';
 import { type CatalogEntry, type CatalogSnapshot, getSnapshot, taxonomyKey } from './snapshot.ts';
@@ -233,7 +234,7 @@ export async function buildModDetail(
   snapshot: CatalogSnapshot,
   entry: CatalogEntry,
 ): Promise<ModDetailDTO> {
-  const [detail, gallery, versionsData, reviewRows, comments, milestones, kits, currentBuild, dependentIds] =
+  const [detail, gallery, versionsData, reviewRows, comments, milestones, kits, currentBuild, dependentIds, health] =
     await Promise.all([
       row<DetailRow>(
         ctx.db,
@@ -273,7 +274,8 @@ export async function buildModDetail(
       row<{ n: string }>(
         ctx.db,
         `SELECT count(DISTINCT k."id") AS n FROM "KitItem" i JOIN "Kit" k ON k."id" = i."kitId"
-          WHERE i."modId" = $1 AND k."visibility" = 'public' AND k."deletedAt" IS NULL`,
+          WHERE i."modId" = $1 AND k."visibility" = 'public' AND k."approvalStatus" = 'published'
+            AND k."deletedAt" IS NULL`,
         [entry.id],
       ),
       row<{ id: number; label: string; isCurrent: boolean; isBreaking: boolean }>(
@@ -281,6 +283,11 @@ export async function buildModDetail(
         `SELECT "id", "label", "isCurrent", "isBreaking" FROM "GameBuild" WHERE "isCurrent" ORDER BY "id" DESC LIMIT 1`,
       ),
       loadDependentIds(ctx, snapshot, entry),
+      row<{ installs: number; affected: number }>(
+        ctx.db,
+        `SELECT "installs", "affected" FROM "mod_launcher_stats" WHERE "modId" = $1`,
+        [entry.id],
+      ),
     ]);
   if (!detail) throw errors.notFound('Mod');
 
@@ -326,6 +333,7 @@ export async function buildModDetail(
     dependencies: latest?.dependencies ?? [],
     dependentsCount: dependentIds.length,
     kitsCount: num(kits?.n),
+    launcherHealth: entry.card.outdated ? null : healthyShare(health),
     compatCurrent,
     possiblyOutdated: detail.possiblyOutdated,
     reviewsSummary: reviewsSummaryOf(reviewRows),

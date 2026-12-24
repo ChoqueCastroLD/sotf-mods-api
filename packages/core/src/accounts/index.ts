@@ -10,3 +10,4 @@ export * from './export-storage.ts';
 export * from './me.ts';
 export * from './profile.ts';
 export * from './trust-level.ts';
+export * from './verify-reminder.ts';

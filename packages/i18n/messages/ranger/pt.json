@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} voltou a aguardar aprovação",
   "ranger_download_file": "Baixar arquivo",
   "ranger_download_failed": "Não foi possível obter o link de download",
-  "ranger_download_flagged_hint": "Arquivo sinalizado: abra só em uma sandbox ou máquina virtual."
+  "ranger_download_flagged_hint": "Arquivo sinalizado: abra só em uma sandbox ou máquina virtual.",
+  "ranger_severity_notice": "Dica",
+  "ranger_flag_folder_layout": "Estrutura de pastas errada",
+  "ranger_flag_api_removed": "Usa uma API removida",
+  "ranger_flag_dependency_undeclared": "Dependência não declarada"
 }

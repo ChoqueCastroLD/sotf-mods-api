@@ -6,6 +6,7 @@
  * - **Platform = Server**: the mod runs on the host or dedicated server only. Players do not need
  *   it, so "single player only", "client side" and "everyone needs it" make no sense, and the
  *   dedicated server answer is implied (yes).
+ * - **Dedicated server only**: not even a hosted game loads it, so it implies the Server platform.
  * - **Platform = Client**: the mod runs in the player's game, never on a dedicated server (implied
  *   no).
  * - **Single player only** and **client side**: nothing runs on a server, so the dedicated server
@@ -30,7 +31,8 @@ export interface WhereAnswers {
 
 /** Multiplayer roles that make sense for `platform` (all of them when no platform is chosen). */
 export function allowedRoles(platform: WherePlatform | null | undefined): readonly WhereRole[] {
-  if (platform === 'Server') return ['host_only', 'unknown'];
+  if (platform === 'Server') return ['host_only', 'dedicated_only', 'unknown'];
+  if (platform === 'Client') return MULTIPLAYER_ROLES.filter((role) => role !== 'dedicated_only');
   return MULTIPLAYER_ROLES;
 }
 
@@ -55,6 +57,10 @@ export function impliedDedicated(
  */
 export function normalizeWhere<T extends Partial<WhereAnswers>>(input: T): T {
   const out: T = { ...input };
+  if (out.multiplayerRole === 'dedicated_only') {
+    if (out.platform === 'Client') out.multiplayerRole = null as T['multiplayerRole'];
+    else out.platform = 'Server' as T['platform'];
+  }
   const platform = out.platform ?? null;
   if (platform === 'Server' && (out.multiplayerRole == null || !allowedRoles(platform).includes(out.multiplayerRole))) {
     out.multiplayerRole = 'host_only' as T['multiplayerRole'];
@@ -82,10 +88,14 @@ export function changeWhere(
   patch: Partial<WhereAnswers>,
 ): { answers: WhereAnswers; roleReplaced: boolean } {
   const merged: WhereAnswers = { ...current, ...patch };
+  if (patch.platform !== undefined && patch.platform !== 'Server' && merged.multiplayerRole === 'dedicated_only') {
+    merged.multiplayerRole = patch.multiplayerRole ?? null;
+  }
   const before = impliedDedicated(current.platform, current.multiplayerRole);
   const answers = normalizeWhere(merged);
   const roleReplaced = merged.multiplayerRole !== null && answers.multiplayerRole !== merged.multiplayerRole;
   // «Host only» was implied by the Server platform: do not keep it as the creator's own answer.
+  // (Leaving that platform with «Dedicated server only» chosen drops the role, not the new platform.)
   if (
     current.platform === 'Server' &&
     answers.platform !== 'Server' &&

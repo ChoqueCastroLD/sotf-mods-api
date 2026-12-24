@@ -119,6 +119,7 @@ export const REGISTER_KEYS = [
   'auth_field_handle_placeholder',
   'auth_field_email',
   'auth_field_email_hint',
+  'auth_email_did_you_mean',
   'auth_field_new_password',
   'auth_field_new_password_hint',
   'auth_field_terms',

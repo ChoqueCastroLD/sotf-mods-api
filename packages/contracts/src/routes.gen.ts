@@ -360,6 +360,7 @@ export const API_ROUTES = {
     index: { id: 'search.index', method: 'GET', path: "/api/v2/search/index", kind: 'json', bodyKind: null },
   },
   launcher: {
+    modErrors: { id: 'launcher.modErrors', method: 'GET', path: "/api/v2/studio/mods/:id/errors", kind: 'json', bodyKind: null },
     devStats: { id: 'launcher.devStats', method: 'GET', path: "/api/v2/launcher/dev/stats", kind: 'json', bodyKind: null },
     devErrors: { id: 'launcher.devErrors', method: 'GET', path: "/api/v2/launcher/dev/errors", kind: 'json', bodyKind: null },
     devCrashes: { id: 'launcher.devCrashes', method: 'GET', path: "/api/v2/launcher/dev/crashes", kind: 'json', bodyKind: null },

@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "本周",
   "landing_weekly_downloads": "{count, plural, other {本周 {display} 次下载}}",
   "landing_weekly_rank": "第 {rank, number} 名",
-  "landing_weekly_empty": "本周还没有下载记录。"
+  "landing_weekly_empty": "本周还没有下载记录。",
+  "landing_more_builds": "本周建筑",
+  "landing_more_modpacks": "模组包",
+  "landing_more_servers": "在线服务器",
+  "landing_more_all": "查看全部"
 }

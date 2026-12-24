@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "Этот мод или его зависимость",
   "basecamp_compat_incompatible_save": "Сохранить несовместимые моды",
   "basecamp_compat_incompatible_saved": "Несовместимые моды сохранены.",
-  "basecamp_compat_incompatible_failed": "Не удалось сохранить несовместимые моды."
+  "basecamp_compat_incompatible_failed": "Не удалось сохранить несовместимые моды.",
+  "basecamp_editor_tab_errors": "Ошибки",
+  "basecamp_errors_failed": "Не удалось загрузить ошибки. Попробуйте чуть позже.",
+  "basecamp_errors_none_title": "Игроков из лаунчера пока нет",
+  "basecamp_errors_none_text": "За последние {days} дней никто не запускал последнюю версию в SotF Mods Launcher. Ошибки появятся здесь, когда это случится.",
+  "basecamp_errors_summary": "У {affected} из {players} игроков была ошибка этого мода.",
+  "basecamp_errors_intro": "Последняя версия, {days} дней, по данным SotF Mods Launcher. Данные анонимны. Ошибка может исходить и от другого мода, который затрагивает ваш.",
+  "basecamp_errors_clean": "Ошибок этого мода нет. Отличная работа.",
+  "basecamp_errors_counts": "Игроки: {players} · Отчёты: {reports}",
+  "basecamp_errors_crashes": "Игра закрылась: {count}",
+  "basecamp_errors_stack": "Показать лог"
 }

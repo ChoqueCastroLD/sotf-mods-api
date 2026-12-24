@@ -155,6 +155,7 @@ export function multiplayerSummary(roles: ReadonlyArray<MultiplayerRole | null>)
         out.allPlayers++;
         break;
       case 'host_only':
+      case 'dedicated_only':
         out.hostOnly++;
         break;
       case 'client_side':

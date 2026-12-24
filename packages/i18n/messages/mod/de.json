@@ -49,7 +49,7 @@
   "mod_stat_downloads": "Downloads",
   "mod_stat_rating_value": "{rating} ({count, plural, one {# Bewertung} other {# Bewertungen}})",
   "mod_platform_client": "Client",
-  "mod_platform_server": "Dedizierter Server",
+  "mod_platform_server": "Host oder Server",
   "mod_platform_universal": "Client und Server",
   "mod_multiplayer_client_side": "Nur du brauchst ihn",
   "mod_capsule_loader_short": "RedLoader {version}+",
@@ -223,5 +223,13 @@
   "mod_unapprove_text": "Sie geht zurück auf „Wartet auf Freigabe“: Sie verschwindet aus der Hauptliste und kommt zurück in die Warteschlange „Neue Mods“.",
   "mod_unapprove_done": "{name} wartet wieder auf Freigabe",
   "mod_action_install_launcher": "Mit SotF Mods Launcher installieren",
-  "mod_install_launcher_needs": "Benötigt SotF Mods Launcher"
+  "mod_install_launcher_needs": "Benötigt SotF Mods Launcher",
+  "mod_server_note_title": "Für den Host oder Server.",
+  "mod_server_note_text": "Wenn du nur bei anderen mitspielst, brauchst du ihn nicht.",
+  "mod_dedicated_note_title": "Nur für dedizierte Server.",
+  "mod_dedicated_note_text": "Er gehört in den Mods-Ordner des Servers, nicht in dein eigenes Spiel. Spieler installieren ihn nicht.",
+  "mod_in_modpacks_title": "In diesen Modpacks",
+  "mod_health_fine": "Läuft fehlerfrei bei {fine} von {players} Spielern im",
+  "mod_health_hint": "Spieler, die in den letzten 14 Tagen die neueste Version ohne Fehler dieses Mods genutzt haben",
+  "mod_on_servers": "{count, plural, one {Läuft gerade auf # Server} other {Läuft gerade auf # Servern}}"
 }

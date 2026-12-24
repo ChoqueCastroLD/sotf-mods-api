@@ -6,6 +6,7 @@
  * - `account.delete`: daily sweep (or one user) of deletions past their 14-day grace period →
  *   anonymization (see @sotf/core accounts/deletion.ts).
  * - `accounts.trust-level`: nightly trust level recomputation.
+ * - `accounts.verify-reminder`: hourly, one more verification email about a day after signing up.
  * - `cleanup.sessions`: retention of sessions, one-time tokens, the security log, final outbox rows,
  *   expired exports, OAuth link tickets and dead personal access tokens.
  */
@@ -15,6 +16,7 @@ import {
   type ExportStorage,
   executeDueDeletions,
   recomputeTrustLevels,
+  remindUnverified,
   runExport,
   S3ExportStorage,
 } from '@sotf/core/accounts/index';
@@ -78,6 +80,15 @@ export function createAccountJobs(options?: AccountJobOptions | (() => AccountJo
           const changed = await recomputeTrustLevels(ctx.db);
           ctx.log.info({ changed }, 'trust levels recomputed');
           return { changed };
+        },
+      }),
+      defineJob({
+        queue: 'accounts.verify-reminder',
+        options: { localConcurrency: 1 },
+        handler: async (_data, { ctx, services }) => {
+          const result = await remindUnverified(ctx, get(services).siteUrl);
+          if (result.sent > 0) ctx.log.info(result, 'verification emails sent again');
+          return result;
         },
       }),
       defineJob({

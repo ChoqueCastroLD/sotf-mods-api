@@ -4,6 +4,7 @@
  */
 import { bigint, integer, jsonb, pgTable, text, unique } from 'drizzle-orm/pg-core';
 import { tstz } from '../_columns.ts';
+import { mod } from '../legacy/mod.ts';
 
 export const launcherInstall = pgTable('launcher_installs', {
   install: text('install').primaryKey(),
@@ -28,6 +29,16 @@ export const launcherEvent = pgTable(
   },
   (t) => [unique('launcher_events_dedupe').on(t.install, t.session, t.type, t.at)],
 );
+
+/** How each mod does for launcher players (migration 2290), rebuilt hourly. */
+export const modLauncherStats = pgTable('mod_launcher_stats', {
+  modId: integer('modId')
+    .primaryKey()
+    .references(() => mod.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  installs: integer('installs').notNull(),
+  affected: integer('affected').notNull(),
+  updatedAt: tstz('updatedAt').notNull().defaultNow(),
+});
 
 export interface LauncherCrashLogs {
   errors?: string;

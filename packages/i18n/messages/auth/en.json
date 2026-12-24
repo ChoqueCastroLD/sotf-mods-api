@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Back to log in",
   "auth_twofactor_expired": "This step expired. Log in again to get a new one.",
   "auth_twofactor_wrong": "That code is not correct. Try again.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Did you mean"
 }

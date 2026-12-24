@@ -49,7 +49,7 @@
   "mod_stat_downloads": "Download",
   "mod_stat_rating_value": "{rating} ({count, plural, one {# recensione} other {# recensioni}})",
   "mod_platform_client": "Client",
-  "mod_platform_server": "Server dedicato",
+  "mod_platform_server": "Host o server",
   "mod_platform_universal": "Client e server",
   "mod_multiplayer_client_side": "Serve solo a te",
   "mod_capsule_loader_short": "RedLoader {version}+",
@@ -223,5 +223,13 @@
   "mod_unapprove_text": "Torna in attesa di approvazione: esce dalla lista principale e torna nella coda delle nuove mod.",
   "mod_unapprove_done": "{name} è di nuovo in attesa di approvazione",
   "mod_action_install_launcher": "Installa con SotF Mods Launcher",
-  "mod_install_launcher_needs": "Richiede SotF Mods Launcher"
+  "mod_install_launcher_needs": "Richiede SotF Mods Launcher",
+  "mod_server_note_title": "Per l’host o il server.",
+  "mod_server_note_text": "Se entri solo nelle partite degli altri, non ti serve.",
+  "mod_dedicated_note_title": "Solo per server dedicati.",
+  "mod_dedicated_note_text": "Va nella cartella Mods del server, non nel tuo gioco. I giocatori non lo installano.",
+  "mod_in_modpacks_title": "In questi modpack",
+  "mod_health_fine": "Funziona bene per {fine} giocatori su {players} su",
+  "mod_health_hint": "Giocatori che hanno usato l’ultima versione negli ultimi 14 giorni, senza errori di questa mod",
+  "mod_on_servers": "{count, plural, one {Su # server adesso} many {Su # server adesso} other {Su # server adesso}}"
 }

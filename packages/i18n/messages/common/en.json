@@ -69,5 +69,6 @@
   "common_footer_dmca": "DMCA",
   "common_footer_cookies": "Cookies",
   "common_new_tab": "(opens in a new tab)",
-  "common_term_requests": "Requests"
+  "common_term_requests": "Requests",
+  "common_multiplayer_dedicated_only": "Dedicated server only"
 }

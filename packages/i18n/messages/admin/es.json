@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Todas las versiones",
   "admin_launcher_reports_hint": "Más {count} reportes de errores",
   "admin_launcher_error_reports": "Reportes de errores",
-  "admin_launcher_errors_hint": "Eventos de error enviados por el launcher"
+  "admin_launcher_errors_hint": "Eventos de error enviados por el launcher",
+  "admin_launcher_failing_title": "Mods que más fallan",
+  "admin_launcher_failing_description": "Última versión, últimos 14 días: jugadores cuyo reporte nombra al mod, de los que lo usan. Márcalo como Desactualizado si falla a casi todos.",
+  "admin_launcher_failing_affected": "Jugadores con errores",
+  "admin_launcher_failing_share": "Proporción",
+  "admin_launcher_failing_of": "{affected} de {installs}"
 }

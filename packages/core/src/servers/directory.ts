@@ -362,6 +362,7 @@ function publicFilter(now: Date) {
 const MOD_SIDE = {
   all_players: 'both',
   host_only: 'server',
+  dedicated_only: 'server',
   client_side: 'client',
   singleplayer_only: 'client',
 } as const;

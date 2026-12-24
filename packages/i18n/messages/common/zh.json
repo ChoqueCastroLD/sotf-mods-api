@@ -69,5 +69,6 @@
   "common_footer_dmca": "DMCA",
   "common_footer_cookies": "Cookie",
   "common_new_tab": "（在新标签页中打开）",
-  "common_term_requests": "请求"
+  "common_term_requests": "请求",
+  "common_multiplayer_dedicated_only": "仅限专用服务器"
 }

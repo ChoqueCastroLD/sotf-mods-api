@@ -44,5 +44,7 @@
   "servers_clear": "Zoekopdracht wissen",
   "servers_about": "Over deze server",
   "servers_website": "Website",
-  "servers_playing": "Speelt nu: {names}"
+  "servers_playing": "Speelt nu: {names}",
+  "servers_with_mod": "Servers met",
+  "servers_list_yours": "Zet je server erbij"
 }

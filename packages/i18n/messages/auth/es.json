@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Volver a iniciar sesión",
   "auth_twofactor_expired": "Este paso ha caducado. Inicia sesión de nuevo para obtener otro.",
   "auth_twofactor_wrong": "Ese código no es correcto. Inténtalo de nuevo.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "¿Quisiste decir"
 }

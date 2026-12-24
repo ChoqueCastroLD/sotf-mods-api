@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "All versions",
   "admin_launcher_reports_hint": "Plus {count} error reports",
   "admin_launcher_error_reports": "Error reports",
-  "admin_launcher_errors_hint": "Error events sent by the launcher"
+  "admin_launcher_errors_hint": "Error events sent by the launcher",
+  "admin_launcher_failing_title": "Mods that fail the most",
+  "admin_launcher_failing_description": "Latest version, last 14 days: players whose report names the mod, out of those who use it. Mark it Outdated when it fails for nearly everyone.",
+  "admin_launcher_failing_affected": "Players with errors",
+  "admin_launcher_failing_share": "Share",
+  "admin_launcher_failing_of": "{affected} of {installs}"
 }

@@ -126,15 +126,18 @@ type SortKey = (e: CatalogEntry) => number;
 
 const NAME_COLLATOR = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 
+const works: SortKey = (e) => (e.card?.outdated ? 0 : 1);
+
 const SORT_KEYS: Record<Exclude<ModSort, 'relevance' | 'name'>, SortKey[]> = {
-  trending: [(e) => e.trendingScore, (e) => e.downloads7d, (e) => e.downloads],
+  // Rankings are recommendations: a mod marked outdated goes after the ones that work.
+  trending: [works, (e) => e.trendingScore, (e) => e.downloads7d, (e) => e.downloads],
   downloads: [(e) => e.downloads],
   updated: [(e) => e.lastReleasedAt.getTime()],
   new: [(e) => (e.publishedAt ?? e.createdAt).getTime()],
   rating: [(e) => e.ratingBayes, (e) => e.ratingCount],
   follows: [(e) => e.followers],
   comments: [(e) => e.commentsCount],
-  week: [(e) => e.downloads7d, (e) => e.downloads],
+  week: [works, (e) => e.downloads7d, (e) => e.downloads],
 };
 
 /** Sorts entries in place (stable, ties broken by id in the same direction). */
@@ -207,6 +210,7 @@ export function computeFacets(
       'singleplayer_only',
       'client_side',
       'host_only',
+      'dedicated_only',
       'all_players',
       'unknown',
     ]),

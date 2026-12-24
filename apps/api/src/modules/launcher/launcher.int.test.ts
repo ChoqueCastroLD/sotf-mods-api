@@ -4,7 +4,9 @@
  * crash reports by code, the desktop User-Agent counters, the admin dashboard and the 90-day purge.
  */
 import { silentLogger, systemCtx } from '@sotf/core';
-import { purgeLauncherTelemetry } from '@sotf/core/launcher/index';
+import { remindUnverified } from '@sotf/core/accounts/index';
+import { dependencyFlags, rememberAssemblies } from '@sotf/core/inspection/index';
+import { alertAuthors, purgeLauncherTelemetry, refreshModHealth } from '@sotf/core/launcher/index';
 import { createFactories, type Factories } from '@sotf/db/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildTestApp, type TestApp } from '../../testing.ts';
@@ -33,7 +35,13 @@ const batch = (install: string, events: unknown[]) => ({
 });
 
 beforeAll(async () => {
-  t = await buildTestApp({ env: { LAUNCHER_DEV_TOKEN: 'dev-secret-token' } });
+  t = await buildTestApp({
+    env: { LAUNCHER_DEV_TOKEN: 'dev-secret-token' },
+    rateLimits: {
+      launcherTelemetry: { max: 1000, window: '1 minute' },
+      launcherCrash: { max: 1000, window: '1 minute' },
+    },
+  });
   f = createFactories(t.db.db);
   adminId = (await f.user({ role: 'admin' } as any)).id;
 }, 240_000);
@@ -250,6 +258,161 @@ describe('launcher developer access', () => {
       await t.app.inject({ method: 'GET', url: '/api/v2/launcher/dev/crashes/SML-7KQ2-M4XD', headers: dev })
     ).json() as any;
     expect(one.logs.errors).toBe('line 1\nline 2');
+  });
+});
+
+describe('mod health', () => {
+  const ctx = () =>
+    systemCtx(
+      { db: t.db.db, jobs: t.app.platform.jobs, log: silentLogger(), appSecret: t.env.APP_SECRET },
+      'health-test',
+    );
+
+  it('counts players of the latest version, shows the good sign and tells the author about the bad one', async () => {
+    const author = await f.user({} as any);
+    const make = async (manifestId: string) => {
+      const row = await f.mod({
+        userId: author.id,
+        manifestId,
+        name: manifestId,
+        slug: manifestId.toLowerCase(),
+      } as any);
+      await f.modVersion({ modId: row.id, version: '2.0.0', isLatest: true });
+      await t.db.pool.query(`UPDATE "Mod" SET "latestVersion" = '2.0.0' WHERE "id" = $1`, [row.id]);
+      // The launcher reports the DLL name, which is not always the manifest id.
+      await t.db.pool.query(`INSERT INTO "mod_assemblies" VALUES ($1, $2)`, [`${manifestId}dll`.toLowerCase(), row.id]);
+      return row.id;
+    };
+    const good = await make('GoodMod');
+    const bad = await make('BadMod');
+    for (let i = 0; i < 24; i++) {
+      const mods = [
+        { id: 'GoodModDll', v: '2.0.0', on: true },
+        { id: 'BadModDll', v: i < 20 ? '2.0.0' : '1.0.0', on: true },
+      ];
+      await post(
+        '/api/v2/launcher/telemetry',
+        batch(`pc-${i}`, [{ t: 'start', at: minutesAgo(5), session: 'h', mods }]),
+        {
+          'cf-connecting-ip': `198.51.100.${100 + i}`,
+        },
+      );
+      // Old versions of the mod do not count, whatever they report.
+      if (i < 6 || i > 20) {
+        await post(
+          '/api/v2/launcher/crash',
+          {
+            code: `SML-HLTH-${1000 + i}`,
+            install: `pc-${i}`,
+            kind: 'errors',
+            firstError: 'Something else first',
+            suspects: ['BadModDll'],
+            mods,
+            logs: {
+              errors:
+                'Errors logged by the game\n\n### 21:53:17\nOther: not yours\n   at OtherMod.Thing()\n\n### 21:53:18\nSystem.NullReferenceException: boom\n   at BadModDll.Main.OnGameStart()',
+            },
+          },
+          { 'cf-connecting-ip': `198.51.100.${100 + i}` },
+        );
+      }
+    }
+    expect((await refreshModHealth(ctx())).mods).toBeGreaterThanOrEqual(2);
+    t.app.platform.caches.invalidate('*');
+    const detail = async (id: number) =>
+      (await t.app.inject({ method: 'GET', url: `/api/v2/mods/${id}` })).json() as any;
+    expect((await detail(good)).launcherHealth).toEqual({ players: 24, fine: 24 });
+    expect((await detail(bad)).launcherHealth).toBeNull();
+
+    const asAuthor = t.as({ userId: author.id, role: 'user' });
+    const url = `/api/v2/studio/mods/${bad}/errors`;
+    const errors = (await t.app.inject({ method: 'GET', url, headers: asAuthor })).json() as any;
+    expect(errors).toMatchObject({ players: 20, affected: 6 });
+    expect(errors.errors[0]).toMatchObject({
+      message: 'System.NullReferenceException: boom',
+      reports: 6,
+      players: 6,
+    });
+    expect(errors.errors[0].stack).not.toContain('OtherMod');
+    const stranger = t.as({ userId: (await f.user({} as any)).id, role: 'user' });
+    expect((await t.app.inject({ method: 'GET', url, headers: stranger })).statusCode).toBe(403);
+
+    // Once a week per mod, however often the job runs.
+    await alertAuthors(ctx());
+    await alertAuthors(ctx());
+    const signals = await t.db.pool.query(
+      `SELECT "type", "targetId" FROM "Notification" WHERE "userId" = $1 AND "type" = 'mod.player_errors'`,
+      [author.id],
+    );
+    expect(signals.rows).toEqual([{ type: 'mod.player_errors', targetId: bad }]);
+    await t.db.pool.query(`DELETE FROM "launcher_events" WHERE "install" LIKE 'pc-%'`);
+    await t.db.pool.query(`DELETE FROM "launcher_crash_reports" WHERE "install" LIKE 'pc-%'`);
+    await t.db.pool.query(`DELETE FROM "launcher_installs" WHERE "install" LIKE 'pc-%'`);
+  }, 120_000);
+});
+
+describe('undeclared dependencies', () => {
+  it('names the mod of the site a DLL uses, unless it is declared, inside the zip or ambiguous', async () => {
+    const author = await f.user({} as any);
+    const library = await f.mod({ userId: author.id, manifestId: 'AxLib', name: 'AxLib', slug: 'axlib' } as any);
+    await rememberAssemblies(t.db.db, library.id, ['AxLib.Core', 'axlib.core']);
+    const ctx = systemCtx(
+      { db: t.db.db, jobs: t.app.platform.jobs, log: silentLogger(), appSecret: t.env.APP_SECRET },
+      'deps',
+    );
+    const assemblies = [
+      {
+        path: 'Mods/MyMod.dll',
+        assembly: {
+          name: 'MyMod',
+          version: '1.0.0.0',
+          references: ['RedLoader', 'AxLib.Core'],
+          typeUses: [],
+          memberUses: [],
+          types: [],
+        },
+      },
+    ];
+    const base = { assemblies, paths: ['Mods/MyMod.dll'], manifestId: 'MyMod', declared: [] as string[] };
+    expect(await dependencyFlags(ctx, base)).toEqual([
+      { code: 'dependency_undeclared', severity: 'notice', path: 'Mods/MyMod.dll', detail: 'AxLib' },
+    ]);
+    expect(await dependencyFlags(ctx, { ...base, declared: ['axlib'] })).toEqual([]);
+    expect(await dependencyFlags(ctx, { ...base, paths: ['Mods/MyMod.dll', 'Mods/MyMod/AxLib.Core.dll'] })).toEqual([]);
+    const fork = await f.mod({
+      userId: author.id,
+      manifestId: 'AxLibFork',
+      name: 'AxLibFork',
+      slug: 'axlibfork',
+    } as any);
+    await rememberAssemblies(t.db.db, fork.id, ['AxLib.Core']);
+    expect(await dependencyFlags(ctx, base)).toEqual([]);
+  });
+});
+
+describe('verification reminder', () => {
+  it('sends one more link to an account that is a day old, once', async () => {
+    const ctx = systemCtx(
+      { db: t.db.db, jobs: t.app.platform.jobs, log: silentLogger(), appSecret: t.env.APP_SECRET },
+      'verify',
+    );
+    const ids: number[] = [];
+    for (const hours of [2, 24, 24, 400]) {
+      const { id } = await f.user({} as any);
+      ids.push(id);
+      await t.db.pool.query(
+        `UPDATE "User" SET "createdAt" = now() - make_interval(hours => $2), "emailVerifiedAt" = NULL WHERE "id" = $1`,
+        [id, hours],
+      );
+    }
+    await t.db.pool.query(`UPDATE "User" SET "emailVerifiedAt" = now() WHERE "id" = $1`, [ids[2]]);
+    await remindUnverified(ctx, 'https://sotf-mods.com');
+    expect((await remindUnverified(ctx, 'https://sotf-mods.com')).sent).toBe(0);
+    const sent = await t.db.pool.query(
+      `SELECT "userId" FROM "EmailOutbox" WHERE "template" = 'auth.verify_email' AND "userId" = ANY($1)`,
+      [ids],
+    );
+    expect(sent.rows).toEqual([{ userId: ids[1] }]);
   });
 });
 

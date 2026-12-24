@@ -7,7 +7,7 @@ import { Badge } from '@sotf/ui/badge';
 import { cn } from '@sotf/ui/cn';
 import { Icon } from '@sotf/ui/icons';
 import { useQueries } from '@tanstack/react-query';
-import { CircleAlert, CircleCheck, FileArchive, TriangleAlert } from 'lucide-react';
+import { CircleAlert, CircleCheck, FileArchive, Lightbulb, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ut } from '../i18n.ts';
 import { flagLabel, issueLabel } from '../labels.ts';
@@ -47,14 +47,14 @@ export interface EntryView {
 
 export interface ProblemView {
   code: string;
-  severity: 'error' | 'warning';
+  severity: 'error' | 'warning' | 'notice';
   path: string | null;
   detail: string | null;
 }
 
 export interface IssueView {
   code: string;
-  severity: 'error' | 'warning';
+  severity: 'error' | 'warning' | 'notice';
   field: string;
 }
 
@@ -231,13 +231,21 @@ export function ProblemList({
       {rows.map((row) => (
         <li key={row.key} className="flex items-start gap-2 text-sm">
           <Icon
-            icon={row.severity === 'error' ? CircleAlert : TriangleAlert}
+            icon={row.severity === 'error' ? CircleAlert : row.severity === 'notice' ? Lightbulb : TriangleAlert}
             size={16}
-            className={cn('mt-0.5 shrink-0', row.severity === 'error' ? 'text-danger' : 'text-warning')}
+            className={cn(
+              'mt-0.5 shrink-0',
+              row.severity === 'error' ? 'text-danger' : row.severity === 'notice' ? 'text-link' : 'text-warning',
+            )}
           />
           <span className="min-w-0">
             <span className="sr-only">
-              {row.severity === 'error' ? ut('upload_severity_error') : ut('upload_severity_warning')}:{' '}
+              {row.severity === 'error'
+                ? ut('upload_severity_error')
+                : row.severity === 'notice'
+                  ? ut('upload_severity_notice')
+                  : ut('upload_severity_warning')}
+              :{' '}
             </span>
             <span className="text-fg">{row.text}</span>
             {row.path ? <span className="readout ms-2 break-all text-fg-subtle">{row.path}</span> : null}

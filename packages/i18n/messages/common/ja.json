@@ -69,5 +69,6 @@
   "common_footer_dmca": "DMCA",
   "common_footer_cookies": "Cookie",
   "common_new_tab": "（新しいタブで開きます）",
-  "common_term_requests": "リクエスト"
+  "common_term_requests": "リクエスト",
+  "common_multiplayer_dedicated_only": "専用サーバーのみ"
 }

@@ -120,6 +120,7 @@ export const UploadInspectionDTO = dto(
     ratio: z.number().nonnegative().nullable(),
     sha256: Sha256Hex.nullable(),
     flags: z.array(InspectionFlagDTO),
+    assemblies: z.array(z.string()).optional().describe('Names of the DLLs RedLoader would load'),
   }),
   {
     description: 'Automatic checks of an uploaded mod zip or build JSON.',

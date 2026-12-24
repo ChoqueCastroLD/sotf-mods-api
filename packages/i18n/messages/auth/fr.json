@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Retour à la connexion",
   "auth_twofactor_expired": "Cette étape a expiré. Reconnectez-vous pour en obtenir une nouvelle.",
   "auth_twofactor_wrong": "Ce code n’est pas correct. Réessayez.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Vouliez-vous dire"
 }

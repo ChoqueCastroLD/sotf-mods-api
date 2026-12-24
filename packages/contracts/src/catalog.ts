@@ -218,6 +218,13 @@ export const ModDetailDTO = dto(
     dependencies: z.array(DependencyDTO).describe('Dependencies of the latest version'),
     dependentsCount: Count,
     kitsCount: Count,
+    launcherHealth: z
+      .object({ players: Count, fine: Count })
+      .nullable()
+      .optional()
+      .describe(
+        'SotF Mods Launcher players that used the latest version in the last 14 days, and how many had no error from it. Only when it runs fine for nearly all of them; null otherwise',
+      ),
     compatCurrent: CompatSummaryDTO,
     possiblyOutdated: z.boolean(),
     reviewsSummary: ReviewsSummaryDTO,
@@ -303,7 +310,13 @@ export const ModSort = z.enum(MOD_SORTS);
 export type ModSort = z.infer<typeof ModSort>;
 export const SortOrder = z.enum(['asc', 'desc']);
 
-export const MULTIPLAYER_FILTERS = ['client_side', 'host_only', 'all_players', 'singleplayer_only'] as const;
+export const MULTIPLAYER_FILTERS = [
+  'client_side',
+  'host_only',
+  'dedicated_only',
+  'all_players',
+  'singleplayer_only',
+] as const;
 export const MultiplayerFilter = z.enum(MULTIPLAYER_FILTERS);
 
 export const ModListQuery = PageQuery.extend({

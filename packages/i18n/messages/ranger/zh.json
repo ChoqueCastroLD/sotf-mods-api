@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} 已重新变为待批准",
   "ranger_download_file": "下载文件",
   "ranger_download_failed": "无法获取下载链接",
-  "ranger_download_flagged_hint": "已标记的文件：只能在沙盒或虚拟机中打开。"
+  "ranger_download_flagged_hint": "已标记的文件：只能在沙盒或虚拟机中打开。",
+  "ranger_severity_notice": "提示",
+  "ranger_flag_folder_layout": "文件夹结构错误",
+  "ranger_flag_api_removed": "使用了已移除的 API",
+  "ranger_flag_dependency_undeclared": "未声明的依赖"
 }

@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "den här veckan",
   "landing_weekly_downloads": "{count, plural, one {{display} nedladdning den här veckan} other {{display} nedladdningar den här veckan}}",
   "landing_weekly_rank": "Plats {rank, number}",
-  "landing_weekly_empty": "Inga nedladdningar har registrerats den här veckan än."
+  "landing_weekly_empty": "Inga nedladdningar har registrerats den här veckan än.",
+  "landing_more_builds": "Veckans byggen",
+  "landing_more_modpacks": "Modpaket",
+  "landing_more_servers": "Servrar online",
+  "landing_more_all": "Visa alla"
 }

@@ -52,5 +52,7 @@
   "emails_notify_item_request_comment_many": "{count, plural, one {# новый комментарий к запросу «{request}»} few {# новых комментария к запросу «{request}»} many {# новых комментариев к запросу «{request}»} other {# нового комментария к запросу «{request}»}}",
   "emails_notify_item_request_adopted": "{actor} взялся(-ась) за ваш запрос «{request}»",
   "emails_notify_item_request_fulfilled": "Опубликован мод, который вы запрашивали или за который голосовали: {mod}",
-  "emails_notify_item_jam_phase": "{phase, select, announced {Анонсирован Mod Jam: {jam}} submissions {Открыт приём работ на {jam}} voting {Открыто голосование в {jam}} results {Опубликованы результаты {jam}} other {Новости {jam}}}"
+  "emails_notify_item_jam_phase": "{phase, select, announced {Анонсирован Mod Jam: {jam}} submissions {Открыт приём работ на {jam}} voting {Открыто голосование в {jam}} results {Опубликованы результаты {jam}} other {Новости {jam}}}",
+  "emails_notify_item_player_errors": "{mod} даёт ошибки у нескольких игроков. Посмотрите ошибки.",
+  "emails_notify_item_kit_approved": "Ваша сборка {modpack} опубликована"
 }

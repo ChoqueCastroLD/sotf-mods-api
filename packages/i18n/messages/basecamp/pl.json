@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "Ten mod lub jedna z jego zależności",
   "basecamp_compat_incompatible_save": "Zapisz niezgodne mody",
   "basecamp_compat_incompatible_saved": "Zapisano niezgodne mody.",
-  "basecamp_compat_incompatible_failed": "Nie udało się zapisać niezgodnych modów."
+  "basecamp_compat_incompatible_failed": "Nie udało się zapisać niezgodnych modów.",
+  "basecamp_editor_tab_errors": "Błędy",
+  "basecamp_errors_failed": "Nie udało się wczytać błędów. Spróbuj za chwilę.",
+  "basecamp_errors_none_title": "Jeszcze brak graczy z launchera",
+  "basecamp_errors_none_text": "Nikt nie użył najnowszej wersji w SotF Mods Launcher w ciągu ostatnich {days} dni. Błędy pojawią się tutaj, gdy ktoś jej użyje.",
+  "basecamp_errors_summary": "{affected} z {players} graczy miało błąd z tego moda.",
+  "basecamp_errors_intro": "Najnowsza wersja, ostatnie {days} dni, z SotF Mods Launcher. Dane są anonimowe. Błąd może też pochodzić z innego moda, który wpływa na twój.",
+  "basecamp_errors_clean": "Brak błędów z tego moda. Dobra robota.",
+  "basecamp_errors_counts": "Gracze: {players} · Zgłoszenia: {reports}",
+  "basecamp_errors_crashes": "Gra się zamknęła: {count}",
+  "basecamp_errors_stack": "Pokaż log"
 }

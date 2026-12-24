@@ -52,5 +52,7 @@
   "emails_notify_item_request_comment_many": "{count, plural, one {# ny kommentar på förfrågan ”{request}”} other {# nya kommentarer på förfrågan ”{request}”}}",
   "emails_notify_item_request_adopted": "{actor} arbetar på din förfrågan ”{request}”",
   "emails_notify_item_request_fulfilled": "En modd som du bett om eller röstat på har publicerats: {mod}",
-  "emails_notify_item_jam_phase": "{phase, select, announced {Mod Jam aviserad: {jam}} submissions {Bidrag till {jam} är öppna} voting {Röstningen i {jam} är öppen} results {Resultaten för {jam} är ute} other {Nyheter om {jam}}}"
+  "emails_notify_item_jam_phase": "{phase, select, announced {Mod Jam aviserad: {jam}} submissions {Bidrag till {jam} är öppna} voting {Röstningen i {jam} är öppen} results {Resultaten för {jam} är ute} other {Nyheter om {jam}}}",
+  "emails_notify_item_player_errors": "{mod} ger fel för flera spelare. Se felen.",
+  "emails_notify_item_kit_approved": "Ditt modpaket {modpack} är publicerat"
 }

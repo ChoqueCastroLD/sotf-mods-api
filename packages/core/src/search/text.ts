@@ -14,6 +14,50 @@ export function normalizeQuery(q: string): string {
     .slice(0, 100);
 }
 
+/** What players type for something the mods call by another name (normalised query → words to search). */
+const SYNONYMS: Readonly<Record<string, string>> = {
+  immortal: 'godmode',
+  immortality: 'godmode',
+  invincible: 'godmode',
+  'god mode': 'godmode',
+  trainer: 'mod menu',
+  'cheat menu': 'mod menu',
+  noclip: 'no clip',
+  'low spec': 'performance',
+  optimization: 'performance',
+};
+
+/** Another way to ask the same, or null. */
+export function synonymOf(q: string): string | null {
+  return SYNONYMS[normalizeQuery(q)] ?? null;
+}
+
+/**
+ * The query as a prefix `tsquery` (`weapo` → `weapo:*`, `log carr` → `log:* & carr:*`), so a word
+ * still being typed finds its mods. Null when a word is too short to mean anything as a prefix.
+ */
+export function prefixTsquery(q: string): string | null {
+  const words = normalizeQuery(q)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+  if (words.length === 0 || words.length > 6 || words.some((w) => w.length < 3)) return null;
+  return words.map((w) => `${w}:*`).join(' & ');
+}
+
+/** True when the text has Chinese, Japanese or Korean characters (written without spaces). */
+export function isCjk(text: string): boolean {
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text);
+}
+
+/**
+ * Text to look for inside the translated names and descriptions: two characters are already a word
+ * in Chinese or Japanese (背包), three elsewhere. Null when shorter.
+ */
+export function translatedNeedle(q: string): string | null {
+  const text = q.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 100);
+  return Array.from(text).length >= (isCjk(text) ? 2 : 3) ? text : null;
+}
+
 /** Accent-folded lowercase copy that keeps the length of `text` when possible (for highlights). */
 function fold(text: string): string {
   let out = '';

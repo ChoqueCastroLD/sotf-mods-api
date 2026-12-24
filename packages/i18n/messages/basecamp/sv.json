@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "Den här modden eller ett av dess beroenden",
   "basecamp_compat_incompatible_save": "Spara inkompatibla moddar",
   "basecamp_compat_incompatible_saved": "Inkompatibla moddar sparade.",
-  "basecamp_compat_incompatible_failed": "Det gick inte att spara de inkompatibla moddarna."
+  "basecamp_compat_incompatible_failed": "Det gick inte att spara de inkompatibla moddarna.",
+  "basecamp_editor_tab_errors": "Fel",
+  "basecamp_errors_failed": "Det gick inte att läsa in felen. Försök igen om en stund.",
+  "basecamp_errors_none_title": "Inga launcherspelare ännu",
+  "basecamp_errors_none_text": "Ingen har använt den senaste versionen med SotF Mods Launcher de senaste {days} dagarna. Fel visas här när någon gör det.",
+  "basecamp_errors_summary": "{affected} av {players} spelare fick ett fel från modden.",
+  "basecamp_errors_intro": "Senaste versionen, de senaste {days} dagarna, från SotF Mods Launcher. Uppgifterna är anonyma. Ett fel kan också komma från en annan mod som påverkar din.",
+  "basecamp_errors_clean": "Inga fel från modden. Bra jobbat.",
+  "basecamp_errors_counts": "Spelare: {players} · Rapporter: {reports}",
+  "basecamp_errors_crashes": "Spelet stängdes: {count}",
+  "basecamp_errors_stack": "Visa loggen"
 }

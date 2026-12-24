@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Alle Versionen",
   "admin_launcher_reports_hint": "Dazu {count} Fehlerberichte",
   "admin_launcher_error_reports": "Fehlerberichte",
-  "admin_launcher_errors_hint": "Vom Launcher gesendete Fehlerereignisse"
+  "admin_launcher_errors_hint": "Vom Launcher gesendete Fehlerereignisse",
+  "admin_launcher_failing_title": "Mods mit den meisten Fehlern",
+  "admin_launcher_failing_description": "Neueste Version, letzte 14 Tage: Spieler, deren Bericht den Mod nennt, von allen, die ihn nutzen. Als Veraltet markieren, wenn er bei fast allen fehlschlägt.",
+  "admin_launcher_failing_affected": "Spieler mit Fehlern",
+  "admin_launcher_failing_share": "Anteil",
+  "admin_launcher_failing_of": "{affected} von {installs}"
 }

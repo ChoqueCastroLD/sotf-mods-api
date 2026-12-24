@@ -44,5 +44,7 @@
   "servers_clear": "Borrar búsqueda",
   "servers_about": "Sobre este servidor",
   "servers_website": "Sitio web",
-  "servers_playing": "Jugando ahora: {names}"
+  "servers_playing": "Jugando ahora: {names}",
+  "servers_with_mod": "Servidores que usan",
+  "servers_list_yours": "Publica tu servidor"
 }

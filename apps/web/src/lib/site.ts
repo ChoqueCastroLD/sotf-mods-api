@@ -50,6 +50,8 @@ export const LAUNCHER = {
   releaseUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
   repoUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher',
   issuesUrl: 'https://github.com/ChoqueCastroLD/sotf-mods-launcher/issues',
+  /** The mod that lists a server on `/servers`. */
+  serverModPath: '/mods/shokocc/sotf-mods-launcher-server',
   latestApi: 'https://api.github.com/repos/ChoqueCastroLD/sotf-mods-launcher/releases/latest',
 } as const;
 

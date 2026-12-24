@@ -1,5 +1,5 @@
 /** Media, uploads, drafts, dependencies and version inspection (PLAN §2.8, §6.4). */
-import { bigint, integer, jsonb, pgTable, real, text, uuid } from 'drizzle-orm/pg-core';
+import { bigint, integer, jsonb, pgTable, primaryKey, real, text, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from 'uuidv7';
 import { tstz } from '../_columns.ts';
 import type { JsonObject, MediaVariant, ZipEntry } from '../_json.ts';
@@ -120,6 +120,18 @@ export const modDependency = pgTable('ModDependency', {
 
 export type ModDependency = typeof modDependency.$inferSelect;
 export type NewModDependency = typeof modDependency.$inferInsert;
+
+/** Which mod a .NET assembly belongs to (lower case), to find dependencies nobody declared. */
+export const modAssembly = pgTable(
+  'mod_assemblies',
+  {
+    assembly: text('assembly').notNull(),
+    modId: integer('modId')
+      .notNull()
+      .references(() => mod.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+  },
+  (table) => [primaryKey({ name: 'mod_assemblies_pkey', columns: [table.assembly, table.modId] })],
+);
 
 export const versionInspection = pgTable('VersionInspection', {
   modVersionId: integer('modVersionId')

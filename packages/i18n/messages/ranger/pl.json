@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} znów czeka na zatwierdzenie",
   "ranger_download_file": "Pobierz plik",
   "ranger_download_failed": "Nie udało się pobrać linku",
-  "ranger_download_flagged_hint": "Oznaczony plik: otwieraj go tylko w piaskownicy lub maszynie wirtualnej."
+  "ranger_download_flagged_hint": "Oznaczony plik: otwieraj go tylko w piaskownicy lub maszynie wirtualnej.",
+  "ranger_severity_notice": "Wskazówka",
+  "ranger_flag_folder_layout": "Zły układ folderów",
+  "ranger_flag_api_removed": "Używa usuniętego API",
+  "ranger_flag_dependency_undeclared": "Niezadeklarowana zależność"
 }

@@ -22,6 +22,7 @@ import { bt, useBasecampMessages } from '../i18n.ts';
 import { kt, useKnowledgeMessages } from '../knowledge-i18n.ts';
 import { Meter, ModThumb, StatusBadge } from '../shared.tsx';
 import { CompatTab } from './CompatTab.tsx';
+import { ErrorsTab } from './ErrorsTab.tsx';
 import { KnowledgeTab } from './KnowledgeTab.tsx';
 import { ListingTab } from './ListingTab.tsx';
 import { MediaTab } from './MediaTab.tsx';
@@ -254,6 +255,16 @@ export function ModEditorScreen({
                   </div>
                 ),
               },
+              ...(mod.kind === 'build' || mod.game !== 'sotf' || coauthor
+                ? []
+                : [
+                    {
+                      value: 'errors' as const,
+                      label: bt('basecamp_editor_tab_errors'),
+                      disabled: removed,
+                      content: <div className="pt-5">{current === 'errors' ? <ErrorsTab modId={mod.id} /> : null}</div>,
+                    },
+                  ]),
               {
                 value: 'knowledge',
                 label: kt('mod_knowledge_tab_knowledge'),

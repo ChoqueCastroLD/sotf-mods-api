@@ -140,7 +140,7 @@ const hasSidebar = Astro.slots.has('sidebar');
           </div>
           {
             hasSidebar && (
-              <aside aria-label={m.mod_sidebar_label()} class="grid min-w-0 content-start gap-6 max-lg:border-t max-lg:border-border max-lg:pt-8">
+              <aside aria-label={m.mod_sidebar_label()} class="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 max-lg:border-t max-lg:border-border max-lg:pt-8">
                 <slot name="sidebar" />
               </aside>
             )

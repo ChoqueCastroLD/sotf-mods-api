@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} wartet wieder auf Freigabe",
   "ranger_download_file": "Datei herunterladen",
   "ranger_download_failed": "Download-Link konnte nicht abgerufen werden",
-  "ranger_download_flagged_hint": "Markierte Datei: Öffne sie nur in einer Sandbox oder einer virtuellen Maschine."
+  "ranger_download_flagged_hint": "Markierte Datei: Öffne sie nur in einer Sandbox oder einer virtuellen Maschine.",
+  "ranger_severity_notice": "Tipp",
+  "ranger_flag_folder_layout": "Falsche Ordnerstruktur",
+  "ranger_flag_api_removed": "Nutzt eine entfernte API",
+  "ranger_flag_dependency_undeclared": "Nicht angegebene Abhängigkeit"
 }

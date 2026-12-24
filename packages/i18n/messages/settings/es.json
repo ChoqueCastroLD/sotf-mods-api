@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "Una jam que sigues o en la que participas abre las entradas, abre la votación o publica sus resultados.",
   "settings_group_account": "Tu cuenta",
   "settings_group_app": "Aplicación",
-  "settings_group_creator": "Creador y datos"
+  "settings_group_creator": "Creador y datos",
+  "settings_notif_player_errors": "Errores en mis mods",
+  "settings_notif_player_errors_hint": "Uno de tus mods falla a varios jugadores. Como máximo una vez por semana.",
+  "settings_notif_kit_approved": "Modpack aprobado",
+  "settings_notif_kit_approved_hint": "Un moderador publicó tu modpack."
 }

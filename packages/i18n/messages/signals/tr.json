@@ -93,5 +93,7 @@
   "signals_state_unread": "Okunmamış",
   "signals_empty_unread_title": "Okunmamış bildirim yok",
   "signals_empty_unread_text": "Bu filtreye uyan her şeyi okudunuz.",
-  "signals_status_unapproved": "{mod} modun yeniden onay bekliyor"
+  "signals_status_unapproved": "{mod} modun yeniden onay bekliyor",
+  "signals_player_errors": "{mod}, SotF Mods Launcher kullanan {players} oyuncuda hata veriyor. Hatalara bak.",
+  "signals_kit_approved": "{modpack} mod paketin yayında."
 }

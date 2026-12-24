@@ -584,7 +584,9 @@ html[data-signed-in] [data-account-slot]:not(:has([data-account-user]:not([hidde
   color: transparent;
 }
 .rich-text .rt-glow {
-  text-shadow: 0 0 6px var(--rt-glow), 0 0 12px var(--rt-glow);
+  text-shadow:
+    0 0 6px var(--rt-glow),
+    0 0 12px var(--rt-glow);
 }
 .rich-text .rt-rainbow .rt-l {
   color: hsl(calc(var(--i) * 24) 85% 62%);
@@ -612,23 +614,48 @@ html[data-signed-in] [data-account-slot]:not(:has([data-account-user]:not([hidde
   }
 }
 @keyframes rt-hue {
-  from { color: hsl(calc(var(--i) * 24) 85% 62%); }
-  50% { color: hsl(calc(var(--i) * 24 + 180) 85% 62%); }
-  to { color: hsl(calc(var(--i) * 24 + 360) 85% 62%); }
+  from {
+    color: hsl(calc(var(--i) * 24) 85% 62%);
+  }
+  50% {
+    color: hsl(calc(var(--i) * 24 + 180) 85% 62%);
+  }
+  to {
+    color: hsl(calc(var(--i) * 24 + 360) 85% 62%);
+  }
 }
 @keyframes rt-wave {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-0.18em); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.18em);
+  }
 }
 @keyframes rt-shake {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(0.04em, -0.04em); }
-  75% { transform: translate(-0.04em, 0.04em); }
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0.04em, -0.04em);
+  }
+  75% {
+    transform: translate(-0.04em, 0.04em);
+  }
 }
 @keyframes rt-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
 @keyframes rt-type {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }

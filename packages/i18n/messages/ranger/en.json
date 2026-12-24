@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} is pending approval again",
   "ranger_download_file": "Download file",
   "ranger_download_failed": "Couldn't get the download link",
-  "ranger_download_flagged_hint": "Flagged file: open it only in a sandbox or a virtual machine."
+  "ranger_download_flagged_hint": "Flagged file: open it only in a sandbox or a virtual machine.",
+  "ranger_severity_notice": "Tip",
+  "ranger_flag_folder_layout": "Wrong folder layout",
+  "ranger_flag_api_removed": "Uses a removed API",
+  "ranger_flag_dependency_undeclared": "Undeclared dependency"
 }

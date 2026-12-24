@@ -184,7 +184,7 @@ export async function getUserProfile(ctx: Ctx, config: CatalogConfig, handle: st
         row<{ reviews: string; kits: string }>(
           ctx.db,
           `SELECT (SELECT count(*) FROM "ModReview" WHERE "userId" = $1 AND "status" = 'visible') AS reviews,
-                (SELECT count(*) FROM "Kit" WHERE "ownerId" = $1 AND "visibility" = 'public' AND "deletedAt" IS NULL) AS kits`,
+                (SELECT count(*) FROM "Kit" WHERE "ownerId" = $1 AND "visibility" = 'public' AND "approvalStatus" = 'published' AND "deletedAt" IS NULL) AS kits`,
           [user.id],
         ),
       ]);

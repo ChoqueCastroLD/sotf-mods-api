@@ -6,61 +6,61 @@ import { getLocale, experimentalStaticLocale } from '../runtime.js';
 /** @typedef {{}} Mod_Platform_ServerInputs */
 
 const en_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dedicated server`)
+	return /** @type {LocalizedString} */ (`Host or server`)
 };
 
 const es_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Servidor dedicado`)
+	return /** @type {LocalizedString} */ (`Anfitrión o servidor`)
 };
 
 const de_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dedizierter Server`)
+	return /** @type {LocalizedString} */ (`Host oder Server`)
 };
 
 const fr_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Serveur dédié`)
+	return /** @type {LocalizedString} */ (`Hôte ou serveur`)
 };
 
 const it_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Server dedicato`)
+	return /** @type {LocalizedString} */ (`Host o server`)
 };
 
 const nl_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dedicated server`)
+	return /** @type {LocalizedString} */ (`Host of server`)
 };
 
 const pl_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Serwer dedykowany`)
+	return /** @type {LocalizedString} */ (`Host lub serwer`)
 };
 
 const pt_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Servidor dedicado`)
+	return /** @type {LocalizedString} */ (`Anfitrião ou servidor`)
 };
 
 const ru_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Выделенный сервер`)
+	return /** @type {LocalizedString} */ (`Хост или сервер`)
 };
 
 const sv_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Dedikerad server`)
+	return /** @type {LocalizedString} */ (`Värd eller server`)
 };
 
 const tr_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Özel sunucu`)
+	return /** @type {LocalizedString} */ (`Oyunu kuran veya sunucu`)
 };
 
 const zh_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`专用服务器`)
+	return /** @type {LocalizedString} */ (`房主或服务器`)
 };
 
 const ja_mod_platform_server = /** @type {(inputs: Mod_Platform_ServerInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`専用サーバー`)
+	return /** @type {LocalizedString} */ (`ホストまたはサーバー`)
 };
 
 /**
 * | output |
 * | --- |
-* | "Dedicated server" |
+* | "Host or server" |
 *
 * @param {Mod_Platform_ServerInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

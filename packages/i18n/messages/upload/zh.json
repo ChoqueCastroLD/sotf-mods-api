@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "客户端",
   "upload_multiplayer_client_side_hint": "只有安装它的玩家需要。",
   "upload_multiplayer_host_only": "仅房主",
-  "upload_multiplayer_host_only_hint": "只有房主需要，其他玩家无需安装即可加入。",
+  "upload_multiplayer_host_only_hint": "只有房主（或专用服务器）需要安装，其他玩家无需安装即可加入。",
   "upload_multiplayer_all_players": "所有人都需要",
   "upload_multiplayer_all_players_hint": "会话中的每位玩家都必须安装。",
   "upload_multiplayer_unknown": "不确定",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "改为 Sons of the Forest + RedLoader",
   "upload_preflight_incompatibility_unknown": "某个不兼容的模组不在 SOTF Mods 上。请通过搜索选择模组。",
   "upload_preflight_incompatibility_self": "模组不能与自身不兼容。",
-  "upload_preflight_incompatibility_dependency": "此模组的依赖项不能同时标记为不兼容。"
+  "upload_preflight_incompatibility_dependency": "此模组的依赖项不能同时标记为不兼容。",
+  "upload_multiplayer_dedicated_only": "仅限专用服务器",
+  "upload_multiplayer_dedicated_only_hint": "只安装在专用服务器上，玩家和房主开的游戏都用不到。",
+  "upload_severity_notice": "提示",
+  "upload_flag_folder_layout": "玩家解压后模组将无法加载。DLL 及其文件夹必须位于压缩包根目录或 Mods 文件夹内：",
+  "upload_flag_api_removed": "该 DLL 使用了游戏或 RedLoader 已移除的内容，玩家使用时会出错。请基于 RedLoader 0.8.6 重新编译：",
+  "upload_flag_dependency_undeclared": "你的模组使用了清单中未列出的另一个模组。我们已将其添加为依赖；如果玩家不需要，请修改："
 }

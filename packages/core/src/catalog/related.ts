@@ -2,7 +2,7 @@
  * "Required by" and related mods (PLAN §5.2 `GET /mods/:id/dependents`, `GET /mods/:id/related`;
  * T0-09). Related = same category and shared tags plus text similarity of the name and short
  * description (co-downloads arrive in T1). Only published, non-NSFW mods of the same family
- * (builds with builds, mods and libraries together) are suggested.
+ * (builds with builds, mods and libraries together) are suggested, and never one marked outdated.
  */
 import type { ModCardDTO } from '@sotf/contracts/catalog';
 import type { DependencyDTO, VersionDTO } from '@sotf/contracts/versions';
@@ -38,7 +38,7 @@ export function relatedEntries(snapshot: CatalogSnapshot, target: CatalogEntry, 
   const family = (e: CatalogEntry) => (e.kind === 'build' ? 'build' : 'mod');
   return (
     snapshot.entries
-      .filter((e) => e.id !== target.id && family(e) === family(target) && isListable(snapshot, e))
+      .filter((e) => e.id !== target.id && family(e) === family(target) && isListable(snapshot, e) && !e.card.outdated)
       .map((e) => ({ e, score: relatedScore(target, e) }))
       // Same category alone is a weak signal: require it plus something else, or a tag/text match.
       .filter((x) => x.score > 1 || (x.score > 0 && x.e.categoryId !== target.categoryId))
@@ -62,7 +62,11 @@ export async function getRelated(ctx: Ctx, config: CatalogConfig, id: number): P
     const fill = snapshot.entries
       .filter(
         (e) =>
-          !taken.has(e.id) && e.categoryId === entry.categoryId && e.kind === entry.kind && isListable(snapshot, e),
+          !taken.has(e.id) &&
+          e.categoryId === entry.categoryId &&
+          e.kind === entry.kind &&
+          isListable(snapshot, e) &&
+          !e.card.outdated,
       )
       .sort((a, b) => b.downloads - a.downloads || a.id - b.id)
       .slice(0, RELATED_LIMIT - related.length);

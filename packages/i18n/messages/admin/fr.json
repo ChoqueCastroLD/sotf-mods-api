@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Toutes les versions",
   "admin_launcher_reports_hint": "Plus {count} rapports d’erreurs",
   "admin_launcher_error_reports": "Rapports d’erreurs",
-  "admin_launcher_errors_hint": "Événements d’erreur envoyés par le launcher"
+  "admin_launcher_errors_hint": "Événements d’erreur envoyés par le launcher",
+  "admin_launcher_failing_title": "Mods qui échouent le plus",
+  "admin_launcher_failing_description": "Dernière version, 14 derniers jours : joueurs dont le rapport nomme le mod, parmi ceux qui l’utilisent. Marquez-le Obsolète s’il échoue chez presque tous.",
+  "admin_launcher_failing_affected": "Joueurs avec erreurs",
+  "admin_launcher_failing_share": "Part",
+  "admin_launcher_failing_of": "{affected} sur {installs}"
 }

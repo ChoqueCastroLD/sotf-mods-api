@@ -40,6 +40,8 @@ export const NOTIFICATION_TYPES = [
   'report.resolved',
   'system.announcement',
   'creator.weekly_report',
+  'mod.player_errors',
+  'kit.approved',
 ] as const;
 export const NotificationType = z.enum(NOTIFICATION_TYPES);
 export type NotificationType = z.infer<typeof NotificationType>;
@@ -83,6 +85,8 @@ export const NOTIFICATION_DEFAULTS: Readonly<
   'report.resolved': { inApp: true, email: 'off', inAppAvailable: true },
   'system.announcement': { inApp: true, email: 'off', inAppAvailable: true },
   'creator.weekly_report': { inApp: false, email: 'weekly', inAppAvailable: false },
+  'mod.player_errors': { inApp: true, email: 'daily', inAppAvailable: true },
+  'kit.approved': { inApp: true, email: 'daily', inAppAvailable: true },
 };
 
 /** Filters of `/notifications` (PLAN §4.3). */
@@ -115,6 +119,8 @@ export const NOTIFICATION_FILTER_TYPES: Readonly<
     'coauthor.invited',
     'milestone.reached',
     'award.won',
+    'mod.player_errors',
+    'kit.approved',
   ],
   ranger: ['mod.status_changed', 'report.resolved', 'compat.acknowledged', 'badge.awarded'],
 };

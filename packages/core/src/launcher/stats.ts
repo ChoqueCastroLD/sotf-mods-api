@@ -2,6 +2,8 @@
  * Admin «Launcher» dashboard (`GET /admin/launcher`, `GET /admin/launcher/crashes/{code}`): read
  * straight from the telemetry tables (90 days at most, so no rollup). Days are UTC.
  */
+
+import { OUTDATED_TAG_SLUG } from '@sotf/contracts/common';
 import type {
   LAUNCHER_RANGES,
   LauncherCrashDTO,
@@ -9,6 +11,7 @@ import type {
   LauncherDevErrorsDTO,
   LauncherStatsDTO,
 } from '@sotf/contracts/launcher';
+import { modPath } from '@sotf/contracts/seo';
 import { sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { utcDay } from '../kernel/clock.ts';
@@ -118,7 +121,7 @@ export async function launcherStats(ctx: Ctx, range: Range, launcher?: string): 
            GROUP BY 1 ORDER BY 2 DESC LIMIT 30`,
     );
 
-  const [version, os, lang, profileKind, choice, frequency, used, mods, errorRows, suspects, crashes] =
+  const [version, os, lang, profileKind, choice, frequency, used, mods, errorRows, suspects, crashes, failing] =
     await Promise.all([
       installDim('launcher'),
       installDim('os'),
@@ -178,6 +181,16 @@ export async function launcherStats(ctx: Ctx, range: Range, launcher?: string): 
         sql`
       SELECT "code", "kind", "createdAt", "launcher", "profileKind", "errorCount", "firstError", "suspects"
         FROM "launcher_crash_reports" WHERE true${v} ORDER BY "createdAt" DESC LIMIT 50`,
+      ),
+      rows<Record<string, unknown>>(
+        ctx,
+        sql`
+      SELECT s."modId", m."name", m."slug", m."type", u."slug" AS handle, s."installs", s."affected",
+             EXISTS (SELECT 1 FROM "_ModToTag" x JOIN "Tag" t ON t."id" = x."B"
+                      WHERE x."A" = m."id" AND t."slug" = ${OUTDATED_TAG_SLUG}) AS outdated
+        FROM "mod_launcher_stats" s JOIN "Mod" m ON m."id" = s."modId" JOIN "User" u ON u."id" = m."userId"
+       WHERE m."status" = 'published' AND s."affected" >= 3 AND s."affected" * 10 >= s."installs"
+       ORDER BY s."affected"::float8 / s."installs" DESC, s."affected" DESC LIMIT 30`,
       ),
     ]);
 
@@ -245,6 +258,14 @@ export async function launcherStats(ctx: Ctx, range: Range, launcher?: string): 
       crashes: n(r.crashes),
       errorReports: n(r.error_reports),
       installs: n(r.installs),
+    })),
+    failing: failing.map((r) => ({
+      modId: n(r.modId),
+      name: String(r.name),
+      path: modPath(r.type === 'Build' ? 'build' : 'mod', String(r.handle), String(r.slug)),
+      installs: n(r.installs),
+      affected: n(r.affected),
+      outdated: r.outdated === true,
     })),
     crashes: crashes.map((r) => crashSummary(r)),
     updatedAt: now.toISOString(),

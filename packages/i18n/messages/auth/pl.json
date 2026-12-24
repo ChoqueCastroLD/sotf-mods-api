@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Wróć do logowania",
   "auth_twofactor_expired": "Ten krok wygasł. Zaloguj się ponownie, aby otrzymać nowy.",
   "auth_twofactor_wrong": "Ten kod jest nieprawidłowy. Spróbuj ponownie.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Czy chodziło o"
 }

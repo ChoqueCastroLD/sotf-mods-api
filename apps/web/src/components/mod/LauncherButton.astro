@@ -22,7 +22,12 @@ interface Props {
 const { mod } = Astro.props;
 const kind = mod.kind === 'build' ? 'build' : 'mod';
 const approved = !mod.banners.some((banner) => banner === 'pending_review' || banner === 'unlisted' || banner === 'archived');
-const show = approved && mod.game === 'sotf' && mod.latestVersion?.status === 'active';
+// A dedicated-server mod does nothing in the player's own game, where the launcher would put it.
+const show =
+  approved &&
+  mod.game === 'sotf' &&
+  mod.latestVersion?.status === 'active' &&
+  mod.multiplayerRole !== 'dedicated_only';
 ---
 
 {

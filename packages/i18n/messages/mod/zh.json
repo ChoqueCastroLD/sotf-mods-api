@@ -49,7 +49,7 @@
   "mod_stat_downloads": "下载量",
   "mod_stat_rating_value": "{rating}（{count, plural, other {# 条评价}}）",
   "mod_platform_client": "客户端",
-  "mod_platform_server": "专用服务器",
+  "mod_platform_server": "房主或服务器",
   "mod_platform_universal": "客户端和服务器",
   "mod_multiplayer_client_side": "只有你需要安装",
   "mod_capsule_loader_short": "RedLoader {version}+",
@@ -223,5 +223,13 @@
   "mod_unapprove_text": "它将回到“待批准”状态：从主列表移除，并返回新模组队列。",
   "mod_unapprove_done": "{name} 已重新变为待批准",
   "mod_action_install_launcher": "用 SotF Mods Launcher 安装",
-  "mod_install_launcher_needs": "需要 SotF Mods Launcher"
+  "mod_install_launcher_needs": "需要 SotF Mods Launcher",
+  "mod_server_note_title": "供房主或服务器使用。",
+  "mod_server_note_text": "如果你只是加入别人的游戏，则无需安装。",
+  "mod_dedicated_note_title": "仅适用于专用服务器。",
+  "mod_dedicated_note_text": "请放入服务器的 Mods 文件夹，而不是你自己的游戏。玩家无需安装。",
+  "mod_in_modpacks_title": "收录于以下模组包",
+  "mod_health_fine": "{players} 名玩家中有 {fine} 名运行正常，数据来自",
+  "mod_health_hint": "最近 14 天使用最新版本且未因该模组报错的玩家",
+  "mod_on_servers": "{count, plural, other {当前有 # 个服务器使用}}"
 }

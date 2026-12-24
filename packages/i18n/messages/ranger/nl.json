@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} wacht weer op goedkeuring",
   "ranger_download_file": "Bestand downloaden",
   "ranger_download_failed": "Kan de downloadlink niet ophalen",
-  "ranger_download_flagged_hint": "Gemarkeerd bestand: open het alleen in een sandbox of virtuele machine."
+  "ranger_download_flagged_hint": "Gemarkeerd bestand: open het alleen in een sandbox of virtuele machine.",
+  "ranger_severity_notice": "Tip",
+  "ranger_flag_folder_layout": "Verkeerde mapindeling",
+  "ranger_flag_api_removed": "Gebruikt een verwijderde API",
+  "ranger_flag_dependency_undeclared": "Niet opgegeven afhankelijkheid"
 }

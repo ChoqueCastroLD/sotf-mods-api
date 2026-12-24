@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "bu hafta",
   "landing_weekly_downloads": "{count, plural, one {Bu hafta {display} indirme} other {Bu hafta {display} indirme}}",
   "landing_weekly_rank": "{rank, number}. sıra",
-  "landing_weekly_empty": "Bu hafta henüz indirme kaydedilmedi."
+  "landing_weekly_empty": "Bu hafta henüz indirme kaydedilmedi.",
+  "landing_more_builds": "Haftanın yapıları",
+  "landing_more_modpacks": "Mod paketleri",
+  "landing_more_servers": "Çevrimiçi sunucular",
+  "landing_more_all": "Tümünü gör"
 }

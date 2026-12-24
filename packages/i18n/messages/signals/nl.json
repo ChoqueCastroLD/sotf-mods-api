@@ -93,5 +93,7 @@
   "signals_state_unread": "Ongelezen",
   "signals_empty_unread_title": "Geen ongelezen meldingen",
   "signals_empty_unread_text": "Je hebt alles gelezen wat bij dit filter past.",
-  "signals_status_unapproved": "Je mod {mod} wacht weer op goedkeuring"
+  "signals_status_unapproved": "Je mod {mod} wacht weer op goedkeuring",
+  "signals_player_errors": "{mod} geeft fouten bij {players} spelers met SotF Mods Launcher. Bekijk de fouten.",
+  "signals_kit_approved": "Je modpack {modpack} staat online."
 }

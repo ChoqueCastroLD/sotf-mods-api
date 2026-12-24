@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "deze week",
   "landing_weekly_downloads": "{count, plural, one {{display} download deze week} other {{display} downloads deze week}}",
   "landing_weekly_rank": "Plaats {rank, number}",
-  "landing_weekly_empty": "Er zijn deze week nog geen downloads geregistreerd."
+  "landing_weekly_empty": "Er zijn deze week nog geen downloads geregistreerd.",
+  "landing_more_builds": "Bouwwerken van de week",
+  "landing_more_modpacks": "Modpacks",
+  "landing_more_servers": "Servers online",
+  "landing_more_all": "Alles bekijken"
 }

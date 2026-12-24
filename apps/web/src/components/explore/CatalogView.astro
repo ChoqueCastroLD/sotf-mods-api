@@ -19,6 +19,7 @@ import { FeaturedStrip, SiteFigures, WeeklyList } from './CatalogAside.tsx';
 import CatalogList from './CatalogList.tsx';
 import { buildToolbarModel, modCardLabels } from './catalog.ts';
 import type { ListingData } from './load.ts';
+import MoreToExplore from './MoreToExplore.astro';
 
 interface Props {
   data: ListingData;
@@ -297,6 +298,9 @@ const checkboxClass = 'size-4 shrink-0 rounded-xs accent-primary';
               <WeeklyList mods={aside.weekly} locale={locale} visible={WEEKLY_VISIBLE} />
             </div>
           )}
+          <div class="order-3 flex flex-col gap-5 empty:hidden">
+            <MoreToExplore aside={aside} />
+          </div>
         </aside>
       )
     }

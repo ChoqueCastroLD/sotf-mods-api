@@ -14,7 +14,7 @@
  */
 import { z } from 'zod';
 import { cache } from './cache.ts';
-import { Count, IsoDateTime } from './common.ts';
+import { Count, IdParam, IsoDateTime } from './common.ts';
 import { dto } from './dto.ts';
 import { API_V2_PREFIX, defineEndpoint } from './endpoint.ts';
 
@@ -137,6 +137,15 @@ export const LAUNCHER_RANGES = ['7d', '30d', '90d'] as const;
 
 const Row = z.object({ key: z.string(), count: Count, installs: Count });
 
+const ModHealthRow = z.object({
+  modId: Count,
+  name: z.string(),
+  path: z.string(),
+  installs: Count.describe('PCs with its latest version on (14 days)'),
+  affected: Count.describe('Of those, the ones whose report names it'),
+  outdated: z.boolean(),
+});
+
 const CrashSummary = z.object({
   code: z.string(),
   kind: z.string(),
@@ -198,6 +207,7 @@ export const LauncherStatsDTO = dto(
       z.object({ where: z.string(), reason: z.string(), count: Count, installs: Count, lastAt: IsoDateTime }),
     ),
     suspects: z.array(z.object({ mod: z.string(), crashes: Count, errorReports: Count, installs: Count })),
+    failing: z.array(ModHealthRow).describe('Mods of the site that fail for the largest share of their players'),
     crashes: z.array(CrashSummary).describe('The 50 newest reports'),
     updatedAt: IsoDateTime,
   }),
@@ -246,6 +256,16 @@ export const LauncherStatsDTO = dto(
         mods: [{ id: 'BringThePrinter', installs: 120, enabled: 110 }],
         errors: [{ where: 'join', reason: 'timeout', count: 12, installs: 9, lastAt: '2026-12-16T18:00:00.000Z' }],
         suspects: [{ mod: 'BringThePrinter', crashes: 4, errorReports: 2, installs: 3 }],
+        failing: [
+          {
+            modId: 339,
+            name: 'Bring the Printer',
+            path: '/mods/shokocc/bring-the-printer',
+            installs: 20,
+            affected: 9,
+            outdated: false,
+          },
+        ],
         crashes: [
           {
             code: 'SML-7KQ2-M4XD',
@@ -292,6 +312,46 @@ export const LauncherCrashDTO = dto(
         mods: [{ id: 'BringThePrinter', v: '1.4.9', on: true }],
         logs: { errors: '…', game: '…', unityCrash: '' },
         otherReports: 0,
+      },
+    ],
+  },
+);
+
+/** What fails for launcher players, for the mod's author. */
+export const ModErrorsDTO = dto(
+  'ModErrorsDTO',
+  z.object({
+    days: Count.describe('Days covered'),
+    players: Count.describe('PCs that started the game with the latest version on'),
+    affected: Count.describe('Of those, the ones whose report names this mod'),
+    errors: z.array(
+      z.object({
+        message: z.string(),
+        stack: z.string().nullable().describe('The part of the log that names this mod'),
+        reports: Count,
+        players: Count,
+        crashes: Count.describe('Reports where the game closed'),
+        lastAt: IsoDateTime,
+      }),
+    ),
+  }),
+  {
+    description: 'Errors of a mod seen by SotF Mods Launcher players (its author only). Anonymous.',
+    examples: [
+      {
+        days: 14,
+        players: 120,
+        affected: 6,
+        errors: [
+          {
+            message: 'System.NullReferenceException: Object reference not set to an instance of an object.',
+            stack: 'System.NullReferenceException: …\n   at MyMod.MyMod.OnGameStart()',
+            reports: 9,
+            players: 6,
+            crashes: 1,
+            lastAt: '2026-12-24T03:00:00.000Z',
+          },
+        ],
       },
     ],
   },
@@ -431,6 +491,18 @@ const devRead = {
 const DEV_NOTE = 'Needs `Authorization: Bearer <launcher developer token>` (given by the site owner).';
 
 export const launcherEndpoints = {
+  modErrors: defineEndpoint({
+    id: 'launcher.modErrors',
+    owner: 'WP-LNCH',
+    method: 'GET',
+    path: `${API_V2_PREFIX}/studio/mods/:id/errors`,
+    summary: 'Errors of my mod reported by launcher players',
+    auth: 'verified',
+    params: z.object({ id: IdParam }),
+    response: ModErrorsDTO,
+    errors: ['FORBIDDEN', 'NOT_FOUND'],
+    cache: cache.private,
+  }),
   devStats: defineEndpoint({
     ...devRead,
     id: 'launcher.devStats',

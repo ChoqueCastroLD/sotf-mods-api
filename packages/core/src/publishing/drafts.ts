@@ -274,6 +274,7 @@ export async function evaluateDraft(ctx: Ctx, row: ModDraft): Promise<DraftEvalu
     mode: kind === 'version' ? 'version' : 'new',
     listing,
     file: { state: fileStateOrNone(file, data.fileUploadId), flags },
+    declaredDependencies: dependencies.map((d) => d.manifestId),
     slugValid: SLUG_PATTERN.test(slug) && slug.length >= 2 && slug.length <= 80,
     slugTaken: taken,
     manifestIdTaken: idTaken,

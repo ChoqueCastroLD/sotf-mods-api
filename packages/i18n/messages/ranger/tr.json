@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} yeniden onay bekliyor",
   "ranger_download_file": "Dosyayı indir",
   "ranger_download_failed": "İndirme bağlantısı alınamadı",
-  "ranger_download_flagged_hint": "İşaretli dosya: yalnızca bir sanal alanda veya sanal makinede aç."
+  "ranger_download_flagged_hint": "İşaretli dosya: yalnızca bir sanal alanda veya sanal makinede aç.",
+  "ranger_severity_notice": "İpucu",
+  "ranger_flag_folder_layout": "Yanlış klasör düzeni",
+  "ranger_flag_api_removed": "Kaldırılmış bir API kullanıyor",
+  "ranger_flag_dependency_undeclared": "Bildirilmemiş bağımlılık"
 }

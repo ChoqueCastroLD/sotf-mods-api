@@ -1,0 +1,65 @@
+---
+/**
+ * Where the mod is already in use: public modpacks that contain it and how many servers of the
+ * directory run it now (optional calls; nothing when there are none).
+ */
+import { m } from '@sotf/i18n/messages';
+import { Icon } from '@sotf/ui/icons';
+import { Layers, Server } from 'lucide-react';
+import { href } from '../../lib/i18n.ts';
+import type { OverviewExtras } from './data.ts';
+import { SIDE_BLOCK_CLASSES, SIDE_TITLE_CLASSES } from './styles.ts';
+
+interface Props {
+  modpacks: OverviewExtras['modpacks'];
+  servers: number;
+  manifestId: string;
+}
+
+const { modpacks, servers, manifestId } = Astro.props;
+const locale = Astro.locals.locale;
+---
+
+{
+  modpacks.length > 0 && (
+    <section aria-labelledby="in-modpacks-title" class={SIDE_BLOCK_CLASSES}>
+      <h2 id="in-modpacks-title" class={SIDE_TITLE_CLASSES}>{m.mod_in_modpacks_title()}</h2>
+      <ul class="grid gap-3">
+        {modpacks.map((pack) => {
+          const image = pack.cover?.url ?? pack.previewThumbnails[0] ?? null;
+          return (
+            <li>
+              <a href={href(pack.canonicalPath, locale)} class="group flex items-center gap-3">
+                <span class="flex aspect-video w-16 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-raised text-fg-subtle">
+                  {image ? (
+                    <img src={image} alt="" width={64} height={36} loading="lazy" decoding="async" class="size-full object-cover" />
+                  ) : (
+                    <Icon icon={Layers} size={16} />
+                  )}
+                </span>
+                <span class="grid min-w-0 gap-0.5">
+                  <span class="truncate text-sm font-medium text-fg underline-offset-3 group-hover:underline">{pack.name}</span>
+                  <span class="truncate text-xs text-fg-muted">{m.modpacks_mods_count({ count: pack.itemsCount })}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}
+{
+  servers > 0 && (
+    <p class={SIDE_BLOCK_CLASSES}>
+      <a
+        href={`${href('/servers', locale)}?mod=${encodeURIComponent(manifestId)}`}
+        rel="nofollow"
+        class="inline-flex items-center gap-2 text-sm font-medium text-fg underline-offset-3 hover:underline"
+      >
+        <Icon icon={Server} size={16} className="text-fg-subtle" />
+        {m.mod_on_servers({ count: servers })}
+      </a>
+    </p>
+  )
+}

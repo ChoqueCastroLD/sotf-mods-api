@@ -1,0 +1,107 @@
+---
+/**
+ * Under «Mods of the week»: three short lists that show the rest of the site exists. Builds of the
+ * week, the most downloaded modpacks and the servers online now, each hidden while it has nothing
+ * to show, so the column never carries an empty box. The mod list itself does not change.
+ */
+import { m } from '@sotf/i18n/messages';
+import { displayName } from '@sotf/ui/domain';
+import { Icon } from '@sotf/ui/icons';
+import { ArrowRight, Layers, Server } from 'lucide-react';
+import { href } from '../../lib/i18n.ts';
+import type { CatalogAside } from './aside.ts';
+
+interface Props {
+  aside: Pick<CatalogAside, 'builds' | 'modpacks' | 'servers'>;
+}
+
+const { aside } = Astro.props;
+const locale = Astro.locals.locale;
+
+interface Item {
+  key: string | number;
+  href: string;
+  image: string | null;
+  title: string;
+  meta: string;
+}
+
+const blocks: { id: string; title: string; all: string; icon: typeof Layers; items: Item[] }[] = [
+  {
+    id: 'builds',
+    title: m.landing_more_builds(),
+    all: href('/builds', locale),
+    icon: Layers,
+    items: aside.builds.map((build) => ({
+      key: build.id,
+      href: href(build.canonicalPath, locale),
+      image: build.thumbnail && !build.nsfw ? build.thumbnail.url : null,
+      title: displayName(build),
+      meta: build.userDisplayName,
+    })),
+  },
+  {
+    id: 'modpacks',
+    title: m.landing_more_modpacks(),
+    all: href('/modpacks', locale),
+    icon: Layers,
+    items: aside.modpacks.map((pack) => ({
+      key: pack.id,
+      href: href(pack.canonicalPath, locale),
+      image: pack.cover?.url ?? pack.previewThumbnails[0] ?? null,
+      title: pack.name,
+      meta: m.modpacks_mods_count({ count: pack.itemsCount }),
+    })),
+  },
+  {
+    id: 'servers',
+    title: m.landing_more_servers(),
+    all: href('/servers', locale),
+    icon: Server,
+    items: aside.servers.map((server) => ({
+      key: server.id,
+      href: `${href('/servers', locale)}?q=${encodeURIComponent(server.name)}`,
+      image: server.thumb ?? server.icon ?? null,
+      title: server.name,
+      meta: m.servers_players({ count: server.players, max: server.maxPlayers }),
+    })),
+  },
+].filter((block) => block.items.length > 0);
+---
+
+{
+  blocks.map((block) => (
+    <section aria-labelledby={`more-${block.id}`} class="flex flex-col gap-1" data-more={block.id}>
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 id={`more-${block.id}`} class="text-base font-bold text-fg">{block.title}</h2>
+        <a href={block.all} class="group/all inline-flex min-h-8 shrink-0 items-center gap-1 text-sm text-fg-muted hover:text-fg">
+          {m.landing_more_all()}
+          <span class="sr-only">: {block.title}</span>
+          <Icon icon={ArrowRight} size={14} className="transition-transform motion-safe:group-hover/all:translate-x-0.5 rtl:rotate-180" />
+        </a>
+      </div>
+      <ul class="flex flex-col">
+        {block.items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="flex items-center gap-3 rounded-md py-1.5 pe-2 transition-colors duration-(--dur-fast) hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-focus"
+            >
+              <span class="flex aspect-video w-16 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-raised text-fg-subtle">
+                {item.image ? (
+                  <img src={item.image} alt="" width={64} height={36} loading="lazy" decoding="async" class="size-full object-cover" />
+                ) : (
+                  <Icon icon={block.icon} size={16} />
+                )}
+              </span>
+              <span class="grid min-w-0 gap-0.5">
+                <span class="truncate text-sm font-semibold text-fg">{item.title}</span>
+                <span class="truncate text-xs text-fg-muted tabular-nums">{item.meta}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}

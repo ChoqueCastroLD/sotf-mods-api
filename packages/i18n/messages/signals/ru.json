@@ -93,5 +93,7 @@
   "signals_state_unread": "Непрочитанные",
   "signals_empty_unread_title": "Нет непрочитанных уведомлений",
   "signals_empty_unread_text": "Всё, что подходит под этот фильтр, прочитано.",
-  "signals_status_unapproved": "Ваш мод {mod} снова ожидает одобрения"
+  "signals_status_unapproved": "Ваш мод {mod} снова ожидает одобрения",
+  "signals_player_errors": "{mod} даёт ошибки у {players} игроков с SotF Mods Launcher. Посмотрите ошибки.",
+  "signals_kit_approved": "Ваша сборка {modpack} опубликована."
 }

@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Terug naar inloggen",
   "auth_twofactor_expired": "Deze stap is verlopen. Log opnieuw in om een nieuwe te krijgen.",
   "auth_twofactor_wrong": "Die code klopt niet. Probeer het opnieuw.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Bedoelde je"
 }

@@ -35,6 +35,18 @@ beforeAll(async () => {
             ($1, 'secret-stash', 'Secret stash', 'KIT-9P3R-2Z', 'private', 2)`,
     [owner.rows[0].id],
   );
+  await exec(
+    db,
+    `INSERT INTO "Kit" ("ownerId", "slug", "name", "code", "visibility", "itemsCount", "approvalStatus")
+     VALUES ($1, 'kelvin-waiting', 'Kelvin waiting room', 'KIT-5W8T-3K', 'public', 3, 'pending')`,
+    [owner.rows[0].id],
+  );
+  await exec(
+    db,
+    `INSERT INTO "ModTranslation" ("modId", "locale", "name", "shortDescription")
+     VALUES ($1, 'zh', '堆叠模组', '在背包中携带更多物品')`,
+    [STACKMOD],
+  );
   t = await buildTestApp({ db });
   await waitUntilCalm(t.app);
 }, 300_000);
@@ -45,6 +57,24 @@ afterAll(async () => {
 });
 
 describe('GET /search', () => {
+  it('finds mods by the translated text the site shows, and by the start of a word', async () => {
+    for (const q of ['堆叠', '背包', 'stackm']) {
+      const res = await get(`/api/v2/search?q=${encodeURIComponent(q)}&types=mod`);
+      expect(res.status).toBe(200);
+      expect(res.body.hits.map((h: any) => h.id)).toContain(STACKMOD);
+      const list = await get(`/api/v2/mods?q=${encodeURIComponent(q)}`);
+      expect(list.body.items.map((m: any) => m.id)).toContain(STACKMOD);
+    }
+    expect((await get(`/api/v2/search?q=${encodeURIComponent('包')}&types=mod`)).status).toBe(200);
+  });
+
+  it('never shows a modpack that waits for a moderator', async () => {
+    const res = await get('/api/v2/search?q=Kelvin%20waiting%20room&types=kit');
+    expect(res.body.hits.map((h: any) => h.title)).not.toContain('Kelvin waiting room');
+    const index = await get('/api/v2/search/index?locale=en');
+    expect(index.body.kits.map((k: any) => k[1])).not.toContain('Kelvin waiting room');
+  });
+
   it('«stak mod» finds StackMod in the top 3', async () => {
     const res = await get('/api/v2/search?q=stak%20mod');
     expect(res.status).toBe(200);
@@ -97,7 +127,7 @@ describe('GET /search', () => {
       expect.objectContaining({
         type: 'kit',
         title: 'Kelvin essentials',
-        path: '/kits/imaxel/kelvin-essentials',
+        path: '/modpacks/imaxel/kelvin-essentials',
         subtitle: '@imaxel',
       }),
     ]);
@@ -147,7 +177,7 @@ describe('GET /search/index', () => {
     const listed = await get('/api/v2/mods?type=all&pageSize=1');
     expect(index.mods).toHaveLength(listed.body.total);
     const stack = index.mods.find((m: any[]) => m[0] === STACKMOD);
-    expect(stack).toHaveLength(16);
+    expect(stack).toHaveLength(17);
     expect(stack.slice(0, 9)).toEqual([
       STACKMOD,
       'mod',
@@ -173,7 +203,7 @@ describe('GET /search/index', () => {
       'Kelvin essentials',
       'imaxel',
       3,
-      '/kits/imaxel/kelvin-essentials',
+      '/modpacks/imaxel/kelvin-essentials',
     ]);
     expect(index.kits[0]).toHaveLength(6);
     expect(index.users.length).toBeGreaterThan(20);

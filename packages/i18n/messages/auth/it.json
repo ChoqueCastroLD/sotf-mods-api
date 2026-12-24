@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Torna all’accesso",
   "auth_twofactor_expired": "Questo passaggio è scaduto. Accedi di nuovo per ottenerne uno nuovo.",
   "auth_twofactor_wrong": "Il codice non è corretto. Riprova.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Intendevi"
 }

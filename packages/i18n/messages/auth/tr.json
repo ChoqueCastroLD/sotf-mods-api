@@ -100,5 +100,6 @@
   "auth_twofactor_back": "Girişe dön",
   "auth_twofactor_expired": "Bu adımın süresi doldu. Yenisini almak için tekrar giriş yap.",
   "auth_twofactor_wrong": "Bu kod doğru değil. Tekrar dene.",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "Bunu mu demek istedin:"
 }

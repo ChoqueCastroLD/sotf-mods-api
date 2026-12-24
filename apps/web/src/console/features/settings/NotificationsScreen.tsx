@@ -60,6 +60,8 @@ const DEFAULTS: Readonly<Record<ShownType, { inApp: boolean; email: EmailFrequen
   'report.resolved': { inApp: true, email: 'off' },
   'system.announcement': { inApp: true, email: 'off' },
   'creator.weekly_report': { inApp: false, email: 'weekly' },
+  'mod.player_errors': { inApp: true, email: 'daily' },
+  'kit.approved': { inApp: true, email: 'daily' },
 };
 
 /** Rows are grouped here; only the types the API returns are rendered. */
@@ -84,7 +86,15 @@ const GROUPS: readonly { id: string; title: () => string; types: readonly ShownT
   {
     id: 'my-mods',
     title: () => m.settings_notif_group_my_mods(),
-    types: ['comment.on_my_mod', 'review.on_my_mod', 'coauthor.invited', 'mod.status_changed', 'creator.weekly_report'],
+    types: [
+      'comment.on_my_mod',
+      'review.on_my_mod',
+      'mod.player_errors',
+      'coauthor.invited',
+      'mod.status_changed',
+      'kit.approved',
+      'creator.weekly_report',
+    ],
   },
   {
     id: 'community',
@@ -102,6 +112,11 @@ const COPY: Readonly<Record<ShownType, { title: () => string; hint: () => string
   'comment.on_my_mod': { title: () => m.settings_notif_comment(), hint: () => m.settings_notif_comment_hint() },
   'review.on_my_mod': { title: () => m.settings_notif_review(), hint: () => m.settings_notif_review_hint() },
   'mod.status_changed': { title: () => m.settings_notif_status(), hint: () => m.settings_notif_status_hint() },
+  'mod.player_errors': {
+    title: () => m.settings_notif_player_errors(),
+    hint: () => m.settings_notif_player_errors_hint(),
+  },
+  'kit.approved': { title: () => m.settings_notif_kit_approved(), hint: () => m.settings_notif_kit_approved_hint() },
   'creator.weekly_report': { title: () => m.settings_notif_weekly(), hint: () => m.settings_notif_weekly_hint() },
   'review.update_prompt': {
     title: () => m.settings_notif_review_update(),

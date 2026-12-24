@@ -25,6 +25,7 @@ import type {
 } from '@sotf/contracts/kits';
 import { KIT_LIMITS, normalizeKitCode } from '@sotf/contracts/kits';
 import { totalPages } from '@sotf/contracts/pagination';
+import { kitPath } from '@sotf/contracts/seo';
 import { type Executor, type JsonObject, type Transaction, withTx } from '@sotf/db';
 import { renderMarkdown } from '@sotf/markdown';
 import { sql } from 'drizzle-orm';
@@ -38,6 +39,7 @@ import { utcDay } from '../kernel/clock.ts';
 import type { Actor, Ctx } from '../kernel/context.ts';
 import { DomainError, errors } from '../kernel/errors.ts';
 import { likeContains } from '../legacy/db.ts';
+import { createNotifications } from '../notifications/service.ts';
 import { assertCan } from '../permissions/can.ts';
 import type { ObjectStorage } from '../storage/client.ts';
 import { configKeyOf, validateConfigZip } from './configs.ts';
@@ -194,6 +196,10 @@ export async function listKits(ctx: Ctx, deps: KitsDeps, input: ListInput): Prom
   const search = input.q
     ? sql` AND (k."name" ILIKE ${likeContains(input.q)} OR k."descriptionMd" ILIKE ${likeContains(input.q)})`
     : sql``;
+  const contains =
+    input.mod === undefined
+      ? sql``
+      : sql` AND EXISTS (SELECT 1 FROM "KitItem" i WHERE i."kitId" = k."id" AND i."modId" = ${input.mod})`;
   const order =
     input.sort === 'new'
       ? sql`k."createdAt" DESC, k."id" DESC`
@@ -209,7 +215,7 @@ export async function listKits(ctx: Ctx, deps: KitsDeps, input: ListInput): Prom
                  (SELECT count(*) FROM "Kit" f
                    WHERE f."forkedFromId" = k."id" AND f."deletedAt" IS NULL AND f."visibility" <> 'private') AS "forks"
             FROM "Kit" k JOIN "User" u ON u."id" = k."ownerId"
-           WHERE ${LISTED}${staffPick}${search}
+           WHERE ${LISTED}${staffPick}${search}${contains}
            ORDER BY ${order}`,
     )
   ).map((r) => r.id);
@@ -890,18 +896,37 @@ export async function getKitForReview(ctx: Ctx, deps: KitsDeps, kitId: number): 
 export async function setKitApproval(ctx: Ctx, deps: KitsDeps, kitId: number, approved: boolean): Promise<KitResult> {
   const actor = assertModerator(ctx);
   const status = approved ? 'published' : 'pending';
+  let newlyApproved = false;
   const kit = await withTx(ctx.db, async (tx) => {
     const row = await loadKitRow(tx, kitId, true);
     if (!row || row.deletedAt) throw errors.notFound('Modpack');
     if (row.approvalStatus !== status) {
       await tx.execute(sql`UPDATE "Kit" SET "approvalStatus" = ${status} WHERE "id" = ${kitId}`);
       await emitUpdated(ctx, tx, row.id, row.ownerId, row.visibility, row.revision);
+      newlyApproved = approved;
     }
     return row;
   });
   ctx.log.info({ kitId, approved, moderatorId: actor.userId }, 'modpack approval changed');
   const fresh = await loadKitRow(ctx.db, kit.id);
   if (!fresh) throw errors.notFound('Modpack');
+  if (newlyApproved && kit.ownerId !== actor.userId) {
+    await createNotifications(
+      { db: ctx.db, jobs: ctx.jobs, clock: ctx.clock, log: ctx.log },
+      [
+        {
+          userId: kit.ownerId,
+          type: 'kit.approved',
+          actorId: null,
+          target: { type: 'kit', id: kit.id, title: kit.name, path: kitPath(kit.ownerSlug, kit.slug) },
+          groupKey: null,
+          data: { kitId: kit.id, modName: kit.name },
+          dedupeKey: `kit.approved:${kit.id}`,
+        },
+      ],
+      `kit.approved:${kit.id}`,
+    );
+  }
   return respond(ctx, deps, ctx.db, fresh, 'public');
 }
 

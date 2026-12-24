@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "Bu mod veya bağımlılıklarından biri",
   "basecamp_compat_incompatible_save": "Uyumsuz modları kaydet",
   "basecamp_compat_incompatible_saved": "Uyumsuz modlar kaydedildi.",
-  "basecamp_compat_incompatible_failed": "Uyumsuz modlar kaydedilemedi."
+  "basecamp_compat_incompatible_failed": "Uyumsuz modlar kaydedilemedi.",
+  "basecamp_editor_tab_errors": "Hatalar",
+  "basecamp_errors_failed": "Hatalar yüklenemedi. Birazdan yeniden dene.",
+  "basecamp_errors_none_title": "Henüz launcher oyuncusu yok",
+  "basecamp_errors_none_text": "Son {days} günde kimse son sürümü SotF Mods Launcher ile kullanmadı. Kullanıldığında hatalar burada görünür.",
+  "basecamp_errors_summary": "{players} oyuncunun {affected} tanesi bu moddan hata aldı.",
+  "basecamp_errors_intro": "Son sürüm, son {days} gün, SotF Mods Launcher verisi. Veriler anonimdir. Hata, moduna dokunan başka bir moddan da gelebilir.",
+  "basecamp_errors_clean": "Bu moddan hata yok. Eline sağlık.",
+  "basecamp_errors_counts": "Oyuncu: {players} · Rapor: {reports}",
+  "basecamp_errors_crashes": "Oyun kapandı: {count}",
+  "basecamp_errors_stack": "Günlüğü göster"
 }

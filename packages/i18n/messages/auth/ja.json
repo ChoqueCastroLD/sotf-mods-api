@@ -100,5 +100,6 @@
   "auth_twofactor_back": "ログインに戻る",
   "auth_twofactor_expired": "このステップの有効期限が切れました。もう一度ログインして新しいものを取得してください。",
   "auth_twofactor_wrong": "コードが正しくありません。もう一度お試しください。",
-  "auth_menu_modder": "Modder"
+  "auth_menu_modder": "Modder",
+  "auth_email_did_you_mean": "もしかして："
 }

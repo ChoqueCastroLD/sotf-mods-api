@@ -19,6 +19,7 @@ import type { ModDetailDTO, VersionDTO } from './data.ts';
 import { gameLabel, isShortVersion, loaderLabel, reviewsPagePath } from './format.ts';
 import GalleryCarousel from './GalleryCarousel.astro';
 import { taxonomyName } from './i18n.ts';
+import ModSigns from './ModSigns.astro';
 import TranslatedText from './TranslatedText.astro';
 
 interface Props {
@@ -208,6 +209,7 @@ import { BETA_TAG_SLUG, OUTDATED_TAG_SLUG } from '@sotf/contracts/common';
     </ul>
 
     <ActionBar mod={mod} versions={versions} loginHref={loginHref} />
+    <ModSigns mod={mod} />
     {
       (mod.status === 'published' || mod.status === 'unlisted') && (
         <p hidden data-staff-only class="m-0">

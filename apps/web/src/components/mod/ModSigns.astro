@@ -1,0 +1,48 @@
+---
+/**
+ * Up to three short facts under the actions of a mod, on every screen size: it goes on the host or
+ * server, it runs fine for launcher players, servers run it now. Nothing when none applies.
+ */
+import { formatNumber } from '@sotf/i18n';
+import { m } from '@sotf/i18n/messages';
+import { Icon } from '@sotf/ui/icons';
+import { CircleCheck, Server } from 'lucide-react';
+import { href } from '../../lib/i18n.ts';
+import type { ModDetailDTO } from './data.ts';
+
+interface Props {
+  mod: ModDetailDTO;
+}
+
+const { mod } = Astro.props;
+const locale = Astro.locals.locale;
+const dedicated = mod.multiplayerRole === 'dedicated_only';
+const serverMod = dedicated || mod.platform === 'Server';
+const health = mod.launcherHealth ?? null;
+const LINE = 'flex max-w-(--container-prose) items-start gap-2 text-sm text-pretty text-fg-muted';
+---
+
+{
+  (serverMod || health) && (
+    <div class="grid gap-1.5" data-mod-signs>
+      {serverMod && (
+        <p class={LINE}>
+          <Icon icon={Server} size={16} className="mt-0.5 shrink-0 text-primary" />
+          <span>
+            <strong class="font-semibold text-fg">{dedicated ? m.mod_dedicated_note_title() : m.mod_server_note_title()}</strong>{' '}
+            {dedicated ? m.mod_dedicated_note_text() : m.mod_server_note_text()}
+          </span>
+        </p>
+      )}
+      {health && (
+        <p class={LINE} title={m.mod_health_hint()}>
+          <Icon icon={CircleCheck} size={16} className="mt-0.5 shrink-0 text-success" />
+          <span>
+            {m.mod_health_fine({ fine: formatNumber(locale, health.fine), players: formatNumber(locale, health.players) })}{' '}
+            <a href={href('/launcher', locale)} class="underline underline-offset-3 hover:text-fg">SotF Mods Launcher</a>
+          </span>
+        </p>
+      )}
+    </div>
+  )
+}

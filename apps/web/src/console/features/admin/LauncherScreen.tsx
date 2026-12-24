@@ -375,6 +375,35 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
             </Table>
           </Panel>
 
+          <Panel title={m.admin_launcher_failing_title()} description={m.admin_launcher_failing_description()}>
+            <Table
+              label={m.admin_launcher_failing_title()}
+              head={[m.admin_launcher_mod(), m.admin_launcher_failing_affected(), m.admin_launcher_failing_share()]}
+            >
+              {data.failing.map((row) => (
+                <tr key={row.modId}>
+                  <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>
+                    <a href={row.path} className="text-fg hover:text-link">
+                      {row.name}
+                    </a>{' '}
+                    {row.outdated ? (
+                      <Badge size="sm" variant="outdated">
+                        {m.ui_domain_badge_outdated()}
+                      </Badge>
+                    ) : null}
+                  </td>
+                  <td className={num}>
+                    {m.admin_launcher_failing_of({
+                      affected: formatCount(row.affected),
+                      installs: formatCount(row.installs),
+                    })}
+                  </td>
+                  <td className={num}>{Math.round((row.affected / row.installs) * 100)}%</td>
+                </tr>
+              ))}
+            </Table>
+          </Panel>
+
           <div className="grid gap-6 xl:grid-cols-2">
             <Panel title={m.admin_launcher_suspects_title()} description={m.admin_launcher_suspects_description()}>
               <Table

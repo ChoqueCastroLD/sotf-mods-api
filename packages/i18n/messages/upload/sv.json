@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "Klientsida",
   "upload_multiplayer_client_side_hint": "Bara den som installerar den behöver den.",
   "upload_multiplayer_host_only": "Bara värden",
-  "upload_multiplayer_host_only_hint": "Bara värden behöver den; gäster ansluter utan.",
+  "upload_multiplayer_host_only_hint": "Bara värden (eller den dedikerade servern) behöver den; gäster ansluter utan.",
   "upload_multiplayer_all_players": "Alla behöver den",
   "upload_multiplayer_all_players_hint": "Varje spelare i sessionen måste installera den.",
   "upload_multiplayer_unknown": "Vet inte",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "Använd Sons of the Forest + RedLoader",
   "upload_preflight_incompatibility_unknown": "En inkompatibel mod finns inte på SOTF Mods. Välj moddar via sökningen.",
   "upload_preflight_incompatibility_self": "En mod kan inte vara inkompatibel med sig själv.",
-  "upload_preflight_incompatibility_dependency": "Ett beroende till den här modden kan inte samtidigt vara inkompatibelt."
+  "upload_preflight_incompatibility_dependency": "Ett beroende till den här modden kan inte samtidigt vara inkompatibelt.",
+  "upload_multiplayer_dedicated_only": "Bara dedikerad server",
+  "upload_multiplayer_dedicated_only_hint": "Ligger bara på den dedikerade servern. Varken spelare eller ett värdat spel använder den.",
+  "upload_severity_notice": "Tips",
+  "upload_flag_folder_layout": "Modden laddas inte där spelare packar upp den. DLL-filen och dess mapp ska ligga överst i zip-filen eller i Mods:",
+  "upload_flag_api_removed": "DLL-filen använder något som spelet eller RedLoader inte längre har och fungerar därför inte för spelare. Bygg om den mot RedLoader 0.8.6:",
+  "upload_flag_dependency_undeclared": "Din mod använder en annan mod som inte finns i manifestet. Vi lade till den som beroende; ändra om spelare inte behöver den:"
 }

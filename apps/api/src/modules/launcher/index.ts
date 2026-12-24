@@ -14,6 +14,7 @@ import {
   launcherDevCrashes,
   launcherDevErrors,
   launcherStats,
+  modErrors,
 } from '@sotf/core/launcher/index';
 import { defineModule } from '../../lib/define-module.ts';
 import { httpError } from '../../plugins/errors.ts';
@@ -64,6 +65,7 @@ export default defineModule({
       return launcherCrash(ctx, params.code);
     });
 
+    m.implement(launcherEndpoints.modErrors, async ({ params, ctx }) => modErrors(ctx, params.id));
     m.implement(launcherEndpoints.adminStats, async ({ query, ctx }) =>
       launcherStats(ctx, query.range, query.launcher),
     );

@@ -49,7 +49,7 @@
   "mod_stat_downloads": "ダウンロード数",
   "mod_stat_rating_value": "{rating}（{count, plural, other {# 件}}）",
   "mod_platform_client": "クライアント",
-  "mod_platform_server": "専用サーバー",
+  "mod_platform_server": "ホストまたはサーバー",
   "mod_platform_universal": "クライアントとサーバー",
   "mod_multiplayer_client_side": "自分だけ導入すれば OK",
   "mod_capsule_loader_short": "RedLoader {version}+",
@@ -223,5 +223,13 @@
   "mod_unapprove_text": "承認待ちに戻ります。メインの一覧から外れ、新規MODのキューに戻ります。",
   "mod_unapprove_done": "{name} は再び承認待ちになりました",
   "mod_action_install_launcher": "SotF Mods Launcher でインストール",
-  "mod_install_launcher_needs": "SotF Mods Launcher が必要です"
+  "mod_install_launcher_needs": "SotF Mods Launcher が必要です",
+  "mod_server_note_title": "ホストまたはサーバー用です。",
+  "mod_server_note_text": "ほかの人のゲームに参加するだけなら不要です。",
+  "mod_dedicated_note_title": "専用サーバー専用です。",
+  "mod_dedicated_note_text": "自分のゲームではなく、サーバーの Mods フォルダーに入れます。プレイヤーは不要です。",
+  "mod_in_modpacks_title": "収録している MOD パック",
+  "mod_health_fine": "{players} 人中 {fine} 人が問題なく動作：",
+  "mod_health_hint": "過去 14 日間に最新版を使い、この MOD のエラーが出なかったプレイヤー",
+  "mod_on_servers": "{count, plural, other {現在 # 台のサーバーで使用中}}"
 }

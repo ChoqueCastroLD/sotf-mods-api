@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} は再び承認待ちになりました",
   "ranger_download_file": "ファイルをダウンロード",
   "ranger_download_failed": "ダウンロードリンクを取得できませんでした",
-  "ranger_download_flagged_hint": "フラグ付きのファイル：サンドボックスか仮想マシンでのみ開いてください。"
+  "ranger_download_flagged_hint": "フラグ付きのファイル：サンドボックスか仮想マシンでのみ開いてください。",
+  "ranger_severity_notice": "ヒント",
+  "ranger_flag_folder_layout": "フォルダー構成が正しくない",
+  "ranger_flag_api_removed": "削除された API を使用",
+  "ranger_flag_dependency_undeclared": "未宣言の依存関係"
 }

@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "Lato client",
   "upload_multiplayer_client_side_hint": "Serve solo a chi la installa.",
   "upload_multiplayer_host_only": "Solo l’host",
-  "upload_multiplayer_host_only_hint": "Serve solo all’host; gli ospiti entrano senza.",
+  "upload_multiplayer_host_only_hint": "Serve solo all’host (o al server dedicato); gli ospiti entrano senza.",
   "upload_multiplayer_all_players": "Serve a tutti",
   "upload_multiplayer_all_players_hint": "Ogni giocatore della partita deve installarla.",
   "upload_multiplayer_unknown": "Non so",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "Usa Sons of the Forest + RedLoader",
   "upload_preflight_incompatibility_unknown": "Un mod incompatibile non è su SOTF Mods. Scegli i mod dalla ricerca.",
   "upload_preflight_incompatibility_self": "Un mod non può essere incompatibile con se stesso.",
-  "upload_preflight_incompatibility_dependency": "Una dipendenza di questo mod non può essere anche incompatibile."
+  "upload_preflight_incompatibility_dependency": "Una dipendenza di questo mod non può essere anche incompatibile.",
+  "upload_multiplayer_dedicated_only": "Solo server dedicato",
+  "upload_multiplayer_dedicated_only_hint": "Va solo sul server dedicato. Non serve ai giocatori né a una partita ospitata.",
+  "upload_severity_notice": "Consiglio",
+  "upload_flag_folder_layout": "La mod non si caricherà dove i giocatori la estraggono. La DLL e la sua cartella devono stare nella radice dello zip o dentro Mods:",
+  "upload_flag_api_removed": "La DLL usa qualcosa che il gioco o RedLoader non hanno più, quindi fallisce ai giocatori. Ricompilala con RedLoader 0.8.6:",
+  "upload_flag_dependency_undeclared": "La tua mod usa un’altra mod che non è nel manifest. L’abbiamo aggiunta come dipendenza; modificala se ai giocatori non serve:"
 }

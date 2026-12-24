@@ -93,5 +93,7 @@
   "signals_state_unread": "Ungelesen",
   "signals_empty_unread_title": "Keine ungelesenen Benachrichtigungen",
   "signals_empty_unread_text": "Du hast alles gelesen, was zu diesem Filter passt.",
-  "signals_status_unapproved": "Deine Mod {mod} wartet wieder auf Freigabe"
+  "signals_status_unapproved": "Deine Mod {mod} wartet wieder auf Freigabe",
+  "signals_player_errors": "{mod} macht bei {players} Spielern mit SotF Mods Launcher Probleme. Sieh dir die Fehler an.",
+  "signals_kit_approved": "Dein Modpack {modpack} ist online."
 }

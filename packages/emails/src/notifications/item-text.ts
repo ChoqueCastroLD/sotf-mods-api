@@ -49,6 +49,10 @@ export function signalText(item: SignalEmailItem, locale: Locale): string {
       return m.emails_notify_item_review_update_prompt({ mod, version: item.version ?? '' }, o);
     case 'coauthor.invited':
       return m.emails_notify_item_coauthor_invited({ actor, mod }, o);
+    case 'mod.player_errors':
+      return m.emails_notify_item_player_errors({ mod }, o);
+    case 'kit.approved':
+      return m.emails_notify_item_kit_approved({ modpack: mod }, o);
     case 'mod.status_changed':
       return m.emails_notify_item_status({ status: item.status ?? 'other', mod }, o);
     case 'jam.phase':

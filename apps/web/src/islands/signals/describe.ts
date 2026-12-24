@@ -222,6 +222,20 @@ function compose(signal: NotificationDTO): Omit<SignalView, 'href' | 'downloadHr
     case 'badge.awarded':
     case 'award.won':
       return null;
+    case 'mod.player_errors':
+      return {
+        text: st('signals_player_errors', { mod, players: num(signal.data.players) ?? 0 }),
+        excerpt: null,
+        icon: Bug,
+        tone: 'warning',
+      };
+    case 'kit.approved':
+      return {
+        text: st('signals_kit_approved', { modpack: signal.target?.title ?? mod }),
+        excerpt: null,
+        icon: PackagePlus,
+        tone: 'success',
+      };
     case 'review.update_prompt':
       return {
         text: st('signals_review_update_prompt', { mod, version: str(signal.data.version) ?? '' }),

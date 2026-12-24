@@ -12,7 +12,13 @@ import type { BlueprintSummary } from '@sotf/contracts/manifest';
 import type { NewMod } from '@sotf/db';
 
 export type PlatformValue = 'Client' | 'Server' | 'Universal';
-export type MultiplayerRoleValue = 'singleplayer_only' | 'client_side' | 'host_only' | 'all_players' | 'unknown';
+export type MultiplayerRoleValue =
+  | 'singleplayer_only'
+  | 'client_side'
+  | 'host_only'
+  | 'dedicated_only'
+  | 'all_players'
+  | 'unknown';
 
 const MOD_SIDE: Record<PlatformValue, string> = { Client: 'client', Server: 'server', Universal: 'both' };
 
@@ -25,7 +31,7 @@ export function legacyMultiplayer(role: MultiplayerRoleValue | null | undefined)
   requiresAllPlayers: boolean;
 } {
   return {
-    isMultiplayerCompatible: role === 'client_side' || role === 'host_only' || role === 'all_players',
+    isMultiplayerCompatible: role != null && role !== 'singleplayer_only' && role !== 'unknown',
     requiresAllPlayers: role === 'all_players',
   };
 }

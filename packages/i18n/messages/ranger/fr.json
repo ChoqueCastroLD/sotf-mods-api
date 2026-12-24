@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} est de nouveau en attente d’approbation",
   "ranger_download_file": "Télécharger le fichier",
   "ranger_download_failed": "Impossible d’obtenir le lien de téléchargement",
-  "ranger_download_flagged_hint": "Fichier signalé : ouvrez-le uniquement dans un bac à sable ou une machine virtuelle."
+  "ranger_download_flagged_hint": "Fichier signalé : ouvrez-le uniquement dans un bac à sable ou une machine virtuelle.",
+  "ranger_severity_notice": "Conseil",
+  "ranger_flag_folder_layout": "Mauvaise arborescence",
+  "ranger_flag_api_removed": "Utilise une API supprimée",
+  "ranger_flag_dependency_undeclared": "Dépendance non déclarée"
 }

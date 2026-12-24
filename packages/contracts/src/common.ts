@@ -317,7 +317,15 @@ export const PLATFORMS = ['Client', 'Server', 'Universal'] as const;
 export const Platform = z.enum(PLATFORMS);
 export type Platform = z.infer<typeof Platform>;
 
-export const MULTIPLAYER_ROLES = ['singleplayer_only', 'client_side', 'host_only', 'all_players', 'unknown'] as const;
+export const MULTIPLAYER_ROLES = [
+  'singleplayer_only',
+  'client_side',
+  'host_only',
+  'all_players',
+  'unknown',
+  // Last: the Cmd+K index stores positions of this list.
+  'dedicated_only',
+] as const;
 export const MultiplayerRole = z.enum(MULTIPLAYER_ROLES);
 export type MultiplayerRole = z.infer<typeof MultiplayerRole>;
 

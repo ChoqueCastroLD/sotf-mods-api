@@ -3,7 +3,7 @@ export type Upload_Multiplayer_Host_Only_HintInputs = {};
 /**
 * | output |
 * | --- |
-* | "Only the host needs it; guests join without it." |
+* | "Only the host (or the dedicated server) needs it; guests join without it." |
 *
 * @param {Upload_Multiplayer_Host_Only_HintInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

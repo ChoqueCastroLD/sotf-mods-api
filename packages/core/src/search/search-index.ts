@@ -45,7 +45,7 @@ export function getSearchIndex(ctx: Ctx, config: CatalogConfig, locale: Locale):
                  (SELECT ki."modId" FROM "KitItem" ki WHERE ki."kitId" = k."id"
                    ORDER BY ki."position", ki."modId" LIMIT 1) AS "firstModId"
            FROM "Kit" k JOIN "User" u ON u."id" = k."ownerId"
-          WHERE k."visibility" = 'public' AND k."deletedAt" IS NULL AND k."itemsCount" > 0
+          WHERE k."visibility" = 'public' AND k."approvalStatus" = 'published' AND k."deletedAt" IS NULL AND k."itemsCount" > 0
             AND u."deletedAt" IS NULL AND u."bannedAt" IS NULL
           ORDER BY k."followersCount" DESC, k."id"`,
         ),

@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "Takip ettiğin ya da katıldığın bir jam katılımları açtığında, oylamayı başlattığında veya sonuçları yayımladığında.",
   "settings_group_account": "Hesabın",
   "settings_group_app": "Uygulama",
-  "settings_group_creator": "Üretici ve veriler"
+  "settings_group_creator": "Üretici ve veriler",
+  "settings_notif_player_errors": "Modlarımdaki hatalar",
+  "settings_notif_player_errors_hint": "Modlarından biri birkaç oyuncuda hata veriyor. Haftada en fazla bir kez.",
+  "settings_notif_kit_approved": "Mod paketi onaylandı",
+  "settings_notif_kit_approved_hint": "Bir moderatör mod paketini yayımladı."
 }

@@ -86,6 +86,7 @@ export const JOB_PAYLOADS = {
   'account.export': z.object({ exportId: Uuid }),
   'account.delete': z.object({ userId: EntityId.optional().describe('Omit for the daily sweep of due deletions') }),
   'accounts.trust-level': z.object({}),
+  'accounts.verify-reminder': z.object({}),
   // Cleanup (retention of PLAN §9.3)
   'cleanup.sessions': z.object({}),
   'cleanup.uploads': z.object({}),
@@ -101,6 +102,7 @@ export const JOB_PAYLOADS = {
   'servers.verify': z.object({}),
   'cleanup.servers': z.object({}),
   'cleanup.launcher': z.object({}),
+  'launcher.health': z.object({}),
   // Discovery (T1-15): co-download and tag based recommendations of every mod
   'recommendations.compute': z.object({}),
   // Operations (PLAN §10.3 «Alertas»)
@@ -142,6 +144,7 @@ export const JOB_SCHEDULES: ReadonlyArray<{
   { queue: 'notifications.digest', cron: '0 8 * * 1', key: 'weekly', data: { frequency: 'weekly' } },
   { queue: 'creator.weekly', cron: '0 9 * * 1', key: 'weekly', data: {} },
   { queue: 'accounts.trust-level', cron: '15 3 * * *', key: 'nightly', data: {} },
+  { queue: 'accounts.verify-reminder', cron: '40 * * * *', key: 'hourly', data: {} },
   { queue: 'account.delete', cron: '0 4 * * *', key: 'daily', data: {} },
   { queue: 'cleanup.sessions', cron: '10 4 * * *', key: 'daily', data: {} },
   { queue: 'cleanup.uploads', cron: '20 * * * *', key: 'hourly', data: {} },
@@ -155,6 +158,7 @@ export const JOB_SCHEDULES: ReadonlyArray<{
   { queue: 'servers.verify', cron: '* * * * *', key: 'every-minute', data: {} },
   { queue: 'cleanup.servers', cron: '45 4 * * *', key: 'daily', data: {} },
   { queue: 'cleanup.launcher', cron: '50 4 * * *', key: 'daily', data: {} },
+  { queue: 'launcher.health', cron: '25 * * * *', key: 'hourly', data: {} },
   // After the hourly trending rollup of 02:15, before the morning traffic.
   { queue: 'recommendations.compute', cron: '30 2 * * *', key: 'nightly', data: {} },
   // Catches mods without (or with stale) translations: older mods, failed or over-budget runs.
@@ -223,6 +227,7 @@ export const JOB_PAYLOAD_EXAMPLES: { readonly [Q in Exclude<JobQueue, 'domain.ev
   'account.export': { exportId: '0192f3a6-2c3d-7e4f-9a51-6b7c8d9e0f1a' },
   'account.delete': {},
   'accounts.trust-level': {},
+  'accounts.verify-reminder': {},
   'cleanup.sessions': {},
   'cleanup.uploads': {},
   'cleanup.download-unique': {},
@@ -235,6 +240,7 @@ export const JOB_PAYLOAD_EXAMPLES: { readonly [Q in Exclude<JobQueue, 'domain.ev
   'servers.verify': {},
   'cleanup.servers': {},
   'cleanup.launcher': {},
+  'launcher.health': {},
   'recommendations.compute': {},
   'ops.alerts': {},
   'backfill.run': { name: 'B1', dryRun: true, batchSize: 2000, deleteOriginals: false, includeUnreferenced: false },

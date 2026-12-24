@@ -283,6 +283,31 @@ export function PublishWizard({ mode, initial, target = null, onDraftCreated, on
     if (fileUpload.state.phase !== 'idle') adoptOnce.current = false;
   }, [fileUpload.state.phase]);
 
+  // Mods the DLL uses that the manifest does not list: added as dependencies once per file, so the
+  // creator only has to correct them (optional, or not needed) instead of finding out from players.
+  const suggestedFor = useRef<string | null>(null);
+  const inspected = fileUpload.state.upload;
+  useEffect(() => {
+    if (!inspected?.inspection || suggestedFor.current === inspected.id) return;
+    suggestedFor.current = inspected.id;
+    const found = inspected.inspection.flags.flatMap((flag) =>
+      flag.code === 'dependency_undeclared' && flag.detail ? [flag.detail] : [],
+    );
+    if (found.length === 0) return;
+    setData((d) => {
+      const known = new Set((d.dependencies ?? []).map((dep) => dep.manifestId.toLowerCase()));
+      const added = found.filter((id) => !known.has(id.toLowerCase()));
+      if (added.length === 0) return d;
+      return {
+        ...d,
+        dependencies: [
+          ...(d.dependencies ?? []),
+          ...added.map((id) => ({ manifestId: id, kind: 'required' as const })),
+        ],
+      };
+    });
+  }, [inspected]);
+
   // Leaving while bytes are in flight loses the upload: ask first.
   useEffect(() => {
     const phase = fileUpload.state.phase;

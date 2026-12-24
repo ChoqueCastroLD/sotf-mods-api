@@ -14,6 +14,8 @@
  * - `manifest.json` (shallowest one, ≤ 256 KiB) parsed with the RedLoader schema of the contracts:
  *   missing or broken → `error`; a non-semver version → `version_not_semver` (`error`).
  *
+ * - what the DLLs reference and how they are laid out (`assemblies.ts`): notices for the author.
+ *
  * The mod-relative checks (same manifest id, greater semver) need the target mod and live in
  * `checks.ts`.
  */
@@ -28,6 +30,8 @@ import {
   wellFormedText,
 } from '@sotf/contracts/manifest';
 import type yauzl from 'yauzl';
+import { layoutFlag, type MainAssembly, mainDllPaths, removedApiFlags } from './assemblies.ts';
+import { readAssembly } from './dotnet.ts';
 import { entryName, nextEntry, openZip, type RandomAccessSource, readEntry } from './reader.ts';
 
 export interface ZipEntryInfo {
@@ -46,6 +50,8 @@ export interface ZipInspection {
   /** Path of the manifest that was read. */
   manifestPath: string | null;
   manifestIssues: ManifestIssue[];
+  /** Readable DLLs that RedLoader would load (`Name.dll` beside `Name/manifest.json`). */
+  assemblies: MainAssembly[];
   flags: InspectionFlagDTO[];
 }
 
@@ -55,6 +61,9 @@ export const MAX_MANIFEST_BYTES = 256 * 1024;
 const ENTRY_RATIO_MIN_BYTES = 1024 * 1024;
 /** Max flags of one kind kept (a zip with 4 000 `.pdb` files yields one line per file otherwise). */
 const MAX_FLAGS_PER_CODE = 20;
+/** DLLs read for their references: more or larger ones are left unread (they only give advice). */
+const MAX_DLLS = 8;
+const MAX_DLL_BYTES = 16 * 1024 * 1024;
 
 /** Signature of a central directory file header (`PK\x01\x02`). */
 const CENTRAL_HEADER_SIGNATURE = 0x02014b50;
@@ -136,6 +145,7 @@ export async function inspectZip(source: RandomAccessSource): Promise<ZipInspect
     manifest: null,
     manifestPath: null,
     manifestIssues: [],
+    assemblies: [],
     flags: flags.list,
   };
 
@@ -156,6 +166,7 @@ export async function inspectZip(source: RandomAccessSource): Promise<ZipInspect
     }
 
     const manifests: Array<{ entry: yauzl.Entry; path: string }> = [];
+    const dlls = new Map<string, yauzl.Entry>();
     let uncompressed = 0;
     for (;;) {
       let entry: yauzl.Entry | null;
@@ -208,6 +219,7 @@ export async function inspectZip(source: RandomAccessSource): Promise<ZipInspect
       if (kind === 'flagged') flags.add(flag('extension_flagged', 'warning', path, 'executable or script'));
       else if (kind === 'not_allowed') flags.add(flag('extension_not_allowed', 'warning', path, null));
       if (!path.endsWith('/') && isManifestPath(path)) manifests.push({ entry, path });
+      if (/\.dll$/i.test(path)) dlls.set(path, entry);
     }
 
     // yauzl stops after the entry count of the end record. Tools that read the central directory to its
@@ -252,6 +264,19 @@ export async function inspectZip(source: RandomAccessSource): Promise<ZipInspect
         result.manifestIssues = parsed.issues;
         for (const item of manifestFlags(parsed.issues, chosen.path)) flags.add(item);
       }
+      const paths = result.entries.map((e) => e.path);
+      const layout = layoutFlag(paths);
+      if (layout) flags.add(layout);
+      for (const path of mainDllPaths(paths).slice(0, MAX_DLLS)) {
+        const entry = dlls.get(path);
+        if (!entry || entry.uncompressedSize > MAX_DLL_BYTES) continue;
+        // An unreadable DLL says nothing here; the other checks already covered the archive.
+        const assembly = await readEntry(zip, entry, MAX_DLL_BYTES)
+          .then(readAssembly)
+          .catch(() => null);
+        if (assembly) result.assemblies.push({ path, assembly });
+      }
+      for (const item of removedApiFlags(result.assemblies)) flags.add(item);
     }
     return result;
   } finally {

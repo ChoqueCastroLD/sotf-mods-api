@@ -44,5 +44,7 @@
   "servers_clear": "Aramayı temizle",
   "servers_about": "Bu sunucu hakkında",
   "servers_website": "Web sitesi",
-  "servers_playing": "Şu anda oynayanlar: {names}"
+  "servers_playing": "Şu anda oynayanlar: {names}",
+  "servers_with_mod": "Şu modu kullanan sunucular:",
+  "servers_list_yours": "Sunucunu ekle"
 }

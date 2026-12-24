@@ -18,6 +18,7 @@ import {
   FileMinus,
   FilePen,
   FilePlus,
+  Lightbulb,
   ShieldCheck,
   ShieldQuestion,
   ShieldX,
@@ -52,16 +53,20 @@ export function pathConcern(path: string, added: boolean): 'flagged' | 'code' | 
 
 function FlagRow({ flag }: { flag: InspectionFlag }) {
   const error = flag.severity === 'error';
+  const notice = flag.severity === 'notice';
   return (
     <li className="flex gap-2 text-sm">
       <Icon
-        icon={error ? AlertOctagon : AlertTriangle}
+        icon={error ? AlertOctagon : notice ? Lightbulb : AlertTriangle}
         size={16}
-        className={cn('mt-0.5 shrink-0', error ? 'text-danger' : 'text-warning')}
+        className={cn('mt-0.5 shrink-0', error ? 'text-danger' : notice ? 'text-fg-muted' : 'text-warning')}
       />
       <span className="min-w-0">
         <span className="font-medium text-fg">{flagLabel(flag.code)}</span>
-        <span className="sr-only"> ({error ? m.ranger_severity_error() : m.ranger_severity_warning()})</span>
+        <span className="sr-only">
+          {' '}
+          ({error ? m.ranger_severity_error() : notice ? m.ranger_severity_notice() : m.ranger_severity_warning()})
+        </span>
         {flag.path ? <span className="ms-2 break-all font-mono text-2xs text-fg-muted">{flag.path}</span> : null}
         {flag.detail ? <span className="block text-xs text-fg-muted">{flag.detail}</span> : null}
       </span>

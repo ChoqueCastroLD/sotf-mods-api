@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "Een jam die je volgt of waaraan je meedoet opent inzendingen, opent het stemmen of publiceert de resultaten.",
   "settings_group_account": "Jouw account",
   "settings_group_app": "App",
-  "settings_group_creator": "Maker en gegevens"
+  "settings_group_creator": "Maker en gegevens",
+  "settings_notif_player_errors": "Fouten in mijn mods",
+  "settings_notif_player_errors_hint": "Een van je mods geeft fouten bij meerdere spelers. Hooguit één keer per week.",
+  "settings_notif_kit_approved": "Modpack goedgekeurd",
+  "settings_notif_kit_approved_hint": "Een moderator heeft je modpack gepubliceerd."
 }

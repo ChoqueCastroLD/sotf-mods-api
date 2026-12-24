@@ -369,6 +369,7 @@ export const KitListQuery = PageQuery.extend({
   sort: z.enum(['popular', 'new', 'downloads', 'updated']).default('popular'),
   q: z.string().trim().max(100).optional().describe('Search in the name and the description'),
   staffPick: wireFlag('Only staff picks'),
+  mod: IdParam.optional().describe('Only modpacks that contain this mod (id)'),
   compat: z.enum(['works', 'any']).default('any'),
 });
 

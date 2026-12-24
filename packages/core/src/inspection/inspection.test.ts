@@ -189,7 +189,7 @@ describe('hostile archives', () => {
       { name: 'Mod.dll', data: enc('MZ') },
     ]);
     const result = await inspectZip(bufferSource(zip));
-    expect(result.flags).toEqual([]);
+    expect(result.flags.filter((f) => f.severity !== 'notice')).toEqual([]);
     expect(result.entriesTotal).toBe(2);
   });
 

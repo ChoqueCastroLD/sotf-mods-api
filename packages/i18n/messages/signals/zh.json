@@ -93,5 +93,7 @@
   "signals_state_unread": "未读",
   "signals_empty_unread_title": "没有未读通知",
   "signals_empty_unread_text": "符合此筛选条件的通知都已读。",
-  "signals_status_unapproved": "你的模组 {mod} 已重新变为待批准"
+  "signals_status_unapproved": "你的模组 {mod} 已重新变为待批准",
+  "signals_player_errors": "{mod} 在 {players} 名使用 SotF Mods Launcher 的玩家处出错。查看错误。",
+  "signals_kit_approved": "你的模组包 {modpack} 已发布。"
 }

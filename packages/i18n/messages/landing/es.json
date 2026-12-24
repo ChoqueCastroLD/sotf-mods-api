@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "esta semana",
   "landing_weekly_downloads": "{count, plural, one {{display} descarga esta semana} other {{display} descargas esta semana}}",
   "landing_weekly_rank": "Puesto {rank, number}",
-  "landing_weekly_empty": "Todavía no hay descargas registradas esta semana."
+  "landing_weekly_empty": "Todavía no hay descargas registradas esta semana.",
+  "landing_more_builds": "Construcciones de la semana",
+  "landing_more_modpacks": "Modpacks",
+  "landing_more_servers": "Servidores en línea",
+  "landing_more_all": "Ver todo"
 }

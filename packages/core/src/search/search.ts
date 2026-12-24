@@ -9,6 +9,8 @@
  *   3. trigram similarity on `lower(sotf_unaccent(name))` (threshold 0.3), also against the name
  *      without spaces and the manifest id, plus `word_similarity` for a word inside a longer name,
  *      so typos still find the mod («stak mod» → StackMod, «kelvn» → the Kelvin mods).
+ *   4. the words as prefixes («weapo» → weapon) and the text of the translations the site shows, so
+ *      players find mods in their own language (背包); a few synonyms («immortal» → godmode).
  * Users (`User.name`, `User.displayName`), public kits (`Kit.name`) and the static pages are
  * searched as well. Only listable mods are returned (published, not NSFW).
  *
@@ -26,7 +28,7 @@ import { utcDay } from '../kernel/clock.ts';
 import type { Ctx } from '../kernel/context.ts';
 import { getCardTranslations } from '../translations/service.ts';
 import { SITE_PAGES } from './pages.ts';
-import { highlight, normalizeQuery } from './text.ts';
+import { highlight, isCjk, normalizeQuery, prefixTsquery, synonymOf, translatedNeedle } from './text.ts';
 
 export type SearchType = SearchHitDTO['type'];
 
@@ -44,6 +46,10 @@ interface ModScoreRow {
   fts: number;
   sim: number;
   wsim: number;
+  /** Rank of the words as prefixes (`weapo` → weapon). */
+  prefix?: number;
+  /** Match inside a translated name (1.2), short description (0.8) or description (0.4). */
+  translated?: number;
 }
 
 const MOD_SEARCH_SQL = `
@@ -52,7 +58,21 @@ WITH input AS (
          lower(public.sotf_unaccent($1::text)) AS qn,
          replace(lower(public.sotf_unaccent($1::text)), ' ', '') AS qc,
          websearch_to_tsquery('simple', public.sotf_unaccent($1::text)) AS tsq_simple,
-         websearch_to_tsquery('english', public.sotf_unaccent($1::text)) AS tsq_english
+         websearch_to_tsquery('english', public.sotf_unaccent($1::text)) AS tsq_english,
+         to_tsquery('simple', $4::text) AS tsq_prefix
+), translated AS (
+  -- The names and descriptions the site shows in other languages: a Chinese player searches in Chinese.
+  SELECT t."modId",
+         max(CASE WHEN strpos(lower(coalesce(t."name", '')), $5::text) > 0 THEN 1.2
+                  WHEN strpos(lower(coalesce(t."shortDescription", '')), $5::text) > 0 THEN 0.8
+                  ELSE 0.4 END)::float8 AS score
+    FROM "ModTranslation" t
+   WHERE $5::text IS NOT NULL
+     AND (strpos(lower(coalesce(t."name", '')), $5::text) > 0
+          OR strpos(lower(coalesce(t."shortDescription", '')), $5::text) > 0
+          -- Long texts only for scripts without spaces, which the full text index cannot split.
+          OR ($6::boolean AND strpos(lower(coalesce(t."description", '')), $5::text) > 0))
+   GROUP BY t."modId"
 ), scored AS (
   SELECT m."id",
          (m."mod_id" = i.raw OR lower(m."mod_id") = lower(i.raw) OR lower(m."name") = lower(i.raw)) AS exact,
@@ -63,18 +83,26 @@ WITH input AS (
            similarity(replace(lower(public.sotf_unaccent(m."name")), ' ', ''), i.qc),
            similarity(lower(m."mod_id"), i.qc)
          )::float8 AS sim,
-         word_similarity(i.qn, lower(public.sotf_unaccent(m."name")))::float8 AS wsim
-    FROM "Mod" m CROSS JOIN input i
+         word_similarity(i.qn, lower(public.sotf_unaccent(m."name")))::float8 AS wsim,
+         coalesce(ts_rank_cd(m."searchVector", i.tsq_prefix), 0)::float8 AS prefix,
+         coalesce(t.score, 0) AS translated
+    FROM "Mod" m CROSS JOIN input i LEFT JOIN translated t ON t."modId" = m."id"
    WHERE m."status" IN ('published', 'pending') AND m."userId" IS NOT NULL
 )
-SELECT "id", "exact", "fts", "sim", "wsim" FROM scored
- WHERE "exact" OR "matched" OR "sim" >= $2 OR "wsim" >= $3`;
+SELECT "id", "exact", "fts", "sim", "wsim", "prefix", "translated" FROM scored
+ WHERE "exact" OR "matched" OR "sim" >= $2 OR "wsim" >= $3 OR "prefix" > 0 OR "translated" > 0`;
 
 /** Combines the evidence of one mod into a score (exact ≫ full text ≈ fuzzy; popularity breaks ties). */
 export function modScore(r: ModScoreRow, downloads: number): number {
   const fuzzy = Math.max(r.sim, r.wsim * 0.9);
-  const score = (r.exact ? 10 : 0) + Math.min(r.fts, 1) * 1.5 + fuzzy + Math.log10(downloads + 1) / 60;
+  const text = Math.max(Math.min(r.fts, 1) * 1.5, Math.min(r.prefix ?? 0, 1), r.translated ?? 0);
+  const score = (r.exact ? 10 : 0) + text + fuzzy + Math.log10(downloads + 1) / 60;
   return Math.round(score * 10_000) / 10_000;
+}
+
+/** A mod marked outdated is still found, below the ones that work. */
+function relevanceFactor(entry: { card: { outdated?: boolean | undefined } } | undefined): number {
+  return entry?.card.outdated ? 0.6 : 1;
 }
 
 interface UserHitRow {
@@ -147,7 +175,7 @@ SELECT k."id", k."name", k."slug", u."slug" AS "ownerHandle", k."itemsCount",
   FROM "Kit" k CROSS JOIN input i
   JOIN "User" u ON u."id" = k."ownerId"
   LEFT JOIN "Media" med ON med."id" = k."coverMediaId"
- WHERE k."visibility" = 'public' AND k."deletedAt" IS NULL AND u."deletedAt" IS NULL AND u."bannedAt" IS NULL
+ WHERE k."visibility" = 'public' AND k."approvalStatus" = 'published' AND k."deletedAt" IS NULL AND u."deletedAt" IS NULL AND u."bannedAt" IS NULL
    AND (lower(k."name") = i.qn OR k."code" = upper($1::text)
         OR similarity(lower(public.sotf_unaccent(k."name")), i.qn) >= $2
         OR word_similarity(i.qn, lower(public.sotf_unaccent(k."name"))) >= $3)
@@ -239,7 +267,8 @@ export interface SearchOutput {
 /** Records the query in `SearchQueryDaily` (fire and forget; failures are only logged). */
 export function logSearch(ctx: Ctx, q: string, results: number): void {
   const qNorm = normalizeQuery(q);
-  if (qNorm === '') return;
+  // Google's sitelinks probe sends the template itself.
+  if (qNorm === '' || qNorm.includes('{search_term_string}')) return;
   const day = utcDay(ctx.clock.now());
   row(
     ctx.db,
@@ -287,7 +316,7 @@ export async function search(ctx: Ctx, config: CatalogConfig, input: SearchInput
                 compatStatus: entry.compatStatus,
                 game: entry.game,
                 downloads: entry.downloads,
-                score: modScore(r, entry.downloads),
+                score: Math.round(modScore(r, entry.downloads) * relevanceFactor(entry) * 10_000) / 10_000,
                 highlight:
                   highlight(entry.name, q) ?? (entry.shortDescription ? highlight(entry.shortDescription, q) : null),
               });
@@ -402,14 +431,23 @@ async function scoreModRows(ctx: Ctx, q: string): Promise<ModScoreRow[]> {
     ctx,
     { name: 'search:mod-rows', max: 500, ttlMs: SEARCH_TTL_MS },
     key,
-    async () => ({
-      value: await rows<ModScoreRow>(ctx.db, MOD_SEARCH_SQL, [
-        q.trim().slice(0, 100),
-        SIMILARITY_THRESHOLD,
-        WORD_SIMILARITY_THRESHOLD,
-      ]),
-      tags: ['list:mods', 'list:builds'],
-    }),
+    async () => {
+      const run = (text: string) =>
+        rows<ModScoreRow>(ctx.db, MOD_SEARCH_SQL, [
+          text.trim().slice(0, 100),
+          SIMILARITY_THRESHOLD,
+          WORD_SIMILARITY_THRESHOLD,
+          prefixTsquery(text),
+          translatedNeedle(text),
+          isCjk(text),
+        ]);
+      const synonym = synonymOf(q);
+      const [own, other] = await Promise.all([run(q), synonym ? run(synonym) : []]);
+      // The words the player typed go first; the synonym only adds mods they would have missed.
+      const seen = new Set(own.map((r) => r.id));
+      const added = other.filter((r) => !seen.has(r.id)).map((r) => ({ ...r, exact: false }));
+      return { value: [...own, ...added], tags: ['list:mods', 'list:builds'] };
+    },
   );
   return list;
 }
@@ -418,6 +456,9 @@ async function scoreModRows(ctx: Ctx, q: string): Promise<ModScoreRow[]> {
 export async function modRelevance(ctx: Ctx, config: CatalogConfig, q: string): Promise<Map<number, number>> {
   const [snapshot, scored] = await Promise.all([getSnapshot(ctx, config), scoreModRows(ctx, q)]);
   const out = new Map<number, number>();
-  for (const r of scored) out.set(r.id, modScore(r, snapshot.byId.get(r.id)?.downloads ?? 0));
+  for (const r of scored) {
+    const entry = snapshot.byId.get(r.id);
+    out.set(r.id, modScore(r, entry?.downloads ?? 0) * relevanceFactor(entry));
+  }
   return out;
 }

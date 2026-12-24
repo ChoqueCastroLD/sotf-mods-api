@@ -69,5 +69,6 @@
   "common_footer_dmca": "DMCA",
   "common_footer_cookies": "Cookies",
   "common_new_tab": "(öppnas i en ny flik)",
-  "common_term_requests": "Önskemål"
+  "common_term_requests": "Önskemål",
+  "common_multiplayer_dedicated_only": "Bara dedikerad server"
 }

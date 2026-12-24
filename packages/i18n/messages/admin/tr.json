@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Tüm sürümler",
   "admin_launcher_reports_hint": "Ayrıca {count} hata raporu",
   "admin_launcher_error_reports": "Hata raporları",
-  "admin_launcher_errors_hint": "Launcher’ın gönderdiği hata olayları"
+  "admin_launcher_errors_hint": "Launcher’ın gönderdiği hata olayları",
+  "admin_launcher_failing_title": "En çok hata veren modlar",
+  "admin_launcher_failing_description": "Son sürüm, son 14 gün: modu kullananlar arasında raporu modu gösteren oyuncular. Neredeyse herkeste hata veriyorsa Güncel değil olarak işaretle.",
+  "admin_launcher_failing_affected": "Hata alan oyuncular",
+  "admin_launcher_failing_share": "Oran",
+  "admin_launcher_failing_of": "{affected} / {installs}"
 }

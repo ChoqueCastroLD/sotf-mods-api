@@ -143,7 +143,7 @@ curl -s -X POST ${site}/api/v2/drafts \\
       }}'
 \`\`\`
 
-Allowed values: categories from \`GET /api/v2/categories?kind=mod\` (\`slug\`), tags from \`GET /api/v2/tags\`, \`license\` one of \`all-rights-reserved\`, \`reupload-with-credit\`, \`mit\`, \`gpl-3.0\`, \`cc-by-4.0\`, \`other\`; \`platform\` one of \`Client\`, \`Server\`, \`Universal\`. \`sourceUrl\` is optional: the public repository of the mod (GitHub or any other host), shown on the mod page as its source code link. To change the draft before submitting, send the complete \`data\` again with \`PATCH /api/v2/drafts/DRAFT_ID\` (it replaces the previous one).
+Allowed values: categories from \`GET /api/v2/categories?kind=mod\` (\`slug\`), tags from \`GET /api/v2/tags\`, \`license\` one of \`all-rights-reserved\`, \`reupload-with-credit\`, \`mit\`, \`gpl-3.0\`, \`cc-by-4.0\`, \`other\`; \`platform\` one of \`Client\`, \`Server\` (host or dedicated server only, players do not install it), \`Universal\`; \`multiplayerRole\` one of \`client_side\`, \`host_only\`, \`dedicated_only\` (only a dedicated server loads it), \`all_players\`, \`singleplayer_only\`, \`unknown\`. \`sourceUrl\` is optional: the public repository of the mod (GitHub or any other host), shown on the mod page as its source code link. To change the draft before submitting, send the complete \`data\` again with \`PATCH /api/v2/drafts/DRAFT_ID\` (it replaces the previous one).
 
 3. Submit it:
 

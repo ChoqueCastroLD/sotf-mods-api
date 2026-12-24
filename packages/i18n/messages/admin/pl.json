@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Wszystkie wersje",
   "admin_launcher_reports_hint": "Oraz {count} raportów błędów",
   "admin_launcher_error_reports": "Raporty błędów",
-  "admin_launcher_errors_hint": "Zdarzenia błędów wysłane przez launcher"
+  "admin_launcher_errors_hint": "Zdarzenia błędów wysłane przez launcher",
+  "admin_launcher_failing_title": "Mody, które najczęściej zawodzą",
+  "admin_launcher_failing_description": "Najnowsza wersja, ostatnie 14 dni: gracze, których raport wymienia mod, spośród używających go. Oznacz jako Nieaktualny, gdy zawodzi u prawie wszystkich.",
+  "admin_launcher_failing_affected": "Gracze z błędami",
+  "admin_launcher_failing_share": "Udział",
+  "admin_launcher_failing_of": "{affected} z {installs}"
 }

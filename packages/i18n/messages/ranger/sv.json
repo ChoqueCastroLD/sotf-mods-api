@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} väntar på godkännande igen",
   "ranger_download_file": "Ladda ner filen",
   "ranger_download_failed": "Det gick inte att hämta nedladdningslänken",
-  "ranger_download_flagged_hint": "Flaggad fil: öppna den bara i en sandlåda eller virtuell maskin."
+  "ranger_download_flagged_hint": "Flaggad fil: öppna den bara i en sandlåda eller virtuell maskin.",
+  "ranger_severity_notice": "Tips",
+  "ranger_flag_folder_layout": "Fel mappstruktur",
+  "ranger_flag_api_removed": "Använder ett borttaget API",
+  "ranger_flag_dependency_undeclared": "Ej angivet beroende"
 }

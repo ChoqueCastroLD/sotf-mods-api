@@ -55,6 +55,7 @@ function mdLink(label: string, url: string): string {
 const MULTIPLAYER_LABEL: Readonly<Record<string, string>> = {
   client_side: 'client-side (only players who want it install it)',
   host_only: 'host only (other players join without it)',
+  dedicated_only: 'dedicated server only (players do not install it)',
   all_players: 'every player must install it',
   singleplayer_only: 'singleplayer only',
   unknown: 'not stated',

@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "このModまたはその依存先",
   "basecamp_compat_incompatible_save": "互換性のないModを保存",
   "basecamp_compat_incompatible_saved": "互換性のないModを保存しました。",
-  "basecamp_compat_incompatible_failed": "互換性のないModを保存できませんでした。"
+  "basecamp_compat_incompatible_failed": "互換性のないModを保存できませんでした。",
+  "basecamp_editor_tab_errors": "エラー",
+  "basecamp_errors_failed": "エラーを読み込めませんでした。少し後でもう一度お試しください。",
+  "basecamp_errors_none_title": "まだランチャーのプレイヤーはいません",
+  "basecamp_errors_none_text": "過去 {days} 日間、SotF Mods Launcher で最新版を使った人はいません。使われるとここにエラーが表示されます。",
+  "basecamp_errors_summary": "{players} 人中 {affected} 人にこの MOD のエラーが出ました。",
+  "basecamp_errors_intro": "最新版、過去 {days} 日間、SotF Mods Launcher のデータです。データは匿名です。あなたの MOD に干渉する別の MOD が原因の場合もあります。",
+  "basecamp_errors_clean": "この MOD のエラーはありません。お見事です。",
+  "basecamp_errors_counts": "プレイヤー：{players} · レポート：{reports}",
+  "basecamp_errors_crashes": "ゲーム終了：{count}",
+  "basecamp_errors_stack": "ログを表示"
 }

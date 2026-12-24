@@ -16,5 +16,9 @@
   "landing_weekly_this_week": "今週",
   "landing_weekly_downloads": "{count, plural, other {今週 {display} ダウンロード}}",
   "landing_weekly_rank": "{rank, number}位",
-  "landing_weekly_empty": "今週のダウンロードはまだ記録されていません。"
+  "landing_weekly_empty": "今週のダウンロードはまだ記録されていません。",
+  "landing_more_builds": "今週の建築",
+  "landing_more_modpacks": "MOD パック",
+  "landing_more_servers": "オンラインのサーバー",
+  "landing_more_all": "すべて見る"
 }

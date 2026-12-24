@@ -28,6 +28,8 @@ export function multiplayerLabel(role: MultiplayerRole): string | null {
       return m.mod_multiplayer_client_side();
     case 'host_only':
       return m.common_multiplayer_host_only();
+    case 'dedicated_only':
+      return m.common_multiplayer_dedicated_only();
     case 'all_players':
       return m.common_multiplayer_everyone();
     default:

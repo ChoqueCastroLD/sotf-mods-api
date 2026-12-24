@@ -362,5 +362,9 @@
   "settings_notif_jam_hint": "Jam, którą obserwujesz lub w której bierzesz udział, otwiera zgłoszenia, głosowanie lub publikuje wyniki.",
   "settings_group_account": "Twoje konto",
   "settings_group_app": "Aplikacja",
-  "settings_group_creator": "Twórca i dane"
+  "settings_group_creator": "Twórca i dane",
+  "settings_notif_player_errors": "Błędy w moich modach",
+  "settings_notif_player_errors_hint": "Jeden z twoich modów nie działa u kilku graczy. Najwyżej raz w tygodniu.",
+  "settings_notif_kit_approved": "Modpack zatwierdzony",
+  "settings_notif_kit_approved_hint": "Moderator opublikował twój modpack."
 }

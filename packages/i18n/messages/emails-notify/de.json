@@ -52,5 +52,7 @@
   "emails_notify_item_request_comment_many": "{count, plural, one {# neuer Kommentar zur Anfrage „{request}“} other {# neue Kommentare zur Anfrage „{request}“}}",
   "emails_notify_item_request_adopted": "{actor} arbeitet an deiner Anfrage „{request}“",
   "emails_notify_item_request_fulfilled": "Ein Mod, den du angefragt oder unterstützt hast, wurde veröffentlicht: {mod}",
-  "emails_notify_item_jam_phase": "{phase, select, announced {Mod Jam angekündigt: {jam}} submissions {Einreichungen für {jam} sind geöffnet} voting {Die Abstimmung bei {jam} läuft} results {Die Ergebnisse von {jam} sind da} other {Neuigkeiten zu {jam}}}"
+  "emails_notify_item_jam_phase": "{phase, select, announced {Mod Jam angekündigt: {jam}} submissions {Einreichungen für {jam} sind geöffnet} voting {Die Abstimmung bei {jam} läuft} results {Die Ergebnisse von {jam} sind da} other {Neuigkeiten zu {jam}}}",
+  "emails_notify_item_player_errors": "{mod} macht bei mehreren Spielern Probleme. Sieh dir die Fehler an.",
+  "emails_notify_item_kit_approved": "Dein Modpack {modpack} ist online"
 }

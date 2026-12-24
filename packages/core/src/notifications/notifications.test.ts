@@ -48,6 +48,8 @@ describe('unsubscribe tokens', () => {
     const matrix = new Map(NOTIFICATION_TYPES.map((type) => [type, { email: NOTIFICATION_DEFAULTS[type].email }]));
     expect(typesForScope('cadence:daily', matrix).sort()).toEqual([
       'jam.phase',
+      'kit.approved',
+      'mod.player_errors',
       'mod.version_published',
       'review.on_my_mod',
     ]);

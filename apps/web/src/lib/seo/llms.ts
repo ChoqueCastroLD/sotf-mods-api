@@ -21,6 +21,7 @@ const SUMMARY =
 const MULTIPLAYER: Readonly<Record<string, string>> = {
   client_side: 'client-side',
   host_only: 'host only',
+  dedicated_only: 'dedicated server only',
   all_players: 'all players',
   singleplayer_only: 'singleplayer only',
   unknown: 'not stated',

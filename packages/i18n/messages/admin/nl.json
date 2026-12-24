@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Alle versies",
   "admin_launcher_reports_hint": "Plus {count} foutrapporten",
   "admin_launcher_error_reports": "Foutrapporten",
-  "admin_launcher_errors_hint": "Foutgebeurtenissen die de launcher stuurt"
+  "admin_launcher_errors_hint": "Foutgebeurtenissen die de launcher stuurt",
+  "admin_launcher_failing_title": "Mods die het vaakst falen",
+  "admin_launcher_failing_description": "Laatste versie, afgelopen 14 dagen: spelers van wie het rapport de mod noemt, van wie hem gebruikt. Markeer als Verouderd als hij bij bijna iedereen faalt.",
+  "admin_launcher_failing_affected": "Spelers met fouten",
+  "admin_launcher_failing_share": "Aandeel",
+  "admin_launcher_failing_of": "{affected} van {installs}"
 }

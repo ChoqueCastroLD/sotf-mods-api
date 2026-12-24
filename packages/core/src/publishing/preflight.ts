@@ -51,6 +51,8 @@ export interface PreflightFacts {
   mode: 'new' | 'version' | 'edit';
   listing: ListingFacts;
   file: { state: FileState; flags: readonly InspectionFlagDTO[] };
+  /** Manifest ids the version declares (manifest and wizard), to drop the advice already followed. */
+  declaredDependencies?: readonly string[];
   slugValid: boolean;
   slugTaken: boolean;
   manifestIdTaken: boolean;
@@ -88,9 +90,17 @@ export function preflight(facts: PreflightFacts): PreflightItemDTO[] {
   if (fileRow) rows.push(fileRow);
   const seen = new Set<string>();
   for (const f of facts.file.flags) {
-    if (f.severity !== 'error' || seen.has(f.code)) continue;
+    if (f.severity === 'warning' || seen.has(f.code)) continue;
+    // Declared in the wizard since the file was checked: nothing left to say.
+    if (f.code === 'dependency_undeclared' && facts.declaredDependencies?.includes(f.detail ?? '')) continue;
     seen.add(f.code);
-    rows.push(item('file', 'error', f.code));
+    rows.push(
+      item(
+        f.code === 'dependency_undeclared' ? 'dependencies' : 'file',
+        f.severity === 'error' ? 'error' : 'warning',
+        f.code,
+      ),
+    );
   }
   if (facts.manifestIdTaken) rows.push(item('file', 'error', 'manifest_id_taken'));
 

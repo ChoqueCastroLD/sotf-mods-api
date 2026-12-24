@@ -30,7 +30,14 @@ export type ModStatus = (typeof MOD_STATUSES)[number];
 export const MOD_TYPES = ['Mod', 'Library', 'Build'] as const;
 export type ModType = (typeof MOD_TYPES)[number];
 export const MOD_PLATFORMS = ['Client', 'Server', 'Universal'] as const;
-export const MULTIPLAYER_ROLES = ['singleplayer_only', 'client_side', 'host_only', 'all_players', 'unknown'] as const;
+export const MULTIPLAYER_ROLES = [
+  'singleplayer_only',
+  'client_side',
+  'host_only',
+  'all_players',
+  'unknown',
+  'dedicated_only',
+] as const;
 export const DEDICATED_SERVER_SUPPORT = ['yes', 'no', 'partial', 'unknown'] as const;
 export const SAFE_TO_REMOVE = ['yes', 'no', 'unknown'] as const;
 /** Game and mod loader (migration 2270; `@sotf/contracts/games`). */

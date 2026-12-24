@@ -3,7 +3,7 @@ export type Explore_Platform_ServerInputs = {};
 /**
 * | output |
 * | --- |
-* | "Dedicated server" |
+* | "Host or server" |
 *
 * @param {Explore_Platform_ServerInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options

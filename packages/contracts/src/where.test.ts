@@ -79,3 +79,33 @@ describe('changeWhere', () => {
     expect(out.roleReplaced).toBe(false);
   });
 });
+
+describe('dedicated server only', () => {
+  it('implies the Server platform and gives way to Client', () => {
+    expect(normalizeWhere({ platform: null, multiplayerRole: 'dedicated_only', dedicatedServer: null })).toMatchObject({
+      platform: 'Server',
+      multiplayerRole: 'dedicated_only',
+      dedicatedServer: 'yes',
+    });
+    expect(normalizeWhere({ platform: 'Client', multiplayerRole: 'dedicated_only' })).toMatchObject({
+      platform: 'Client',
+      multiplayerRole: null,
+    });
+    expect(allowedRoles('Server')).toContain('dedicated_only');
+    expect(allowedRoles('Client')).not.toContain('dedicated_only');
+  });
+
+  it('is dropped when the creator leaves the Server platform', () => {
+    const current = {
+      platform: 'Server',
+      multiplayerRole: 'dedicated_only',
+      dedicatedServer: 'yes',
+      safeToRemove: null,
+    } as const;
+    expect(changeWhere(current, { platform: 'Universal' }).answers).toMatchObject({
+      platform: 'Universal',
+      multiplayerRole: null,
+      dedicatedServer: null,
+    });
+  });
+});

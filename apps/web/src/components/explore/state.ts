@@ -33,7 +33,13 @@ export const EXPLORE_SORTS = [
 ] as const;
 export const ALL_SORTS = [...EXPLORE_SORTS, 'relevance'] as const satisfies readonly ModSort[];
 
-export const MULTIPLAYER_VALUES = ['client_side', 'host_only', 'all_players', 'singleplayer_only'] as const;
+export const MULTIPLAYER_VALUES = [
+  'client_side',
+  'host_only',
+  'dedicated_only',
+  'all_players',
+  'singleplayer_only',
+] as const;
 export type MultiplayerFilter = (typeof MULTIPLAYER_VALUES)[number];
 export const PLATFORM_VALUES = ['Client', 'Server', 'Universal'] as const;
 export type PlatformFilter = (typeof PLATFORM_VALUES)[number];

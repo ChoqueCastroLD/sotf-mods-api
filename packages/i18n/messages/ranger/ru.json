@@ -462,5 +462,9 @@
   "ranger_decided_unapprove": "{title} снова ожидает одобрения",
   "ranger_download_file": "Скачать файл",
   "ranger_download_failed": "Не удалось получить ссылку на скачивание",
-  "ranger_download_flagged_hint": "Помеченный файл: открывайте его только в песочнице или виртуальной машине."
+  "ranger_download_flagged_hint": "Помеченный файл: открывайте его только в песочнице или виртуальной машине.",
+  "ranger_severity_notice": "Совет",
+  "ranger_flag_folder_layout": "Неверная структура папок",
+  "ranger_flag_api_removed": "Использует удалённый API",
+  "ranger_flag_dependency_undeclared": "Необъявленная зависимость"
 }

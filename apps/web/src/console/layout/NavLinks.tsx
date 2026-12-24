@@ -4,9 +4,11 @@
 
 import { cn } from '@sotf/ui/cn';
 import { Icon } from '@sotf/ui/icons';
+import { useQuery } from '@tanstack/react-query';
 import { Link, type LinkProps } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { reviewQuery } from '../features/modpacks/api.ts';
 import { t } from '../lib/messages.ts';
 import {
   type AreaId,
@@ -88,6 +90,23 @@ function NavEntry({
   );
 }
 
+/** Modpacks waiting for a moderator: without a count they waited for weeks. */
+function PendingModpacks({ compact }: { compact: boolean }) {
+  const { data } = useQuery({ ...reviewQuery(1), staleTime: 5 * 60_000 });
+  const count = data?.total ?? 0;
+  if (count === 0) return null;
+  return (
+    <span
+      className={cn(
+        'flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-2xs font-semibold text-primary-fg tabular-nums',
+        compact && 'absolute -top-0.5 end-1 h-4 min-w-4 px-1',
+      )}
+    >
+      {count > 99 ? '99+' : count}
+    </span>
+  );
+}
+
 function itemEntry(item: NavItem, props: NavListProps) {
   return (
     <NavEntry
@@ -98,6 +117,7 @@ function itemEntry(item: NavItem, props: NavListProps) {
       active={isActivePath(props.pathname, item)}
       exact={item.exact === true}
       compact={props.compact ?? false}
+      badge={item.to === '/moderation/modpacks' ? <PendingModpacks compact={props.compact ?? false} /> : undefined}
       {...(props.onNavigate ? { onNavigate: props.onNavigate } : {})}
     />
   );

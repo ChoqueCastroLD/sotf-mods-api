@@ -22,6 +22,7 @@ import { type JsonObject, mod, modDependency, modVersion, type Transaction } fro
 import { and, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { storedBuildMeta } from '../builds/blueprint.ts';
+import { rememberAssemblies } from '../inspection/assemblies.ts';
 import { type InspectionDetail, saveVersionInspection } from '../inspection/run.ts';
 import type { Ctx } from '../kernel/context.ts';
 import { publishCacheInvalidation } from '../kernel/notify.ts';
@@ -140,6 +141,7 @@ export async function writeVersion(ctx: Ctx, tx: Transaction, input: ReleaseInpu
     publishedAt: active ? now : null,
   });
   await saveVersionInspection(tx, input.versionId, input.inspection, input.entries, now);
+  if (input.inspection.assemblies) await rememberAssemblies(tx, input.mod.id, input.inspection.assemblies);
 
   if (input.dependencies.length > 0) {
     await tx.insert(modDependency).values(

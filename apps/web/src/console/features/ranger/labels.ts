@@ -138,6 +138,12 @@ export function flagLabel(code: InspectionFlag['code']): string {
       return m.ranger_flag_blueprint_invalid();
     case 'scan_detections':
       return m.ranger_flag_scan_detections();
+    case 'folder_layout':
+      return m.ranger_flag_folder_layout();
+    case 'api_removed':
+      return m.ranger_flag_api_removed();
+    case 'dependency_undeclared':
+      return m.ranger_flag_dependency_undeclared();
   }
 }
 

@@ -93,5 +93,7 @@
   "signals_state_unread": "Non lues",
   "signals_empty_unread_title": "Aucune notification non lue",
   "signals_empty_unread_text": "Vous avez tout lu pour ce filtre.",
-  "signals_status_unapproved": "Votre mod {mod} est de nouveau en attente d’approbation"
+  "signals_status_unapproved": "Votre mod {mod} est de nouveau en attente d’approbation",
+  "signals_player_errors": "{mod} échoue chez {players} joueurs avec SotF Mods Launcher. Voir les erreurs.",
+  "signals_kit_approved": "Votre modpack {modpack} est en ligne."
 }

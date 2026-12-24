@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Alla versioner",
   "admin_launcher_reports_hint": "Plus {count} felrapporter",
   "admin_launcher_error_reports": "Felrapporter",
-  "admin_launcher_errors_hint": "Felhändelser som launchern skickat"
+  "admin_launcher_errors_hint": "Felhändelser som launchern skickat",
+  "admin_launcher_failing_title": "Moddar som fallerar mest",
+  "admin_launcher_failing_description": "Senaste versionen, senaste 14 dagarna: spelare vars rapport nämner modden, av dem som använder den. Märk som Föråldrad om den fallerar för nästan alla.",
+  "admin_launcher_failing_affected": "Spelare med fel",
+  "admin_launcher_failing_share": "Andel",
+  "admin_launcher_failing_of": "{affected} av {installs}"
 }

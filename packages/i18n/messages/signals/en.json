@@ -93,5 +93,7 @@
   "signals_state_unread": "Unread",
   "signals_empty_unread_title": "No unread notifications",
   "signals_empty_unread_text": "You have read everything that matches this filter.",
-  "signals_status_unapproved": "Your mod {mod} is pending approval again"
+  "signals_status_unapproved": "Your mod {mod} is pending approval again",
+  "signals_player_errors": "{mod} fails for {players} players using SotF Mods Launcher. See the errors.",
+  "signals_kit_approved": "Your modpack {modpack} is live."
 }

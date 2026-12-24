@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "クライアント側のみ",
   "upload_multiplayer_client_side_hint": "導入した本人だけが必要です。",
   "upload_multiplayer_host_only": "ホストのみ",
-  "upload_multiplayer_host_only_hint": "ホストだけが必要で、ゲストはなしで参加できます。",
+  "upload_multiplayer_host_only_hint": "必要なのはホスト（または専用サーバー）だけで、ゲストはなしで参加できます。",
   "upload_multiplayer_all_players": "全員が必要",
   "upload_multiplayer_all_players_hint": "セッションの全プレイヤーが導入する必要があります。",
   "upload_multiplayer_unknown": "わからない",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "Sons of the Forest + RedLoader にする",
   "upload_preflight_incompatibility_unknown": "互換性なしに指定したModがSOTF Modsにありません。検索からModを選んでください。",
   "upload_preflight_incompatibility_self": "Modを自分自身と互換性なしにはできません。",
-  "upload_preflight_incompatibility_dependency": "このModの依存先を互換性なしにはできません。"
+  "upload_preflight_incompatibility_dependency": "このModの依存先を互換性なしにはできません。",
+  "upload_multiplayer_dedicated_only": "専用サーバーのみ",
+  "upload_multiplayer_dedicated_only_hint": "専用サーバーにだけ入れます。プレイヤーも、ホストしたゲームも使いません。",
+  "upload_severity_notice": "ヒント",
+  "upload_flag_folder_layout": "プレイヤーが展開した場所では読み込まれません。DLL とそのフォルダーは zip の直下か Mods の中に置いてください：",
+  "upload_flag_api_removed": "DLL が、ゲームや RedLoader からすでに無くなったものを使っているため、プレイヤー環境で失敗します。RedLoader 0.8.6 で再ビルドしてください：",
+  "upload_flag_dependency_undeclared": "この MOD はマニフェストに無い別の MOD を使っています。依存関係に追加しました。プレイヤーに不要なら変更してください："
 }

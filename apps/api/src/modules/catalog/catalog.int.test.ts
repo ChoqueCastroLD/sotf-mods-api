@@ -165,6 +165,8 @@ describe('GET /mods', () => {
       expect(r.body.total, `compat ${bucket.value}`).toBe(bucket.count);
     }
     expect(facets.tag).toEqual([
+      // Set by migrations 2289 and 2290.
+      { value: 'outdated', count: 8 },
       { value: 'inventory', count: 2 },
       { value: 'storage', count: 1 },
     ]);
@@ -354,11 +356,13 @@ describe('versions, dependencies and related', () => {
       });
   });
 
-  it('suggests related mods of the same family', async () => {
+  it('suggests related mods of the same family, never one marked outdated', async () => {
     const res = await get(`/api/v2/mods/${STACKMOD}/related`);
     expect(res.status).toBe(200);
     const ids = res.body.items.map((m: any) => m.id);
-    expect(ids).toContain(CUSTOM_STACKS);
+    expect(ids.length).toBeGreaterThan(0);
+    // CustomStacks is the closest one, but it no longer works on the current game.
+    expect(ids).not.toContain(CUSTOM_STACKS);
     expect(ids).not.toContain(STACKMOD);
     expect(res.body.items.every((m: any) => m.kind !== 'build' && m.status === 'published' && !m.nsfw)).toBe(true);
   });
@@ -393,7 +397,7 @@ describe('taxonomy, creators and profiles', () => {
 
   it('lists curated tags with counts', async () => {
     const res = await get('/api/v2/tags');
-    expect(res.body.items.length).toBe(40);
+    expect(res.body.items.length).toBe(42);
     expect(res.body.items.find((t: any) => t.slug === 'inventory')).toMatchObject({
       count: 2,
       nameKey: 'taxonomy_tag_inventory',

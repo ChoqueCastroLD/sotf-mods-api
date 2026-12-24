@@ -248,7 +248,7 @@
   "upload_multiplayer_client_side": "На стороне клиента",
   "upload_multiplayer_client_side_hint": "Нужен только тому, кто его установил.",
   "upload_multiplayer_host_only": "Только хосту",
-  "upload_multiplayer_host_only_hint": "Нужен только хосту; гости подключаются без него.",
+  "upload_multiplayer_host_only_hint": "Нужен только хосту (или выделенному серверу); гости подключаются без него.",
   "upload_multiplayer_all_players": "Нужен всем",
   "upload_multiplayer_all_players_hint": "Его должен установить каждый игрок в сессии.",
   "upload_multiplayer_unknown": "Не знаю",
@@ -513,5 +513,11 @@
   "upload_switch_to_redloader": "Выбрать Sons of the Forest + RedLoader",
   "upload_preflight_incompatibility_unknown": "Несовместимого мода нет на SOTF Mods. Выберите моды через поиск.",
   "upload_preflight_incompatibility_self": "Мод не может быть несовместим сам с собой.",
-  "upload_preflight_incompatibility_dependency": "Зависимость этого мода не может быть одновременно несовместимой."
+  "upload_preflight_incompatibility_dependency": "Зависимость этого мода не может быть одновременно несовместимой.",
+  "upload_multiplayer_dedicated_only": "Только выделенный сервер",
+  "upload_multiplayer_dedicated_only_hint": "Ставится только на выделенный сервер. Ни игрокам, ни хосту в своей игре он не нужен.",
+  "upload_severity_notice": "Совет",
+  "upload_flag_folder_layout": "Мод не загрузится там, куда его распакуют игроки. DLL и её папка должны лежать в корне архива или в Mods:",
+  "upload_flag_api_removed": "DLL использует то, чего больше нет в игре или RedLoader, поэтому у игроков она не работает. Пересоберите её с RedLoader 0.8.6:",
+  "upload_flag_dependency_undeclared": "Ваш мод использует другой мод, которого нет в манифесте. Мы добавили его в зависимости; измените это, если игрокам он не нужен:"
 }

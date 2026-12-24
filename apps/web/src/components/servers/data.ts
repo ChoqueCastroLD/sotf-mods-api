@@ -15,6 +15,8 @@ export interface ServerListView {
   q: string;
   kind: ServerKind | null;
   sort: ServerSort;
+  /** Manifest id: only servers that run this mod. */
+  mod: string;
   page: number;
 }
 
@@ -28,6 +30,7 @@ export function listViewOf(params: URLSearchParams): ServerListView {
     q,
     kind: (SERVER_KINDS as readonly string[]).includes(kind ?? '') ? (kind as ServerKind) : null,
     sort: (SERVER_SORTS as readonly string[]).includes(sort ?? '') ? (sort as ServerSort) : 'default',
+    mod: (params.get('mod') ?? '').trim().slice(0, 128),
     page: Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1,
   };
 }
@@ -38,6 +41,7 @@ export function listQueryOf(view: ServerListView): string {
   if (view.q) params.set('q', view.q);
   if (view.kind) params.set('kind', view.kind);
   if (view.sort !== 'default') params.set('sort', view.sort);
+  if (view.mod) params.set('mod', view.mod);
   if (view.page > 1) params.set('page', String(view.page));
   const query = params.toString();
   return query ? `?${query}` : '';
@@ -53,6 +57,7 @@ export async function loadServers(view: ServerListView): Promise<{ items: Server
           limit: SERVERS_PAGE_SIZE,
           ...(view.q ? { q: view.q } : {}),
           ...(view.kind ? { kind: view.kind } : {}),
+          ...(view.mod ? { mod: view.mod } : {}),
         },
       },
       { signal: AbortSignal.timeout(5000) },

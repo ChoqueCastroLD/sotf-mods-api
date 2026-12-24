@@ -480,5 +480,15 @@
   "basecamp_compat_incompatible_blocked": "Deze mod of een van zijn afhankelijkheden",
   "basecamp_compat_incompatible_save": "Incompatibele mods opslaan",
   "basecamp_compat_incompatible_saved": "Incompatibele mods opgeslagen.",
-  "basecamp_compat_incompatible_failed": "Kon de incompatibele mods niet opslaan."
+  "basecamp_compat_incompatible_failed": "Kon de incompatibele mods niet opslaan.",
+  "basecamp_editor_tab_errors": "Fouten",
+  "basecamp_errors_failed": "De fouten konden niet worden geladen. Probeer het zo opnieuw.",
+  "basecamp_errors_none_title": "Nog geen launcherspelers",
+  "basecamp_errors_none_text": "Niemand gebruikte de laatste versie met SotF Mods Launcher in de afgelopen {days} dagen. Fouten verschijnen hier zodra iemand dat doet.",
+  "basecamp_errors_summary": "{affected} van de {players} spelers kregen een fout door deze mod.",
+  "basecamp_errors_intro": "Laatste versie, afgelopen {days} dagen, uit SotF Mods Launcher. De gegevens zijn anoniem. Een fout kan ook van een andere mod komen die de jouwe raakt.",
+  "basecamp_errors_clean": "Geen fouten door deze mod. Goed gedaan.",
+  "basecamp_errors_counts": "Spelers: {players} · Meldingen: {reports}",
+  "basecamp_errors_crashes": "Spel afgesloten: {count}",
+  "basecamp_errors_stack": "Log tonen"
 }

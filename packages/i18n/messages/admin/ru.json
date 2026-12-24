@@ -634,5 +634,10 @@
   "admin_launcher_all_versions": "Все версии",
   "admin_launcher_reports_hint": "И ещё {count} отчётов об ошибках",
   "admin_launcher_error_reports": "Отчёты об ошибках",
-  "admin_launcher_errors_hint": "События ошибок, отправленные лаунчером"
+  "admin_launcher_errors_hint": "События ошибок, отправленные лаунчером",
+  "admin_launcher_failing_title": "Моды с наибольшим числом сбоев",
+  "admin_launcher_failing_description": "Последняя версия, 14 дней: игроки, чей отчёт называет мод, среди использующих его. Пометьте как «Устарел», если он не работает почти у всех.",
+  "admin_launcher_failing_affected": "Игроки с ошибками",
+  "admin_launcher_failing_share": "Доля",
+  "admin_launcher_failing_of": "{affected} из {installs}"
 }

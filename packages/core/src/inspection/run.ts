@@ -27,6 +27,7 @@ import type { Ctx } from '../kernel/context.ts';
 import { DomainError } from '../kernel/errors.ts';
 import type { ObjectStorage } from '../storage/client.ts';
 import { objectChanged, quarantineUpload } from '../uploads/service.ts';
+import { dependencyFlags, type MainAssembly } from './assemblies.ts';
 import { checkAgainstMod, inspectionStatus } from './checks.ts';
 import { presignedRangeSource, type RandomAccessSource } from './reader.ts';
 import { inspectZip } from './zip.ts';
@@ -44,6 +45,8 @@ export interface InspectionDetail {
   dto: UploadInspectionDTO;
   /** Every zip entry (for `VersionInspection.entries`). */
   entries: Array<{ path: string; size: number; compressed: number; crc32: number }>;
+  /** DLLs RedLoader would load (mod zips only). */
+  assemblies?: MainAssembly[];
 }
 
 interface UploadRef {
@@ -163,8 +166,10 @@ export async function inspectModArchive(
   const status = inspectionStatus(flags);
   return {
     entries: zip.entries,
+    assemblies: zip.assemblies,
     dto: {
       status,
+      ...(zip.assemblies.length > 0 ? { assemblies: zip.assemblies.map((a) => a.assembly.name) } : {}),
       manifest: zip.manifest ? (JSON.parse(JSON.stringify(zip.manifest)) as UploadInspectionDTO['manifest']) : null,
       buildMeta: null,
       entries: zip.entries
@@ -187,6 +192,8 @@ const REDLOADER_ONLY_FLAGS: ReadonlySet<string> = new Set([
   'version_not_semver',
   'version_not_greater',
   'extension_not_allowed',
+  'folder_layout',
+  'api_removed',
 ]);
 
 /**
@@ -371,7 +378,17 @@ export async function runInspection(
   const after = await storage.head(row.bucket, row.key);
   if (!after) return { status: 'skipped', reason: 'object_missing' };
   if (after.etag !== before.etag || objectChanged(ref, after)) return rejectChangedObject(ctx, storage, row);
-  const dto = withModChecks(detail.dto, await targetOf(ctx, row.id, input.modVersionId));
+  const checked = withModChecks(detail.dto, await targetOf(ctx, row.id, input.modVersionId));
+  const missing =
+    checked.manifest && detail.assemblies && detail.assemblies.length > 0
+      ? await dependencyFlags(ctx, {
+          assemblies: detail.assemblies,
+          paths: detail.entries.map((e) => e.path),
+          manifestId: checked.manifest.id,
+          declared: checked.manifest.dependencies ?? [],
+        })
+      : [];
+  const dto: UploadInspectionDTO = missing.length > 0 ? { ...checked, flags: [...checked.flags, ...missing] } : checked;
 
   const now = ctx.clock.now();
   const nextRef = { ...ref, inspection: dto };
