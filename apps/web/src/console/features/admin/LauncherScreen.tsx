@@ -1,9 +1,8 @@
 /**
- * `/moderation/admin/launcher` — SotF Mods Launcher telemetry (admins): installs active per day,
- * week and month, new installs and installer runs, launcher versions, how often and how long it is
- * used, the most used mods, pages and buttons, errors by place and reason, crashes by suspect mod
- * and a search by `SML-…` code that opens the full report with its logs. Data is anonymous (random
- * install ids, no IP) and kept 90 days.
+ * `/moderation/admin/launcher` — SotF Mods Launcher telemetry (admins): what needs action comes first (mods
+ * that fail the most, the latest reports, errors by place and reason), then how much the launcher
+ * is used, the versions, and the most used mods, pages and buttons. A search by `SML-…` code opens
+ * the full report with its logs. Data is anonymous (random install ids, no IP) and kept 90 days.
  */
 import { m } from '@sotf/i18n/messages';
 import { Badge } from '@sotf/ui/badge';
@@ -16,6 +15,7 @@ import { Skeleton } from '@sotf/ui/skeleton';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useState } from 'react';
+import { DomainI18nBridge } from '../../components/DomainI18nBridge.tsx';
 import { CategoryFigure } from '../basecamp/charts/figures.tsx';
 import { type SeriesSpec, TimeSeriesChart } from '../basecamp/charts/lazy.tsx';
 import { dayLabel, number } from '../basecamp/format.ts';
@@ -44,6 +44,10 @@ type Row = LauncherStats['breakdowns'][string][number];
 const RANGES: readonly LauncherRange[] = ['7d', '30d', '90d'];
 const CODE = /^SML-[A-Z0-9]{2,12}(-[A-Z0-9]{2,12}){0,3}$/i;
 const ALL = 'all';
+/** Rows of each table: the ones worth acting on (the developer API has them all). */
+const ROWS = 15;
+/** Two panels side by side: both keep their hairline, so their titles line up. */
+const PAIRED = 'first:border-t first:pt-5';
 const LOGS = ['errors', 'game', 'unityCrash'] as const;
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
@@ -158,304 +162,282 @@ export function LauncherScreen({ range, code, launcher }: { range: LauncherRange
   const empty = !launcher && t.installs === 0 && data.crashes.length === 0;
 
   return (
-    <div className="grid gap-6">
-      <AdminHeader
-        title={m.admin_launcher_title()}
-        description={m.admin_launcher_description()}
-        actions={
-          <div className="flex flex-wrap items-end gap-2">
-            <Select<string>
-              label={m.admin_launcher_version_filter()}
-              size="sm"
-              value={launcher || ALL}
-              onValueChange={(next) => {
-                if (next)
-                  void navigate({
-                    to: '/moderation/admin/launcher',
-                    search: (prev: Record<string, unknown>) => ({ ...prev, launcher: next === ALL ? undefined : next }),
-                  });
-              }}
-              options={[
-                { value: ALL, label: m.admin_launcher_all_versions() },
-                ...versions.map((value) => ({ value, label: value })),
-              ]}
-            />
-            <Select<LauncherRange>
-              label={m.admin_traffic_range()}
-              size="sm"
-              value={range}
-              onValueChange={(next) => {
-                if (next)
-                  void navigate({
-                    to: '/moderation/admin/launcher',
-                    search: (prev: Record<string, unknown>) => ({ ...prev, range: next === '30d' ? undefined : next }),
-                  });
-              }}
-              options={RANGES.map((value) => ({
-                value,
-                label: m.admin_traffic_range_days({ days: Number.parseInt(value, 10) }),
-              }))}
-            />
-          </div>
-        }
-      />
-
-      <Panel title={m.admin_launcher_crash_search()} description={m.admin_launcher_crash_search_hint()}>
-        <SearchField
-          label={m.admin_launcher_crash_search()}
-          placeholder="SML-XXXX-XXXX"
-          value={code}
-          onCommit={open}
-          maxLength={40}
-          isValid={(value) => CODE.test(value)}
-          hint={m.admin_launcher_crash_code_hint()}
-          className="max-w-sm"
-        />
-        {code && <CrashReport code={code} onClose={() => open('')} />}
-      </Panel>
-
-      {empty ? (
-        <EmptyState title={m.admin_launcher_empty_title()} description={m.admin_launcher_empty()} />
-      ) : (
-        <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-            <Stat label={m.admin_launcher_active_1d()} value={formatCount(t.active1d)} />
-            <Stat label={m.admin_launcher_active_7d()} value={formatCount(t.active7d)} />
-            <Stat label={m.admin_launcher_active_30d()} value={formatCount(t.active30d)} />
-            <Stat label={m.admin_launcher_installs_total()} value={formatCount(t.installs)} />
-            <Stat label={m.admin_launcher_new_installs()} value={formatCount(t.newInstalls)} />
-            <Stat
-              label={m.admin_launcher_setups()}
-              value={formatCount(t.setups)}
-              hint={m.admin_launcher_setups_hint()}
-            />
-            <Stat
-              label={m.admin_launcher_sessions()}
-              value={formatCount(t.sessions)}
-              hint={m.admin_launcher_per_install({ value: number(u.sessionsPerInstall) })}
-            />
-            <Stat
-              label={m.admin_launcher_play_hours()}
-              value={number(t.playHours)}
-              hint={m.admin_launcher_play_minutes({
-                median: number(u.playMinutesMedian),
-                avg: number(u.playMinutesAvg),
-              })}
-            />
-            <Stat
-              label={m.admin_launcher_menu_seconds()}
-              value={number(u.menuSecondsMedian)}
-              hint={m.admin_launcher_ready_ms({ value: number(u.readyMsMedian) })}
-            />
-            <Stat
-              label={m.admin_launcher_crashes()}
-              value={formatCount(t.crashes)}
-              hint={m.admin_launcher_reports_hint({ count: formatCount(t.errorReports) })}
-            />
-            <Stat
-              label={m.admin_launcher_errors()}
-              value={formatCount(t.errors)}
-              hint={m.admin_launcher_errors_hint()}
-            />
-          </div>
-
-          <Panel title={m.admin_launcher_installs_title()}>
-            <Series
-              title={m.admin_launcher_installs_title()}
-              days={data.days}
-              kind="line"
-              series={[
-                { key: 'active', label: m.admin_launcher_active_1d() },
-                { key: 'newInstalls', label: m.admin_launcher_new_installs() },
-                { key: 'setups', label: m.admin_launcher_setups() },
-              ]}
-            />
-          </Panel>
-
-          <div className="grid gap-6 xl:grid-cols-2">
-            <Panel title={m.admin_launcher_usage_title()}>
-              <Series
-                title={m.admin_launcher_usage_title()}
-                days={data.days}
-                kind="bar"
-                series={[
-                  { key: 'sessions', label: m.admin_launcher_sessions() },
-                  { key: 'playHours', label: m.admin_launcher_play_hours() },
+    <DomainI18nBridge>
+      <div className="grid gap-6">
+        <AdminHeader
+          title={m.admin_launcher_title()}
+          description={m.admin_launcher_description()}
+          actions={
+            <div className="flex flex-wrap items-end gap-2">
+              <Select<string>
+                label={m.admin_launcher_version_filter()}
+                size="sm"
+                value={launcher || ALL}
+                onValueChange={(next) => {
+                  if (next)
+                    void navigate({
+                      to: '/moderation/admin/launcher',
+                      search: (prev: Record<string, unknown>) => ({
+                        ...prev,
+                        launcher: next === ALL ? undefined : next,
+                      }),
+                    });
+                }}
+                options={[
+                  { value: ALL, label: m.admin_launcher_all_versions() },
+                  ...versions.map((value) => ({ value, label: value })),
                 ]}
               />
-            </Panel>
-            <Panel title={m.admin_launcher_problems_title()}>
-              <Series
-                title={m.admin_launcher_problems_title()}
-                days={data.days}
-                kind="bar"
-                series={[
-                  { key: 'errors', label: m.admin_launcher_errors() },
-                  { key: 'errorReports', label: m.admin_launcher_error_reports() },
-                  { key: 'crashes', label: m.admin_launcher_crashes() },
-                ]}
+              <Select<LauncherRange>
+                label={m.admin_traffic_range()}
+                size="sm"
+                value={range}
+                onValueChange={(next) => {
+                  if (next)
+                    void navigate({
+                      to: '/moderation/admin/launcher',
+                      search: (prev: Record<string, unknown>) => ({
+                        ...prev,
+                        range: next === '30d' ? undefined : next,
+                      }),
+                    });
+                }}
+                options={RANGES.map((value) => ({
+                  value,
+                  label: m.admin_traffic_range_days({ days: Number.parseInt(value, 10) }),
+                }))}
               />
-            </Panel>
-          </div>
-
-          <Panel title={m.admin_launcher_breakdowns_title()} description={m.admin_launcher_breakdowns_description()}>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Breakdown title={m.admin_launcher_by_version()} rows={data.breakdowns.version} />
-              <Breakdown title={m.admin_launcher_by_frequency()} rows={data.breakdowns.frequency} colorIndex={1} />
-              <Breakdown
-                title={m.admin_launcher_by_choice()}
-                rows={data.breakdowns.choice}
-                value="count"
-                colorIndex={2}
-              />
-              <Breakdown
-                title={m.admin_launcher_by_profile()}
-                rows={data.breakdowns.profileKind}
-                value="count"
-                colorIndex={3}
-              />
-              <Breakdown title={m.admin_launcher_by_lang()} rows={data.breakdowns.lang} colorIndex={4} />
-              <Breakdown title={m.admin_launcher_by_os()} rows={data.breakdowns.os} colorIndex={5} />
             </div>
-          </Panel>
+          }
+        />
 
-          <div className="grid gap-6 xl:grid-cols-2">
-            <Panel title={m.admin_launcher_top_mods()}>
-              <Table
-                label={m.admin_launcher_top_mods()}
-                head={[m.admin_launcher_mod(), m.admin_launcher_installs(), m.admin_launcher_enabled()]}
+        <Panel title={m.admin_launcher_crash_search()} description={m.admin_launcher_crash_search_hint()}>
+          <SearchField
+            label={m.admin_launcher_crash_search()}
+            placeholder="SML-XXXX-XXXX"
+            value={code}
+            onCommit={open}
+            maxLength={40}
+            isValid={(value) => CODE.test(value)}
+            hint={m.admin_launcher_crash_code_hint()}
+            className="max-w-sm"
+          />
+          {code && <CrashReport code={code} onClose={() => open('')} />}
+        </Panel>
+
+        {empty ? (
+          <EmptyState title={m.admin_launcher_empty_title()} description={m.admin_launcher_empty()} />
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <Stat label={m.admin_launcher_active_1d()} value={formatCount(t.active1d)} />
+              <Stat label={m.admin_launcher_active_7d()} value={formatCount(t.active7d)} />
+              <Stat
+                label={m.admin_launcher_active_30d()}
+                value={formatCount(t.active30d)}
+                hint={`${m.admin_launcher_installs_total()}: ${formatCount(t.installs)}`}
+              />
+              <Stat label={m.admin_launcher_new_installs()} value={formatCount(t.newInstalls)} />
+              <Stat
+                label={m.admin_launcher_setups()}
+                value={formatCount(t.setups)}
+                hint={m.admin_launcher_setups_hint()}
+              />
+              <Stat
+                label={m.admin_launcher_sessions()}
+                value={formatCount(t.sessions)}
+                hint={m.admin_launcher_per_install({ value: number(u.sessionsPerInstall) })}
+              />
+              <Stat
+                label={m.admin_launcher_play_hours()}
+                value={number(t.playHours)}
+                hint={m.admin_launcher_play_minutes({
+                  median: number(u.playMinutesMedian),
+                  avg: number(u.playMinutesAvg),
+                })}
+              />
+              <Stat
+                label={m.admin_launcher_crashes()}
+                value={formatCount(t.crashes)}
+                hint={m.admin_launcher_reports_hint({ count: formatCount(t.errorReports) })}
+              />
+            </div>
+
+            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+              <Panel
+                className={PAIRED}
+                title={m.admin_launcher_failing_title()}
+                description={m.admin_launcher_failing_description()}
               >
-                {data.mods.map((mod) => (
-                  <tr key={mod.id}>
-                    <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>{mod.id}</td>
-                    <td className={num}>{formatCount(mod.installs)}</td>
-                    <td className={num}>{formatCount(mod.enabled)}</td>
-                  </tr>
-                ))}
-              </Table>
-            </Panel>
-            <Panel title={m.admin_launcher_used_title()} description={m.admin_launcher_used_description()}>
+                <Table
+                  label={m.admin_launcher_failing_title()}
+                  head={[m.admin_launcher_mod(), m.admin_launcher_failing_affected(), m.admin_launcher_failing_share()]}
+                >
+                  {data.failing.slice(0, ROWS).map((row) => (
+                    <tr key={row.modId}>
+                      <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>
+                        <a href={row.path} className="text-fg hover:text-link">
+                          {row.name}
+                        </a>{' '}
+                        {row.outdated ? (
+                          <Badge size="sm" variant="outdated">
+                            {m.ui_domain_badge_outdated()}
+                          </Badge>
+                        ) : null}
+                      </td>
+                      <td className={num}>
+                        {m.admin_launcher_failing_of({
+                          affected: formatCount(row.affected),
+                          installs: formatCount(row.installs),
+                        })}
+                      </td>
+                      <td className={num}>{Math.round((row.affected / row.installs) * 100)}%</td>
+                    </tr>
+                  ))}
+                </Table>
+              </Panel>
+              <Panel className={PAIRED} title={m.admin_launcher_recent_title()}>
+                <Table
+                  label={m.admin_launcher_recent_title()}
+                  head={[m.admin_launcher_code(), m.admin_launcher_suspects(), m.admin_launcher_when()]}
+                >
+                  {data.crashes.slice(0, ROWS).map((crash) => (
+                    <tr key={crash.code}>
+                      <td className={cn(tdClasses, 'whitespace-nowrap')}>
+                        <button
+                          type="button"
+                          onClick={() => open(crash.code)}
+                          className="font-mono text-xs font-semibold text-link hover:underline"
+                        >
+                          {crash.code}
+                        </button>{' '}
+                        <Badge size="sm" variant={crash.kind === 'crash' ? 'danger' : 'warning'}>
+                          {crash.kind}
+                        </Badge>
+                      </td>
+                      <td className={cn(num, 'max-w-56 truncate')}>{crash.suspects.join(', ') || '–'}</td>
+                      <td className={cn(num, 'whitespace-nowrap')}>
+                        <time dateTime={crash.createdAt}>{formatInstant(crash.createdAt)}</time>
+                      </td>
+                    </tr>
+                  ))}
+                </Table>
+              </Panel>
+            </div>
+
+            <Panel title={m.admin_launcher_errors_title()}>
               <Table
-                label={m.admin_launcher_used_title()}
-                head={[m.admin_launcher_used_key(), m.admin_launcher_times(), m.admin_launcher_installs()]}
+                label={m.admin_launcher_errors_title()}
+                head={[
+                  m.admin_launcher_error(),
+                  m.admin_launcher_times(),
+                  m.admin_launcher_installs(),
+                  m.admin_launcher_last(),
+                ]}
               >
-                {(data.breakdowns.used ?? []).map((row) => (
-                  <tr key={row.key}>
-                    <td className={cn(tdClasses, 'max-w-72 truncate font-mono text-xs')}>{row.key}</td>
+                {data.errors.slice(0, ROWS).map((row) => (
+                  <tr key={`${row.where}|${row.reason}`}>
+                    <td className={cn(tdClasses, 'max-w-[36rem]')}>
+                      <Badge size="sm">{row.where}</Badge> <span className="break-words text-fg">{row.reason}</span>
+                    </td>
                     <td className={num}>{formatCount(row.count)}</td>
                     <td className={num}>{formatCount(row.installs)}</td>
-                  </tr>
-                ))}
-              </Table>
-            </Panel>
-          </div>
-
-          <Panel title={m.admin_launcher_errors_title()}>
-            <Table
-              label={m.admin_launcher_errors_title()}
-              head={[
-                m.admin_launcher_error(),
-                m.admin_launcher_times(),
-                m.admin_launcher_installs(),
-                m.admin_launcher_last(),
-              ]}
-            >
-              {data.errors.map((row) => (
-                <tr key={`${row.where}|${row.reason}`}>
-                  <td className={cn(tdClasses, 'max-w-[36rem]')}>
-                    <Badge size="sm">{row.where}</Badge> <span className="break-words text-fg">{row.reason}</span>
-                  </td>
-                  <td className={num}>{formatCount(row.count)}</td>
-                  <td className={num}>{formatCount(row.installs)}</td>
-                  <td className={cn(num, 'whitespace-nowrap')}>
-                    <time dateTime={row.lastAt}>{formatInstant(row.lastAt)}</time>
-                  </td>
-                </tr>
-              ))}
-            </Table>
-          </Panel>
-
-          <Panel title={m.admin_launcher_failing_title()} description={m.admin_launcher_failing_description()}>
-            <Table
-              label={m.admin_launcher_failing_title()}
-              head={[m.admin_launcher_mod(), m.admin_launcher_failing_affected(), m.admin_launcher_failing_share()]}
-            >
-              {data.failing.map((row) => (
-                <tr key={row.modId}>
-                  <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>
-                    <a href={row.path} className="text-fg hover:text-link">
-                      {row.name}
-                    </a>{' '}
-                    {row.outdated ? (
-                      <Badge size="sm" variant="outdated">
-                        {m.ui_domain_badge_outdated()}
-                      </Badge>
-                    ) : null}
-                  </td>
-                  <td className={num}>
-                    {m.admin_launcher_failing_of({
-                      affected: formatCount(row.affected),
-                      installs: formatCount(row.installs),
-                    })}
-                  </td>
-                  <td className={num}>{Math.round((row.affected / row.installs) * 100)}%</td>
-                </tr>
-              ))}
-            </Table>
-          </Panel>
-
-          <div className="grid gap-6 xl:grid-cols-2">
-            <Panel title={m.admin_launcher_suspects_title()} description={m.admin_launcher_suspects_description()}>
-              <Table
-                label={m.admin_launcher_suspects_title()}
-                head={[
-                  m.admin_launcher_mod(),
-                  m.admin_launcher_crashes(),
-                  m.admin_launcher_error_reports(),
-                  m.admin_launcher_installs(),
-                ]}
-              >
-                {data.suspects.map((row) => (
-                  <tr key={row.mod}>
-                    <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>{row.mod}</td>
-                    <td className={num}>{formatCount(row.crashes)}</td>
-                    <td className={num}>{formatCount(row.errorReports)}</td>
-                    <td className={num}>{formatCount(row.installs)}</td>
-                  </tr>
-                ))}
-              </Table>
-            </Panel>
-            <Panel title={m.admin_launcher_recent_title()}>
-              <Table
-                label={m.admin_launcher_recent_title()}
-                head={[m.admin_launcher_code(), m.admin_launcher_suspects(), m.admin_launcher_when()]}
-              >
-                {data.crashes.map((crash) => (
-                  <tr key={crash.code}>
-                    <td className={cn(tdClasses, 'whitespace-nowrap')}>
-                      <button
-                        type="button"
-                        onClick={() => open(crash.code)}
-                        className="font-mono text-xs font-semibold text-link hover:underline"
-                      >
-                        {crash.code}
-                      </button>{' '}
-                      <Badge size="sm" variant={crash.kind === 'crash' ? 'danger' : 'warning'}>
-                        {crash.kind}
-                      </Badge>
-                    </td>
-                    <td className={cn(num, 'max-w-56 truncate')}>{crash.suspects.join(', ') || '–'}</td>
                     <td className={cn(num, 'whitespace-nowrap')}>
-                      <time dateTime={crash.createdAt}>{formatInstant(crash.createdAt)}</time>
+                      <time dateTime={row.lastAt}>{formatInstant(row.lastAt)}</time>
                     </td>
                   </tr>
                 ))}
               </Table>
             </Panel>
-          </div>
-        </>
-      )}
-    </div>
+
+            <Panel title={m.admin_launcher_installs_title()}>
+              <Series
+                title={m.admin_launcher_installs_title()}
+                days={data.days}
+                kind="line"
+                series={[
+                  { key: 'active', label: m.admin_launcher_active_1d() },
+                  { key: 'newInstalls', label: m.admin_launcher_new_installs() },
+                  { key: 'setups', label: m.admin_launcher_setups() },
+                ]}
+              />
+            </Panel>
+
+            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+              <Panel className={PAIRED} title={m.admin_launcher_problems_title()}>
+                <Series
+                  title={m.admin_launcher_problems_title()}
+                  days={data.days}
+                  kind="bar"
+                  series={[
+                    { key: 'errors', label: m.admin_launcher_errors() },
+                    { key: 'errorReports', label: m.admin_launcher_error_reports() },
+                    { key: 'crashes', label: m.admin_launcher_crashes() },
+                  ]}
+                />
+              </Panel>
+              <Panel className={PAIRED} title={m.admin_launcher_play_hours()}>
+                <Series
+                  title={m.admin_launcher_play_hours()}
+                  days={data.days}
+                  kind="bar"
+                  series={[{ key: 'playHours', label: m.admin_launcher_play_hours() }]}
+                />
+              </Panel>
+            </div>
+
+            <Panel title={m.admin_launcher_breakdowns_title()} description={m.admin_launcher_breakdowns_description()}>
+              <div className="grid gap-6 lg:grid-cols-2">
+                <Breakdown title={m.admin_launcher_by_version()} rows={data.breakdowns.version} />
+                <Breakdown title={m.admin_launcher_by_frequency()} rows={data.breakdowns.frequency} colorIndex={1} />
+                <Breakdown
+                  title={m.admin_launcher_by_choice()}
+                  rows={data.breakdowns.choice}
+                  value="count"
+                  colorIndex={2}
+                />
+                <Breakdown title={m.admin_launcher_by_lang()} rows={data.breakdowns.lang} colorIndex={4} />
+              </div>
+            </Panel>
+
+            <div className="grid gap-x-8 gap-y-6 xl:grid-cols-2">
+              <Panel className={PAIRED} title={m.admin_launcher_top_mods()}>
+                <Table
+                  label={m.admin_launcher_top_mods()}
+                  head={[m.admin_launcher_mod(), m.admin_launcher_installs(), m.admin_launcher_enabled()]}
+                >
+                  {data.mods.slice(0, ROWS).map((mod) => (
+                    <tr key={mod.id}>
+                      <td className={cn(tdClasses, 'max-w-72 truncate font-medium')}>{mod.id}</td>
+                      <td className={num}>{formatCount(mod.installs)}</td>
+                      <td className={num}>{formatCount(mod.enabled)}</td>
+                    </tr>
+                  ))}
+                </Table>
+              </Panel>
+              <Panel
+                className={PAIRED}
+                title={m.admin_launcher_used_title()}
+                description={m.admin_launcher_used_description()}
+              >
+                <Table
+                  label={m.admin_launcher_used_title()}
+                  head={[m.admin_launcher_used_key(), m.admin_launcher_times(), m.admin_launcher_installs()]}
+                >
+                  {(data.breakdowns.used ?? []).slice(0, ROWS).map((row) => (
+                    <tr key={row.key}>
+                      <td className={cn(tdClasses, 'max-w-72 truncate font-mono text-xs')}>{row.key}</td>
+                      <td className={num}>{formatCount(row.count)}</td>
+                      <td className={num}>{formatCount(row.installs)}</td>
+                    </tr>
+                  ))}
+                </Table>
+              </Panel>
+            </div>
+          </>
+        )}
+      </div>
+    </DomainI18nBridge>
   );
 }
 

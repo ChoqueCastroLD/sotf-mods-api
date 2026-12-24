@@ -57,7 +57,7 @@ export function Panel({ title, description, actions, children, className }: Pane
   return (
     <section
       aria-labelledby={id}
-      className={cn('grid gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0', className)}
+      className={cn('grid content-start gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0', className)}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
