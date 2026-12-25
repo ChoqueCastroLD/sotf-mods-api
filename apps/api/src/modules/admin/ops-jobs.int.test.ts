@@ -78,7 +78,7 @@ describe('ops.alerts', () => {
     expect(await evaluateOpsAlerts(ctx, alertDeps())).toEqual([]);
   });
 
-  it('raises dead letters, 5xx, red invariants and the KelvinSeek budget, and emails each admin once per window', async () => {
+  it('raises dead letters, 5xx, red invariants and the KelvinSeek budget, but only emails the budget, once per window', async () => {
     await t.app.platform.boss?.send('dead-letter', { from: 'email.send' });
     await exec(
       db,
@@ -106,16 +106,15 @@ describe('ops.alerts', () => {
       `SELECT count(*)::int AS n FROM "User" WHERE "role" = 'admin' AND "emailVerifiedAt" IS NOT NULL
          AND "deletedAt" IS NULL AND "bannedAt" IS NULL`,
     );
-    expect(first.emails).toBe(4 * Number(admins.rows[0].n));
+    expect(first.emails).toBe(Number(admins.rows[0].n));
     const outbox = async () =>
       (await exec(db, `SELECT "toEmail", "payload" FROM "EmailOutbox" WHERE "template" = 'ops.alert' ORDER BY "id"`))
         .rows;
     const sent = await outbox();
-    expect(sent.filter((r: any) => r.toEmail === 'ops-admin@example.test')).toHaveLength(4);
-    expect(sent[0].payload.opsUrl).toBe('https://sotf-mods.test/moderation/admin/operations#dead-letters');
-    expect(sent.find((r: any) => r.payload.key === 'invariants').payload.opsUrl).toBe(
-      'https://sotf-mods.test/moderation/admin/operations',
-    );
+    expect(sent.filter((r: any) => r.toEmail === 'ops-admin@example.test')).toHaveLength(1);
+    // Failures stay on the operations page: nobody gets an email about them.
+    expect(new Set(sent.map((r: any) => r.payload.key))).toEqual(new Set(['kelvinseek_budget']));
+    expect(sent[0].payload.opsUrl).toBe('https://sotf-mods.test/moderation/admin/operations');
 
     // Same window: no second email.
     await runOpsAlerts(ctx, alertDeps());

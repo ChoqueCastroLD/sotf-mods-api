@@ -114,9 +114,8 @@ describe('dead letters', () => {
       `SELECT "payload" FROM "EmailOutbox" WHERE "template" = 'ops.alert' AND "payload"->>'key' = 'dead_letter'
         AND "toEmail" = 'dl-admin@example.test'`,
     );
-    expect(mail.rows).toHaveLength(1);
-    expect(mail.rows[0].payload.opsUrl).toBe('https://sotf-mods.test/moderation/admin/operations#dead-letters');
-    expect(mail.rows[0].payload.displayName).toBeTruthy();
+    // Listed on the operations page, never emailed.
+    expect(mail.rows).toHaveLength(0);
   });
 
   it('is admin only', async () => {

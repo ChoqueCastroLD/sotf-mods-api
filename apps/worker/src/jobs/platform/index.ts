@@ -5,8 +5,8 @@
  *   `tagsForEvent`) and enqueues `cdn.purge` (debounced 20 s per tag set). The purge itself (web
  *   LRU, Cloudflare, `NOTIFY cache`) is the `cdn.purge` job of WP-61. Idempotent: a duplicate event
  *   only produces a coalesced duplicate purge.
- * - `ops.alerts` (every 5 min): dead letters, 5xx rate, `db:invariants`, KelvinSeek budget; one
- *   `ops.alert` email per alert and admin every 6 h (`runOpsAlerts` of core).
+ * - `ops.alerts` (every 5 min): dead letters, 5xx rate, `db:invariants`, KelvinSeek budget; only the
+ *   budget is emailed, once per admin every 6 h (`runOpsAlerts` of core).
  */
 import { purge, tagsForEvent } from '@sotf/core';
 import { runOpsAlerts } from '@sotf/core/ops/index';

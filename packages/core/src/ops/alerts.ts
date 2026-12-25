@@ -10,7 +10,8 @@
  *   `notes.ok` is false) is red, or the last green run is older than 26 h when runs exist;
  * - `kelvinseek_budget`: today's KelvinSeek cost ≥ 80 % of the daily budget.
  *
- * Every active alert is emailed to each admin (verified, not banned or deleted) through the
+ * Failures (`dead_letter`, `http_5xx`, `invariants`) are only listed on the operations page: the owner
+ * asked for no failure emails (2026-12-25). The alerts of {@link EMAILED_ALERTS} are emailed to each admin (verified, not banned or deleted) through the
  * outbox (`ops.alert`), at most once per alert and admin every 6 hours (`dedupeKey`), so a
  * condition that lasts pages again four times a day and a flapping one does not flood the inbox.
  * The «sin backup» check of §10.3 is not implemented: the site has no backups by decision (§14.5).
@@ -71,6 +72,9 @@ export function deadLetterLine(group: DeadLetterGroup): string {
 
 /** Dead-letter groups that never raise the `dead_letter` alert (shown in the panel only). */
 export const QUIET_DEAD_LETTER_QUEUES: ReadonlySet<string> = new Set(['backfill.run']);
+
+/** Alerts that also go out by email; the rest are shown on the operations page only. */
+export const EMAILED_ALERTS: ReadonlySet<OpsAlertKey> = new Set(['kelvinseek_budget']);
 
 const pct = (n: number) => `${(n * 100).toFixed(1)} %`;
 
@@ -156,7 +160,9 @@ export function alertWindow(date: Date): string {
 /** The `ops.alerts` job: evaluates and emails the admins. */
 export async function runOpsAlerts(ctx: Ctx, deps: OpsAlertDeps): Promise<{ alerts: OpsAlert[]; emails: number }> {
   const alerts = await evaluateOpsAlerts(ctx, deps);
-  if (alerts.length === 0) return { alerts, emails: 0 };
+  const mailed = alerts.filter((alert) => EMAILED_ALERTS.has(alert.key));
+  if (alerts.length > 0) ctx.log.warn({ alerts: alerts.map((a) => a.key) }, 'operations alerts raised');
+  if (mailed.length === 0) return { alerts, emails: 0 };
   const admins = await query<{ id: number; email: string; displayName: string | null }>(
     ctx.db,
     sql`SELECT "id", "email", coalesce(nullif(btrim("displayName"), ''), "slug") AS "displayName" FROM "User"
@@ -167,7 +173,7 @@ export async function runOpsAlerts(ctx: Ctx, deps: OpsAlertDeps): Promise<{ aler
   const window = alertWindow(now);
   const operations = `${deps.siteUrl.replace(/\/+$/, '')}/moderation/admin/operations`;
   let emails = 0;
-  for (const alert of alerts) {
+  for (const alert of mailed) {
     for (const admin of admins) {
       await queueEmail(ctx.db, ctx.jobs, {
         userId: admin.id,
@@ -179,7 +185,7 @@ export async function runOpsAlerts(ctx: Ctx, deps: OpsAlertDeps): Promise<{ aler
           summary: alert.summary,
           details: alert.details,
           checkedAt: now.toISOString(),
-          opsUrl: alert.key === 'dead_letter' ? `${operations}#dead-letters` : operations,
+          opsUrl: operations,
           ...(admin.displayName ? { displayName: admin.displayName.slice(0, 64) } : {}),
         },
         dedupeKey: `ops:${alert.key}:${admin.id}:${window}`,
@@ -187,6 +193,5 @@ export async function runOpsAlerts(ctx: Ctx, deps: OpsAlertDeps): Promise<{ aler
       emails += 1;
     }
   }
-  ctx.log.warn({ alerts: alerts.map((a) => a.key), admins: admins.length }, 'operations alerts raised');
   return { alerts, emails };
 }
