@@ -15,7 +15,7 @@ import { useComments } from './context.ts';
 import { api } from './lib/api.ts';
 import { pageLang } from './lib/i18n.tsx';
 import { t } from './lib/messages.ts';
-import { notify, notifyFailure } from './lib/ui.tsx';
+import { notify, notifyError, notifyFailure } from './lib/ui.tsx';
 import { COMMENT_IMAGE_TYPES, uploadCommentImage } from './lib/upload.ts';
 import type { Comment, VersionOption } from './types.ts';
 
@@ -135,8 +135,8 @@ export function CommentForm({ mode, onDone, onCancel, autoFocus = false }: Comme
               : item,
           ),
         );
-        if (!outcome.ok) {
-          ctx.announce(
+        if (!outcome.ok && !uploads.current.signal.aborted) {
+          notifyError(
             outcome.reason === 'type'
               ? t('social_image_type')
               : outcome.reason === 'size'
@@ -146,7 +146,7 @@ export function CommentForm({ mode, onDone, onCancel, autoFocus = false }: Comme
         }
       });
     }
-    if (files.length > room) ctx.announce(t('social_image_limit', { max: COMMENT_IMAGES_MAX }));
+    if (files.length > room) notifyError(t('social_image_limit', { max: COMMENT_IMAGES_MAX }));
   };
 
   const removeAttachment = (entryKey: string) => {

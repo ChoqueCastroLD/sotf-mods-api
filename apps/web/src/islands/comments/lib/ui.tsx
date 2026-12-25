@@ -121,6 +121,11 @@ export function notify(message: string, undo?: () => void): void {
   );
 }
 
+/** An error the member has to read (toasts are also announced to screen readers). */
+export function notifyError(message: string): void {
+  toast.error(message);
+}
+
 /** A failure toast: stays until dismissed, with «Retry» when the action can be repeated. */
 export function notifyFailure(failure: Failure, retry?: () => void): void {
   const reference = failureRef(failure);
