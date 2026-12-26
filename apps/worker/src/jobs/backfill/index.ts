@@ -15,6 +15,7 @@
  *   `B22 --apply [--include-unreferenced]` converts and rewrites every database reference,
  *   `B22 --delete-originals [--apply]` lists / deletes the originals that are no longer referenced.
  *   Needs R2 credentials; see ./b22.ts.
+ * - `B23` — approves everything waiting in the moderation lanes except the high-risk items (`runB23`).
  * - Every other id is a database-only backfill of `tooling/migration` (`pnpm db:backfill`: B1–B14;
  *   `pnpm --filter @sotf/migration-tools r2:manifest-fixes`: B8 and the `Library` reclassification
  *   after B15; B17 is the operator CLI `r2:b17`). The job fails fast with that hint.
@@ -32,6 +33,7 @@ import { runB15 } from './b15.ts';
 import { runB20 } from './b20.ts';
 import { runB21 } from './b21.ts';
 import { runB22 } from './b22.ts';
+import { runB23 } from './b23.ts';
 
 export interface BackfillJobOptions {
   /** Tests inject fakes; by default the clients come from the environment. */
@@ -94,6 +96,16 @@ export function createBackfillJobs(options: BackfillJobOptions = {}) {
                 signal: job.signal,
               });
               ctx.log.info({ name, dryRun, mode: result.mode, ms: result.ms }, 'backfill finished');
+              return result;
+            }
+            case 'B23': {
+              const { R2_PUBLIC_BASE_URL, R2_BUCKET } = services.env;
+              const result = await runB23(
+                ctx,
+                { config: { mediaBaseUrl: R2_PUBLIC_BASE_URL, publicBucket: R2_BUCKET }, storage: services.storage() },
+                { dryRun, signal: job.signal },
+              );
+              ctx.log.info({ name, dryRun, ms: result.ms }, 'backfill finished');
               return result;
             }
             default:
