@@ -5701,6 +5701,40 @@
   "ranger_audit_to": "Tot datum",
   "ranger_author_unknown": "Onbekende maker",
   "ranger_back_to_list": "Terug naar de lijst",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} heeft waarschuwingen van de automatische controles.",
+        "count__plural=*": "{count__number} hebben waarschuwingen van de automatische controles."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "Ze worden nu gepubliceerd, makers en volgers krijgen een melding en elk item wordt vastgelegd.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Het geselecteerde item goedkeuren?",
+        "count__plural=*": "De {count__number} geselecteerde items goedkeuren?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Goedgekeurd: {count}",
   "ranger_bulk_clear": "Selectie wissen",
   "ranger_bulk_failed": "Geen van de geselecteerde items kon worden gewijzigd",
   "ranger_bulk_partial": "{failed} konden niet worden gewijzigd. Probeer die opnieuw.",
@@ -5717,6 +5751,7 @@
   "ranger_bulk_reviewed": "Gemarkeerd als gecontroleerd: {count}",
   "ranger_bulk_select_all": "Alles op deze pagina selecteren",
   "ranger_bulk_select_row": "{title} selecteren",
+  "ranger_bulk_select_total": "Alle {total} selecteren",
   "ranger_bulk_selected": "Geselecteerd: {count}",
   "ranger_bulk_take": "Oppakken",
   "ranger_bulk_taken": "Opgepakt: {count}",

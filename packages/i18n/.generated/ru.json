@@ -6069,6 +6069,44 @@
   "ranger_audit_to": "По дату",
   "ranger_author_unknown": "Неизвестный автор",
   "ranger_back_to_list": "Назад к списку",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} из них имеет предупреждения автоматических проверок.",
+        "count__plural=few": "{count__number} из них имеют предупреждения автоматических проверок.",
+        "count__plural=many": "{count__number} из них имеют предупреждения автоматических проверок.",
+        "count__plural=*": "{count__number} из них имеют предупреждения автоматических проверок."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "Они будут опубликованы сейчас, авторы и подписчики получат уведомления, каждое решение попадёт в журнал.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Одобрить {count__number} выбранный элемент?",
+        "count__plural=few": "Одобрить {count__number} выбранных элемента?",
+        "count__plural=many": "Одобрить {count__number} выбранных элементов?",
+        "count__plural=*": "Одобрить {count__number} выбранного элемента?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Одобрено: {count}",
   "ranger_bulk_clear": "Снять выбор",
   "ranger_bulk_failed": "Не удалось изменить ни один из выбранных элементов",
   "ranger_bulk_partial": "Не удалось изменить: {failed}. Повторите для них.",
@@ -6085,6 +6123,7 @@
   "ranger_bulk_reviewed": "Отмечено как проверенные: {count}",
   "ranger_bulk_select_all": "Выбрать всё на этой странице",
   "ranger_bulk_select_row": "Выбрать «{title}»",
+  "ranger_bulk_select_total": "Выбрать все ({total})",
   "ranger_bulk_selected": "Выбрано: {count}",
   "ranger_bulk_take": "Взять",
   "ranger_bulk_taken": "Взято: {count}",

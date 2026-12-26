@@ -5701,6 +5701,40 @@
   "ranger_audit_to": "Bis Datum",
   "ranger_author_unknown": "Unbekannter Autor",
   "ranger_back_to_list": "Zurück zur Liste",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} davon hat Warnungen der automatischen Prüfungen.",
+        "count__plural=*": "{count__number} davon haben Warnungen der automatischen Prüfungen."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "Sie werden jetzt veröffentlicht, Autoren und Follower werden benachrichtigt und jeder Eintrag wird protokolliert.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Den ausgewählten Eintrag freigeben?",
+        "count__plural=*": "Die {count__number} ausgewählten Einträge freigeben?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Freigegeben: {count}",
   "ranger_bulk_clear": "Auswahl aufheben",
   "ranger_bulk_failed": "Keiner der ausgewählten Einträge konnte geändert werden",
   "ranger_bulk_partial": "{failed} konnten nicht geändert werden. Versuche es mit diesen noch einmal.",
@@ -5717,6 +5751,7 @@
   "ranger_bulk_reviewed": "Als geprüft markiert: {count}",
   "ranger_bulk_select_all": "Alle auf dieser Seite auswählen",
   "ranger_bulk_select_row": "{title} auswählen",
+  "ranger_bulk_select_total": "Alle {total} auswählen",
   "ranger_bulk_selected": "Ausgewählt: {count}",
   "ranger_bulk_take": "Übernehmen",
   "ranger_bulk_taken": "Übernommen: {count}",

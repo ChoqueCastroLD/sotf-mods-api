@@ -7,8 +7,9 @@
  * - Filter bar (risk, minimum wait, assignee, escalated, author, title) and sort (oldest first by
  *   default, newest, riskiest), paged on the server. Page, sort and filters live in the URL.
  * - List + item view side by side from `lg`; on phones the list and the item are two steps
- *   (triage only). Rows have a checkbox for the bulk actions that are safe: take, release, mark a
- *   post-review version as reviewed, publish held comments.
+ *   (triage only). Rows have a checkbox for the bulk actions: take, release, approve mods, versions
+ *   and builds, mark a post-review version as reviewed, publish held comments. «Select all N» takes the
+ *   other pages too.
  * - `j`/`k` move through the page (and across pages), `x` selects the open item; the item view
  *   adds `a`, `c` and `r`.
  *
@@ -29,7 +30,7 @@ import { Skeleton, SkeletonGroup } from '@sotf/ui/skeleton';
 import { toast } from '@sotf/ui/toast';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { CheckCheck, SearchX, ShieldAlert, Siren, UserCheck, UserMinus } from 'lucide-react';
+import { Check, CheckCheck, SearchX, ShieldAlert, Siren, UserCheck, UserMinus } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDocumentTitle } from '../../hooks/use-document-title.ts';
 import { useMe } from '../../hooks/use-me.ts';
@@ -83,6 +84,7 @@ export function QueueScreen({ basePath, lanes, lane, itemId, view }: QueueScreen
   const split = useMediaQuery(SPLIT_QUERY);
   const phone = useMediaQuery(PHONE_QUERY);
   const stream = useStreamStatus();
+  const queryClient = useQueryClient();
   const query = useQuery(laneQuery(lane, view));
   const page: QueuePage | undefined = query.data;
   const items = useMemo(() => page?.items ?? [], [page]);
@@ -98,9 +100,18 @@ export function QueueScreen({ basePath, lanes, lane, itemId, view }: QueueScreen
 
   // Bulk selection (desktop rows). Ids that left the page drop out by themselves.
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
-  const selection = useMemo(() => items.filter((item) => checked.has(item.id)), [items, checked]);
+  // Items of other pages, loaded by «Select all N».
+  const [others, setOthers] = useState<readonly QueueItem[]>([]);
+  const selection = useMemo(() => {
+    const here = new Set(items.map((item) => item.id));
+    return [...items, ...others.filter((item) => !here.has(item.id))].filter((item) => checked.has(item.id));
+  }, [items, others, checked]);
+  const clearSelection = () => {
+    setChecked(new Set());
+    setOthers([]);
+  };
   useEffect(
-    () => setChecked(new Set()),
+    () => clearSelection(),
     [lane, view.page, view.sort, view.risk, view.age, view.assignee, view.escalated, view.author, view.q],
   );
   const toggleChecked = (id: string, on?: boolean) =>
@@ -287,8 +298,22 @@ export function QueueScreen({ basePath, lanes, lane, itemId, view }: QueueScreen
                     lane={lane}
                     items={items}
                     selection={selection}
-                    onSelectAll={(on) => setChecked(on ? new Set(items.map((item) => item.id)) : new Set())}
-                    onClear={() => setChecked(new Set())}
+                    total={page?.total ?? 0}
+                    onSelectAll={(on) => {
+                      clearSelection();
+                      if (on) setChecked(new Set(items.map((item) => item.id)));
+                    }}
+                    onSelectEvery={async () => {
+                      const pages = await Promise.all(
+                        Array.from({ length: totalPages }, (_, index) =>
+                          queryClient.fetchQuery(laneQuery(lane, { ...view, page: index + 1 })),
+                        ),
+                      );
+                      const every = pages.flatMap((entry) => entry.items);
+                      setOthers(every);
+                      setChecked(new Set(every.map((item) => item.id)));
+                    }}
+                    onClear={clearSelection}
                   />
                 )}
                 {phone ? (
@@ -479,13 +504,24 @@ export function metricTiles(metrics: ReviewMetrics): Array<{ label: string; valu
 // Bulk actions
 // -----------------------------------------------------------------------------------------------
 
-type BulkKind = 'take' | 'release' | 'review' | 'publish';
+type BulkKind = 'take' | 'release' | 'approve' | 'review' | 'publish';
 
-/** Runs `work` for every item, three at a time, with one progress toast that becomes the result. */
+/** Lanes whose items a moderator approves (the version, or the whole mod or build). */
+const APPROVE_LANES: readonly Lane[] = ['new_mods', 'versions', 'builds'];
+
+function approveItem(item: QueueItem): Promise<unknown> {
+  const decision = { action: 'approve' } as const;
+  return item.targetType === 'version'
+    ? rangerApi.decideVersion(item.targetId, decision)
+    : rangerApi.decideMod(item.targetId, decision);
+}
+
+/** Runs `work` for every item, `parallel` at a time, with one progress toast that becomes the result. */
 async function runBulk(
   items: readonly QueueItem[],
   title: (done: number) => string,
   work: (item: QueueItem) => Promise<unknown>,
+  parallel = 3,
 ): Promise<{ done: number; failed: number }> {
   const id = toast.loading(title(0));
   let done = 0;
@@ -504,7 +540,7 @@ async function runBulk(
       toast.loading(title(done + failed), { id });
     }
   };
-  await Promise.all(Array.from({ length: Math.min(3, items.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(parallel, items.length) }, () => worker()));
   toast.dismiss(id);
   return { done, failed };
 }
@@ -513,13 +549,18 @@ function BulkBar({
   lane,
   items,
   selection,
+  total,
   onSelectAll,
+  onSelectEvery,
   onClear,
 }: {
   lane: Lane;
   items: readonly QueueItem[];
   selection: readonly QueueItem[];
+  /** Items of the lane with the current filters, on every page. */
+  total: number;
   onSelectAll: (on: boolean) => void;
+  onSelectEvery: () => Promise<void>;
   onClear: () => void;
 }) {
   const queryClient = useQueryClient();
@@ -529,11 +570,20 @@ function BulkBar({
   const count = selection.length;
   const mine = selection.filter((item) => item.assignee?.id === me.user.id);
   const takeable = selection.filter((item) => item.assignee?.id !== me.user.id);
+  const [loadingAll, setLoadingAll] = useState(false);
+  const canApprove = APPROVE_LANES.includes(lane);
+  const risky = selection.filter((item) => item.risk !== 'low').length;
   const canReview = lane === 'post_review';
   const canPublish = lane === 'comments';
 
   const run = async (kind: BulkKind) => {
-    const target = kind === 'release' ? mine : kind === 'take' ? takeable : selection;
+    const target =
+      kind === 'release'
+        ? mine
+        : kind === 'take'
+          ? takeable
+          : // Older submissions first: several versions of one mod come out in order.
+            [...selection].sort((a, b) => a.targetId - b.targetId);
     if (target.length === 0 || busy) return;
     setBusy(kind);
     try {
@@ -546,12 +596,15 @@ function BulkBar({
               return rangerApi.assign(item.id, true);
             case 'release':
               return rangerApi.assign(item.id, false);
+            case 'approve':
+              return approveItem(item);
             case 'review':
               return rangerApi.decideVersion(item.targetId, { action: 'approve' });
             case 'publish':
               return rangerApi.unhideComment(item.targetId);
           }
         },
+        kind === 'approve' ? 1 : 3,
       );
       await refreshModeration(queryClient);
       const message =
@@ -559,9 +612,11 @@ function BulkBar({
           ? m.ranger_bulk_taken({ count: result.done })
           : kind === 'release'
             ? m.ranger_bulk_released({ count: result.done })
-            : kind === 'review'
-              ? m.ranger_bulk_reviewed({ count: result.done })
-              : m.ranger_bulk_published({ count: result.done });
+            : kind === 'approve'
+              ? m.ranger_bulk_approved({ count: result.done })
+              : kind === 'review'
+                ? m.ranger_bulk_reviewed({ count: result.done })
+                : m.ranger_bulk_published({ count: result.done });
       if (result.failed === 0) toast.success(message);
       else if (result.done === 0) reportFailure(null, m.ranger_bulk_failed());
       else toast.warning(message, { description: m.ranger_bulk_partial({ failed: result.failed }) });
@@ -581,12 +636,43 @@ function BulkBar({
             <span className="text-fg-muted">{m.ranger_bulk_select_all()}</span>
           )
         }
-        checked={count > 0 && count === items.length}
+        checked={count > 0 && count >= items.length}
         indeterminate={count > 0 && count < items.length}
         onCheckedChange={(on) => onSelectAll(on)}
       />
       {count > 0 ? (
         <div className="flex flex-wrap items-center gap-2">
+          {canApprove ? (
+            <Button
+              size="sm"
+              loading={busy === 'approve'}
+              disabled={busy !== null}
+              icon={<Icon icon={Check} size={16} />}
+              onClick={() => setConfirming('approve')}
+            >
+              {m.ranger_action_approve()}
+            </Button>
+          ) : null}
+          {count >= items.length && count < total ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              loading={loadingAll}
+              disabled={busy !== null}
+              onClick={async () => {
+                setLoadingAll(true);
+                try {
+                  await onSelectEvery();
+                } catch (error) {
+                  reportFailure(error, m.ranger_bulk_failed());
+                } finally {
+                  setLoadingAll(false);
+                }
+              }}
+            >
+              {m.ranger_bulk_select_total({ total })}
+            </Button>
+          ) : null}
           {takeable.length > 0 ? (
             <Button
               size="sm"
@@ -642,10 +728,28 @@ function BulkBar({
           if (!open) setConfirming(null);
         }}
         title={
-          confirming === 'publish' ? m.ranger_bulk_publish_title({ count }) : m.ranger_bulk_review_title({ count })
+          confirming === 'approve'
+            ? m.ranger_bulk_approve_title({ count })
+            : confirming === 'publish'
+              ? m.ranger_bulk_publish_title({ count })
+              : m.ranger_bulk_review_title({ count })
         }
-        description={confirming === 'publish' ? m.ranger_bulk_publish_text() : m.ranger_bulk_review_text()}
-        confirmLabel={confirming === 'publish' ? m.ranger_bulk_publish() : m.ranger_bulk_review()}
+        description={
+          confirming === 'approve'
+            ? [m.ranger_bulk_approve_text(), risky > 0 ? m.ranger_bulk_approve_risky({ count: risky }) : '']
+                .filter(Boolean)
+                .join(' ')
+            : confirming === 'publish'
+              ? m.ranger_bulk_publish_text()
+              : m.ranger_bulk_review_text()
+        }
+        confirmLabel={
+          confirming === 'approve'
+            ? m.ranger_action_approve()
+            : confirming === 'publish'
+              ? m.ranger_bulk_publish()
+              : m.ranger_bulk_review()
+        }
         onConfirm={async () => {
           const kind = confirming;
           setConfirming(null);

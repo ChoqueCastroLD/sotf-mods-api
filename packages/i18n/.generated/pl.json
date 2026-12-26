@@ -6069,6 +6069,44 @@
   "ranger_audit_to": "Do daty",
   "ranger_author_unknown": "Nieznany autor",
   "ranger_back_to_list": "Wróć do listy",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} z nich ma ostrzeżenia automatycznych kontroli.",
+        "count__plural=few": "{count__number} z nich mają ostrzeżenia automatycznych kontroli.",
+        "count__plural=many": "{count__number} z nich ma ostrzeżenia automatycznych kontroli.",
+        "count__plural=*": "{count__number} z nich ma ostrzeżenia automatycznych kontroli."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "Zostaną teraz opublikowane, autorzy i obserwujący dostaną powiadomienie, a każda decyzja trafi do dziennika.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Zatwierdzić zaznaczony element?",
+        "count__plural=few": "Zatwierdzić {count__number} zaznaczone elementy?",
+        "count__plural=many": "Zatwierdzić {count__number} zaznaczonych elementów?",
+        "count__plural=*": "Zatwierdzić {count__number} zaznaczonego elementu?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Zatwierdzone: {count}",
   "ranger_bulk_clear": "Wyczyść zaznaczenie",
   "ranger_bulk_failed": "Nie udało się zmienić żadnej z wybranych pozycji",
   "ranger_bulk_partial": "Nie udało się zmienić pozycji: {failed}. Spróbuj ponownie.",
@@ -6085,6 +6123,7 @@
   "ranger_bulk_reviewed": "Oznaczono jako sprawdzone: {count}",
   "ranger_bulk_select_all": "Zaznacz wszystko na tej stronie",
   "ranger_bulk_select_row": "Zaznacz {title}",
+  "ranger_bulk_select_total": "Zaznacz wszystkie ({total})",
   "ranger_bulk_selected": "Zaznaczono: {count}",
   "ranger_bulk_take": "Przejmij",
   "ranger_bulk_taken": "Przejęto: {count}",

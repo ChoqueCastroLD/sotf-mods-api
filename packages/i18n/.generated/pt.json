@@ -5701,6 +5701,40 @@
   "ranger_audit_to": "Até a data",
   "ranger_author_unknown": "Autor desconhecido",
   "ranger_back_to_list": "Voltar para a lista",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} tem avisos das verificações automáticas.",
+        "count__plural=*": "{count__number} têm avisos das verificações automáticas."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "Eles são publicados agora, os autores e seguidores são avisados e cada um fica registrado.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Aprovar o item selecionado?",
+        "count__plural=*": "Aprovar os {count__number} itens selecionados?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Aprovados: {count}",
   "ranger_bulk_clear": "Limpar seleção",
   "ranger_bulk_failed": "Nenhum dos itens selecionados pôde ser alterado",
   "ranger_bulk_partial": "{failed} não puderam ser alterados. Tente esses de novo.",
@@ -5717,6 +5751,7 @@
   "ranger_bulk_reviewed": "Marcados como revisados: {count}",
   "ranger_bulk_select_all": "Selecionar tudo nesta página",
   "ranger_bulk_select_row": "Selecionar {title}",
+  "ranger_bulk_select_total": "Selecionar todos os {total}",
   "ranger_bulk_selected": "Selecionados: {count}",
   "ranger_bulk_take": "Assumir",
   "ranger_bulk_taken": "Assumidos: {count}",

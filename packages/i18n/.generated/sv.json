@@ -5701,6 +5701,40 @@
   "ranger_audit_to": "Till datum",
   "ranger_author_unknown": "Okänd skapare",
   "ranger_back_to_list": "Tillbaka till listan",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "{count__number} har varningar från de automatiska kontrollerna.",
+        "count__plural=*": "{count__number} har varningar från de automatiska kontrollerna."
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "De publiceras nu, skapare och följare får en avisering och varje beslut loggas.",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__plural = count: plural",
+        "local count__number = count: number"
+      ],
+      "selectors": [
+        "count__plural"
+      ],
+      "match": {
+        "count__plural=one": "Godkänna det markerade objektet?",
+        "count__plural=*": "Godkänna de {count__number} markerade objekten?"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "Godkända: {count}",
   "ranger_bulk_clear": "Rensa markering",
   "ranger_bulk_failed": "Inget av de valda objekten kunde ändras",
   "ranger_bulk_partial": "{failed} kunde inte ändras. Försök igen med dem.",
@@ -5717,6 +5751,7 @@
   "ranger_bulk_reviewed": "Markerade som granskade: {count}",
   "ranger_bulk_select_all": "Markera alla på sidan",
   "ranger_bulk_select_row": "Markera {title}",
+  "ranger_bulk_select_total": "Markera alla {total}",
   "ranger_bulk_selected": "Markerade: {count}",
   "ranger_bulk_take": "Ta",
   "ranger_bulk_taken": "Tagna: {count}",

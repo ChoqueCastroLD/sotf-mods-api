@@ -5203,6 +5203,32 @@
   "ranger_audit_to": "截止日期",
   "ranger_author_unknown": "未知作者",
   "ranger_back_to_list": "返回列表",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__number = count: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "其中 {count__number} 项有自动检查警告。"
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "它们将立即发布，作者和关注者会收到通知，每项操作都会被记录。",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__number = count: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "批准所选的 {count__number} 项？"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "已批准：{count}",
   "ranger_bulk_clear": "清除选择",
   "ranger_bulk_failed": "所选项目均未能更改",
   "ranger_bulk_partial": "有 {failed} 项未能更改，请重试。",
@@ -5219,6 +5245,7 @@
   "ranger_bulk_reviewed": "已标记为已审核：{count}",
   "ranger_bulk_select_all": "选择本页全部",
   "ranger_bulk_select_row": "选择 {title}",
+  "ranger_bulk_select_total": "选择全部 {total} 项",
   "ranger_bulk_selected": "已选择：{count}",
   "ranger_bulk_take": "认领",
   "ranger_bulk_taken": "已认领：{count}",

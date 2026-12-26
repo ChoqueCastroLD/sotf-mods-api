@@ -5203,6 +5203,32 @@
   "ranger_audit_to": "終了日",
   "ranger_author_unknown": "不明な作者",
   "ranger_back_to_list": "リストに戻る",
+  "ranger_bulk_approve_risky": [
+    {
+      "declarations": [
+        "input count",
+        "local count__number = count: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "うち {count__number} 件に自動チェックの警告があります。"
+      }
+    }
+  ],
+  "ranger_bulk_approve_text": "すぐに公開され、作者とフォロワーに通知され、それぞれ記録されます。",
+  "ranger_bulk_approve_title": [
+    {
+      "declarations": [
+        "input count",
+        "local count__number = count: number"
+      ],
+      "selectors": [],
+      "match": {
+        "": "選択した {count__number} 件を承認しますか？"
+      }
+    }
+  ],
+  "ranger_bulk_approved": "承認しました：{count}",
   "ranger_bulk_clear": "選択を解除",
   "ranger_bulk_failed": "選択した項目はどれも変更できませんでした",
   "ranger_bulk_partial": "{failed} 件は変更できませんでした。もう一度お試しください。",
@@ -5219,6 +5245,7 @@
   "ranger_bulk_reviewed": "レビュー済みにしました: {count}",
   "ranger_bulk_select_all": "このページをすべて選択",
   "ranger_bulk_select_row": "{title} を選択",
+  "ranger_bulk_select_total": "{total} 件すべてを選択",
   "ranger_bulk_selected": "選択中: {count}",
   "ranger_bulk_take": "担当する",
   "ranger_bulk_taken": "担当にしました: {count}",
