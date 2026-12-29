@@ -16,6 +16,8 @@ export const SPOTLIGHT_SIZE = 8;
 export const SPOTLIGHT_SLOT_HOURS = 12;
 /** A mod counts as older when it had no release for this long. */
 export const SPOTLIGHT_QUIET_DAYS = 14;
+/** The number of hands of a cycle moves in steps of this. */
+const HANDS_STEP = 10;
 /** The top of the weekly ranking already has its own list next to the strip. */
 const WEEKLY_TOP = 20;
 
@@ -71,13 +73,16 @@ export function pickSpotlight<T extends Candidate>(entries: readonly T[], now: D
       : [{ e, copy: 0 }],
   );
   const slot = Math.floor(now.getTime() / (SPOTLIGHT_SLOT_HOURS * 3_600_000));
-  const hands = Math.ceil(tickets.length / size);
+  // Rounded up, and dealt by share of the deck: the pool changes a little every day (a release, the
+  // weekly top), and that must move a hand by a card, not start a new shuffle.
+  const hands = Math.ceil(tickets.length / size / HANDS_STEP) * HANDS_STEP;
+  const start = Math.floor(((slot % hands) * tickets.length) / hands);
   const cycle = Math.floor(slot / hands);
   tickets.sort((a, b) => ticketKey(a.e.id, a.copy, cycle) - ticketKey(b.e.id, b.copy, cycle) || a.e.id - b.e.id);
   const picked = new Map<number, T>();
-  // Two tickets of one mod can meet in a hand, and the last hand is short: the next ones fill in.
+  // Two tickets of one mod can meet in a hand: the next one fills in.
   for (let i = 0; picked.size < size && i < tickets.length; i += 1) {
-    const ticket = tickets[((slot % hands) * size + i) % tickets.length];
+    const ticket = tickets[(start + i) % tickets.length];
     if (ticket) picked.set(ticket.e.id, ticket.e);
   }
   return [...picked.values()];

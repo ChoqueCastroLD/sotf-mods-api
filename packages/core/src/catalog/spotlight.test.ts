@@ -47,10 +47,19 @@ describe('mod spotlight', () => {
     expect(new Set(first).size).toBe(SPOTLIGHT_SIZE);
     expect(pickSpotlight(entries, new Date(NOW.getTime() + 60_000)).map((e) => e.id)).toEqual(first);
     expect(pickSpotlight(entries, slotAt(1)).map((e) => e.id)).not.toEqual(first);
-    // 100 mods left after the weekly top: 13 hands per cycle, so 26 slots always hold a whole one.
+    // 100 mods left after the weekly top: 20 hands per cycle, so 40 slots always hold a whole one.
     const seen = new Set<number>();
-    for (let n = 0; n < 26; n += 1) for (const e of pickSpotlight(entries, slotAt(n))) seen.add(e.id);
+    for (let n = 0; n < 40; n += 1) for (const e of pickSpotlight(entries, slotAt(n))) seen.add(e.id);
     expect(seen.size).toBe(100);
+  });
+
+  it('keeps the hand when a mod joins or leaves the pool', () => {
+    const entries = Array.from({ length: 180 }, (_, i) => entry(i + 1));
+    for (let n = 0; n < 40; n += 1) {
+      const before = pickSpotlight(entries, slotAt(n)).map((e) => e.id);
+      const after = pickSpotlight([...entries.slice(1), entry(500, { downloads: 1 })], slotAt(n)).map((e) => e.id);
+      expect(before.filter((id) => after.includes(id)).length).toBeGreaterThanOrEqual(SPOTLIGHT_SIZE - 2);
+    }
   });
 
   it('draws well-liked mods more often', () => {
