@@ -76,6 +76,7 @@ export const API_ROUTES = {
   },
   catalog: {
     listMods: { id: 'catalog.listMods', method: 'GET', path: "/api/v2/mods", kind: 'json', bodyKind: null },
+    spotlight: { id: 'catalog.spotlight', method: 'GET', path: "/api/v2/mods/spotlight", kind: 'json', bodyKind: null },
     getMod: { id: 'catalog.getMod', method: 'GET', path: "/api/v2/mods/:id", kind: 'json', bodyKind: null },
     getModBySlug: { id: 'catalog.getModBySlug', method: 'GET', path: "/api/v2/mods/by-slug/:user/:slug", kind: 'json', bodyKind: null },
     getModByManifest: { id: 'catalog.getModByManifest', method: 'GET', path: "/api/v2/mods/by-manifest/:manifestId", kind: 'json', bodyKind: null },

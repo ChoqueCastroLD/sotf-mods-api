@@ -1,0 +1,55 @@
+---
+/**
+ * One row of tag buttons over a mod list: each one adds its tag to the filters or takes it out, so
+ * several can be combined. Plain links (they work without JavaScript); the row scrolls sideways when
+ * it does not fit. `/` shows it at every width, `/mods` only where its filter panel is folded.
+ */
+import { m } from '@sotf/i18n/messages';
+import type { FilterChipOption } from '@sotf/ui/domain';
+import { href } from '../../lib/i18n.ts';
+
+interface Props {
+  chips: readonly FilterChipOption[];
+  class?: string;
+}
+
+/** Not a reason to pick a mod. */
+const HIDDEN = new Set(['outdated', 'beta']);
+
+const { chips, class: className } = Astro.props;
+const shown = chips.filter((chip) => chip.state !== 'exclude' && (chip.state === 'include' || !HIDDEN.has(chip.value)));
+const chipClass =
+  'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus lg:h-8';
+---
+
+{
+  shown.length > 0 && (
+    <nav aria-label={m.explore_tags_heading()} class:list={['-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0', className]}>
+      <ul class="flex w-max gap-2 md:w-auto md:flex-wrap">
+        {shown.map((chip) => (
+          <li>
+            <a
+              href={chip.href}
+              rel="nofollow"
+              aria-current={chip.state === 'include' ? 'true' : undefined}
+              class:list={[
+                chipClass,
+                chip.state === 'include'
+                  ? 'border-primary bg-primary/12 text-fg'
+                  : 'border-border-strong text-fg-muted hover:bg-fg/6 hover:text-fg',
+              ]}
+            >
+              {chip.label}
+              {chip.count !== undefined && <span class="text-xs text-fg-subtle tabular-nums">{chip.count}</span>}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={href('/tags', Astro.locals.locale)} class:list={[chipClass, 'border-transparent font-medium text-link hover:underline']}>
+            {m.explore_tags_all()}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  )
+}

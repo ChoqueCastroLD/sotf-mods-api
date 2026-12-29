@@ -12,6 +12,7 @@ export * from './media.ts';
 export * from './related.ts';
 export * from './semver.ts';
 export * from './snapshot.ts';
+export * from './spotlight.ts';
 export * from './stats.ts';
 export * from './taxonomy.ts';
 export * from './users.ts';

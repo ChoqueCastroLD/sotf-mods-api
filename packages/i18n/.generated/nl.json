@@ -3742,6 +3742,7 @@
   "explore_tag_group_ui": "Interface",
   "explore_tag_group_visuals": "Graphics",
   "explore_tag_group_world": "Wereld",
+  "explore_tags_all": "Alle tags",
   "explore_tags_description": "Vind Sons of the Forest-mods op basis van wat ze aanpassen: inventaris, bouwgereedschap, vijanden, graphics en meer.",
   "explore_tags_heading": "Tags",
   "explore_tags_more": [
@@ -4202,7 +4203,6 @@
   "jams_winner_label": "Winnaar",
   "jams_withdraw": "Inzending intrekken",
   "jams_withdraw_done": "Inzending ingetrokken.",
-  "landing_featured_label": "Uitgelichte mods van de week",
   "landing_featured_next": "Volgende mods",
   "landing_featured_prev": "Vorige mods",
   "landing_h1": "Sons of the Forest-mods",
@@ -4227,26 +4227,12 @@
   "landing_more_builds": "Bouwwerken van de week",
   "landing_more_modpacks": "Modpacks",
   "landing_more_servers": "Servers online",
+  "landing_spotlight_hint": "Oudere mods die een tweede blik waard zijn. Elke 12 uur nieuwe.",
+  "landing_spotlight_title": "Mods in de schijnwerpers",
   "landing_stats_aria": "Statistieken van de site",
   "landing_stats_downloads": "Downloads",
   "landing_stats_mods": "Gepubliceerde mods",
   "landing_stats_users": "Gebruikers",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display",
-        "local count__plural = count: plural"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "{display} download deze week",
-        "count__plural=*": "{display} downloads deze week"
-      }
-    }
-  ],
   "landing_weekly_empty": "Er zijn deze week nog geen downloads geregistreerd.",
   "landing_weekly_hint": "Gerangschikt op downloads van de afgelopen 7 dagen",
   "landing_weekly_less": "Minder tonen",

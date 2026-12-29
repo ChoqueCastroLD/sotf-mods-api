@@ -2,7 +2,7 @@
 /**
  * The catalogue (`/`, `/mods`, category and tag pages), an evolution of the old `/mods` page:
  *
- *   featured carousel (top mods of the week, home only) · two columns on desktop: left 2/3 the
+ *   spotlight strip (older mods, home only) · two columns on desktop: left 2/3 the
  *   title, the sticky toolbar and the mod list with its pager; right 1/3 the site figures and
  *   «Mods of the week». On phones the columns stack: carousel, toolbar, list, then the ranking.
  *
@@ -14,12 +14,13 @@ import { Icon } from '@sotf/ui/icons';
 import { Pagination } from '@sotf/ui/pagination';
 import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { href } from '../../lib/i18n.ts';
-import { type CatalogAside, FEATURED_SIZE, WEEKLY_VISIBLE } from './aside.ts';
-import { FeaturedStrip, SiteFigures, WeeklyList } from './CatalogAside.tsx';
+import { type CatalogAside, WEEKLY_VISIBLE } from './aside.ts';
+import { SiteFigures, SpotlightStrip, WeeklyList } from './CatalogAside.tsx';
 import CatalogList from './CatalogList.tsx';
 import { buildToolbarModel, modCardLabels } from './catalog.ts';
 import type { ListingData } from './load.ts';
 import MoreToExplore from './MoreToExplore.astro';
+import TagRow from './TagRow.astro';
 
 interface Props {
   data: ListingData;
@@ -46,7 +47,7 @@ const offset = (state.page - 1) * (list?.pageSize ?? 24);
 const toolbar = buildToolbarModel({ locale, state, taxonomy, model });
 const labels = modCardLabels();
 const now = Date.now();
-const featured = showFeatured && aside?.weekly ? aside.weekly.filter((mod) => mod.downloads7d > 0).slice(0, FEATURED_SIZE) : [];
+const spotlight = showFeatured ? (aside?.spotlight ?? []) : [];
 // Chips only for what the toolbar has no control for (tags, exclusions, legacy filters, author).
 const chips = model.active.filter(
   (filter) =>
@@ -74,7 +75,7 @@ const checkboxClass = 'size-4 shrink-0 rounded-xs accent-primary';
 ---
 
 <div data-catalog-root="" class="flex flex-col gap-6 md:gap-8">
-  {featured.length > 0 && <FeaturedStrip mods={featured} locale={locale} />}
+  {spotlight.length > 0 && <SpotlightStrip mods={spotlight} locale={locale} />}
 
   <div class:list={['grid items-start gap-8 lg:gap-10', aside && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]']}>
     <div class="flex min-w-0 flex-col gap-4">
@@ -192,6 +193,8 @@ const checkboxClass = 'size-4 shrink-0 rounded-xs accent-primary';
         </div>
         {toolbar.hidden.map(([name, value]) => <input type="hidden" name={name} value={value} />)}
       </form>
+
+      {!state.unapproved && state.type !== 'build' && <TagRow chips={model.tagChips} />}
 
       {
         chips.length > 0 && (

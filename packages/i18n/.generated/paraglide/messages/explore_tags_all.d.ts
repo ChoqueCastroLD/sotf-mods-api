@@ -1,16 +1,16 @@
 export type LocalizedString = import('../runtime.js').LocalizedString;
-export type Landing_Featured_LabelInputs = {};
+export type Explore_Tags_AllInputs = {};
 /**
 * | output |
 * | --- |
-* | "Featured mods of the week" |
+* | "All tags" |
 *
-* @param {Landing_Featured_LabelInputs} inputs
+* @param {Explore_Tags_AllInputs} inputs
 * @param {{ locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja" }} options
 * @returns {LocalizedString}
 */
-export declare const landing_featured_label: ((inputs?: Landing_Featured_LabelInputs, options?: {
+export declare const explore_tags_all: ((inputs?: Explore_Tags_AllInputs, options?: {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
-}) => LocalizedString) & import('../runtime.js').MessageMetadata<Landing_Featured_LabelInputs, {
+}) => LocalizedString) & import('../runtime.js').MessageMetadata<Explore_Tags_AllInputs, {
     locale?: "en" | "es" | "de" | "fr" | "it" | "nl" | "pl" | "pt" | "ru" | "sv" | "tr" | "zh" | "ja";
 }, {}>;

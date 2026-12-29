@@ -3742,6 +3742,7 @@
   "explore_tag_group_ui": "Interfaccia",
   "explore_tag_group_visuals": "Grafica",
   "explore_tag_group_world": "Mondo",
+  "explore_tags_all": "Tutti i tag",
   "explore_tags_description": "Trova mod di Sons of the Forest in base a ciò che toccano: inventario, strumenti di costruzione, nemici, grafica e altro.",
   "explore_tags_heading": "Tag",
   "explore_tags_more": [
@@ -4202,7 +4203,6 @@
   "jams_winner_label": "Vincitore",
   "jams_withdraw": "Ritira l'iscrizione",
   "jams_withdraw_done": "Iscrizione ritirata.",
-  "landing_featured_label": "Mod in evidenza della settimana",
   "landing_featured_next": "Mod successivi",
   "landing_featured_prev": "Mod precedenti",
   "landing_h1": "Mod di Sons of the Forest",
@@ -4227,26 +4227,12 @@
   "landing_more_builds": "Costruzioni della settimana",
   "landing_more_modpacks": "Modpacks",
   "landing_more_servers": "Server online",
+  "landing_spotlight_hint": "Mod meno recenti che meritano un’altra occhiata. Cambiano ogni 12 ore.",
+  "landing_spotlight_title": "Mod in vetrina",
   "landing_stats_aria": "Statistiche del sito",
   "landing_stats_downloads": "Download",
   "landing_stats_mods": "Mod pubblicati",
   "landing_stats_users": "Utenti",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display",
-        "local count__plural = count: plural"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "{display} download questa settimana",
-        "count__plural=*": "{display} download questa settimana"
-      }
-    }
-  ],
   "landing_weekly_empty": "Questa settimana non sono ancora stati registrati download.",
   "landing_weekly_hint": "In classifica per download degli ultimi 7 giorni",
   "landing_weekly_less": "Mostra meno",

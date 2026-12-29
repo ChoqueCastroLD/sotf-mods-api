@@ -3404,6 +3404,7 @@
   "explore_tag_group_ui": "インターフェース",
   "explore_tag_group_visuals": "グラフィック",
   "explore_tag_group_world": "ワールド",
+  "explore_tags_all": "すべてのタグ",
   "explore_tags_description": "インベントリ、建築ツール、敵、グラフィックなど、変更する内容から Sons of the Forest の MOD を探せます。",
   "explore_tags_heading": "タグ",
   "explore_tags_more": [
@@ -3836,7 +3837,6 @@
   "jams_winner_label": "優勝",
   "jams_withdraw": "応募を取り下げる",
   "jams_withdraw_done": "応募を取り下げました。",
-  "landing_featured_label": "今週の注目MOD",
   "landing_featured_next": "次のMOD",
   "landing_featured_prev": "前のMOD",
   "landing_h1": "Sons of the Forest MOD",
@@ -3857,22 +3857,12 @@
   "landing_more_builds": "今週の建築",
   "landing_more_modpacks": "MOD パック",
   "landing_more_servers": "オンラインのサーバー",
+  "landing_spotlight_hint": "もう一度見てほしい少し前のMOD。12時間ごとに入れ替わります。",
+  "landing_spotlight_title": "注目のMOD",
   "landing_stats_aria": "サイトの統計",
   "landing_stats_downloads": "ダウンロード",
   "landing_stats_mods": "公開MOD",
   "landing_stats_users": "ユーザー",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display"
-      ],
-      "selectors": [],
-      "match": {
-        "": "今週 {display} ダウンロード"
-      }
-    }
-  ],
   "landing_weekly_empty": "今週のダウンロードはまだ記録されていません。",
   "landing_weekly_hint": "過去7日間のダウンロード数順",
   "landing_weekly_less": "表示を減らす",

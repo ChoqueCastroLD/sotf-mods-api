@@ -27,6 +27,7 @@ import ExploreToolbar from './ExploreToolbar.tsx';
 import type { ListingData } from './load.ts';
 import NoResults from './NoResults.tsx';
 import { EXPLORE_PAGE_SIZE, type ListType } from './state.ts';
+import TagRow from './TagRow.astro';
 
 interface Props {
   data: ListingData;
@@ -127,6 +128,12 @@ const searchPlaceholder = searchLabel;
       </nav>
     )
   }
+
+  {!builds && (
+    <div data-explore-intercept="" class="lg:hidden [&:empty]:hidden">
+      <TagRow chips={model.tagChips} />
+    </div>
+  )}
 
   <div class="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[17rem_minmax(0,1fr)]">
     <section

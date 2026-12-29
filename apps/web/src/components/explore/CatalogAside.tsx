@@ -1,7 +1,7 @@
 /**
  * Side blocks of the catalogue (server-rendered, never hydrated):
  *
- * - `FeaturedStrip`: the slim carousel above the list, the top mods of the week with their image
+ * - `SpotlightStrip`: the slim carousel above the list, older mods worth another look, with their image
  *   (CSS scroll snap; `scripts/explore/catalog.ts` only wires the arrows).
  * - `SiteFigures`: downloads, mods published and users.
  * - `WeeklyList`: «Mods of the week», ranked by downloads in the last 7 days; #1 to #3 carry a
@@ -65,80 +65,86 @@ function Avatar({ mod, size }: { mod: ModCardDTO; size: number }) {
 // Carousel
 // -------------------------------------------------------------------------------------------
 
-export function FeaturedStrip({ mods, locale }: WithLocale & { mods: readonly ModCardDTO[] }) {
+export function SpotlightStrip({ mods, locale }: WithLocale & { mods: readonly ModCardDTO[] }) {
   if (mods.length === 0) return null;
   return (
-    <section aria-label={m.landing_featured_label()} data-featured="" className="group/featured relative">
-      <ul
-        data-featured-track=""
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {mods.map((mod, index) => (
-          <li
-            key={mod.id}
-            className="relative aspect-video max-h-44 w-[78%] shrink-0 snap-start overflow-hidden rounded-lg bg-raised sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-1.5rem)/3)]"
-          >
-            <Cover
-              image={mod.thumbnail}
-              seed={mod.slug}
-              name={displayName(mod)}
-              category={mod.category}
-              sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 80vw"
-              priority={index < 3}
-              className={cn(
-                'absolute inset-0 transition-transform duration-(--dur-slow) ease-out motion-safe:group-hover/slide:scale-[1.03]',
-                mod.nsfw && 'scale-110 blur-lg',
-              )}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-            />
-            <span className="pointer-events-none absolute start-2 top-2 z-10">
-              <GameMark mod={mod} overlay />
-            </span>
-            <a
-              href={modHref(mod, locale)}
-              className="group/slide absolute inset-0 flex flex-col justify-end gap-0.5 p-3 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+    <section aria-labelledby="spotlight-title" className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h2 id="spotlight-title" className="text-lg font-bold text-fg">
+          {m.landing_spotlight_title()}
+        </h2>
+        <p className="text-sm text-fg-muted">{m.landing_spotlight_hint()}</p>
+      </div>
+      <div data-featured="" className="group/featured relative">
+        <ul
+          data-featured-track=""
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {mods.map((mod, index) => (
+            <li
+              key={mod.id}
+              className="relative aspect-video max-h-44 w-[78%] shrink-0 snap-start overflow-hidden rounded-lg bg-raised sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-1.5rem)/3)]"
             >
-              <span className="flex min-w-0 items-baseline gap-2">
-                <span className="truncate text-base font-bold">{displayName(mod)}</span>
-                {mod.latestVersion ? (
-                  <span className="shrink-0 font-mono text-xs text-white/70">{mod.latestVersion}</span>
-                ) : null}
+              <Cover
+                image={mod.thumbnail}
+                seed={mod.slug}
+                name={displayName(mod)}
+                category={mod.category}
+                sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 80vw"
+                priority={index < 3}
+                className={cn(
+                  'absolute inset-0 transition-transform duration-(--dur-slow) ease-out motion-safe:group-hover/slide:scale-[1.03]',
+                  mod.nsfw && 'scale-110 blur-lg',
+                )}
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+              />
+              <span className="pointer-events-none absolute start-2 top-2 z-10">
+                <GameMark mod={mod} overlay />
               </span>
-              <span className="flex min-w-0 items-center gap-1.5 text-xs text-white/80">
-                <span className="truncate">{mod.userDisplayName}</span>
-                <span aria-hidden="true">·</span>
-                <span className="shrink-0 tabular-nums">
-                  {m.landing_weekly_downloads({
-                    count: mod.downloads7d,
-                    display: formatNumber(locale, mod.downloads7d),
-                  })}
+              <a
+                href={modHref(mod, locale)}
+                className="group/slide absolute inset-0 flex flex-col justify-end gap-0.5 p-3 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+              >
+                <span className="flex min-w-0 items-baseline gap-2">
+                  <span className="truncate text-base font-bold">{displayName(mod)}</span>
+                  {mod.latestVersion ? (
+                    <span className="shrink-0 font-mono text-xs text-white/70">{mod.latestVersion}</span>
+                  ) : null}
                 </span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <button
-        type="button"
-        data-featured-nav="prev"
-        hidden
-        aria-label={m.landing_featured_prev()}
-        className="absolute start-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center max-md:!hidden rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-focus"
-      >
-        <Icon icon={ChevronLeft} size={18} className="rtl:rotate-180" />
-      </button>
-      <button
-        type="button"
-        data-featured-nav="next"
-        hidden
-        aria-label={m.landing_featured_next()}
-        className="absolute end-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center max-md:!hidden rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-focus"
-      >
-        <Icon icon={ChevronRight} size={18} className="rtl:rotate-180" />
-      </button>
+                <span className="flex min-w-0 items-center gap-1.5 text-xs text-white/80">
+                  <span className="truncate">{mod.userDisplayName}</span>
+                  <span className="ms-auto inline-flex shrink-0 items-center gap-1 tabular-nums">
+                    <Icon icon={Download} size={12} />
+                    <span aria-hidden="true">{formatNumber(locale, mod.downloads)}</span>
+                    <span className="sr-only">{m.common_downloads_count({ count: mod.downloads })}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          data-featured-nav="prev"
+          hidden
+          aria-label={m.landing_featured_prev()}
+          className="absolute start-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center max-md:!hidden rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-focus"
+        >
+          <Icon icon={ChevronLeft} size={18} className="rtl:rotate-180" />
+        </button>
+        <button
+          type="button"
+          data-featured-nav="next"
+          hidden
+          aria-label={m.landing_featured_next()}
+          className="absolute end-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center max-md:!hidden rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-focus"
+        >
+          <Icon icon={ChevronRight} size={18} className="rtl:rotate-180" />
+        </button>
+      </div>
     </section>
   );
 }

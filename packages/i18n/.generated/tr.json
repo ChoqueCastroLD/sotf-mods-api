@@ -3742,6 +3742,7 @@
   "explore_tag_group_ui": "Arayüz",
   "explore_tag_group_visuals": "Görseller",
   "explore_tag_group_world": "Dünya",
+  "explore_tags_all": "Tüm etiketler",
   "explore_tags_description": "Sons of the Forest modlarını neyi değiştirdiklerine göre bul: envanter, inşa araçları, düşmanlar, grafikler ve daha fazlası.",
   "explore_tags_heading": "Etiketler",
   "explore_tags_more": [
@@ -4202,7 +4203,6 @@
   "jams_winner_label": "Kazanan",
   "jams_withdraw": "Başvuruyu geri çek",
   "jams_withdraw_done": "Başvuru geri çekildi.",
-  "landing_featured_label": "Haftanın öne çıkan modları",
   "landing_featured_next": "Sonraki modlar",
   "landing_featured_prev": "Önceki modlar",
   "landing_h1": "Sons of the Forest Modları",
@@ -4227,26 +4227,12 @@
   "landing_more_builds": "Haftanın yapıları",
   "landing_more_modpacks": "Mod paketleri",
   "landing_more_servers": "Çevrimiçi sunucular",
+  "landing_spotlight_hint": "Yeniden bakmaya değer eski modlar. 12 saatte bir değişir.",
+  "landing_spotlight_title": "Öne çıkan modlar",
   "landing_stats_aria": "Site istatistikleri",
   "landing_stats_downloads": "İndirmeler",
   "landing_stats_mods": "Yayınlanan modlar",
   "landing_stats_users": "Kullanıcılar",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display",
-        "local count__plural = count: plural"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "Bu hafta {display} indirme",
-        "count__plural=*": "Bu hafta {display} indirme"
-      }
-    }
-  ],
   "landing_weekly_empty": "Bu hafta henüz indirme kaydedilmedi.",
   "landing_weekly_hint": "Son 7 gündeki indirmelere göre sıralı",
   "landing_weekly_less": "Daha az göster",

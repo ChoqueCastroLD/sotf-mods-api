@@ -3404,6 +3404,7 @@
   "explore_tag_group_ui": "界面",
   "explore_tag_group_visuals": "画面",
   "explore_tag_group_world": "世界",
+  "explore_tags_all": "全部标签",
   "explore_tags_description": "按修改内容查找 Sons of the Forest 模组：物品栏、建造工具、敌人、画面等。",
   "explore_tags_heading": "标签",
   "explore_tags_more": [
@@ -3836,7 +3837,6 @@
   "jams_winner_label": "冠军",
   "jams_withdraw": "撤回作品",
   "jams_withdraw_done": "作品已撤回。",
-  "landing_featured_label": "本周精选模组",
   "landing_featured_next": "下一组模组",
   "landing_featured_prev": "上一组模组",
   "landing_h1": "《森林之子》模组",
@@ -3857,22 +3857,12 @@
   "landing_more_builds": "本周建筑",
   "landing_more_modpacks": "模组包",
   "landing_more_servers": "在线服务器",
+  "landing_spotlight_hint": "值得再看一眼的老模组，每 12 小时更换一批。",
+  "landing_spotlight_title": "模组聚光灯",
   "landing_stats_aria": "网站统计",
   "landing_stats_downloads": "下载",
   "landing_stats_mods": "已发布模组",
   "landing_stats_users": "用户",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display"
-      ],
-      "selectors": [],
-      "match": {
-        "": "本周 {display} 次下载"
-      }
-    }
-  ],
   "landing_weekly_empty": "本周还没有下载记录。",
   "landing_weekly_hint": "按最近 7 天的下载量排序",
   "landing_weekly_less": "收起",

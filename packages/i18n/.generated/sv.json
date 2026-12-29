@@ -3742,6 +3742,7 @@
   "explore_tag_group_ui": "Gränssnitt",
   "explore_tag_group_visuals": "Grafik",
   "explore_tag_group_world": "Värld",
+  "explore_tags_all": "Alla taggar",
   "explore_tags_description": "Hitta moddar till Sons of the Forest efter vad de påverkar: inventarie, byggverktyg, fiender, grafik med mera.",
   "explore_tags_heading": "Taggar",
   "explore_tags_more": [
@@ -4202,7 +4203,6 @@
   "jams_winner_label": "Vinnare",
   "jams_withdraw": "Dra tillbaka bidraget",
   "jams_withdraw_done": "Bidraget har dragits tillbaka.",
-  "landing_featured_label": "Utvalda mods den här veckan",
   "landing_featured_next": "Nästa mods",
   "landing_featured_prev": "Föregående mods",
   "landing_h1": "Sons of the Forest-mods",
@@ -4227,26 +4227,12 @@
   "landing_more_builds": "Veckans byggen",
   "landing_more_modpacks": "Modpaket",
   "landing_more_servers": "Servrar online",
+  "landing_spotlight_hint": "Äldre moddar som är värda en ny titt. Nytt urval var tolfte timme.",
+  "landing_spotlight_title": "Moddar i rampljuset",
   "landing_stats_aria": "Webbplatsens statistik",
   "landing_stats_downloads": "Nedladdningar",
   "landing_stats_mods": "Publicerade mods",
   "landing_stats_users": "Användare",
-  "landing_weekly_downloads": [
-    {
-      "declarations": [
-        "input count",
-        "input display",
-        "local count__plural = count: plural"
-      ],
-      "selectors": [
-        "count__plural"
-      ],
-      "match": {
-        "count__plural=one": "{display} nedladdning den här veckan",
-        "count__plural=*": "{display} nedladdningar den här veckan"
-      }
-    }
-  ],
   "landing_weekly_empty": "Inga nedladdningar har registrerats den här veckan än.",
   "landing_weekly_hint": "Rangordnade efter nedladdningar de senaste 7 dagarna",
   "landing_weekly_less": "Visa färre",

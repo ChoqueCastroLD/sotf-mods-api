@@ -686,6 +686,17 @@ export const catalogEndpoints = {
     cache: cache.publicApi(['list:mods', 'list:builds']),
     rateLimit: 'anonymousRead',
   }),
+  spotlight: defineEndpoint({
+    id: 'catalog.spotlight',
+    owner: 'WP-33',
+    method: 'GET',
+    path: `${base}/mods/spotlight`,
+    summary: 'Older mods worth another look (the draw changes every 12 hours)',
+    auth: 'public',
+    response: ModCardListDTO,
+    cache: cache.publicApi(['list:mods'], 900),
+    rateLimit: 'anonymousRead',
+  }),
   getMod: defineEndpoint({
     id: 'catalog.getMod',
     owner: 'WP-33',

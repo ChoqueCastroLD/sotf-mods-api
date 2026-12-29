@@ -13,6 +13,7 @@ import {
   getDependents,
   getModDetail,
   getRelated,
+  getSpotlight,
   getUserActivity,
   getUserItems,
   getUserProfile,
@@ -48,6 +49,11 @@ export default defineModule({
     m.implement(catalogEndpoints.listMods, async ({ query, ctx, cache, request, reply }) => {
       cache({}, filterTags(query.category, query.tag));
       return encodedJson(catalogEndpoints.listMods, request, reply, await listMods(ctx, config, query));
+    });
+
+    m.implement(catalogEndpoints.spotlight, async ({ ctx, cache, request, reply }) => {
+      cache({});
+      return encodedJson(catalogEndpoints.spotlight, request, reply, { items: await getSpotlight(ctx, config) });
     });
 
     m.implement(catalogEndpoints.getMod, async ({ params, ctx, cache, request, reply }) => {
