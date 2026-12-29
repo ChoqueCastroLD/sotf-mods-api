@@ -5,8 +5,7 @@
  * published, authors and followers are notified and each one is in the audit log. Oldest first, so
  * several versions of a mod come out in order.
  *
- * - Lanes: new mods, held versions, builds, held comments and versions waiting for their
- *   post-review. Reports are left alone: they need a judgement, not an approval.
+ * - Lanes: new mods, held versions, builds, and held comments. Reports are left alone: they need a judgement, not an approval.
  * - High-risk items (antivirus detections, executables, failed checks) are never approved here; the
  *   result lists them.
  * - Dry run (the default of `backfill.run`): lists what would be approved.
@@ -18,7 +17,7 @@ import { decideMod, decideVersion, getQueue, type ModerationDeps, setCommentHidd
 import { sql } from 'drizzle-orm';
 import { startRun } from './run-record.ts';
 
-const LANES: readonly ModerationLane[] = ['new_mods', 'versions', 'builds', 'comments', 'post_review'];
+const LANES: readonly ModerationLane[] = ['new_mods', 'versions', 'builds', 'comments'];
 const LIMIT = 1000;
 
 export interface B23Result {

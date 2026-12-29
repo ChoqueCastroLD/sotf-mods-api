@@ -23,8 +23,6 @@ export function laneLabel(lane: Lane): string {
       return m.ranger_lane_new_mods();
     case 'versions':
       return m.ranger_lane_versions();
-    case 'post_review':
-      return m.ranger_lane_post_review();
     case 'builds':
       return m.ranger_lane_builds();
     case 'reports':
@@ -40,8 +38,6 @@ export function laneHint(lane: Lane): string {
       return m.ranger_lane_new_mods_hint();
     case 'versions':
       return m.ranger_lane_versions_hint();
-    case 'post_review':
-      return m.ranger_lane_post_review_hint();
     case 'builds':
       return m.ranger_lane_builds_hint();
     case 'reports':
@@ -79,11 +75,6 @@ export function actionLabel(action: ModerationAction): string {
     case 'restore':
       return m.ranger_action_restore();
   }
-}
-
-/** Label of «approve» on an active version in the post-review lanes: it only marks it reviewed. */
-export function approveLabel(postReview: boolean): string {
-  return postReview ? m.ranger_action_mark_reviewed() : m.ranger_action_approve();
 }
 
 /** Toast after a decision (the resulting status, never a guess). */

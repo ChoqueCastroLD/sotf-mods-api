@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "De versie is geen semantische versie (x.y.z).",
   "upload_flag_version_not_greater": "De versie is niet hoger dan de laatste.",
   "upload_flag_extension_not_allowed": "Ongebruikelijk bestandstype voor een mod.",
-  "upload_flag_extension_flagged": "Programma of script: een moderator moet het controleren.",
+  "upload_flag_extension_flagged": "Programma of script.",
   "upload_flag_file_too_large": "Het bestand is te groot.",
   "upload_flag_blueprint_invalid": "Dit is geen geldig BuildShare-buildbestand.",
   "upload_flag_scan_detections": "De beveiligingsscan meldde detecties.",

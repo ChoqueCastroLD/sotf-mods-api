@@ -29,7 +29,7 @@ describe('publication policy (PLAN §7.4)', () => {
     });
   });
 
-  it('new versions: active on visible mods, held when flagged, resubmission for rejected mods', () => {
+  it('new versions: active on visible mods even when flagged, resubmission for rejected mods', () => {
     for (const status of ['published', 'unlisted', 'archived'] as const) {
       expect(decidePublication({ kind: 'mod', modStatus: status, checks: 'passed', canSkipReview: false })).toEqual({
         modStatus: status,
@@ -39,9 +39,9 @@ describe('publication policy (PLAN §7.4)', () => {
       });
       expect(decidePublication({ kind: 'mod', modStatus: status, checks: 'flagged', canSkipReview: true })).toEqual({
         modStatus: status,
-        versionStatus: 'pending',
-        becomesLatest: false,
-        publishFile: false,
+        versionStatus: 'active',
+        becomesLatest: true,
+        publishFile: true,
       });
     }
     expect(

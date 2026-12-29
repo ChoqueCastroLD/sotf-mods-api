@@ -2,16 +2,14 @@
  * `security.scan {modVersionId, sha256}` (PLAN §7.4 "security.scan", "Política de publicación").
  *
  * 1. Builds are not scanned (JSON blueprints; the quota is kept for executable content).
- * 2. Without `VIRUSTOTAL_API_KEY` the version gets an `unknown` ("not scanned") report and, when
- *    its author is not a verified creator, goes to human review.
+ * 2. Without `VIRUSTOTAL_API_KEY` the version gets an `unknown` ("not scanned") report.
  * 3. Otherwise the file is looked up by SHA-256; an unknown file is uploaded (streamed from R2:
  *    the public copy, or the quarantined one for held files) and polled every 2 minutes until
  *    VirusTotal has a first analysis (≤ 30 polls, then `unknown`). Every API call takes a quota
  *    slot (4/min, 500/day); a spent daily quota or a 429 reschedules the job.
  * 4. The verdict: 0 detections → `clean`, 1–2 → `suspicious`, ≥ 3 → `malicious` (a detection is
- *    an engine with category `malicious`). Policy on the version: `malicious` holds it for
- *    everyone; `suspicious` and `unknown` hold it unless the author is a verified creator (or
- *    staff); `clean` changes nothing. Holding = `active` → `pending` with a scan reason (latest
+ *    an engine with category `malicious`). Policy on the version: only `malicious`
+ *    holds it (one or two engines are nearly always wrong about mods); the rest change nothing. Holding = `active` → `pending` with a scan reason (latest
  *    recomputed, `version.status_changed`, a signal to the author, the `versions` lane updated).
  *    A later `clean` scan releases a version held only by the scan (`releaseVersion`).
  * 5. `scan.completed` is emitted for every final verdict (the public report on the mod page).
@@ -75,7 +73,6 @@ interface VersionFacts {
   modType: string | null;
   modStatus: string;
   authorId: number | null;
-  trustedAuthor: boolean;
 }
 
 interface ScanRowFacts {
@@ -91,19 +88,16 @@ export function verdictOf(positives: number): 'clean' | 'suspicious' | 'maliciou
 }
 
 /** Whether a verdict holds the version (see the module comment). */
-export function shouldHold(verdict: ScanVerdict, trustedAuthor: boolean): boolean {
-  if (verdict === 'malicious') return true;
-  if (verdict === 'suspicious' || verdict === 'unknown') return !trustedAuthor;
-  return false;
+export function shouldHold(verdict: ScanVerdict): boolean {
+  return verdict === 'malicious';
 }
 
 async function loadVersion(ctx: Ctx, id: number): Promise<VersionFacts | null> {
   return queryOne<VersionFacts>(
     ctx.db,
     sql`SELECT v."id", v."modId", v."version", v."sha256", v."status", v."storageKey", m."type" AS "modType",
-               m."status" AS "modStatus", m."userId" AS "authorId",
-               coalesce(u."verifiedCreator" OR u."role" IN ('moderator', 'admin'), false) AS "trustedAuthor"
-          FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId" LEFT JOIN "User" u ON u."id" = m."userId"
+               m."status" AS "modStatus", m."userId" AS "authorId"
+          FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId"
          WHERE v."id" = ${id}`,
   );
 }
@@ -291,8 +285,7 @@ async function finish(
                  "scannedAt" = ${now.toISOString()}::timestamptz
            WHERE "id" = ${scanId}`,
     );
-    const hold =
-      shouldHold(result.verdict, version.trustedAuthor) && (await holdVersion(ctx, tx, version, result.verdict));
+    const hold = shouldHold(result.verdict) && (await holdVersion(ctx, tx, version, result.verdict));
     if (result.verdict === 'clean') await releaseVersion(ctx, tx, version);
     await ctx.jobs.emitNew(
       tx,
@@ -301,11 +294,7 @@ async function finish(
       { actorId: null },
     );
     await publishCacheInvalidation(tx, [`mod:${version.modId}`]);
-    await publishLaneCounts(
-      tx,
-      now,
-      kindOfType(version.modType) === 'build' ? ['builds'] : ['versions', 'post_review', 'new_mods'],
-    );
+    await publishLaneCounts(tx, kindOfType(version.modType) === 'build' ? ['builds'] : ['versions', 'new_mods']);
     return hold;
   });
   ctx.log.info(
@@ -540,7 +529,7 @@ export async function overrideScan(
       { actorId: actor.userId },
     );
     await publishCacheInvalidation(tx, [`mod:${version.modId}`, 'list:mods', 'list:builds']);
-    await publishLaneCounts(tx, now, ['versions', 'post_review', 'new_mods', 'builds']);
+    await publishLaneCounts(tx, ['versions', 'new_mods', 'builds']);
   });
   return { scanId, verdict: input.verdict };
 }

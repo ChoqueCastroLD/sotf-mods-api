@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "The version is not a semantic version (x.y.z).",
   "upload_flag_version_not_greater": "The version isn’t greater than the latest one.",
   "upload_flag_extension_not_allowed": "Unusual file type for a mod.",
-  "upload_flag_extension_flagged": "Executable or script: a moderator must review it.",
+  "upload_flag_extension_flagged": "Executable or script.",
   "upload_flag_file_too_large": "The file is too large.",
   "upload_flag_blueprint_invalid": "This isn’t a valid BuildShare build file.",
   "upload_flag_scan_detections": "The security scan reported detections.",

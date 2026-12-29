@@ -170,7 +170,7 @@ export async function createReport(ctx: Ctx, input: CreateReportInput): Promise<
           );
         }
       }
-      await publishLaneCounts(tx, ctx.clock.now(), ['reports']);
+      await publishLaneCounts(tx, ['reports']);
       return { id: reportId, status: 'open' as const };
     });
   } catch (error) {
@@ -347,7 +347,7 @@ export async function resolveReport(
         { actorId: actor.userId },
       );
     }
-    await publishLaneCounts(tx, ctx.clock.now(), ['reports']);
+    await publishLaneCounts(tx, ['reports']);
   });
   const row = await queryOne<ReportRow>(ctx.db, sql`SELECT ${REPORT_COLUMNS} FROM "Report" r WHERE r."id" = ${id}`);
   if (!row) throw errors.notFound('Report');

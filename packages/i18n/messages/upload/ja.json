@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "バージョンがセマンティックバージョン（x.y.z）ではありません。",
   "upload_flag_version_not_greater": "バージョンが最新版より大きくありません。",
   "upload_flag_extension_not_allowed": "MODとしては珍しいファイル形式です。",
-  "upload_flag_extension_flagged": "実行ファイルまたはスクリプト：モデレーターの確認が必要です。",
+  "upload_flag_extension_flagged": "実行ファイルまたはスクリプト。",
   "upload_flag_file_too_large": "ファイルが大きすぎます。",
   "upload_flag_blueprint_invalid": "有効なBuildShareの建築ファイルではありません。",
   "upload_flag_scan_detections": "セキュリティスキャンで検出がありました。",

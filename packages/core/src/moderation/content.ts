@@ -53,7 +53,7 @@ export async function setCommentHidden(
       after: { status, hiddenReason: after?.hiddenReason ?? null },
       reason,
     });
-    if (before.status === 'pending' || status === 'pending') await publishLaneCounts(tx, ctx.clock.now(), ['comments']);
+    if (before.status === 'pending' || status === 'pending') await publishLaneCounts(tx, ['comments']);
   });
   return { targetType: 'comment', targetId: id, status, hiddenReason: after?.hiddenReason ?? null };
 }

@@ -237,14 +237,15 @@ export function FileStep({
           </Callout>
         ) : null}
 
-        {phase === 'ready' && serverStatus === 'flagged' ? (
+        {phase === 'ready' && serverStatus === 'flagged' && !target ? (
           <Callout tone="warning" title={ut('upload_flagged_title')}>
             {ut('upload_flagged_detail')}
           </Callout>
         ) : null}
-        {phase === 'ready' && serverStatus !== 'flagged' ? (
+        {/* A new version is published at once, whatever the warnings listed below say. */}
+        {phase === 'ready' && (serverStatus !== 'flagged' || target) ? (
           <Callout tone="success" title={ut('upload_ready_title')}>
-            {ut('upload_ready_detail')}
+            {serverStatus === 'flagged' ? null : ut('upload_ready_detail')}
           </Callout>
         ) : null}
 

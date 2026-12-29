@@ -10,13 +10,10 @@ describe('scan verdicts (PLAN §9.1 VirusTotal)', () => {
     expect(verdictOf(MALICIOUS_THRESHOLD)).toBe('malicious');
   });
 
-  it('holds malicious files always, and suspicious or unknown ones of untrusted authors', () => {
-    expect(shouldHold('malicious', true)).toBe(true);
-    expect(shouldHold('suspicious', false)).toBe(true);
-    expect(shouldHold('suspicious', true)).toBe(false);
-    expect(shouldHold('unknown', false)).toBe(true);
-    expect(shouldHold('unknown', true)).toBe(false);
-    expect(shouldHold('clean', false)).toBe(false);
+  it('holds only malicious files', () => {
+    expect(shouldHold('malicious')).toBe(true);
+    for (const verdict of ['suspicious', 'unknown', 'clean', 'pending'] as const)
+      expect(shouldHold(verdict)).toBe(false);
   });
 });
 

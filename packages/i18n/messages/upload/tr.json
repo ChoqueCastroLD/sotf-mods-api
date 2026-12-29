@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "Sürüm anlamsal bir sürüm değil (x.y.z).",
   "upload_flag_version_not_greater": "Sürüm en sonkinden büyük değil.",
   "upload_flag_extension_not_allowed": "Bir mod için alışılmadık dosya türü.",
-  "upload_flag_extension_flagged": "Çalıştırılabilir dosya ya da betik: bir moderatör incelemeli.",
+  "upload_flag_extension_flagged": "Çalıştırılabilir dosya ya da betik.",
   "upload_flag_file_too_large": "Dosya çok büyük.",
   "upload_flag_blueprint_invalid": "Bu geçerli bir BuildShare yapı dosyası değil.",
   "upload_flag_scan_detections": "Güvenlik taraması tespit bildirdi.",

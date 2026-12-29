@@ -8,7 +8,7 @@ domain by path (`@sotf/core/moderation/index`, `…/reports/index`, `…/sanctio
 | Domain | What |
 |---|---|
 | `moderation/guard.ts` | `assertStaff(ctx, action)`: account re-read, `assertCan`, session < 12 h (`REAUTH_REQUIRED`); `assertOutranks` (staff act only below their role, never on themselves) |
-| `moderation/lanes.ts` | lanes `new_mods`, `versions`, `post_review`, `builds`, `reports`, `comments` sorted by risk then age; counts; `publishLaneCounts` → SSE `moderation.queue` |
+| `moderation/lanes.ts` | lanes `new_mods`, `versions`, `builds`, `reports`, `comments` sorted by risk then age; counts; `publishLaneCounts` → SSE `moderation.queue` |
 | `moderation/item.ts` | item view: inspection, file diff (added/removed/changed with size and CRC), manifest diff, scan, description, changelog, gallery, author history, allowed actions |
 | `moderation/decisions.ts` | decisions on mods and versions (`MOD_STATUS_TRANSITIONS` of the contracts), held files published from `quarantine/`, tombstones on removal, author signals |
 | `moderation/content.ts` | hide/unhide comments and reviews (wraps the comments/reviews domains + audit) |
@@ -23,14 +23,11 @@ domain by path (`@sotf/core/moderation/index`, `…/reports/index`, `…/sanctio
 ## Lanes
 
 - `new_mods`: `Mod.status = 'pending'` (legacy unapproved mods included, untouched — PLAN §14.1).
-- `versions`: held versions (`pending`) of listed mods (flagged files, security holds, report holds).
-- `post_review`: versions published without a human look in the last 30 days (publisher not
-  staff) with no `version.post_review_approve|approve|reject|remove` audit entry. SLA 72 h.
-- `builds`: the same for builds (pending build mods, held and post-review build versions).
+- `versions`: held versions (`pending`) of listed mods (security holds, report holds); new versions publish on their own.
+- `builds`: the same for builds (pending build mods, held build versions).
 - `reports`: open reports. `comments`: comments held as `pending`.
 
-The "reviewed" state of the post-review lanes is the audit log itself: approving an active version
-writes `version.post_review_approve`.
+Approving a version that is already active only writes `version.post_review_approve` in the audit log.
 
 ## Security scan policy
 

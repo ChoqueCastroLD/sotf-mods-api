@@ -149,7 +149,7 @@ export const ReportDTO = dto(
 // Queue
 // -----------------------------------------------------------------------------------------------
 
-export const MODERATION_LANES = ['new_mods', 'versions', 'post_review', 'reports', 'comments', 'builds'] as const;
+export const MODERATION_LANES = ['new_mods', 'versions', 'reports', 'comments', 'builds'] as const;
 export const ModerationLane = z.enum(MODERATION_LANES);
 export type ModerationLane = z.infer<typeof ModerationLane>;
 
@@ -275,7 +275,7 @@ export const QueuePageDTO = dto(
     examples: [
       {
         lane: 'versions',
-        counts: { new_mods: 3, versions: 1, post_review: 12, reports: 2, comments: 0, builds: 1 },
+        counts: { new_mods: 3, versions: 1, reports: 2, comments: 0, builds: 1 },
         items: [exampleOf(QueueItemDTO)],
         nextCursor: null,
         page: 1,

@@ -3,7 +3,7 @@
  * WP-51 acceptance of `security.scan` with VirusTotal simulated through a fake `fetch` behind the
  * real client (`createVirusTotalClient`): clean, 2 and 3 detections, an unknown file uploaded and
  * polled, a 429 and a spent daily quota rescheduling the job, no API key. Checks the verdict rows,
- * the hold policy (verified creators vs everyone else), `scan.completed` events and the author
+ * the hold policy (only malicious files), `scan.completed` events and the author
  * signal. Runs on the small development seed.
  */
 import { PassThrough } from 'node:stream';
@@ -193,32 +193,34 @@ describe('security.scan with VirusTotal', () => {
     });
   });
 
-  it('2 detections hold the version of an unverified author and signal them', async () => {
+  it('3 detections hold the version and signal the author', async () => {
     const v = versions[1] as (typeof versions)[number];
-    const fake: FakeVt = { reports: new Map([[sha(2), analysed(2)]]), uploads: [], status: null };
+    const fake: FakeVt = { reports: new Map([[sha(2), analysed(3)]]), uploads: [], status: null };
     const outcome = await runSecurityScan(
       ctx,
       { virusTotal: vtClient(fake), storage },
       { modVersionId: v.id, sha256: sha(2) },
     );
-    expect(outcome).toEqual({ status: 'done', verdict: 'suspicious', positives: 2, held: true });
+    expect(outcome).toEqual({ status: 'done', verdict: 'malicious', positives: 3, held: true });
     expect(await versionRow(v.id)).toEqual({ status: 'pending', statusReason: SCAN_HOLD_REASON });
-    expect((await scanRows(v.id))[0].raw.detections).toEqual({ Engine0: 'malicious', Engine1: 'malicious' });
+    expect((await scanRows(v.id))[0].raw.detections).toEqual({
+      Engine0: 'malicious',
+      Engine1: 'malicious',
+      Engine2: 'malicious',
+    });
     const signal = await exec(
       db,
       `SELECT "data" FROM "Notification" WHERE "userId" = $1 AND "type" = 'mod.status_changed' ORDER BY "id" DESC LIMIT 1`,
       [v.authorId],
     );
-    expect(signal.rows[0]?.data).toMatchObject({ status: 'version_held', versionId: v.id, scanVerdict: 'suspicious' });
+    expect(signal.rows[0]?.data).toMatchObject({ status: 'version_held', versionId: v.id, scanVerdict: 'malicious' });
     expect((await events('version.status_changed', v.id)).length).toBeGreaterThan(0);
   });
 
-  it('2 detections do not hold a verified creator; 3 detections hold everyone', async () => {
-    const trusted = versions[2] as (typeof versions)[number];
+  it('2 detections do not hold anyone; 3 hold even a verified creator', async () => {
+    const other = versions[2] as (typeof versions)[number];
     const trusted3 = versions[3] as (typeof versions)[number];
-    await exec(db, `UPDATE "User" SET "verifiedCreator" = true WHERE "id" = ANY($1::int[])`, [
-      [trusted.authorId, trusted3.authorId],
-    ]);
+    await exec(db, `UPDATE "User" SET "verifiedCreator" = true WHERE "id" = $1`, [trusted3.authorId]);
     const fake: FakeVt = {
       reports: new Map([
         [sha(3), analysed(2)],
@@ -230,10 +232,10 @@ describe('security.scan with VirusTotal', () => {
     const a = await runSecurityScan(
       ctx,
       { virusTotal: vtClient(fake), storage },
-      { modVersionId: trusted.id, sha256: sha(3) },
+      { modVersionId: other.id, sha256: sha(3) },
     );
     expect(a).toMatchObject({ verdict: 'suspicious', held: false });
-    expect((await versionRow(trusted.id)).status).toBe('active');
+    expect((await versionRow(other.id)).status).toBe('active');
     const b = await runSecurityScan(
       ctx,
       { virusTotal: vtClient(fake), storage },
@@ -305,20 +307,24 @@ describe('security.scan with VirusTotal', () => {
     expect((await versionRow(v.id)).status).toBe('active');
   });
 
-  it('without an API key the file is "not scanned" and waits for a human when the author is not verified', async () => {
+  it('without an API key the file is "not scanned" and stays published', async () => {
     const v = versions[6] as (typeof versions)[number];
     const outcome = await runSecurityScan(
       ctx,
       { virusTotal: null, storage: null },
       { modVersionId: v.id, sha256: sha(7) },
     );
-    expect(outcome).toEqual({ status: 'done', verdict: 'unknown', positives: null, held: true });
+    expect(outcome).toEqual({ status: 'done', verdict: 'unknown', positives: null, held: false });
     expect((await scanRows(v.id))[0].raw.reason).toBe('no_api_key');
   });
 
   it('once a key exists, a version that was "not scanned" is scanned for real and released when clean', async () => {
     const v = versions[6] as (typeof versions)[number];
-    expect((await versionRow(v.id)).status).toBe('pending');
+    // Held by an earlier scan, when "not scanned" still waited for a moderator.
+    await exec(db, `UPDATE "ModVersion" SET "status" = 'pending', "statusReason" = $2 WHERE "id" = $1`, [
+      v.id,
+      SCAN_HOLD_REASON,
+    ]);
     const fake: FakeVt = { reports: new Map([[sha(7), analysed(0)]]), uploads: [], status: null };
     const outcome = await runSecurityScan(
       ctx,

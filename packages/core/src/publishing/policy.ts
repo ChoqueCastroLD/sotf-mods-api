@@ -5,15 +5,15 @@
  * |---|---|---|
  * | New mod/library, checks passed, author may skip review (verified creator or staff) | `published` | `active` |
  * | New mod/library otherwise (first mod of a non-verified creator, or flagged file) | `pending` | `pending` |
- * | New build, blueprint valid | `published` (post-review lane) | `active` |
- * | New version of a published/unlisted/archived mod, checks passed | unchanged | `active` (post-review lane) |
- * | New version with a flagged file | unchanged | `pending` (held for review, not latest) |
+ * | New build, blueprint valid | `published` | `active` |
+ * | New version of a published/unlisted/archived mod, checks passed or flagged | unchanged | `active` |
  * | New version of a pending mod | `pending` | `pending` (becomes the latest) |
  * | New version of a rejected mod (= resubmission) | `pending` | `pending` (becomes the latest) |
  * | Removed mod | refused | — |
  *
- * Failed checks never reach this function (the submission is refused). VirusTotal detections
- * (`security.scan`, WP-51) are applied afterwards by moderation.
+ * New versions never wait for a moderator (owner decision, 2026-12-29): the mod was reviewed when it was
+ * new. Failed checks never reach this function (the submission is refused), and `security.scan` pulls a
+ * version back when VirusTotal finds it malicious.
  */
 import type { ModStatus } from '@sotf/contracts/common';
 
@@ -34,7 +34,7 @@ export interface PublicationDecision {
   versionStatus: VersionStatus;
   /** The new version becomes `isLatest` (and the mod's `latestVersion`). */
   becomesLatest: boolean;
-  /** The file is copied to the public bucket now (checks passed); flagged files wait for review. */
+  /** The file is copied to the public bucket now; the flagged file of a new mod waits for review. */
   publishFile: boolean;
 }
 
@@ -54,9 +54,7 @@ export function decidePublication(input: PublicationInput): PublicationDecision 
     case 'published':
     case 'unlisted':
     case 'archived':
-      return passed
-        ? { modStatus: input.modStatus, versionStatus: 'active', becomesLatest: true, publishFile: true }
-        : { modStatus: input.modStatus, versionStatus: 'pending', becomesLatest: false, publishFile: false };
+      return { modStatus: input.modStatus, versionStatus: 'active', becomesLatest: true, publishFile: true };
     case 'pending':
     case 'rejected':
       return { modStatus: 'pending', versionStatus: 'pending', becomesLatest: true, publishFile: passed };

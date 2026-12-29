@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "Versionen är ingen semantisk version (x.y.z).",
   "upload_flag_version_not_greater": "Versionen är inte högre än den senaste.",
   "upload_flag_extension_not_allowed": "Ovanlig filtyp för en mod.",
-  "upload_flag_extension_flagged": "Program eller skript: en moderator måste granska det.",
+  "upload_flag_extension_flagged": "Program eller skript.",
   "upload_flag_file_too_large": "Filen är för stor.",
   "upload_flag_blueprint_invalid": "Det här är ingen giltig BuildShare-byggfil.",
   "upload_flag_scan_detections": "Säkerhetsskanningen rapporterade fynd.",

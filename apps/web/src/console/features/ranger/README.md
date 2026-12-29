@@ -4,7 +4,7 @@ Moderation UI of PLAN §7.4 and research/03 §6.10 on the WP-51 backend (`/api/v
 
 | Route | Screen | What |
 |---|---|---|
-| `/moderation?lane=&item=&page=&sort=&risk=&age=&assignee=&escalated=&author=&q=` | `QueueScreen` | Lanes new mods, versions, post-review, builds, reports with live counts and SLA; server-side filters, sort (oldest first by default) and pages; list + item view; bulk take, release, mark reviewed (post-review) and publish (comments) |
+| `/moderation?lane=&item=&page=&sort=&risk=&age=&assignee=&escalated=&author=&q=` | `QueueScreen` | Lanes new mods, versions, builds, reports with live counts and SLA; server-side filters, sort (oldest first by default) and pages; list + item view; bulk take, release, approve and publish (comments) |
 | `/moderation/comments?item=` | `QueueScreen` (comments lane) | Held comments: publish or hide with a reason |
 | `/moderation/reports?status=&reason=&targetType=&q=&sort=&page=` | `ReportsScreen` | Reports: filters, sort, pages; resolve (optionally hiding the content) or dismiss |
 | `/moderation/users?q=&role=&status=&verified=&sort=&page=&size=` | `UsersScreen` | User search with filters, sort and pages |

@@ -71,14 +71,7 @@ import {
   ManifestDiffPanel,
   MediaPanel,
 } from './ItemPanels.tsx';
-import {
-  actionLabel,
-  approveLabel,
-  decidedMessage,
-  laneLabel,
-  reportReasonLabel,
-  reportTargetLabel,
-} from './labels.ts';
+import { actionLabel, decidedMessage, laneLabel, reportReasonLabel, reportTargetLabel } from './labels.ts';
 import { ReportDialog, type ReportResolution } from './ReportDialog.tsx';
 import { ScanOverrideDialog, scanIdOf } from './ScanOverrideDialog.tsx';
 import { dateTime, PanelError, publicHref, RiskBadge, reportFailure, UserChip, WaitingBadge } from './shared.tsx';
@@ -182,7 +175,6 @@ function ItemDetail({
   const [tab, setTab] = useState<TabValue>(
     triage ? 'description' : item.targetType === 'comment' ? 'description' : 'files',
   );
-  const postReview = item.lane === 'post_review';
   const isReport = item.targetType === 'report';
   const isComment = item.targetType === 'comment';
   const allowed = new Set(detail.allowedActions);
@@ -226,10 +218,7 @@ function ItemDetail({
       } else {
         return;
       }
-      const verb =
-        postReview && action === 'approve'
-          ? m.ranger_decided_reviewed({ title: item.title })
-          : decidedMessage(action, item.title);
+      const verb = decidedMessage(action, item.title);
       finish(isComment ? (action === 'approve' ? m.ranger_comment_published() : m.ranger_comment_hidden()) : verb);
     } catch (error) {
       reportFailure(error, m.ranger_decision_failed());
@@ -296,7 +285,7 @@ function ItemDetail({
   // Shortcuts (off while a dialog is open: its fields take the keys).
   const idle = dialog === null && busy === null;
   useShortcut('a', () => (isReport ? setDialog({ kind: 'report', resolution: 'resolve', hide: false }) : approve()), {
-    description: () => (isReport ? m.ranger_report_resolve() : approveLabel(postReview)),
+    description: () => (isReport ? m.ranger_report_resolve() : m.ranger_action_approve()),
     enabled: idle && (isReport || can('approve')),
   });
   useShortcut('c', () => openReason('request_changes'), {
@@ -582,7 +571,7 @@ function ItemDetail({
                 size={triage ? 'lg' : 'md'}
                 block={triage}
               >
-                {isComment ? m.ranger_comment_publish() : approveLabel(postReview)}
+                {isComment ? m.ranger_comment_publish() : m.ranger_action_approve()}
                 {triage ? null : <Kbd className="ms-1">A</Kbd>}
               </Button>
             ) : null}

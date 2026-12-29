@@ -8,7 +8,7 @@
  *   default, newest, riskiest), paged on the server. Page, sort and filters live in the URL.
  * - List + item view side by side from `lg`; on phones the list and the item are two steps
  *   (triage only). Rows have a checkbox for the bulk actions: take, release, approve mods, versions
- *   and builds, mark a post-review version as reviewed, publish held comments. «Select all N» takes the
+ *   and builds, publish held comments. «Select all N» takes the
  *   other pages too.
  * - `j`/`k` move through the page (and across pages), `x` selects the open item; the item view
  *   adds `a`, `c` and `r`.
@@ -504,7 +504,7 @@ export function metricTiles(metrics: ReviewMetrics): Array<{ label: string; valu
 // Bulk actions
 // -----------------------------------------------------------------------------------------------
 
-type BulkKind = 'take' | 'release' | 'approve' | 'review' | 'publish';
+type BulkKind = 'take' | 'release' | 'approve' | 'publish';
 
 /** Lanes whose items a moderator approves (the version, or the whole mod or build). */
 const APPROVE_LANES: readonly Lane[] = ['new_mods', 'versions', 'builds'];
@@ -573,7 +573,6 @@ function BulkBar({
   const [loadingAll, setLoadingAll] = useState(false);
   const canApprove = APPROVE_LANES.includes(lane);
   const risky = selection.filter((item) => item.risk !== 'low').length;
-  const canReview = lane === 'post_review';
   const canPublish = lane === 'comments';
 
   const run = async (kind: BulkKind) => {
@@ -598,8 +597,6 @@ function BulkBar({
               return rangerApi.assign(item.id, false);
             case 'approve':
               return approveItem(item);
-            case 'review':
-              return rangerApi.decideVersion(item.targetId, { action: 'approve' });
             case 'publish':
               return rangerApi.unhideComment(item.targetId);
           }
@@ -614,9 +611,7 @@ function BulkBar({
             ? m.ranger_bulk_released({ count: result.done })
             : kind === 'approve'
               ? m.ranger_bulk_approved({ count: result.done })
-              : kind === 'review'
-                ? m.ranger_bulk_reviewed({ count: result.done })
-                : m.ranger_bulk_published({ count: result.done });
+              : m.ranger_bulk_published({ count: result.done });
       if (result.failed === 0) toast.success(message);
       else if (result.done === 0) reportFailure(null, m.ranger_bulk_failed());
       else toast.warning(message, { description: m.ranger_bulk_partial({ failed: result.failed }) });
@@ -697,16 +692,6 @@ function BulkBar({
               {m.ranger_bulk_release()}
             </Button>
           ) : null}
-          {canReview ? (
-            <Button
-              size="sm"
-              loading={busy === 'review'}
-              disabled={busy !== null}
-              onClick={() => setConfirming('review')}
-            >
-              {m.ranger_bulk_review()}
-            </Button>
-          ) : null}
           {canPublish ? (
             <Button
               size="sm"
@@ -728,28 +713,16 @@ function BulkBar({
           if (!open) setConfirming(null);
         }}
         title={
-          confirming === 'approve'
-            ? m.ranger_bulk_approve_title({ count })
-            : confirming === 'publish'
-              ? m.ranger_bulk_publish_title({ count })
-              : m.ranger_bulk_review_title({ count })
+          confirming === 'approve' ? m.ranger_bulk_approve_title({ count }) : m.ranger_bulk_publish_title({ count })
         }
         description={
           confirming === 'approve'
             ? [m.ranger_bulk_approve_text(), risky > 0 ? m.ranger_bulk_approve_risky({ count: risky }) : '']
                 .filter(Boolean)
                 .join(' ')
-            : confirming === 'publish'
-              ? m.ranger_bulk_publish_text()
-              : m.ranger_bulk_review_text()
+            : m.ranger_bulk_publish_text()
         }
-        confirmLabel={
-          confirming === 'approve'
-            ? m.ranger_action_approve()
-            : confirming === 'publish'
-              ? m.ranger_bulk_publish()
-              : m.ranger_bulk_review()
-        }
+        confirmLabel={confirming === 'approve' ? m.ranger_action_approve() : m.ranger_bulk_publish()}
         onConfirm={async () => {
           const kind = confirming;
           setConfirming(null);

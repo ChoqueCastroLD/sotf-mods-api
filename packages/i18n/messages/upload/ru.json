@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "Версия не является семантической (x.y.z).",
   "upload_flag_version_not_greater": "Версия не выше последней.",
   "upload_flag_extension_not_allowed": "Необычный для мода тип файла.",
-  "upload_flag_extension_flagged": "Исполняемый файл или скрипт: его должен проверить модератор.",
+  "upload_flag_extension_flagged": "Исполняемый файл или скрипт.",
   "upload_flag_file_too_large": "Файл слишком большой.",
   "upload_flag_blueprint_invalid": "Это не корректный файл постройки BuildShare.",
   "upload_flag_scan_detections": "Проверка безопасности нашла угрозы.",

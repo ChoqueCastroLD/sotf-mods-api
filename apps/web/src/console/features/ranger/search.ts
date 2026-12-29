@@ -6,13 +6,7 @@
 import type { ModerationLane } from '@sotf/contracts/moderation';
 
 /** Lanes of the main queue screen (`/moderation`); comments have their own screen (`/moderation/comments`). */
-export const QUEUE_LANES = [
-  'new_mods',
-  'versions',
-  'post_review',
-  'builds',
-  'reports',
-] as const satisfies readonly ModerationLane[];
+export const QUEUE_LANES = ['new_mods', 'versions', 'builds', 'reports'] as const satisfies readonly ModerationLane[];
 
 export const REPORT_STATUSES = ['open', 'resolved', 'dismissed', 'all'] as const;
 export type ReportFilter = (typeof REPORT_STATUSES)[number];

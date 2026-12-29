@@ -4,9 +4,8 @@
  * | Lane | Items |
  * |---|---|
  * | `new_mods` | mods and libraries in `pending` (first review, resubmissions and the legacy unapproved mods, which stay here untouched — PLAN §14.1) |
- * | `versions` | held versions (`pending`: flagged file or security scan) of mods that are already listed |
- * | `post_review` | versions published without a human look (checks passed, verified creators, 0 detections) during the last 30 days that no ranger has reviewed yet; SLA 72 h |
- * | `builds` | builds in `pending` plus auto-published build versions awaiting their post-review |
+ * | `versions` | held versions (`pending`: security scan or report) of mods that are already listed |
+ * | `builds` | builds and build versions in `pending` |
  * | `reports` | open user reports |
  * | `comments` | comments held for review (`pending`: links from new accounts, spam heuristics) |
  *
@@ -39,8 +38,6 @@ import {
   LANES,
   latestScans,
   type ModerationDeps,
-  POST_REVIEW_DONE_ACTIONS,
-  POST_REVIEW_WINDOW_DAYS,
   RISK_RANK,
   type Risk,
   reportRisk,
@@ -55,22 +52,6 @@ type TargetType = QueueItem['targetType'];
 /** Items loaded per lane before sorting (the lanes are small; the SLA keeps them short). */
 export const LANE_SCAN_LIMIT = 1000;
 
-const DONE = sql.raw(POST_REVIEW_DONE_ACTIONS.map((a) => `'${a}'`).join(', '));
-
-function postReviewWindow(now: Date): SQL {
-  return sql`(${new Date(now.getTime() - POST_REVIEW_WINDOW_DAYS * 86_400_000).toISOString()}::timestamptz AT TIME ZONE 'UTC')`;
-}
-
-/** Condition of the post-review lanes (`build` = the builds lane, else mods and libraries). */
-function postReviewCondition(now: Date, build: boolean): SQL {
-  return sql`v."status" = 'active' AND v."publishedById" IS NOT NULL AND v."publishedAt" >= ${postReviewWindow(now)}
-    AND m."status" IN ('published', 'unlisted', 'archived') AND m."userId" IS NOT NULL
-    AND ${build ? sql`m."type" = 'Build'` : sql`coalesce(m."type", 'Mod') <> 'Build'`}
-    AND NOT EXISTS (SELECT 1 FROM "User" p WHERE p."id" = v."publishedById" AND p."role" IN ('moderator', 'admin'))
-    AND NOT EXISTS (SELECT 1 FROM "AuditLog" a WHERE a."targetType" = 'version' AND a."targetId" = v."id"
-                      AND a."action" IN (${DONE}))`;
-}
-
 const NEW_MODS = sql`m."status" = 'pending' AND m."userId" IS NOT NULL AND coalesce(m."type", 'Mod') <> 'Build'`;
 const PENDING_BUILDS = sql`m."status" = 'pending' AND m."userId" IS NOT NULL AND m."type" = 'Build'`;
 const HELD_VERSIONS = sql`v."status" = 'pending' AND m."status" IN ('published', 'unlisted', 'archived')
@@ -81,17 +62,16 @@ const HELD_VERSIONS = sql`v."status" = 'pending' AND m."status" IN ('published',
 // -----------------------------------------------------------------------------------------------
 
 /** Number of items in every lane. */
-export async function laneCounts(exec: Executor, now: Date): Promise<Record<ModerationLane, number>> {
+export async function laneCounts(exec: Executor): Promise<Record<ModerationLane, number>> {
   const row = await queryOne<Record<ModerationLane, number>>(
     exec,
     sql`SELECT
           (SELECT count(*)::int FROM "Mod" m WHERE ${NEW_MODS}) AS "new_mods",
           (SELECT count(*)::int FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId" WHERE ${HELD_VERSIONS}) AS "versions",
-          (SELECT count(*)::int FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId" WHERE ${postReviewCondition(now, false)}) AS "post_review",
           ((SELECT count(*)::int FROM "Mod" m WHERE ${PENDING_BUILDS})
             + (SELECT count(*)::int FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId"
-                WHERE (${postReviewCondition(now, true)}) OR (v."status" = 'pending' AND m."type" = 'Build'
-                      AND m."status" IN ('published', 'unlisted', 'archived')))) AS "builds",
+                WHERE v."status" = 'pending' AND m."type" = 'Build'
+                  AND m."status" IN ('published', 'unlisted', 'archived'))) AS "builds",
           (SELECT count(*)::int FROM "Report" r WHERE r."status" = 'open') AS "reports",
           (SELECT count(*)::int FROM "Comment" c WHERE c."status" = 'pending') AS "comments"`,
   );
@@ -104,12 +84,8 @@ export async function laneCounts(exec: Executor, now: Date): Promise<Record<Mode
  * Pushes the lane counts to the rangers' SSE channel (`moderation.queue`). Call it inside the
  * transaction of any write that moves items between lanes; the notices are sent on commit.
  */
-export async function publishLaneCounts(
-  exec: Executor,
-  now: Date,
-  lanes: readonly ModerationLane[] = LANES,
-): Promise<void> {
-  const counts = await laneCounts(exec, now);
+export async function publishLaneCounts(exec: Executor, lanes: readonly ModerationLane[] = LANES): Promise<void> {
+  const counts = await laneCounts(exec);
   for (const lane of new Set(lanes)) {
     await publishModerationQueue(exec, { lane, count: counts[lane], id: newId() });
   }
@@ -280,16 +256,11 @@ export async function pendingModRows(ctx: Ctx, lane: ModerationLane, condition: 
   return withRisk(ctx, lane, list, 'mod');
 }
 
-export async function versionRows(
-  ctx: Ctx,
-  lane: ModerationLane,
-  condition: SQL,
-  postReview: boolean,
-): Promise<LaneRow[]> {
+export async function versionRows(ctx: Ctx, lane: ModerationLane, condition: SQL): Promise<LaneRow[]> {
   const list = await query<VersionLaneRow>(
     ctx.db,
     sql`SELECT m."id" AS "modId", v."id" AS "versionId", m."name", v."version", m."userId", m."type",
-               ${postReview ? sql`v."publishedAt"` : sql`coalesce(v."updatedAt", v."createdAt")`} AS "submittedAt",
+               coalesce(v."updatedAt", v."createdAt") AS "submittedAt",
                v."checksStatus"
           FROM "ModVersion" v JOIN "Mod" m ON m."id" = v."modId"
          WHERE ${condition}
@@ -402,26 +373,21 @@ export async function commentRows(ctx: Ctx, condition: SQL = sql`c."status" = 'p
 
 /** Every candidate of a lane, unsorted. */
 export async function laneRows(ctx: Ctx, lane: ModerationLane): Promise<LaneRow[]> {
-  const now = ctx.clock.now();
   switch (lane) {
     case 'new_mods':
       return pendingModRows(ctx, lane, NEW_MODS);
     case 'versions':
-      return versionRows(ctx, lane, HELD_VERSIONS, false);
-    case 'post_review':
-      return versionRows(ctx, lane, postReviewCondition(now, false), true);
+      return versionRows(ctx, lane, HELD_VERSIONS);
     case 'builds': {
-      const [mods, held, post] = await Promise.all([
+      const [mods, held] = await Promise.all([
         pendingModRows(ctx, lane, PENDING_BUILDS),
         versionRows(
           ctx,
           lane,
           sql`v."status" = 'pending' AND m."type" = 'Build' AND m."status" IN ('published', 'unlisted', 'archived')`,
-          false,
         ),
-        versionRows(ctx, lane, postReviewCondition(now, true), true),
       ]);
-      return [...mods, ...held, ...post];
+      return [...mods, ...held];
     }
     case 'reports':
       return reportRows(ctx);
@@ -589,7 +555,7 @@ export async function getQueue(
   const actor = await assertStaff(ctx, 'moderation.queue');
   const [rows, counts] = await Promise.all([
     laneRows(ctx, input.lane).then((list) => applyQueueMarks(ctx.db, list)),
-    laneCounts(ctx.db, ctx.clock.now()),
+    laneCounts(ctx.db),
   ]);
   const nowMs = ctx.clock.now().getTime();
   const waits = rows.map((r) => Math.max(0, (nowMs - r.submittedAt.getTime()) / 3_600_000));

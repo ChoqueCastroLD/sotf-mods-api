@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "版本不是语义化版本（x.y.z）。",
   "upload_flag_version_not_greater": "版本不高于最新版本。",
   "upload_flag_extension_not_allowed": "对模组来说不常见的文件类型。",
-  "upload_flag_extension_flagged": "可执行文件或脚本：需要版主审核。",
+  "upload_flag_extension_flagged": "可执行文件或脚本。",
   "upload_flag_file_too_large": "文件过大。",
   "upload_flag_blueprint_invalid": "这不是有效的 BuildShare 建筑文件。",
   "upload_flag_scan_detections": "安全扫描报告了检出项。",

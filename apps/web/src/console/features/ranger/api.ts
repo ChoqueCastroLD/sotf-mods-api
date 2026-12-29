@@ -77,14 +77,7 @@ export type InspectionFlag = QueueItem['flags'][number];
 export type Risk = QueueItem['risk'];
 
 /** `MODERATION_LANES` of the contracts, in the order of the lane bar. */
-export const LANES = [
-  'new_mods',
-  'versions',
-  'post_review',
-  'builds',
-  'reports',
-  'comments',
-] as const satisfies readonly Lane[];
+export const LANES = ['new_mods', 'versions', 'builds', 'reports', 'comments'] as const satisfies readonly Lane[];
 
 export function isLane(value: unknown): value is Lane {
   return typeof value === 'string' && (LANES as readonly string[]).includes(value);

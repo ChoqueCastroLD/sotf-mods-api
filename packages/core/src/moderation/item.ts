@@ -43,7 +43,7 @@ type Inspection = z.infer<typeof UploadInspectionDTO>;
 type FileDiff = NonNullable<QueueItemDetail['fileDiff']>;
 
 const ITEM_ID = /^([a-z_]+):([a-z_]+):(\d+)$/;
-const LANE_SET = new Set<string>(['new_mods', 'versions', 'post_review', 'reports', 'comments', 'builds']);
+const LANE_SET = new Set<string>(['new_mods', 'versions', 'reports', 'comments', 'builds']);
 const SHA256 = /^[0-9a-f]{64}$/;
 const DIFF_LIMIT = 500;
 
@@ -237,7 +237,7 @@ async function rawLaneRowFor(
     case 'mod':
       return (await pendingModRows(ctx, lane, sql`m."id" = ${targetId}`))[0] ?? null;
     case 'version':
-      return (await versionRows(ctx, lane, sql`v."id" = ${targetId}`, lane === 'post_review'))[0] ?? null;
+      return (await versionRows(ctx, lane, sql`v."id" = ${targetId}`))[0] ?? null;
     case 'report':
       return (await reportRows(ctx, sql`r."id" = ${targetId}`))[0] ?? null;
     case 'comment':

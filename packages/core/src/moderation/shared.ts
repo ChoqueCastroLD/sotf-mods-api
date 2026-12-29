@@ -27,25 +27,7 @@ export type InspectionFlag = z.infer<typeof InspectionFlagDTO>;
 export type ScanSummary = z.infer<typeof ScanSummaryDTO>;
 export type AuthorHistory = z.infer<typeof QueueItemDetailDTO>['authorHistory'];
 
-/** Days a version stays in the post-review lanes when nobody reviews it (the SLA is 72 h). */
-export const POST_REVIEW_WINDOW_DAYS = 30;
-
-/** Audit actions that take a version out of the post-review lanes. */
-export const POST_REVIEW_DONE_ACTIONS = [
-  'version.post_review_approve',
-  'version.approve',
-  'version.reject',
-  'version.remove',
-] as const;
-
-export const LANES: readonly ModerationLane[] = [
-  'new_mods',
-  'versions',
-  'post_review',
-  'reports',
-  'comments',
-  'builds',
-];
+export const LANES: readonly ModerationLane[] = ['new_mods', 'versions', 'reports', 'comments', 'builds'];
 
 /** Valid flags of a stored `VersionInspection.flags` array. */
 export function flagsOf(value: unknown): InspectionFlag[] {

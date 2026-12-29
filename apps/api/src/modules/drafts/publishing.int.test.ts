@@ -269,6 +269,39 @@ describe('refused and flagged files', () => {
 });
 
 describe('new versions', () => {
+  it('goes live at once even when the checks flag a file, taking it out of quarantine', async () => {
+    const first = await upload(
+      verified.id,
+      'mod_file',
+      'Cinder-1.0.0.zip',
+      zip({ 'Cinder/manifest.json': manifest('Cinder', '1.0.0') }),
+      'application/zip',
+    );
+    const d = await draft(verified.id, 'mod', listing('cinder', first.id));
+    const submitted = await api('POST', `/api/v2/drafts/${d.id}/submit`, verified.id);
+    expect(submitted.status, JSON.stringify(submitted.body)).toBe(201);
+    const flagged = await upload(
+      verified.id,
+      'mod_file',
+      'Cinder-1.1.0.zip',
+      zip({ 'Cinder/manifest.json': manifest('Cinder', '1.1.0'), 'Cinder/ember.tex': enc('texture') }),
+      'application/zip',
+    );
+    expect(flagged.inspection.status).toBe('flagged');
+    const released = await api('POST', `/api/v2/studio/mods/${submitted.body.modId}/versions`, verified.id, {
+      uploadId: flagged.id,
+      changelogMd: '- embers',
+    });
+    expect(released.status, JSON.stringify(released.body)).toBe(201);
+    const rows = await t.db.pool.query(
+      `SELECT v."status", v."isLatest", u."resultRef" FROM "ModVersion" v JOIN "Upload" u ON u."id" = $2
+        WHERE v."modId" = $1 AND v."version" = '1.1.0'`,
+      [submitted.body.modId, flagged.id],
+    );
+    expect(rows.rows[0]).toMatchObject({ status: 'active', isLatest: true });
+    expect(rows.rows[0].resultRef.final?.key).toBeTruthy();
+  });
+
   it('refuses a lower semver and keeps exactly one latest version', async () => {
     const first = await upload(
       verified.id,

@@ -139,7 +139,7 @@
   "upload_flag_version_not_semver": "Wersja nie jest wersją semantyczną (x.y.z).",
   "upload_flag_version_not_greater": "Wersja nie jest wyższa od najnowszej.",
   "upload_flag_extension_not_allowed": "Nietypowy typ pliku dla moda.",
-  "upload_flag_extension_flagged": "Plik wykonywalny lub skrypt: musi go przejrzeć moderator.",
+  "upload_flag_extension_flagged": "Plik wykonywalny lub skrypt.",
   "upload_flag_file_too_large": "Plik jest za duży.",
   "upload_flag_blueprint_invalid": "To nie jest poprawny plik builda BuildShare.",
   "upload_flag_scan_detections": "Skan bezpieczeństwa zgłosił wykrycia.",

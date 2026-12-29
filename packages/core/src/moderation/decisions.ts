@@ -15,8 +15,8 @@
  * | `restore` | `removed` → `published` | 👑 only; tombstones of the removal dropped |
  *
  * Versions: `approve` a held (`pending`) version publishes its file and activates it
- * (`version.published`, followers notified); `approve` an `active` version marks its post-review as
- * done; `reject` / `remove` pull a pending or active version (`rejected`, latest recomputed);
+ * (`version.published`, followers notified); `approve` an `active` version only records that it
+ * was reviewed; `reject` / `remove` pull a pending or active version (`rejected`, latest recomputed);
  * `request_changes` keeps a held version pending with the reason; `restore` (👑) re-activates a
  * version rejected after it had been published. Decisions on the versions of a `pending` mod are
  * taken on the mod.
@@ -483,7 +483,7 @@ export async function decideMod(
       );
     }
     await publishCacheInvalidation(tx, modCacheTags(mod));
-    await publishLaneCounts(tx, now, kind === 'build' ? ['builds', 'post_review'] : ['new_mods', 'post_review']);
+    await publishLaneCounts(tx, kind === 'build' ? ['builds'] : ['new_mods']);
     return { mod, to, statusReason, auditId };
   });
 
@@ -676,7 +676,7 @@ export async function decideVersion(
       );
     }
     await publishCacheInvalidation(tx, modCacheTags(mod));
-    await publishLaneCounts(tx, now, kind === 'build' ? ['builds'] : ['versions', 'post_review']);
+    await publishLaneCounts(tx, kind === 'build' ? ['builds'] : ['versions']);
     return { mod, to, statusReason, auditId };
   });
 

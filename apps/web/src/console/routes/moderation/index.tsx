@@ -1,5 +1,5 @@
 /**
- * `/moderation` — the moderation queue (WP-82): lanes new mods, versions, post-review, builds and
+ * `/moderation` — the moderation queue (WP-82): lanes new mods, versions, builds and
  * reports; `?lane=` picks the lane, `?item=` the open item, and `page`, `sort`, `risk`, `age`,
  * `assignee`, `escalated`, `author`, `q` the list. The screen lives in `features/ranger`.
  */
