@@ -194,7 +194,7 @@ const checkboxClass = 'size-4 shrink-0 rounded-xs accent-primary';
         {toolbar.hidden.map(([name, value]) => <input type="hidden" name={name} value={value} />)}
       </form>
 
-      {!state.unapproved && state.type !== 'build' && <TagRow chips={model.tagChips} />}
+      {!state.unapproved && state.type !== 'build' && <TagRow chips={model.tagChips} hubs />}
 
       {
         chips.length > 0 && (

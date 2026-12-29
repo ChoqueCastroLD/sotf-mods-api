@@ -10,14 +10,25 @@ import { href } from '../../lib/i18n.ts';
 
 interface Props {
   chips: readonly FilterChipOption[];
+  /**
+   * Send the first tag to its own page (`/tags/x`) instead of `/mods?tag=x`: same list, and guests skip
+   * the bot check that the CDN runs on pages opened with filters in the URL.
+   */
+  hubs?: boolean;
   class?: string;
 }
 
 /** Not a reason to pick a mod. */
 const HIDDEN = new Set(['outdated', 'beta']);
+/** Buttons that fit in two rows next to «All tags»; the selected ones always come first. */
+const MAX = 10;
+const ONLY_TAG = /\/mods\?tag=[a-z0-9-]+$/;
 
-const { chips, class: className } = Astro.props;
-const shown = chips.filter((chip) => chip.state !== 'exclude' && (chip.state === 'include' || !HIDDEN.has(chip.value)));
+const { chips, hubs = false, class: className } = Astro.props;
+const shown = chips.filter((chip) => chip.state !== 'exclude' && (chip.state === 'include' || !HIDDEN.has(chip.value)))
+  .slice(0, Math.max(MAX, chips.filter((chip) => chip.state === 'include').length));
+const hrefOf = (chip: FilterChipOption) =>
+  hubs && ONLY_TAG.test(chip.href ?? '') ? href(`/tags/${chip.value}`, Astro.locals.locale) : chip.href;
 const chipClass =
   'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus lg:h-8';
 ---
@@ -29,7 +40,7 @@ const chipClass =
         {shown.map((chip) => (
           <li>
             <a
-              href={chip.href}
+              href={hrefOf(chip)}
               rel="nofollow"
               aria-current={chip.state === 'include' ? 'true' : undefined}
               class:list={[

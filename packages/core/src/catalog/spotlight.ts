@@ -22,7 +22,7 @@ const WEEKLY_TOP = 20;
 type Candidate = Pick<
   CatalogEntry,
   'id' | 'kind' | 'nsfw' | 'downloads' | 'downloads7d' | 'followers' | 'ratingAvg' | 'ratingCount' | 'lastReleasedAt'
-> & { card: Pick<ModCardDTO, 'outdated' | 'thumbnail'> };
+> & { card: Pick<ModCardDTO, 'outdated' | 'thumbnail' | 'category'> };
 
 /** Deterministic shuffle key of a ticket in a cycle. */
 function ticketKey(id: number, copy: number, cycle: number): number {
@@ -47,6 +47,8 @@ export function spotlightPool<T extends Candidate>(entries: readonly T[], now: D
       !e.nsfw &&
       !e.card.outdated &&
       e.card.thumbnail !== null &&
+      // Some libraries are published as mods: nobody looks for a dependency.
+      e.card.category?.slug !== 'library' &&
       e.lastReleasedAt.getTime() < quietSince &&
       !popular.has(e.id),
   );

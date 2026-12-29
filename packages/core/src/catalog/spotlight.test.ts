@@ -33,6 +33,7 @@ describe('mod spotlight', () => {
         entry(4, { card: { outdated: false, thumbnail: null } }),
         entry(5, { nsfw: true }),
         entry(6, { kind: 'build' }),
+        entry(7, { card: { outdated: false, thumbnail: { url: 'x' }, category: { slug: 'library' } } }),
       ],
       NOW,
     );
