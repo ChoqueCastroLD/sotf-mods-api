@@ -1315,6 +1315,8 @@
   "basecamp_downloads_more": "Tüm istatistikler",
   "basecamp_downloads_title": "İndirmeler",
   "basecamp_editor_back": "Modlarım",
+  "basecamp_editor_changes_text": "Değişikliklerini kaydet ya da yeni bir sürüm yükle; mod kendiliğinden incelemeye geri döner.",
+  "basecamp_editor_changes_title": "Bir moderatör değişiklik istedi",
   "basecamp_editor_downloads": [
     {
       "declarations": [

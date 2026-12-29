@@ -1359,6 +1359,8 @@
   "basecamp_downloads_more": "Вся статистика",
   "basecamp_downloads_title": "Загрузки",
   "basecamp_editor_back": "Мои моды",
+  "basecamp_editor_changes_text": "Сохраните изменения или загрузите новую версию, и мод сам вернётся на проверку.",
+  "basecamp_editor_changes_title": "Модератор попросил внести изменения",
   "basecamp_editor_downloads": [
     {
       "declarations": [

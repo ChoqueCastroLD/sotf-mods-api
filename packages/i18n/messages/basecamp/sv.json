@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Inget saknas: galleri, fullständig beskrivning, källkod, plattform, taggar och licens.",
   "basecamp_editor_pending_title": "Under granskning av modereringen",
   "basecamp_editor_pending_text": "Moderatorerna beslutar oftast inom 72 timmar. Under tiden kan du fortsätta förbättra sidan.",
+  "basecamp_editor_changes_title": "En moderator har bett om ändringar",
+  "basecamp_editor_changes_text": "Spara dina ändringar eller ladda upp en ny version så går modden tillbaka till granskning av sig själv.",
   "basecamp_editor_rejected_title": "Ändringar begärda",
   "basecamp_editor_rejected_text": "Moderatorerna har begärt ändringar. Rätta sidan och skicka in den igen under fliken Status.",
   "basecamp_editor_rejected_reason": "Orsak: {reason}",

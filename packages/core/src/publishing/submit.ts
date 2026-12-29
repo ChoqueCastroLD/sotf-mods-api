@@ -53,7 +53,7 @@ import {
   subjectOf,
   uploadRef,
 } from './queries.ts';
-import { BUILDSHARE_MANIFEST_ID, legacyType, reserveId, writeVersion } from './release.ts';
+import { BUILDSHARE_MANIFEST_ID, backToReview, legacyType, reserveId, writeVersion } from './release.ts';
 
 /** Lanes a submission can enter. */
 const REVIEW_LANES = ['new_mods', 'versions', 'builds'] as const;
@@ -542,6 +542,7 @@ export async function releaseVersion(
         emitVersionEvent: locked.status === 'published' || locked.status === 'unlisted' || locked.status === 'archived',
         loaderMin: input.loaderMin ?? null,
       });
+      if (locked.status === 'pending' && locked.statusReason !== null) await backToReview(ctx, tx, locked.id);
       if (decision.modStatus !== locked.status) {
         // A new version of a rejected mod is a resubmission (rejected → pending).
         await tx

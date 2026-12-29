@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Eksik yok: galeri, tam açıklama, kaynak kod, platform, etiketler ve lisans.",
   "basecamp_editor_pending_title": "Moderasyon tarafından inceleniyor",
   "basecamp_editor_pending_text": "Moderatörler genelde 72 saat içinde karar verir. Bu arada sayfayı geliştirmeye devam edebilirsin.",
+  "basecamp_editor_changes_title": "Bir moderatör değişiklik istedi",
+  "basecamp_editor_changes_text": "Değişikliklerini kaydet ya da yeni bir sürüm yükle; mod kendiliğinden incelemeye geri döner.",
   "basecamp_editor_rejected_title": "Değişiklik istendi",
   "basecamp_editor_rejected_text": "Moderatörler değişiklik istedi. Sayfayı düzelt ve Durum sekmesinden yeniden gönder.",
   "basecamp_editor_rejected_reason": "Neden: {reason}",

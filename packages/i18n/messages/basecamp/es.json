@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "No falta nada: galería, descripción completa, código fuente, plataforma, tags y licencia.",
   "basecamp_editor_pending_title": "En revisión por moderación",
   "basecamp_editor_pending_text": "Los moderadores suelen decidir en menos de 72 horas. Mientras tanto puedes seguir mejorando la ficha.",
+  "basecamp_editor_changes_title": "Un moderador pidió cambios",
+  "basecamp_editor_changes_text": "Guarda los cambios o sube una versión nueva y el mod volverá solo a revisión.",
   "basecamp_editor_rejected_title": "Cambios pedidos",
   "basecamp_editor_rejected_text": "Los moderadores pidieron cambios. Corrige la ficha y reenvíala desde la pestaña Estado.",
   "basecamp_editor_rejected_reason": "Motivo: {reason}",

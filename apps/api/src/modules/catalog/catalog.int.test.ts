@@ -40,6 +40,8 @@ async function get(url: string, headers: Record<string, string> = {}) {
 beforeAll(async () => {
   db = await startSeededDb();
   // Fixtures on top of the seed (the seed has no v2-only data yet).
+  // The tags that migration 2292 gave to the seeded mods would drown these fixtures.
+  await exec(db, `DELETE FROM "_ModToTag" WHERE "B" <> (SELECT "id" FROM "Tag" WHERE "slug" = 'outdated')`);
   await exec(
     db,
     `INSERT INTO "_ModToTag" ("A", "B")
@@ -397,7 +399,7 @@ describe('taxonomy, creators and profiles', () => {
 
   it('lists curated tags with counts', async () => {
     const res = await get('/api/v2/tags');
-    expect(res.body.items.length).toBe(42);
+    expect(res.body.items.length).toBe(44);
     expect(res.body.items.find((t: any) => t.slug === 'inventory')).toMatchObject({
       count: 2,
       nameKey: 'taxonomy_tag_inventory',

@@ -3,7 +3,7 @@
  *
  * | Lane | Items |
  * |---|---|
- * | `new_mods` | mods and libraries in `pending` (first review, resubmissions and the legacy unapproved mods, which stay here untouched — PLAN §14.1) |
+ * | `new_mods` | mods and libraries in `pending` (first review, resubmissions and the legacy unapproved mods, which stay here untouched — PLAN §14.1); not the ones waiting for their author after `request_changes`, which come back with the author's next edit or version |
  * | `versions` | held versions (`pending`: security scan or report) of mods that are already listed |
  * | `builds` | builds and build versions in `pending` |
  * | `reports` | open user reports |
@@ -52,8 +52,10 @@ type TargetType = QueueItem['targetType'];
 /** Items loaded per lane before sorting (the lanes are small; the SLA keeps them short). */
 export const LANE_SCAN_LIMIT = 1000;
 
-const NEW_MODS = sql`m."status" = 'pending' AND m."userId" IS NOT NULL AND coalesce(m."type", 'Mod') <> 'Build'`;
-const PENDING_BUILDS = sql`m."status" = 'pending' AND m."userId" IS NOT NULL AND m."type" = 'Build'`;
+/** A pending mod with a reason waits for its author (`request_changes`), not for a moderator. */
+const PENDING_MOD = sql`m."status" = 'pending' AND m."statusReason" IS NULL`;
+const NEW_MODS = sql`${PENDING_MOD} AND m."userId" IS NOT NULL AND coalesce(m."type", 'Mod') <> 'Build'`;
+const PENDING_BUILDS = sql`${PENDING_MOD} AND m."userId" IS NOT NULL AND m."type" = 'Build'`;
 const HELD_VERSIONS = sql`v."status" = 'pending' AND m."status" IN ('published', 'unlisted', 'archived')
   AND m."userId" IS NOT NULL AND coalesce(m."type", 'Mod') <> 'Build'`;
 

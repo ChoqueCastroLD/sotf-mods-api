@@ -50,6 +50,7 @@ import {
   lockOwnedMod,
   persistDescriptionFormat,
 } from './queries.ts';
+import { backToReview } from './release.ts';
 import { releaseVersion } from './submit.ts';
 import { legacyText, renderChangelog } from './text.ts';
 import { ownerVersions, recomputeLatest } from './versions.ts';
@@ -357,6 +358,7 @@ async function afterModWrite(ctx: Ctx, tx: Executor, current: Mod, fields: reado
     .set({ qualityScore: qualityScore(facts) })
     .where(eq(mod.id, current.id));
   if (fields.length === 0) return;
+  if (current.status === 'pending' && current.statusReason !== null) await backToReview(ctx, tx, current.id);
   const routing = await modRouting(tx, current.id);
   await ctx.jobs.emitNew(
     tx,

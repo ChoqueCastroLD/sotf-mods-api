@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Não falta nada: galeria, descrição completa, código-fonte, plataforma, tags e licença.",
   "basecamp_editor_pending_title": "Em revisão pela moderação",
   "basecamp_editor_pending_text": "Os moderadores costumam decidir em até 72 horas. Enquanto isso, você pode continuar melhorando a página.",
+  "basecamp_editor_changes_title": "Um moderador pediu alterações",
+  "basecamp_editor_changes_text": "Salve as alterações ou envie uma nova versão e o mod voltará sozinho para a revisão.",
   "basecamp_editor_rejected_title": "Alterações pedidas",
   "basecamp_editor_rejected_text": "Os moderadores pediram alterações. Corrija a página e reenvie pela aba Estado.",
   "basecamp_editor_rejected_reason": "Motivo: {reason}",

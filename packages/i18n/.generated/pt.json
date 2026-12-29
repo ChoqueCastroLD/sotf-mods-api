@@ -1315,6 +1315,8 @@
   "basecamp_downloads_more": "Estatísticas completas",
   "basecamp_downloads_title": "Downloads",
   "basecamp_editor_back": "Meus mods",
+  "basecamp_editor_changes_text": "Salve as alterações ou envie uma nova versão e o mod voltará sozinho para a revisão.",
+  "basecamp_editor_changes_title": "Um moderador pediu alterações",
   "basecamp_editor_downloads": [
     {
       "declarations": [

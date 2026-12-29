@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "不足はありません：ギャラリー、詳しい説明、ソースコード、プラットフォーム、タグ、ライセンス。",
   "basecamp_editor_pending_title": "モデレーションで審査中",
   "basecamp_editor_pending_text": "モデレーターは通常 72 時間以内に判断します。その間もページの改善を続けられます。",
+  "basecamp_editor_changes_title": "モデレーターが修正を求めています",
+  "basecamp_editor_changes_text": "変更を保存するか新しいバージョンをアップロードすると、MODは自動的に審査に戻ります。",
   "basecamp_editor_rejected_title": "修正依頼",
   "basecamp_editor_rejected_text": "モデレーターから修正の依頼がありました。ページを直して「状態」タブから再提出してください。",
   "basecamp_editor_rejected_reason": "理由：{reason}",

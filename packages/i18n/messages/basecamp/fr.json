@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Rien ne manque : galerie, description complète, code source, plateforme, tags et licence.",
   "basecamp_editor_pending_title": "En cours d’examen par la modération",
   "basecamp_editor_pending_text": "Les modérateurs décident en général sous 72 heures. En attendant, vous pouvez continuer à améliorer la fiche.",
+  "basecamp_editor_changes_title": "Un modérateur a demandé des modifications",
+  "basecamp_editor_changes_text": "Enregistrez vos modifications ou envoyez une nouvelle version et le mod repassera automatiquement en vérification.",
   "basecamp_editor_rejected_title": "Modifications demandées",
   "basecamp_editor_rejected_text": "Les modérateurs ont demandé des modifications. Corrigez la fiche et renvoyez-la depuis l’onglet État.",
   "basecamp_editor_rejected_reason": "Motif : {reason}",

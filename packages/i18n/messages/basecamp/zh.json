@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "一应俱全：图库、完整描述、源代码、平台、标签和许可证。",
   "basecamp_editor_pending_title": "审核中",
   "basecamp_editor_pending_text": "版主通常会在 72 小时内做出决定。在此期间你可以继续完善页面。",
+  "basecamp_editor_changes_title": "版主要求修改",
+  "basecamp_editor_changes_text": "保存修改或上传新版本后，模组会自动重新进入审核。",
   "basecamp_editor_rejected_title": "需要修改",
   "basecamp_editor_rejected_text": "版主要求修改。请修正页面，然后在“状态”标签中重新提交。",
   "basecamp_editor_rejected_reason": "原因：{reason}",

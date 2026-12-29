@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Всё на месте: галерея, полное описание, исходный код, платформа, теги и лицензия.",
   "basecamp_editor_pending_title": "На проверке у модерации",
   "basecamp_editor_pending_text": "Обычно модераторы решают в течение 72 часов. Пока можно продолжать улучшать страницу.",
+  "basecamp_editor_changes_title": "Модератор попросил внести изменения",
+  "basecamp_editor_changes_text": "Сохраните изменения или загрузите новую версию, и мод сам вернётся на проверку.",
   "basecamp_editor_rejected_title": "Нужны изменения",
   "basecamp_editor_rejected_text": "Модераторы попросили внести изменения. Исправьте страницу и отправьте её снова на вкладке «Статус».",
   "basecamp_editor_rejected_reason": "Причина: {reason}",

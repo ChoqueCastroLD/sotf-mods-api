@@ -1315,6 +1315,8 @@
   "basecamp_downloads_more": "All statistik",
   "basecamp_downloads_title": "Nedladdningar",
   "basecamp_editor_back": "Mina moddar",
+  "basecamp_editor_changes_text": "Spara dina ändringar eller ladda upp en ny version så går modden tillbaka till granskning av sig själv.",
+  "basecamp_editor_changes_title": "En moderator har bett om ändringar",
   "basecamp_editor_downloads": [
     {
       "declarations": [

@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Er ontbreekt niets: galerij, volledige beschrijving, broncode, platform, tags en licentie.",
   "basecamp_editor_pending_title": "In beoordeling bij moderatie",
   "basecamp_editor_pending_text": "Moderators beslissen meestal binnen 72 uur. Intussen kun je de pagina blijven verbeteren.",
+  "basecamp_editor_changes_title": "Een moderator heeft om wijzigingen gevraagd",
+  "basecamp_editor_changes_text": "Sla je wijzigingen op of upload een nieuwe versie, dan gaat de mod vanzelf terug naar beoordeling.",
   "basecamp_editor_rejected_title": "Wijzigingen gevraagd",
   "basecamp_editor_rejected_text": "De moderators vroegen om wijzigingen. Pas de pagina aan en stuur hem opnieuw in via het tabblad Status.",
   "basecamp_editor_rejected_reason": "Reden: {reason}",

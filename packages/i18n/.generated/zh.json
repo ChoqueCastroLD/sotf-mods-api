@@ -1232,6 +1232,8 @@
   "basecamp_downloads_more": "完整数据分析",
   "basecamp_downloads_title": "下载量",
   "basecamp_editor_back": "我的模组",
+  "basecamp_editor_changes_text": "保存修改或上传新版本后，模组会自动重新进入审核。",
+  "basecamp_editor_changes_title": "版主要求修改",
   "basecamp_editor_downloads": [
     {
       "declarations": [

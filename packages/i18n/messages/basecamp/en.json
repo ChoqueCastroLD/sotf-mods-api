@@ -147,6 +147,8 @@
   "basecamp_editor_quality_ok": "Nothing missing: a gallery, a full description, the source, platform, tags and licence.",
   "basecamp_editor_pending_title": "In review by moderation",
   "basecamp_editor_pending_text": "Moderators usually decide within 72 hours. You can keep improving the listing meanwhile.",
+  "basecamp_editor_changes_title": "A moderator asked for changes",
+  "basecamp_editor_changes_text": "Save your changes or upload a new version and the mod goes back to review on its own.",
   "basecamp_editor_rejected_title": "Changes requested",
   "basecamp_editor_rejected_text": "Moderators asked for changes. Fix the listing and resubmit it from the Status tab.",
   "basecamp_editor_rejected_reason": "Reason: {reason}",

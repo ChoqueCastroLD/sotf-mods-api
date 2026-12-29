@@ -71,6 +71,14 @@ function Quality({ studio }: { studio: StudioMod }) {
 function StatusBanner({ studio }: { studio: StudioMod }) {
   switch (studio.mod.status) {
     case 'pending':
+      if (studio.statusReason) {
+        return (
+          <Banner tone="warning" title={bt('basecamp_editor_changes_title')}>
+            <p className="whitespace-pre-line">{studio.statusReason}</p>
+            <p className="mt-2">{bt('basecamp_editor_changes_text')}</p>
+          </Banner>
+        );
+      }
       return (
         <Banner tone="info" title={bt('basecamp_editor_pending_title')}>
           {bt('basecamp_editor_pending_text')}

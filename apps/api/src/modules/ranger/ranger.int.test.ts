@@ -44,7 +44,7 @@ async function createUser(handle: string, role: Staff['role']): Promise<Staff> {
   return { userId, role, sessionId };
 }
 
-type Method = 'GET' | 'POST';
+type Method = 'GET' | 'POST' | 'PATCH';
 
 async function call(method: Method, url: string, who: Staff | null, body?: unknown) {
   const headers = {
@@ -185,6 +185,38 @@ describe('escalation', () => {
     });
     expect(cleared.status).toBe(200);
     expect(cleared.body?.escalation).toBeNull();
+  });
+});
+
+describe('changes requested', () => {
+  it('takes the mod out of the queue until its author changes something', async () => {
+    const inQueue = async () => {
+      const queue = await call('GET', '/api/v2/ranger/queue?lane=new_mods&limit=100', ranger);
+      return {
+        listed: queue.body?.items.some((i: any) => i.id === pendingItem),
+        count: queue.body?.counts.new_mods as number,
+      };
+    };
+    const before = await inQueue();
+    expect(before.listed).toBe(true);
+    const decided = await call('POST', `/api/v2/ranger/mods/${pendingModId}/decision`, ranger, {
+      action: 'request_changes',
+      note: 'Add a screenshot',
+    });
+    expect(decided.status, JSON.stringify(decided.body)).toBe(200);
+    expect(await inQueue()).toEqual({ listed: false, count: before.count - 1 });
+
+    // The author sees why, and their next edit brings it back.
+    const owner = await exec(db, `SELECT "userId" FROM "Mod" WHERE "id" = $1`, [pendingModId]);
+    const author: Staff = { userId: Number(owner.rows[0].userId), role: 'user', sessionId: randomUUID() };
+    const studio = await call('GET', `/api/v2/studio/mods/${pendingModId}`, author);
+    expect(studio.body?.statusReason).toContain('Add a screenshot');
+    const edited = await call('PATCH', `/api/v2/studio/mods/${pendingModId}`, author, {
+      shortDescription: 'Now with a screenshot.',
+    });
+    expect(edited.status, JSON.stringify(edited.body)).toBe(200);
+    expect(edited.body?.statusReason).toBeNull();
+    expect(await inQueue()).toEqual(before);
   });
 });
 

@@ -1315,6 +1315,8 @@
   "basecamp_downloads_more": "Alle statistieken",
   "basecamp_downloads_title": "Downloads",
   "basecamp_editor_back": "Mijn mods",
+  "basecamp_editor_changes_text": "Sla je wijzigingen op of upload een nieuwe versie, dan gaat de mod vanzelf terug naar beoordeling.",
+  "basecamp_editor_changes_title": "Een moderator heeft om wijzigingen gevraagd",
   "basecamp_editor_downloads": [
     {
       "declarations": [

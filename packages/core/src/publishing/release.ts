@@ -18,7 +18,7 @@
 import type { ModStatus } from '@sotf/contracts/common';
 import type { RedLoaderManifest } from '@sotf/contracts/manifest';
 import type { UploadInspectionDTO as UploadInspectionSchema } from '@sotf/contracts/uploads';
-import { type JsonObject, mod, modDependency, modVersion, type Transaction } from '@sotf/db';
+import { type Executor, type JsonObject, mod, modDependency, modVersion, type Transaction } from '@sotf/db';
 import { and, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { storedBuildMeta } from '../builds/blueprint.ts';
@@ -26,6 +26,7 @@ import { rememberAssemblies } from '../inspection/assemblies.ts';
 import { type InspectionDetail, saveVersionInspection } from '../inspection/run.ts';
 import type { Ctx } from '../kernel/context.ts';
 import { publishCacheInvalidation } from '../kernel/notify.ts';
+import { publishLaneCounts } from '../moderation/lanes.ts';
 import type { VersionFile } from './files.ts';
 import type { PublicationDecision } from './policy.ts';
 import type { ResolvedDependency } from './queries.ts';
@@ -215,6 +216,12 @@ export async function writeVersion(ctx: Ctx, tx: Transaction, input: ReleaseInpu
     );
   }
   await publishCacheInvalidation(tx, [`mod:${input.mod.id}`, `user:${input.mod.userId}`, 'list:mods', 'list:builds']);
+}
+
+/** The author answered a `request_changes`: the pending mod goes back to the moderators' queue. */
+export async function backToReview(ctx: Ctx, tx: Executor, modId: number): Promise<void> {
+  await tx.update(mod).set({ statusReason: null, statusChangedAt: ctx.clock.now() }).where(eq(mod.id, modId));
+  await publishLaneCounts(tx, ['new_mods', 'builds']);
 }
 
 /**
