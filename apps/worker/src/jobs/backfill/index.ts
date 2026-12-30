@@ -34,6 +34,7 @@ import { runB20 } from './b20.ts';
 import { runB21 } from './b21.ts';
 import { runB22 } from './b22.ts';
 import { runB23 } from './b23.ts';
+import { runB24 } from './b24.ts';
 
 export interface BackfillJobOptions {
   /** Tests inject fakes; by default the clients come from the environment. */
@@ -55,7 +56,10 @@ export function createBackfillJobs(options: BackfillJobOptions = {}) {
       defineJob({
         queue: 'backfill.run',
         options: { localConcurrency: 1 },
-        handler: async ({ name, dryRun, batchSize, deleteOriginals, includeUnreferenced }, { ctx, job, services }) => {
+        handler: async (
+          { name, dryRun, batchSize, deleteOriginals, includeUnreferenced, versionId },
+          { ctx, job, services },
+        ) => {
           ctx.log.info({ name, dryRun, batchSize, deleteOriginals, includeUnreferenced }, 'backfill started');
           switch (name) {
             case 'B15': {
@@ -106,6 +110,19 @@ export function createBackfillJobs(options: BackfillJobOptions = {}) {
                 { dryRun, signal: job.signal },
               );
               ctx.log.info({ name, dryRun, ms: result.ms }, 'backfill finished');
+              return result;
+            }
+            case 'B24': {
+              const storage = services.storage();
+              if (!storage) throw new Error('B24 needs R2 credentials (R2_* variables of the worker)');
+              if (!versionId) throw new Error('B24 needs --version <id>');
+              const { R2_PUBLIC_BASE_URL, R2_BUCKET } = services.env;
+              const result = await runB24(
+                ctx,
+                { config: { mediaBaseUrl: R2_PUBLIC_BASE_URL, publicBucket: R2_BUCKET }, storage },
+                { versionId, dryRun },
+              );
+              ctx.log.info({ name, dryRun, versionId, objects: result.objects.length }, 'backfill finished');
               return result;
             }
             default:

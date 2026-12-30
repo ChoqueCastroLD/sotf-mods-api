@@ -4,6 +4,7 @@
  *
  *   node dist/backfill.js <B1..B99> [--apply] [--batch-size 2000] [--wait]
  *   node dist/backfill.js B22 [--apply] [--include-unreferenced] [--delete-originals] [--wait]
+ *   node dist/backfill.js B24 --version <id> [--apply] [--wait]
  *
  * Without `--apply` the backfill runs as a dry run (`B22 --delete-originals` lists what it would delete). `--wait` polls the job until it finishes and
  * exits non-zero when it failed.
@@ -21,16 +22,21 @@ export interface BackfillArgs {
   batchSize: number;
   deleteOriginals: boolean;
   includeUnreferenced: boolean;
+  versionId?: number | undefined;
   wait: boolean;
 }
 
 export function parseBackfillArgs(argv: readonly string[]): BackfillArgs {
   const positional: string[] = [];
   let batchSize = 2000;
+  let versionId: number | undefined;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i] as string;
     if (arg === '--batch-size') {
       batchSize = Number(argv[i + 1]);
+      i += 1;
+    } else if (arg === '--version') {
+      versionId = Number(argv[i + 1]);
       i += 1;
     } else if (arg.startsWith('--batch-size=')) batchSize = Number(arg.slice('--batch-size='.length));
     else if (!arg.startsWith('--')) positional.push(arg);
@@ -42,6 +48,7 @@ export function parseBackfillArgs(argv: readonly string[]): BackfillArgs {
     batchSize,
     deleteOriginals: argv.includes('--delete-originals'),
     includeUnreferenced: argv.includes('--include-unreferenced'),
+    versionId,
   });
   return { ...payload, wait: argv.includes('--wait') };
 }
@@ -52,7 +59,7 @@ async function main(): Promise<number> {
     args = parseBackfillArgs(process.argv.slice(2));
   } catch {
     process.stderr.write(
-      'usage: backfill <B1..B99> [--apply] [--batch-size 100..5000] [--include-unreferenced] [--delete-originals] [--wait]\n',
+      'usage: backfill <B1..B99> [--apply] [--batch-size 100..5000] [--include-unreferenced] [--delete-originals] [--version <id>] [--wait]\n',
     );
     return 2;
   }

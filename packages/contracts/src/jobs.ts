@@ -116,6 +116,8 @@ export const JOB_PAYLOADS = {
     deleteOriginals: z.boolean().default(false),
     /** B22: also convert the images no database row references. */
     includeUnreferenced: z.boolean().default(false),
+    /** B24: the version to erase. */
+    versionId: z.number().int().positive().optional(),
   }),
 } as const;
 
